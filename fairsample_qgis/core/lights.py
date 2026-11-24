@@ -1,0 +1,224 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Traffic lights and plain-language sentences from ``report.json`` (ADR-15).
+
+No Qt. The library decides every verdict (``headline.by_axis``); this module
+only maps a verdict to a light and fills fixed sentence templates with the
+library's numbers. Nothing is recomputed.
+
+- One light per group *and* per metric; there is no combined light, score or
+  ranking across metrics (invariant #12).
+- Omission and commission are handled the same way, in the library's order,
+  with neither promoted (invariant #9).
+- UNINFORMATIVE is its own state, never amber (invariant #20).
+"""
+from __future__ import annotations
+
+import dataclasses
+
+GREEN = "green"
+AMBER = "amber"
+RED = "red"
+UNINFORMATIVE = "uninformative"
+UNKNOWN = "unknown"  # a verdict this plugin version does not know
+
+_STATE = {
+    "no_clear_gap": GREEN,
+    "possible_gap": AMBER,
+    "clear_gap": RED,
+    "uninformative": UNINFORMATIVE,
+}
+
+SHORT = {
+    GREEN: "no clear gap",
+    AMBER: "possible gap",
+    RED: "clear gap",
+    UNINFORMATIVE: "not enough data",
+    UNKNOWN: "see technical report",
+}
+
+
+def legend(materiality: float = 0.05) -> list[tuple[str, str]]:
+    """The "What do the colours mean?" tip: (state, explanation)."""
+    pp = _pp(materiality)
+    return [
+        (GREEN, f"No clear gap: within {pp} points of the best group, "
+                "or the difference cannot be told apart from chance."),
+        (AMBER, f"Possible gap: {pp} points or more worse than the best "
+                "group, but not certain. More samples would tell."),
+        (RED, "Clear gap: worse than the best group, and the 95 % "
+              "interval on the difference excludes zero."),
+        (UNINFORMATIVE, "Not enough data: too few places to tell. "
+                        "This is not the same as low accuracy."),
+    ]
+
+
+@dataclasses.dataclass
+class Light:
+    axis: str
+    metric: str          # metric id, e.g. "omission"
+    label: str           # library label, e.g. "missed (omission)"
+    group: str
+    state: str
+    verdict: str
+    n: int | None
+    value: float | None
+    halfwidth: float | None
+    best_group: str | None
+    best_value: float | None
+    gap: float | None
+
+    def cell_text(self) -> str:
+        """Short text for a table cell, e.g. "27 % ±4"."""
+        if self.state == UNINFORMATIVE or self.value is None:
+            return SHORT[UNINFORMATIVE] if self.state == UNINFORMATIVE \
+                else SHORT[UNKNOWN]
+        text = f"{_pct(self.value)} %"
+        if self.halfwidth is not None:
+            text += f" ±{_pp(self.halfwidth)}"
+        return text
+
+
+def metrics(report: dict) -> list[dict]:
+    """Headline metrics in the library's order (id, label, overall, ...)."""
+    return list(report.get("headline", {}).get("metrics", []))
+
+
+def axes(report: dict) -> list[str]:
+    return list(report.get("headline", {}).get("by_axis", {}))
+
+
+def materiality(report: dict) -> float:
+    return float(report.get("headline", {}).get("materiality", 0.05))
+
+
+def lights(report: dict, axis: str) -> list[Light]:
+    """Every light on one axis: one per group and per metric."""
+    by_axis = report.get("headline", {}).get("by_axis", {})
+    if axis not in by_axis:
+        raise KeyError(f"No results by '{axis}' in this report")
+    out = []
+    for m in metrics(report):
+        rows = by_axis[axis].get(m["id"], [])
+        values = {r["group"]: r.get("value") for r in rows}
+        for r in rows:
+            verdict = r.get("verdict", "")
+            best = r.get("best_group")
+            out.append(Light(
+                axis=axis, metric=m["id"], label=m.get("label", m["id"]),
+                group=str(r["group"]), state=_STATE.get(verdict, UNKNOWN),
+                verdict=verdict, n=r.get("n"), value=r.get("value"),
+                halfwidth=r.get("halfwidth"), best_group=best,
+                best_value=values.get(best), gap=r.get("gap")))
+    return out
+
+
+def table(report: dict, axis: str) -> list[tuple[str, dict[str, Light]]]:
+    """Rows of (group, {metric id: Light}) in the library's group order."""
+    rows: dict[str, dict[str, Light]] = {}
+    for light in lights(report, axis):
+        rows.setdefault(light.group, {})[light.metric] = light
+    return list(rows.items())
+
+
+# ---------------------------------------------------------------- sentences
+# Fixed templates only; every number comes from the report (ADR-15).
+
+_NOUN = {"instance": "objects"}
+
+_WHAT = {
+    "omission": "the map misses about {v} % of the {noun} (±{hw})",
+    "commission": "about {v} % of the {noun} on the map are extra (±{hw})",
+}
+
+
+def _pct(x: float) -> int:
+    """A rate as whole percent, or a difference as whole points."""
+    return int(round(100 * x))
+
+
+_pp = _pct
+
+
+def _what(light: Light, noun: str) -> str:
+    tpl = _WHAT.get(light.metric, "{label} is {v} % (±{hw})")
+    hw = "?" if light.halfwidth is None else _pp(light.halfwidth)
+    return tpl.format(v=_pct(light.value), hw=hw, noun=noun,
+                      label=light.label)
+
+
+def _best(light: Light) -> str:
+    if light.best_value is None:
+        return f"in {light.best_group}"
+    return f"in {light.best_group} ({_pct(light.best_value)} %)"
+
+
+def headline(report: dict, axis: str) -> str:
+    """Answer to "Is the map good enough everywhere?", per metric."""
+    parts = []
+    for m in metrics(report):
+        reds = [g.group for g in lights(report, axis)
+                if g.metric == m["id"] and g.state == RED]
+        if reds:
+            parts.append(f"{m.get('label', m['id'])}: not in "
+                         f"{', '.join(reds)}")
+    if parts:
+        return "Not everywhere. " + "; ".join(parts) + "."
+    if any(g.state in (AMBER, UNINFORMATIVE, UNKNOWN)
+           for g in lights(report, axis)):
+        return ("No clear gap found, but some groups need more data "
+                "before you can be sure.")
+    return "No clear gap between groups on any metric."
+
+
+def sentences(report: dict, axis: str, noun: str | None = None) -> list[str]:
+    """ "In plain words": one sentence per amber or red light, and one per
+    group that has too little data."""
+    noun = noun or _NOUN.get(report.get("headline", {}).get("task"),
+                             "objects")
+    out, thin = [], {}
+    for light in lights(report, axis):
+        if light.state == RED and light.value is not None:
+            out.append(f"In {light.group} {_what(light, noun)}. That is "
+                       f"clearly more than {_best(light)}.")
+        elif light.state == AMBER and light.value is not None:
+            out.append(f"In {light.group} {_what(light, noun)}. That may be "
+                       f"more than {_best(light)}; more samples would tell.")
+        elif light.state == UNINFORMATIVE:
+            thin.setdefault(light.group, []).append(light.label)
+        elif light.state == UNKNOWN:
+            out.append(f"For {light.group} ({light.label}) see the "
+                       "technical report.")
+    n_metrics = len(metrics(report))
+    for group, labels in thin.items():
+        if len(labels) == n_metrics:
+            out.append(f"For {group} there were too few places to tell.")
+        else:
+            out.append(f"For {group} there were too few places to tell "
+                       f"{' or '.join(labels)}.")
+    if not out:
+        out.append("No group differs clearly from the best group.")
+    return out
+
+
+def next_steps(report: dict, axis: str) -> list[str]:
+    """ "What to do next", one line per group, from fixed templates."""
+    worst: dict[str, str] = {}
+    rank = {RED: 3, AMBER: 2, UNINFORMATIVE: 1}
+    for light in lights(report, axis):
+        if rank.get(light.state, 0) > rank.get(worst.get(light.group), 0):
+            worst[light.group] = light.state
+    out = []
+    for group, state in worst.items():
+        if state == RED:
+            out.append(f"Before relying on this map in {group}, check it "
+                       "there by hand or add reference data.")
+        elif state == AMBER:
+            out.append(f"To find out whether the gap in {group} is real, "
+                       "add more sample places there.")
+        elif state == UNINFORMATIVE:
+            out.append(f"To learn about {group}, add more sample places "
+                       "there.")
+    if not out:
+        out.append("No action needed for these groups. Read the notes for "
+                   "what this check does not cover.")
+    return out

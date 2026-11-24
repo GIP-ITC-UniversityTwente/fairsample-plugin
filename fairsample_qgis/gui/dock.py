@@ -13,6 +13,7 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
                                  QStackedWidget, QToolButton, QVBoxLayout, QWidget)
 
 from ..bridge import log
+from .pages.results import ResultsPage
 from .pages.start import MODE_CHECK, StartPage
 
 STEPS = ["Area", "Product", "Groups", "Size", "Sample", "Label", "Results"]
@@ -151,6 +152,10 @@ class FairSampleDock(QDockWidget):
         lay.addWidget(self.stepper)
         self.pages = QStackedWidget()
         for i, name in enumerate(STEPS):
+            if name == "Results":
+                self.results_page = ResultsPage()
+                self.pages.addWidget(self.results_page)
+                continue
             page = QLabel(f"<b>Step {i + 1}: {name}</b><br>Not built yet.")
             page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
             page.setWordWrap(True)
@@ -180,6 +185,12 @@ class FairSampleDock(QDockWidget):
         self.back_btn.setEnabled(index > 0)
         nxt = index + 1
         self.next_btn.setEnabled(nxt <= last and self.stepper.buttons[nxt].isEnabled())
+
+    def show_results(self, folder, name=None):
+        """Open a finished run on the Results step."""
+        if self.results_page.show_folder(folder, name):
+            self.stepper.set_sample_ready(True)
+            self.go_to(STEPS.index("Results"))
 
     def _enter_study(self, mode, path, name):
         self.mode = mode

@@ -1,0 +1,173 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Step 7b: results as per-group traffic lights (UI_Design §Step 7, ADR-15).
+
+Everything shown comes from the run's files via ``core.results`` and
+``core.lights``; nothing is computed here. Omission and commission sit side
+by side with equal weight (#9); there is no combined light or score (#12);
+"not enough data" is grey hatched, never amber (#20).
+"""
+from qgis.PyQt.QtCore import Qt, QUrl
+from qgis.PyQt.QtGui import QBrush, QColor, QDesktopServices
+from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QFileDialog,
+                                 QHBoxLayout, QHeaderView, QLabel, QPushButton,
+                                 QTableWidget, QTableWidgetItem, QVBoxLayout,
+                                 QWidget)
+
+from ...core import lights, results
+
+COLOURS = {
+    lights.GREEN: "#4caf50",
+    lights.AMBER: "#ffb300",
+    lights.RED: "#e53935",
+    lights.UNINFORMATIVE: "#9e9e9e",
+    lights.UNKNOWN: "#ffffff",
+}
+
+
+def _bullets(lines):
+    return "<ul>" + "".join(f"<li>{_esc(t)}</li>" for t in lines) + "</ul>"
+
+
+def _esc(text):
+    return (str(text).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;"))
+
+
+class ResultsPage(QWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.res = None
+        self.report = None
+        lay = QVBoxLayout(self)
+
+        top = QHBoxLayout()
+        self.title = QLabel("<b>Results</b>")
+        open_btn = QPushButton("Open results folder…")
+        open_btn.clicked.connect(self._choose_folder)
+        top.addWidget(self.title, 1)
+        top.addWidget(open_btn)
+        lay.addLayout(top)
+
+        self.message = QLabel("No results yet. Run the check first, or open "
+                              "a results folder.")
+        self.message.setWordWrap(True)
+        lay.addWidget(self.message)
+
+        axis_row = QHBoxLayout()
+        axis_row.addWidget(QLabel("Groups by"))
+        self.axis = QComboBox()
+        self.axis.currentTextChanged.connect(self._show_axis)
+        axis_row.addWidget(self.axis, 1)
+        lay.addLayout(axis_row)
+
+        self.headline = QLabel()
+        self.headline.setWordWrap(True)
+        lay.addWidget(self.headline)
+
+        self.table = QTableWidget()
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+        self.table.verticalHeader().setVisible(False)
+        lay.addWidget(self.table, 1)
+
+        self.legend = QLabel()
+        self.legend.setWordWrap(True)
+        self.legend.setTextFormat(Qt.TextFormat.RichText)
+        self.legend_btn = QPushButton("ⓘ What do the colours mean?")
+        self.legend_btn.setFlat(True)
+        self.legend_btn.setCheckable(True)
+        self.legend_btn.toggled.connect(self.legend.setVisible)
+        self.legend.hide()
+        lay.addWidget(self.legend_btn, 0, Qt.AlignmentFlag.AlignLeft)
+        lay.addWidget(self.legend)
+
+        self.words = QLabel()
+        self.words.setWordWrap(True)
+        self.words.setTextFormat(Qt.TextFormat.RichText)
+        lay.addWidget(self.words)
+
+        self.html_btn = QPushButton("Full technical report (HTML)")
+        self.html_btn.clicked.connect(self._open_html)
+        lay.addWidget(self.html_btn, 0, Qt.AlignmentFlag.AlignLeft)
+        self._set_visible(False)
+
+    # ------------------------------------------------------------ loading
+    def show_folder(self, folder, name=None):
+        """Load a finished run; problems are shown as a message, not raised."""
+        try:
+            res = results.locate(folder, name)
+            report = results.read_report(res)
+        except results.ResultsError as exc:
+            self.res = self.report = None
+            self.message.setText(str(exc))
+            self._set_visible(False)
+            return False
+        self.res, self.report = res, report
+        aoi = report.get("context", {}).get("aoi_name") or res.name
+        self.title.setText(f"<b>Results — {_esc(aoi)}</b>")
+        self.message.setText("")
+        self.axis.blockSignals(True)
+        self.axis.clear()
+        self.axis.addItems(lights.axes(report))
+        self.axis.blockSignals(False)
+        self.legend.setText(_bullets(
+            f"{lights.SHORT[s]}: {t}"
+            for s, t in lights.legend(lights.materiality(report))))
+        self.html_btn.setEnabled(res.report_html is not None)
+        self._set_visible(True)
+        self._show_axis(self.axis.currentText())
+        return True
+
+    def _set_visible(self, on):
+        for w in (self.axis, self.headline, self.table, self.legend_btn,
+                  self.words, self.html_btn):
+            w.setVisible(on)
+        self.legend.setVisible(on and self.legend_btn.isChecked())
+
+    def _show_axis(self, axis):
+        if not self.report or not axis:
+            return
+        rep = self.report
+        mets = lights.metrics(rep)
+        rows = lights.table(rep, axis)
+        self.headline.setText(
+            "<b>Is the map good enough everywhere?</b> "
+            + _esc(lights.headline(rep, axis)))
+        self.table.clear()
+        self.table.setColumnCount(1 + len(mets))
+        self.table.setRowCount(len(rows))
+        self.table.setHorizontalHeaderLabels(
+            ["Group"] + [m.get("label", m["id"]) for m in mets])
+        for r, (group, cells) in enumerate(rows):
+            self.table.setItem(r, 0, QTableWidgetItem(group))
+            for c, m in enumerate(mets, start=1):
+                light = cells.get(m["id"])
+                if light is not None:
+                    self.table.setItem(r, c, self._cell(light))
+        hdr = self.table.horizontalHeader()
+        hdr.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.words.setText(
+            "<b>In plain words</b>" + _bullets(lights.sentences(rep, axis))
+            + "<b>What to do next</b>" + _bullets(lights.next_steps(rep, axis)))
+
+    @staticmethod
+    def _cell(light):
+        item = QTableWidgetItem(light.cell_text())
+        colour = QColor(COLOURS[light.state])
+        item.setData(Qt.ItemDataRole.DecorationRole, colour)  # swatch
+        if light.state == lights.UNINFORMATIVE:
+            item.setBackground(QBrush(colour, Qt.BrushStyle.BDiagPattern))
+        n = "" if light.n is None else f" · {light.n} places"
+        item.setToolTip(f"{lights.SHORT[light.state]}{n}")
+        return item
+
+    # ------------------------------------------------------------ actions
+    def _choose_folder(self):
+        folder = QFileDialog.getExistingDirectory(self, "Open results folder")
+        if folder:
+            self.show_folder(folder)
+
+    def _open_html(self):
+        if self.res and self.res.report_html:
+            QDesktopServices.openUrl(
+                QUrl.fromLocalFile(str(self.res.report_html)))

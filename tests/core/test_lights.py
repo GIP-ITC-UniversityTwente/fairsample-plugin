@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""core/lights against the clean fixture.
+
+Run: python tests/core/test_lights.py (or pytest).
+"""
+import copy
+import os
+import pathlib
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+
+from fairsample_qgis.core import lights, results  # noqa: E402
+
+OUT = pathlib.Path(__file__).resolve().parents[1] / "fixtures" / "out"
+REPORT = results.read_report(results.locate(OUT))
+
+
+def states(report, axis="stratum"):
+    return {(g.group, g.metric): g.state for g in lights.lights(report, axis)}
+
+
+def test_one_light_per_group_and_metric():
+    assert lights.axes(REPORT) == ["stratum"]
+    assert [m["id"] for m in lights.metrics(REPORT)] == \
+        ["omission", "commission"]
+    assert states(REPORT) == {
+        ("low", "omission"): lights.GREEN,
+        ("high", "omission"): lights.AMBER,
+        ("empty", "omission"): lights.UNINFORMATIVE,
+        ("low", "commission"): lights.GREEN,
+        ("high", "commission"): lights.GREEN,
+        ("empty", "commission"): lights.UNINFORMATIVE,
+    }
+
+
+def test_table_side_by_side_no_combined_light():
+    rows = lights.table(REPORT, "stratum")
+    assert [g for g, _ in rows] == ["low", "high", "empty"]
+    for _, cells in rows:
+        assert set(cells) == {"omission", "commission"}
+    high = dict(rows)["high"]["omission"]
+    assert high.cell_text() == "34 % ±9"
+    assert high.best_group == "low" and high.best_value == 0.21875
+    assert dict(rows)["empty"]["omission"].cell_text() == "not enough data"
+
+
+def test_uninformative_is_never_amber():
+    for g in lights.lights(REPORT, "stratum"):
+        if g.verdict == "uninformative":
+            assert g.state == lights.UNINFORMATIVE != lights.AMBER
+
+
+def test_sentences_from_templates():
+    s = lights.sentences(REPORT, "stratum")
+    assert s[0] == ("In high the map misses about 34 % of the objects (±9). "
+                    "That may be more than in low (22 %); more samples "
+                    "would tell.")
+    assert s[-1] == "For empty there were too few places to tell."
+    assert lights.headline(REPORT, "stratum").startswith("No clear gap found")
+    nxt = lights.next_steps(REPORT, "stratum")
+    assert nxt == [
+        "To find out whether the gap in high is real, add more sample "
+        "places there.",
+        "To learn about empty, add more sample places there."]
+
+
+def test_clear_gap_is_red():
+    rep = copy.deepcopy(REPORT)
+    row = rep["headline"]["by_axis"]["stratum"]["commission"][1]
+    row.update(value=0.2, halfwidth=0.05, verdict="clear_gap")
+    assert states(rep)[("high", "commission")] == lights.RED
+    assert states(rep)[("high", "omission")] == lights.AMBER  # unchanged
+    s = lights.sentences(rep, "stratum")
+    assert ("In high about 20 % of the objects on the map are extra (±5). "
+            "That is clearly more than in low (0 %).") in s
+    assert lights.headline(rep, "stratum") == \
+        "Not everywhere. extra (commission): not in high."
+    assert lights.next_steps(rep, "stratum")[0].startswith(
+        "Before relying on this map in high")
+
+
+def test_unknown_verdict_and_missing_axis():
+    rep = copy.deepcopy(REPORT)
+    rep["headline"]["by_axis"]["stratum"]["omission"][0]["verdict"] = "new"
+    assert states(rep)[("low", "omission")] == lights.UNKNOWN
+    try:
+        lights.lights(REPORT, "wealth")
+    except KeyError:
+        pass
+    else:
+        raise AssertionError("missing axis accepted")
+
+
+def test_legend():
+    leg = dict(lights.legend(lights.materiality(REPORT)))
+    assert "5 points" in leg[lights.AMBER]
+    assert "not the same as low accuracy" in leg[lights.UNINFORMATIVE]
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            fn()
+            print("ok", name)
+    print("ALL OK")
