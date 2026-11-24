@@ -1,4 +1,4 @@
-# fairsample from Robert's fork (robertohuru/fairsample), pinned to the merge of `plugin-support`
-# into the fork's main (config API, progress/cancel, version provenance) (ADR-04).
+# fairsample from Robert's fork (robertohuru/fairsample), pinned to the merge of `batch-2`
+# into the fork's main (config API, progress/cancel, provenance, verdicts, exports, vector layers, diagnostics, performance) (ADR-04).
 # Switch to CGevaert/fairsample@<tag> once the batch is merged upstream.
-fairsample[geo,report,cli,dev] @ git+https://github.com/robertohuru/fairsample.git@2246d171abb08bc5e280e05a46ea1552f02b69f4
+fairsample[geo,report,cli,dev] @ git+https://github.com/robertohuru/fairsample.git@29a2d920a29667c1a6ed3cbb17c7192981197a84
