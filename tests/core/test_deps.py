@@ -56,6 +56,11 @@ def test_no_qt_or_qgis_in_core():
             assert "PyQt" not in src and "import qgis" not in src and "from qgis" not in src, name
 
 
+def test_pip_env_puts_git_on_path():
+    env = deps._pip_env(["git+https://example/x.git@abc"], log=lambda s: None)
+    assert os.path.dirname(deps.find_git()) in env["PATH"].split(os.pathsep)
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

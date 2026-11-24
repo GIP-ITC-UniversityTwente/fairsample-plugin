@@ -10,6 +10,7 @@ QGIS ships takes precedence.
 """
 import importlib.util
 import os
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -108,6 +109,40 @@ def python_executable():
                        + sys.prefix)
 
 
+def find_git():
+    """Path to git, or None. QGIS's launcher replaces PATH on Windows, so a
+    git that works in a terminal is often not on QGIS's PATH: look in the
+    usual install folders too. FAIRSAMPLE_GIT (path to git.exe) overrides."""
+    override = os.environ.get("FAIRSAMPLE_GIT")
+    if override and os.path.isfile(override):
+        return override
+    found = shutil.which("git")
+    if found:
+        return found
+    roots = [os.environ.get(k) for k in ("ProgramFiles", "ProgramW6432",
+                                         "ProgramFiles(x86)", "LOCALAPPDATA")]
+    for root in filter(None, roots):
+        for sub in (("Git", "cmd"), ("Git", "bin"), ("Programs", "Git", "cmd")):
+            exe = os.path.join(root, *sub, "git.exe")
+            if os.path.isfile(exe):
+                return exe
+    return None
+
+
+def _pip_env(packages, log):
+    """Environment for pip; puts git's folder on PATH for git+ URLs."""
+    env = os.environ.copy()
+    if any(p.startswith("git+") for p in packages):
+        git = find_git()
+        if git is None:
+            raise RuntimeError(
+                "Installing fairsample needs git, which QGIS cannot find. Install Git "
+                "for Windows, or set FAIRSAMPLE_GIT to the full path of git.exe.")
+        log("Using git: " + git)
+        env["PATH"] = os.path.dirname(git) + os.pathsep + env.get("PATH", "")
+    return env
+
+
 def install(target, packages, log=print, python=None):
     """``pip install --upgrade --no-deps --target <target> <packages>``.
 
@@ -116,6 +151,7 @@ def install(target, packages, log=print, python=None):
     """
     if not packages:
         return 0
+    env = _pip_env(packages, log)
     os.makedirs(target, exist_ok=True)
     cmd = [python or python_executable(), "-m", "pip", "install",
            "--upgrade", "--no-deps", "--disable-pip-version-check",
@@ -123,7 +159,7 @@ def install(target, packages, log=print, python=None):
     log("Running: " + " ".join(cmd))
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            text=True, creationflags=flags)
+                            text=True, creationflags=flags, env=env)
     for line in proc.stdout:
         line = line.rstrip()
         if line:
