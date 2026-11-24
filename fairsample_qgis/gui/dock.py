@@ -159,7 +159,7 @@ class FairSampleDock(QDockWidget):
         self.pages = QStackedWidget()
         for i, name in enumerate(STEPS):
             if name == "Results":
-                self.results_page = ResultsPage()
+                self.results_page = ResultsPage(self.iface)
                 self.pages.addWidget(self.results_page)
                 continue
             page = QLabel(f"<b>Step {i + 1}: {name}</b><br>Not built yet.")

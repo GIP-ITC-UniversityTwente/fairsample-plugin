@@ -13,6 +13,7 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QFileDialog,
                                  QTableWidget, QTableWidgetItem, QVBoxLayout,
                                  QWidget)
 
+from ...bridge import design_layers
 from ...core import lights, results
 
 COLOURS = {
@@ -34,8 +35,9 @@ def _esc(text):
 
 
 class ResultsPage(QWidget):
-    def __init__(self, parent=None):
+    def __init__(self, iface=None, parent=None):
         super().__init__(parent)
+        self.iface = iface
         self.res = None
         self.report = None
         lay = QVBoxLayout(self)
@@ -86,9 +88,17 @@ class ResultsPage(QWidget):
         self.words.setTextFormat(Qt.TextFormat.RichText)
         lay.addWidget(self.words)
 
+        buttons = QHBoxLayout()
+        self.map_btn = QPushButton("Show the design on the map")
+        self.map_btn.setToolTip("Adds all places coloured by stratum and "
+                                "the sampled places outlined")
+        self.map_btn.clicked.connect(self._show_on_map)
         self.html_btn = QPushButton("Full technical report (HTML)")
         self.html_btn.clicked.connect(self._open_html)
-        lay.addWidget(self.html_btn, 0, Qt.AlignmentFlag.AlignLeft)
+        buttons.addWidget(self.map_btn)
+        buttons.addWidget(self.html_btn)
+        buttons.addStretch(1)
+        lay.addLayout(buttons)
         self._set_visible(False)
 
     # ------------------------------------------------------------ loading
@@ -114,13 +124,14 @@ class ResultsPage(QWidget):
             f"{lights.SHORT[s]}: {t}"
             for s, t in lights.legend(lights.materiality(report))))
         self.html_btn.setEnabled(res.report_html is not None)
+        self.map_btn.setEnabled(res.design_gpkg is not None)
         self._set_visible(True)
         self._show_axis(self.axis.currentText())
         return True
 
     def _set_visible(self, on):
         for w in (self.axis, self.headline, self.table, self.legend_btn,
-                  self.words, self.html_btn):
+                  self.words, self.map_btn, self.html_btn):
             w.setVisible(on)
         self.legend.setVisible(on and self.legend_btn.isChecked())
 
@@ -166,6 +177,19 @@ class ResultsPage(QWidget):
         folder = QFileDialog.getExistingDirectory(self, "Open results folder")
         if folder:
             self.show_folder(folder)
+
+    def _show_on_map(self):
+        if not self.res:
+            return
+        try:
+            frame, _ = design_layers.show(self.res)
+        except results.ResultsError as exc:
+            self.message.setText(str(exc))
+            return
+        self.message.setText("")
+        if self.iface is not None:
+            self.iface.setActiveLayer(frame)
+            self.iface.zoomToActiveLayer()
 
     def _open_html(self):
         if self.res and self.res.report_html:
