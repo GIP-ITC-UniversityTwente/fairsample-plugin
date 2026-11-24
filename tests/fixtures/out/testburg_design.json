@@ -1,0 +1,63 @@
+{
+  "context": {
+    "tile_size_m": 250.0,
+    "task": "instance",
+    "purpose": "validation",
+    "audit_target": "test_predictions",
+    "seed": 2026,
+    "crs": "+proj=laea +lat_0=-1.950000 +lon_0=30.060000 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
+    "aoi_name": "Testburg",
+    "mask_description": null,
+    "edge_rule": "clip_area",
+    "min_units_per_stratum": 30,
+    "assumed_accuracy": 0.85,
+    "target_halfwidth": 0.15,
+    "embedding_lam": null,
+    "layer_versions": {},
+    "notes": [],
+    "fingerprint": "f183d8690406"
+  },
+  "method": "lpm",
+  "purpose": "validation",
+  "design_based_inference": true,
+  "seed": 2026,
+  "lam": 1.0,
+  "n_total": 30,
+  "strata": [
+    {
+      "stratum": "empty",
+      "N_h": 18,
+      "n_h": 10,
+      "f_h": 0.5555555555555556,
+      "pi_h": 0.5555555555555556,
+      "weight": 1.7999999999999998
+    },
+    {
+      "stratum": "high",
+      "N_h": 64,
+      "n_h": 10,
+      "f_h": 0.15625,
+      "pi_h": 0.15625,
+      "weight": 6.4
+    },
+    {
+      "stratum": "low",
+      "N_h": 74,
+      "n_h": 10,
+      "f_h": 0.13513513513513514,
+      "pi_h": 0.13513513513513514,
+      "weight": 7.3999999999999995
+    }
+  ],
+  "balance": {
+    "voronoi_geo": 0.14541360758280802
+  },
+  "layer_versions": {},
+  "notes": [
+    "Smallest stratum has n_h=10. At n_h=20 a per-stratum accuracy near 0.85 carries a 95% CI of about +/-16 points, and below that the estimate is not usable for a fairness claim. Either raise the budget, collapse strata, or report those strata as uninformative rather than as low-accuracy."
+  ],
+  "software": {
+    "fairsample": "0.1.0",
+    "git_sha": "882b8121df53531f5762ad4adc6bc6c74deeac35"
+  }
+}

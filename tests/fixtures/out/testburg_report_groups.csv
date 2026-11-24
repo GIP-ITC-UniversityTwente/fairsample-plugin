@@ -1,0 +1,7 @@
+axis,metric,class,group,n,value,se,halfwidth,status,best_group,gap,gap_ci_low,gap_ci_high,resolvable,verdict,materiality
+stratum,omission,,low,10,0.21875,0.05745459531412793,0.1126089375620145,ok,low,0.0,,,False,no_clear_gap,0.05
+stratum,omission,,high,10,0.3384615384615385,0.043990013858619524,0.08621884284231213,ok,low,0.11971153846153848,-0.02211392356807379,0.26153700049115075,False,possible_gap,0.05
+stratum,omission,,empty,10,,,,UNINFORMATIVE,low,,,,False,uninformative,0.05
+stratum,commission,,low,10,0.0,2.4789583440305537e-09,4.8586690734749385e-09,ok,low,0.0,,,False,no_clear_gap,0.05
+stratum,commission,,high,10,0.0,1.4235526951554024e-09,2.7901120125995156e-09,ok,low,0.0,-5.602801996179585e-09,5.602801996179585e-09,False,no_clear_gap,0.05
+stratum,commission,,empty,10,,,,UNINFORMATIVE,low,,,,False,uninformative,0.05

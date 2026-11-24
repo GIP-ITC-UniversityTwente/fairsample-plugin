@@ -1,0 +1,26 @@
+aoi:
+  path: aoi.geojson
+  name: Testburg
+design:
+  task: instance
+  tile_size_m: 250
+  seed: 2026
+  audit_target: test_predictions
+  target_halfwidth: 0.15
+strata:
+  from_counts:
+    source: reference
+    bins: 2
+    labels: [low, high]
+    zero_label: empty
+budget:
+  n_total: 30
+  method: equal
+  select: lpm
+audit:
+  predicted: pred.gpkg
+  reference: ref.gpkg
+output:
+  dir: out
+  name: testburg
+  report_axes: [stratum]

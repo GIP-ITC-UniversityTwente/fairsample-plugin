@@ -1,0 +1,704 @@
+{
+  "schema_version": 1,
+  "headline": {
+    "task": "instance",
+    "materiality": 0.05,
+    "z": 1.959963984540054,
+    "metrics": [
+      {
+        "id": "omission",
+        "label": "missed (omission)",
+        "quantity": "FNR = 1 - producer's accuracy",
+        "higher_is_better": false,
+        "overall": 0.29896907216494845
+      },
+      {
+        "id": "commission",
+        "label": "extra (commission)",
+        "quantity": "FDR = 1 - user's accuracy",
+        "higher_is_better": false,
+        "overall": 0.0
+      }
+    ],
+    "by_axis": {
+      "stratum": {
+        "omission": [
+          {
+            "group": "low",
+            "n": 10,
+            "value": 0.21875,
+            "se": 0.05745459531412793,
+            "halfwidth": 0.1126089375620145,
+            "status": "ok",
+            "best_group": "low",
+            "gap": 0.0,
+            "gap_ci_low": null,
+            "gap_ci_high": null,
+            "resolvable": false,
+            "verdict": "no_clear_gap"
+          },
+          {
+            "group": "high",
+            "n": 10,
+            "value": 0.3384615384615385,
+            "se": 0.043990013858619524,
+            "halfwidth": 0.08621884284231213,
+            "status": "ok",
+            "best_group": "low",
+            "gap": 0.11971153846153848,
+            "gap_ci_low": -0.02211392356807379,
+            "gap_ci_high": 0.26153700049115075,
+            "resolvable": false,
+            "verdict": "possible_gap"
+          },
+          {
+            "group": "empty",
+            "n": 10,
+            "value": null,
+            "se": null,
+            "halfwidth": null,
+            "status": "UNINFORMATIVE",
+            "best_group": "low",
+            "gap": null,
+            "gap_ci_low": null,
+            "gap_ci_high": null,
+            "resolvable": false,
+            "verdict": "uninformative"
+          }
+        ],
+        "commission": [
+          {
+            "group": "low",
+            "n": 10,
+            "value": 0.0,
+            "se": 2.4789583440305537e-09,
+            "halfwidth": 4.8586690734749385e-09,
+            "status": "ok",
+            "best_group": "low",
+            "gap": 0.0,
+            "gap_ci_low": null,
+            "gap_ci_high": null,
+            "resolvable": false,
+            "verdict": "no_clear_gap"
+          },
+          {
+            "group": "high",
+            "n": 10,
+            "value": 0.0,
+            "se": 1.4235526951554024e-09,
+            "halfwidth": 2.7901120125995156e-09,
+            "status": "ok",
+            "best_group": "low",
+            "gap": 0.0,
+            "gap_ci_low": -5.602801996179585e-09,
+            "gap_ci_high": 5.602801996179585e-09,
+            "resolvable": false,
+            "verdict": "no_clear_gap"
+          },
+          {
+            "group": "empty",
+            "n": 10,
+            "value": null,
+            "se": null,
+            "halfwidth": null,
+            "status": "UNINFORMATIVE",
+            "best_group": "low",
+            "gap": null,
+            "gap_ci_low": null,
+            "gap_ci_high": null,
+            "resolvable": false,
+            "verdict": "uninformative"
+          }
+        ]
+      }
+    },
+    "note": "One verdict per group and per metric, against the best group on that metric. Omission and commission are listed side by side with neither promoted, and no verdict, light or ranking combines them: which error side matters is a property of the application. 'uninformative' means the group's interval exceeds the precision target (not enough data), never low accuracy."
+  },
+  "context": {
+    "tile_size_m": 250.0,
+    "task": "instance",
+    "purpose": "validation",
+    "audit_target": "test_predictions",
+    "seed": 2026,
+    "crs": "+proj=laea +lat_0=-1.950000 +lon_0=30.060000 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
+    "aoi_name": "Testburg",
+    "mask_description": null,
+    "edge_rule": "clip_area",
+    "min_units_per_stratum": 30,
+    "assumed_accuracy": 0.85,
+    "target_halfwidth": 0.15,
+    "embedding_lam": null,
+    "layer_versions": {},
+    "notes": [],
+    "fingerprint": "f183d8690406"
+  },
+  "provenance": {
+    "generated_at": "2026-11-24T21:21:36+00:00",
+    "inputs": {
+      "config": "B:\\Projects\\FairSample\\plugin\\tests\\fixtures\\study.yaml",
+      "aoi": "B:\\Projects\\FairSample\\plugin\\tests\\fixtures\\aoi.geojson",
+      "reference": "B:\\Projects\\FairSample\\plugin\\tests\\fixtures\\ref.gpkg",
+      "predicted": "B:\\Projects\\FairSample\\plugin\\tests\\fixtures\\pred.gpkg",
+      "output_dir": "B:\\Projects\\FairSample\\plugin\\tests\\fixtures\\out",
+      "frame_tiles": "156",
+      "sample_tiles": "30",
+      "allocation": "equal, selected with lpm",
+      "design_export": "B:\\Projects\\FairSample\\plugin\\tests\\fixtures\\out\\testburg_design.gpkg"
+    },
+    "layer_versions": {},
+    "software": {
+      "fairsample": "0.1.0",
+      "git_sha": "882b8121df53531f5762ad4adc6bc6c74deeac35"
+    }
+  },
+  "n_tiles": 30,
+  "pooled_object_metrics": {
+    "TP": 68,
+    "FP": 0,
+    "FN": 29,
+    "FNR": 0.29896907216494845,
+    "FDR": 0.0,
+    "producers_accuracy": 0.7010309278350515,
+    "users_accuracy": 1.0,
+    "n_reference": 97,
+    "n_predicted": 68
+  },
+  "count_bias": {
+    "ratio": 0.7049632352941176,
+    "ratio_se": 0.03556291071539753,
+    "NOC": -0.29503676470588236,
+    "NOC_ci95": [
+      -0.3647387888934751,
+      -0.2253347405182896
+    ],
+    "NBC": -0.29503676470588236,
+    "NBC_ci95": [
+      -0.3647387888934751,
+      -0.2253347405182896
+    ],
+    "by_axis": {
+      "stratum": [
+        {
+          "group": "ALL",
+          "n": 30,
+          "share": 1.0,
+          "value": 0.7049632352941176,
+          "se": 0.03556291071539753,
+          "halfwidth": 0.06970202418759272,
+          "ci_low": 0.6352612111065249,
+          "ci_high": 0.7746652594817104,
+          "NOC": -0.29503676470588236
+        },
+        {
+          "group": "low",
+          "n": 10,
+          "share": 0.3333333333333333,
+          "value": 0.78125,
+          "se": 0.05745459531412793,
+          "halfwidth": 0.1126089375620145,
+          "ci_low": 0.6686410624379855,
+          "ci_high": 0.8938589375620145,
+          "NOC": -0.21875
+        },
+        {
+          "group": "high",
+          "n": 10,
+          "share": 0.3333333333333333,
+          "value": 0.6615384615384615,
+          "se": 0.043990013858619524,
+          "halfwidth": 0.08621884284231213,
+          "ci_low": 0.5753196186961493,
+          "ci_high": 0.7477573043807737,
+          "NOC": -0.3384615384615385
+        },
+        {
+          "group": "empty",
+          "n": 10,
+          "share": 0.3333333333333333,
+          "value": NaN,
+          "se": NaN,
+          "halfwidth": NaN,
+          "ci_low": NaN,
+          "ci_high": NaN,
+          "NOC": NaN
+        }
+      ]
+    }
+  },
+  "disaggregation": {
+    "producers_accuracy": {
+      "summary": {
+        "metric": "object_producers_accuracy",
+        "headline": "marginal",
+        "axes": [
+          "stratum"
+        ],
+        "n_crossed_groups": 3,
+        "n_crossed_underpowered": 0,
+        "underpowered_groups": [],
+        "collapsed_strata": [],
+        "n_collapsed": 0,
+        "target_halfwidth": 0.15,
+        "caveat": "No stratum combinations were collapsed."
+      },
+      "crossed": [
+        {
+          "group": "ALL",
+          "n": 30,
+          "share": 1.0,
+          "value": 0.7049632352941176,
+          "se": 0.03556291071539753,
+          "halfwidth": 0.06970202418759272,
+          "ci_low": 0.6352612111065249,
+          "ci_high": 0.7746652594817104,
+          "adequately_powered": true,
+          "is_collapsed_bucket": false
+        },
+        {
+          "group": "low",
+          "n": 10,
+          "share": 0.3333333333333333,
+          "value": 0.78125,
+          "se": 0.05745459531412793,
+          "halfwidth": 0.1126089375620145,
+          "ci_low": 0.6686410624379855,
+          "ci_high": 0.8938589375620145,
+          "adequately_powered": true,
+          "is_collapsed_bucket": false
+        },
+        {
+          "group": "high",
+          "n": 10,
+          "share": 0.3333333333333333,
+          "value": 0.6615384615384615,
+          "se": 0.043990013858619524,
+          "halfwidth": 0.08621884284231213,
+          "ci_low": 0.5753196186961493,
+          "ci_high": 0.7477573043807737,
+          "adequately_powered": true,
+          "is_collapsed_bucket": false
+        },
+        {
+          "group": "empty",
+          "n": 10,
+          "share": 0.3333333333333333,
+          "value": NaN,
+          "se": NaN,
+          "halfwidth": NaN,
+          "ci_low": NaN,
+          "ci_high": NaN,
+          "adequately_powered": false,
+          "is_collapsed_bucket": false
+        }
+      ],
+      "marginal": {
+        "stratum": [
+          {
+            "group": "ALL",
+            "n": 30,
+            "share": 1.0,
+            "value": 0.7049632352941176,
+            "se": 0.03556291071539753,
+            "halfwidth": 0.06970202418759272,
+            "ci_low": 0.6352612111065249,
+            "ci_high": 0.7746652594817104,
+            "adequately_powered": true,
+            "is_collapsed_bucket": false
+          },
+          {
+            "group": "low",
+            "n": 10,
+            "share": 0.3333333333333333,
+            "value": 0.78125,
+            "se": 0.05745459531412793,
+            "halfwidth": 0.1126089375620145,
+            "ci_low": 0.6686410624379855,
+            "ci_high": 0.8938589375620145,
+            "adequately_powered": true,
+            "is_collapsed_bucket": false
+          },
+          {
+            "group": "high",
+            "n": 10,
+            "share": 0.3333333333333333,
+            "value": 0.6615384615384615,
+            "se": 0.043990013858619524,
+            "halfwidth": 0.08621884284231213,
+            "ci_low": 0.5753196186961493,
+            "ci_high": 0.7477573043807737,
+            "adequately_powered": true,
+            "is_collapsed_bucket": false
+          },
+          {
+            "group": "empty",
+            "n": 10,
+            "share": 0.3333333333333333,
+            "value": NaN,
+            "se": NaN,
+            "halfwidth": NaN,
+            "ci_low": NaN,
+            "ci_high": NaN,
+            "adequately_powered": false,
+            "is_collapsed_bucket": false
+          }
+        ]
+      }
+    },
+    "users_accuracy": {
+      "summary": {
+        "metric": "object_users_accuracy",
+        "headline": "marginal",
+        "axes": [
+          "stratum"
+        ],
+        "n_crossed_groups": 3,
+        "n_crossed_underpowered": 0,
+        "underpowered_groups": [],
+        "collapsed_strata": [],
+        "n_collapsed": 0,
+        "target_halfwidth": 0.15,
+        "caveat": "No stratum combinations were collapsed."
+      },
+      "crossed": [
+        {
+          "group": "ALL",
+          "n": 30,
+          "share": 1.0,
+          "value": 1.0,
+          "se": 1.3106401503032746e-09,
+          "halfwidth": 2.5688074912865816e-09,
+          "ci_low": 0.9999999974311925,
+          "ci_high": 1.0000000025688074,
+          "adequately_powered": true,
+          "is_collapsed_bucket": false
+        },
+        {
+          "group": "low",
+          "n": 10,
+          "share": 0.3333333333333333,
+          "value": 1.0,
+          "se": 2.4789583440305537e-09,
+          "halfwidth": 4.8586690734749385e-09,
+          "ci_low": 0.999999995141331,
+          "ci_high": 1.000000004858669,
+          "adequately_powered": true,
+          "is_collapsed_bucket": false
+        },
+        {
+          "group": "high",
+          "n": 10,
+          "share": 0.3333333333333333,
+          "value": 1.0,
+          "se": 1.4235526951554024e-09,
+          "halfwidth": 2.7901120125995156e-09,
+          "ci_low": 0.999999997209888,
+          "ci_high": 1.000000002790112,
+          "adequately_powered": true,
+          "is_collapsed_bucket": false
+        },
+        {
+          "group": "empty",
+          "n": 10,
+          "share": 0.3333333333333333,
+          "value": NaN,
+          "se": NaN,
+          "halfwidth": NaN,
+          "ci_low": NaN,
+          "ci_high": NaN,
+          "adequately_powered": false,
+          "is_collapsed_bucket": false
+        }
+      ],
+      "marginal": {
+        "stratum": [
+          {
+            "group": "ALL",
+            "n": 30,
+            "share": 1.0,
+            "value": 1.0,
+            "se": 1.3106401503032746e-09,
+            "halfwidth": 2.5688074912865816e-09,
+            "ci_low": 0.9999999974311925,
+            "ci_high": 1.0000000025688074,
+            "adequately_powered": true,
+            "is_collapsed_bucket": false
+          },
+          {
+            "group": "low",
+            "n": 10,
+            "share": 0.3333333333333333,
+            "value": 1.0,
+            "se": 2.4789583440305537e-09,
+            "halfwidth": 4.8586690734749385e-09,
+            "ci_low": 0.999999995141331,
+            "ci_high": 1.000000004858669,
+            "adequately_powered": true,
+            "is_collapsed_bucket": false
+          },
+          {
+            "group": "high",
+            "n": 10,
+            "share": 0.3333333333333333,
+            "value": 1.0,
+            "se": 1.4235526951554024e-09,
+            "halfwidth": 2.7901120125995156e-09,
+            "ci_low": 0.999999997209888,
+            "ci_high": 1.000000002790112,
+            "adequately_powered": true,
+            "is_collapsed_bucket": false
+          },
+          {
+            "group": "empty",
+            "n": 10,
+            "share": 0.3333333333333333,
+            "value": NaN,
+            "se": NaN,
+            "halfwidth": NaN,
+            "ci_low": NaN,
+            "ci_high": NaN,
+            "adequately_powered": false,
+            "is_collapsed_bucket": false
+          }
+        ]
+      }
+    }
+  },
+  "fairness": {
+    "per_axis": {
+      "stratum": {
+        "producers_accuracy": {
+          "n_groups": 2,
+          "orientation": "higher_is_better",
+          "worst_group": "high",
+          "worst_group_value": 0.6615384615384615,
+          "best_group": "low",
+          "best_group_value": 0.78125,
+          "disparity_ratio": 0.8467692307692307,
+          "absolute_gap": 0.11971153846153848,
+          "weighted_mean": 0.7213942307692307,
+          "weighted_sd": 0.05985576923076924,
+          "overall": 0.7049632352941176
+        },
+        "users_accuracy": {
+          "n_groups": 2,
+          "orientation": "higher_is_better",
+          "worst_group": "low",
+          "worst_group_value": 1.0,
+          "best_group": "low",
+          "best_group_value": 1.0,
+          "disparity_ratio": 1.0,
+          "absolute_gap": 0.0,
+          "weighted_mean": 1.0,
+          "weighted_sd": 0.0,
+          "overall": 1.0
+        },
+        "equality_of_opportunity": {
+          "metric": "equality_of_opportunity",
+          "basis": "FNR (1 - producer's accuracy)",
+          "rate": 0.6463068181818181,
+          "worst_group": "high",
+          "worst_group_fnr": NaN,
+          "best_group": "low",
+          "best_group_fnr": NaN,
+          "caution": "A high rate with a high worst-group FNR means the model fails everyone equally. Read the two together."
+        },
+        "predictive_parity": {
+          "metric": "predictive_parity",
+          "basis": "FDR (1 - user's accuracy)",
+          "rate": NaN,
+          "worst_group": "low",
+          "worst_group_fdr": NaN,
+          "best_group": "low",
+          "best_group_fdr": NaN
+        },
+        "producers_accuracy_gap": {
+          "n_groups": 2,
+          "orientation": "higher_is_better",
+          "worst_group": "high",
+          "worst_group_value": 0.6615384615384615,
+          "best_group": "low",
+          "best_group_value": 0.78125,
+          "disparity_ratio": 0.8467692307692307,
+          "absolute_gap": 0.11971153846153848,
+          "weighted_mean": 0.7213942307692307,
+          "weighted_sd": 0.05985576923076924,
+          "overall": 0.7049632352941176,
+          "gap_se": 0.07236125926206473,
+          "gap_ci95": [
+            -0.02211392356807379,
+            0.26153700049115075
+          ],
+          "gap_resolvable": false,
+          "n_pairs": 1,
+          "n_pairs_resolvable": 0,
+          "verdict": "the 0.120 gap between high and low is NOT distinguishable from zero at this sample size (95% CI -0.022 to 0.262); the ordering may be noise"
+        },
+        "users_accuracy_gap": {
+          "n_groups": 2,
+          "orientation": "higher_is_better",
+          "worst_group": "low",
+          "worst_group_value": 1.0,
+          "best_group": "low",
+          "best_group_value": 1.0,
+          "disparity_ratio": 1.0,
+          "absolute_gap": 0.0,
+          "weighted_mean": 1.0,
+          "weighted_sd": 0.0,
+          "overall": 1.0,
+          "gap_resolvable": null,
+          "verdict": "the extreme groups carry no standard error"
+        },
+        "pairwise_differences": {
+          "producers_accuracy": [
+            {
+              "group_a": "low",
+              "group_b": "high",
+              "difference": 0.11971153846153848,
+              "se": 0.07236125926206473,
+              "ci_low": -0.02211392356807379,
+              "ci_high": 0.26153700049115075,
+              "resolvable": false
+            }
+          ],
+          "users_accuracy": [
+            {
+              "group_a": "low",
+              "group_b": "high",
+              "difference": 0.0,
+              "se": 2.8586249749351376e-09,
+              "ci_low": -5.602801996179585e-09,
+              "ci_high": 5.602801996179585e-09,
+              "resolvable": false
+            }
+          ]
+        }
+      }
+    },
+    "crossed": {
+      "producers_accuracy": {
+        "n_groups": 2,
+        "orientation": "higher_is_better",
+        "worst_group": "high",
+        "worst_group_value": 0.6615384615384615,
+        "best_group": "low",
+        "best_group_value": 0.78125,
+        "disparity_ratio": 0.8467692307692307,
+        "absolute_gap": 0.11971153846153848,
+        "weighted_mean": 0.7213942307692307,
+        "weighted_sd": 0.05985576923076924,
+        "overall": 0.7049632352941176
+      },
+      "users_accuracy": {
+        "n_groups": 2,
+        "orientation": "higher_is_better",
+        "worst_group": "low",
+        "worst_group_value": 1.0,
+        "best_group": "low",
+        "best_group_value": 1.0,
+        "disparity_ratio": 1.0,
+        "absolute_gap": 0.0,
+        "weighted_mean": 1.0,
+        "weighted_sd": 0.0,
+        "overall": 1.0
+      },
+      "equality_of_opportunity": {
+        "metric": "equality_of_opportunity",
+        "basis": "FNR (1 - producer's accuracy)",
+        "rate": 0.6463068181818181,
+        "worst_group": "high",
+        "worst_group_fnr": NaN,
+        "best_group": "low",
+        "best_group_fnr": NaN,
+        "caution": "A high rate with a high worst-group FNR means the model fails everyone equally. Read the two together."
+      },
+      "predictive_parity": {
+        "metric": "predictive_parity",
+        "basis": "FDR (1 - user's accuracy)",
+        "rate": NaN,
+        "worst_group": "low",
+        "worst_group_fdr": NaN,
+        "best_group": "low",
+        "best_group_fdr": NaN
+      }
+    }
+  },
+  "iou_sensitivity": {
+    "thresholds": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "primary": 0.5,
+    "table": [
+      {
+        "iou_threshold": 0.25,
+        "TP": 68,
+        "FP": 0,
+        "FN": 29,
+        "FNR": 0.29896907216494845,
+        "FDR": 0.0,
+        "producers_accuracy": 0.7049632352941176,
+        "producers_accuracy_halfwidth": 0.06970202418759272,
+        "users_accuracy": 1.0,
+        "users_accuracy_halfwidth": 2.5688074912865816e-09,
+        "NOC": -0.29503676470588236,
+        "NOC_ci_low": -0.3647387888934751,
+        "NOC_ci_high": -0.2253347405182896
+      },
+      {
+        "iou_threshold": 0.5,
+        "TP": 68,
+        "FP": 0,
+        "FN": 29,
+        "FNR": 0.29896907216494845,
+        "FDR": 0.0,
+        "producers_accuracy": 0.7049632352941176,
+        "producers_accuracy_halfwidth": 0.06970202418759272,
+        "users_accuracy": 1.0,
+        "users_accuracy_halfwidth": 2.5688074912865816e-09,
+        "NOC": -0.29503676470588236,
+        "NOC_ci_low": -0.3647387888934751,
+        "NOC_ci_high": -0.2253347405182896
+      },
+      {
+        "iou_threshold": 0.75,
+        "TP": 0,
+        "FP": 68,
+        "FN": 97,
+        "FNR": 1.0,
+        "FDR": 1.0,
+        "producers_accuracy": 0.0,
+        "producers_accuracy_halfwidth": 0.0,
+        "users_accuracy": 0.0,
+        "users_accuracy_halfwidth": 0.0,
+        "NOC": -0.29503676470588236,
+        "NOC_ci_low": -0.3647387888934751,
+        "NOC_ci_high": -0.2253347405182896
+      }
+    ]
+  },
+  "notes": [
+    "Strata are derived from the reference data, so this design could not have been made before the reference existed. Legitimate, but backwards \u2014 prefer strata.layers where the layers are available.",
+    "design.audit_target 'test_predictions' is an unknown product; declare its inputs to enable the circularity check. Until then no stratum can be checked against it.",
+    "No population density (LandScan Global, 1 km) \u2014 free with an ORNL account at https://landscan.ornl.gov/download, then backend: local_raster. This audit therefore says nothing about that dimension \u2014 which is different from having looked and found no disparity.",
+    "No relative wealth (Meta RWI, 2.4 km) \u2014 free per-country CSV from https://data.humdata.org/dataset/relative-wealth-index, then backend: point_csv. Note the scale: 2.4 km cells give only a few dozen over a city AOI, so terciles are thin. This audit therefore says nothing about that dimension \u2014 which is different from having looked and found no disparity."
+  ],
+  "conventions": [
+    "Omission and commission are reported symmetrically; which side matters more depends on the application, and the report does not decide that for you.",
+    "No single fairness score is computed, deliberately.",
+    "Groups whose interval exceeds the precision target are labelled UNINFORMATIVE rather than shown as low-accuracy: not looking hard enough and finding a real deficit are different results.",
+    "Class/area totals and rates are design-based (Horvitz-Thompson weighted).",
+    "F1 averages the two error sides and cannot show which side is the problem, so it is reported alongside them and never instead."
+  ],
+  "exports": {
+    "requested": [
+      "csv",
+      "geojson"
+    ],
+    "files": {
+      "groups_csv": "testburg_report_groups.csv",
+      "tiles_geojson": "testburg_report_tiles.geojson"
+    },
+    "skipped": {}
+  }
+}
