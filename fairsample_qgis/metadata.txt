@@ -1,0 +1,18 @@
+[general]
+name=FairSample
+qgisMinimumVersion=4.0
+supportsQt6=True
+description=Fairness-aware sampling design and bias auditing for AI maps.
+about=Check whether an AI map (e.g. building footprints) works equally well for different communities, or plan where to collect reference samples so every community is covered fairly. Wraps the fairsample library (NWO Impact Explorer, ITC / University of Twente; 510 / Netherlands Red Cross). Needs rasterio and fairsample, which the plugin installs on first use into a folder in your QGIS profile.
+version=0.1.0
+author=Robert Ohuru
+email=robertohuru@gmail.com
+license=GPL-2.0-or-later
+tags=sampling,accuracy,fairness,bias,audit,validation,GeoAI
+category=Analysis
+experimental=True
+deprecated=False
+homepage=https://github.com/robertohuru/fairsample
+repository=https://github.com/robertohuru/fairsample
+tracker=https://github.com/robertohuru/fairsample/issues
+hasProcessingProvider=no

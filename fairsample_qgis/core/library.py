@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Thin, lazy entry points into fairsample (the only module importing it)."""
+
+
+def load_and_validate(path):
+    """Load a study config and return ``(cfg, notes)``; never runs anything."""
+    from fairsample.config import load_config, validate_config
+    cfg = load_config(path)
+    return cfg, list(validate_config(cfg))
+
+
+def run(cfg, stage="design", log=None):
+    """Synchronous and slow: call from a worker (QgsTask), never the UI thread."""
+    from fairsample.config import run as _run
+    return _run(cfg, stage=stage, log=log)

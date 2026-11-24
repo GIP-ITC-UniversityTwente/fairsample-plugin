@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""The FairSample dock (UI_Design §2): header, start screen, stepper, step
+pages, problems bar, Back/Next and the settings-file drawer.
+
+Skeleton: the step pages are placeholders; later milestones fill them in.
+"""
+import os
+
+from qgis.core import QgsSettings
+from qgis.PyQt.QtCore import Qt
+from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
+                                 QHBoxLayout, QLabel, QPlainTextEdit, QPushButton,
+                                 QStackedWidget, QToolButton, QVBoxLayout, QWidget)
+
+from ..bridge import log
+from .pages.start import MODE_CHECK, StartPage
+
+STEPS = ["Area", "Product", "Groups", "Size", "Sample", "Label", "Results"]
+NEEDS_SAMPLE = {"Label", "Results"}  # locked until a sample exists
+SETTINGS_PREFIX = "fairsample/"
+
+
+class Stepper(QWidget):
+    """Seven numbered steps on two rows; any unlocked step is clickable."""
+
+    def __init__(self, on_select, parent=None):
+        super().__init__(parent)
+        grid = QGridLayout(self)
+        grid.setContentsMargins(0, 0, 0, 0)
+        self.buttons = []
+        for i, name in enumerate(STEPS):
+            b = QToolButton()
+            b.setText(f"{i + 1} {name}")
+            b.setCheckable(True)
+            b.setAutoRaise(True)
+            b.clicked.connect(lambda _=False, i=i: on_select(i))
+            grid.addWidget(b, i // 4, i % 4)
+            self.buttons.append(b)
+        self.set_sample_ready(False)
+
+    def set_current(self, index):
+        for i, b in enumerate(self.buttons):
+            b.setChecked(i == index)
+
+    def set_sample_ready(self, ready):
+        for name, b in zip(STEPS, self.buttons):
+            if name in NEEDS_SAMPLE:
+                b.setEnabled(ready)
+                b.setToolTip("" if ready else "Create a sample first.")
+
+
+class Drawer(QWidget):
+    """Collapsed, read-only preview of the study's settings file."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        self.toggle = QToolButton()
+        self.toggle.setText("Settings file")
+        self.toggle.setCheckable(True)
+        self.toggle.setArrowType(Qt.ArrowType.RightArrow)
+        self.toggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.toggle.setAutoRaise(True)
+        self.toggle.toggled.connect(self._expand)
+        self.text = QPlainTextEdit(readOnly=True)
+        self.text.setVisible(False)
+        lay.addWidget(self.toggle)
+        lay.addWidget(self.text)
+
+    def _expand(self, on):
+        self.toggle.setArrowType(Qt.ArrowType.DownArrow if on else Qt.ArrowType.RightArrow)
+        self.text.setVisible(on)
+
+    def show_file(self, path):
+        label = f"Settings file ({os.path.basename(path)})" if path else "Settings file"
+        self.toggle.setText(label)
+        if not path:
+            self.text.setPlainText("")
+            return
+        try:
+            with open(path, encoding="utf-8") as f:
+                self.text.setPlainText(f.read())
+        except (OSError, UnicodeDecodeError) as e:
+            self.text.setPlainText(f"Could not read the file: {e}")
+
+
+class ProblemsBar(QFrame):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        lay = QHBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        self.label = QLabel()
+        self.show_btn = QPushButton("Show")
+        lay.addWidget(self.label, 1)
+        lay.addWidget(self.show_btn)
+        self.set_problems([])
+
+    def set_problems(self, problems):
+        self.problems = list(problems)
+        n = len(self.problems)
+        self.label.setText("No problems" if n == 0 else
+                           f"⚠ {n} thing{'s' if n != 1 else ''} to fix")
+        self.show_btn.setEnabled(n > 0)
+
+
+class FairSampleDock(QDockWidget):
+    def __init__(self, iface, deps_folder, parent=None):
+        super().__init__("FairSample", parent or iface.mainWindow())
+        self.setObjectName("FairSampleDock")
+        self.iface = iface
+        self.deps_folder = deps_folder
+        self.mode = MODE_CHECK
+        self.study_path = None
+        self.step = 0
+
+        root = QWidget()
+        lay = QVBoxLayout(root)
+
+        # Header: study, save state, settings cog
+        head = QHBoxLayout()
+        self.study_label = QLabel("No study open")
+        self.save_state = QLabel("")
+        cog = QToolButton()
+        cog.setText("⚙")
+        cog.setToolTip("Settings: check installation")
+        cog.clicked.connect(self.open_deps_dialog)
+        head.addWidget(self.study_label, 1)
+        head.addWidget(self.save_state)
+        head.addWidget(cog)
+        lay.addLayout(head)
+
+        # Start screen vs. study workflow
+        self.views = QStackedWidget()
+        self.start = StartPage()
+        self.start.newStudy.connect(self._new_study)
+        self.start.openStudy.connect(self._open_study)
+        self.views.addWidget(self.start)
+        self.views.addWidget(self._build_study_view())
+        lay.addWidget(self.views, 1)
+
+        self.drawer = Drawer()
+        lay.addWidget(self.drawer)
+        self.setWidget(root)
+
+    def _build_study_view(self):
+        w = QWidget()
+        lay = QVBoxLayout(w)
+        lay.setContentsMargins(0, 0, 0, 0)
+        self.stepper = Stepper(self.go_to)
+        lay.addWidget(self.stepper)
+        self.pages = QStackedWidget()
+        for i, name in enumerate(STEPS):
+            page = QLabel(f"<b>Step {i + 1}: {name}</b><br>Not built yet.")
+            page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+            page.setWordWrap(True)
+            self.pages.addWidget(page)
+        lay.addWidget(self.pages, 1)
+        self.problems = ProblemsBar()
+        lay.addWidget(self.problems)
+        nav = QHBoxLayout()
+        self.back_btn = QPushButton("‹ Back")
+        self.next_btn = QPushButton("Next ›")
+        self.back_btn.clicked.connect(lambda: self.go_to(self.step - 1))
+        self.next_btn.clicked.connect(lambda: self.go_to(self.step + 1))
+        nav.addWidget(self.back_btn)
+        nav.addStretch(1)
+        nav.addWidget(self.next_btn)
+        lay.addLayout(nav)
+        return w
+
+    def go_to(self, index):
+        last = len(STEPS) - 1
+        index = max(0, min(index, last))
+        if not self.stepper.buttons[index].isEnabled():
+            index = self.step
+        self.step = index
+        self.pages.setCurrentIndex(index)
+        self.stepper.set_current(index)
+        self.back_btn.setEnabled(index > 0)
+        nxt = index + 1
+        self.next_btn.setEnabled(nxt <= last and self.stepper.buttons[nxt].isEnabled())
+
+    def _enter_study(self, mode, path, name):
+        self.mode = mode
+        self.study_path = path
+        mode_text = "check" if mode == MODE_CHECK else "plan"
+        self.study_label.setText(f"Study: {name} ({mode_text})")
+        self.drawer.show_file(path)
+        self.views.setCurrentIndex(1)
+        self.go_to(0)
+
+    def _new_study(self, mode):
+        # Skeleton: the study-folder dialog (name + folder) comes with Step 1.
+        log.info(f"New study, mode={mode}")
+        self._enter_study(mode, None, "new study")
+
+    def _open_study(self, mode):
+        s = QgsSettings()
+        last = s.value(SETTINGS_PREFIX + "last_dir", "")
+        path, _ = QFileDialog.getOpenFileName(self, "Open study", last,
+                                              "Study settings (*.yaml *.yml *.toml)")
+        if not path:
+            return
+        s.setValue(SETTINGS_PREFIX + "last_dir", os.path.dirname(path))
+        log.info(f"Open study {path}, mode={mode}")
+        self._enter_study(mode, path, os.path.splitext(os.path.basename(path))[0])
+
+    def open_deps_dialog(self):
+        from .dialogs.deps_dialog import DepsDialog
+        DepsDialog(self.deps_folder, self).exec()
