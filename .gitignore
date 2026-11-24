@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local environments (never committed)
+venv/
+.venv/
+.env
+
+# Experimental inputs and outputs: not part of the plugin, never committed.
+# LandScan and Meta RWI are licence-gated and must not be redistributed.
+data/
+*.tif
+*.gpkg
+landscan_*
+rwi_*.csv
+
+# Machine-specific environment reports (scripts/qgis_env_check.py)
+scripts/qgis_env_report.*
+
+# Build output
+dist/
+build/
+*.zip
