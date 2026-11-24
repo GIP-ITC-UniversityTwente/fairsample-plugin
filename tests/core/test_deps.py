@@ -22,7 +22,7 @@ def test_plan_installs_only_rasterio_and_library():
     rows = [S(m, m not in ("rasterio", "fairsample")) for m in deps.REQUIRED_MODULES]
     plan = deps.install_plan(rows)
     assert plan[:len(deps.RASTERIO_PACKAGES)] == deps.RASTERIO_PACKAGES
-    assert plan[-1].endswith(".zip") and "fairsample" in plan[-1]
+    assert plan[-1] == deps.FAIRSAMPLE_URL and "fairsample" in plan[-1]
 
 
 def test_plan_refuses_packages_qgis_should_ship():
