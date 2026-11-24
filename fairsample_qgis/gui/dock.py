@@ -13,6 +13,7 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
                                  QStackedWidget, QToolButton, QVBoxLayout, QWidget)
 
 from ..bridge import log
+from ..core import study_file
 from .pages.results import ResultsPage
 from .pages.start import MODE_CHECK, StartPage
 
@@ -80,10 +81,15 @@ class Drawer(QWidget):
             self.text.setPlainText("")
             return
         try:
-            with open(path, encoding="utf-8") as f:
-                self.text.setPlainText(f.read())
-        except (OSError, UnicodeDecodeError) as e:
-            self.text.setPlainText(f"Could not read the file: {e}")
+            text, problem = study_file.read_text(path)
+        except OSError as e:
+            self.text.setPlainText(f"Could not open the file: {e.strerror or e}")
+            return
+        if problem:
+            log.warning(f"{path}: {problem}")
+            self.toggle.setText(label + "  ⚠")
+            text = f"# ⚠ {problem}\n\n{text}"
+        self.text.setPlainText(text)
 
 
 class ProblemsBar(QFrame):
