@@ -27,13 +27,19 @@ import sys
 import tempfile
 import textwrap
 
-INSTALL_TEST = False      # set True for step 4 (needs internet; takes a few minutes)
+INSTALL_TEST = False      # set True for step 4 (needs internet; about a minute)
 REPORT_DIR = r"B:\Projects\FairSample\plugin\scripts"
 
 MODULES = ["numpy", "scipy", "pandas", "yaml", "matplotlib",
            "shapely", "pyproj", "pyogrio", "fiona", "geopandas", "rasterio"]
-PIP_PACKAGES = ["scipy", "pandas", "pyyaml", "matplotlib", "shapely", "pyproj",
-                "geopandas", "rasterio"]
+# pip package name and the pure-Python dependencies it needs that QGIS may not ship.
+# Installed with --no-deps so nothing QGIS already has (numpy, pandas, shapely, pyproj, ...)
+# is shadowed by a second copy. Only what step 3 reports MISSING is installed.
+PIP_FOR = {
+    "rasterio": ["rasterio", "affine", "attrs", "certifi", "click", "cligj", "click-plugins", "pyparsing"],
+    "geopandas": ["geopandas"], "shapely": ["shapely"], "pyproj": ["pyproj"], "pyogrio": ["pyogrio"],
+    "scipy": ["scipy"], "pandas": ["pandas"], "yaml": ["pyyaml"], "matplotlib": ["matplotlib"],
+}
 
 report = {"sections": {}}
 lines = []
@@ -140,15 +146,18 @@ elif not python_exe:
     report["sections"]["install_test"] = "no python exe"
 else:
     target = os.path.join(tempfile.gettempdir(), "fairsample_deps_test")
-    out(f"pip install --target {target}  ({', '.join(PIP_PACKAGES)})")
-    pip = subprocess.run([python_exe, "-m", "pip", "install", "--upgrade", "--target", target,
-                          *PIP_PACKAGES], capture_output=True, text=True)
+    pkgs = sorted({p for m in missing for p in PIP_FOR.get(m, [])})
+    if not pkgs:
+        pkgs = ["rasterio", "affine", "attrs", "certifi", "click", "cligj", "click-plugins", "pyparsing"]
+    out(f"pip install --no-deps --target {target}  ({', '.join(pkgs)})")
+    pip = subprocess.run([python_exe, "-m", "pip", "install", "--upgrade", "--no-deps",
+                          "--target", target, *pkgs], capture_output=True, text=True)
     out(f"pip exit code: {pip.returncode}")
     if pip.returncode != 0:
         out(textwrap.indent(pip.stdout[-2000:] + pip.stderr[-2000:], "  | "))
     probe = textwrap.dedent(f"""
         import sys, json
-        sys.path.insert(0, {target!r})
+        sys.path.append({target!r})   # QGIS's own packages win; only the missing ones come from here
         res = {{}}
         try:
             from osgeo import gdal, osr          # load QGIS's GDAL FIRST, as inside QGIS
