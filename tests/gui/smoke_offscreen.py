@@ -11,6 +11,7 @@ caller reads the log, not the exit code).
 Usage: python smoke_offscreen.py [logfile]
 """
 import importlib
+import importlib.util
 import inspect
 import os
 import pkgutil
@@ -54,6 +55,10 @@ def record(status, name, reason=""):
     out(f"{status:5} {name}" + (f" - {reason}" if reason else ""))
 
 
+class Skip(Exception):
+    """Raised by a check that cannot run here (reason = the message)."""
+
+
 def check(name, fn, xfail=None):
     """Run fn; PASS if it raises nothing and no slot error appeared."""
     before = len(ASYNC_ERRORS)
@@ -62,6 +67,9 @@ def check(name, fn, xfail=None):
         err = ASYNC_ERRORS[before:]
         if err:
             raise RuntimeError("exception in a slot: " + err[-1].splitlines()[-1])
+    except Skip as exc:
+        record("SKIP", name, str(exc))
+        return True
     except Exception as exc:  # noqa: BLE001
         reason = f"{type(exc).__name__}: {exc}"
         if xfail:
@@ -376,6 +384,37 @@ def health_dialog():
     d.deleteLater()
 
 
+def real_design_task():
+    """Start the real DesignTask on the local fixture and wait for it."""
+    missing = [m for m in ("fairsample", "rasterio", "geopandas")
+               if importlib.util.find_spec(m) is None]
+    if missing:
+        raise Skip("needs check 0 (install deps into QGIS): missing "
+                   + ", ".join(missing))
+    from fairsample_qgis.bridge import run_task
+    work = os.path.join(TMP, "design_task")
+    shutil.copytree(FIXTURES, work)
+    shutil.rmtree(os.path.join(work, "out"), ignore_errors=True)
+    study = os.path.join(work, "study.yaml")
+    shown = []
+    d = dock_mod.FairSampleDock(IFACE, DEPS)
+    d._enter_study(MODE_PLAN, study, "study")
+    d.show_design = lambda folder, name=None: shown.append((folder, name))
+    task = run_task.start_design(d, study)
+    import time
+    end = time.time() + 120
+    while not shown and time.time() < end:
+        app.processEvents()
+        time.sleep(0.05)
+    ensure(task.result is not None and task.result.ok,
+           "design task failed: " + (task.result.message if task.result
+                                     else "no result"))
+    ensure(shown, "dock.show_design was not reached (timeout)")
+    ensure(os.path.isfile(os.path.join(work, "out", "testburg_design.gpkg")),
+           "design gpkg not written")
+    d.deleteLater()
+
+
 def start_page():
     from fairsample_qgis.gui.pages.start import StartPage
     p = StartPage()
@@ -389,6 +428,7 @@ def main():
     check("dock: check mode, every step", lambda: dock_walk(MODE_CHECK))
     check("dock: show_results opens Results", dock_show_results)
     check_discovered()
+    check("real DesignTask on the local fixture", real_design_task)
     check("start page: mode", start_page)
     check("product page: sizes select/read back", product_sizes)
     check("size page: own number, minutes", size_page)
