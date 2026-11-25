@@ -61,6 +61,133 @@ def test_pip_env_puts_git_on_path():
     assert os.path.dirname(deps.find_git()) in env["PATH"].split(os.pathsep)
 
 
+
+
+# -- offline pack (fake wheels, fake pip runner: nothing is installed)
+
+import tempfile  # noqa: E402
+import zipfile  # noqa: E402
+
+PY, PLAT = 12, "win_amd64"
+
+
+def _wheel_names(ext_tag="cp312-cp312-win_amd64", skip=()):
+    names = []
+    for n in sorted(deps.required_dists()):
+        if n in skip:
+            continue
+        tag = "py3-none-any" if n in ("fairsample", "affine", "attrs", "click",
+                                      "click_plugins", "cligj", "pyparsing",
+                                      "certifi") else ext_tag
+        names.append(f"{n}-1.0-{tag}.whl")
+    return names
+
+
+def _make_zip(path, names, extra=()):
+    with zipfile.ZipFile(path, "w") as zf:
+        for n in list(names) + list(extra):
+            zf.writestr(n, b"fake")
+
+
+class Runner:
+    def __init__(self, code=0):
+        self.cmd, self.code, self.seen = None, code, None
+
+    def __call__(self, cmd, env, log):
+        self.cmd = cmd
+        folder = cmd[cmd.index("--find-links") + 1]
+        self.seen = sorted(os.listdir(folder))
+        return self.code
+
+
+def _install(pack, runner=None, **kw):
+    target = tempfile.mkdtemp()
+    r = runner or Runner()
+    code = deps.install_from_pack(target, pack, log=lambda s: None, python="py",
+                                  runner=r, py_minor=PY, platform=PLAT, **kw)
+    return code, r
+
+
+def test_pack_zip_installs_offline():
+    d = tempfile.mkdtemp()
+    z = os.path.join(d, "pack.zip")
+    _make_zip(z, _wheel_names(), extra=["readme.txt", "sub/extra-1-py3-none-any.whl"])
+    code, r = _install(z)
+    assert code == 0
+    for flag in ("--no-index", "--no-deps", "--target", "--find-links"):
+        assert flag in r.cmd
+    assert "rasterio" in r.cmd and "fairsample" in r.cmd
+    assert "readme.txt" not in r.seen and len(r.seen) == len(_wheel_names()) + 1
+    assert not os.path.exists(r.cmd[r.cmd.index("--find-links") + 1])  # temp removed
+
+
+def test_pack_folder_is_used_in_place():
+    d = tempfile.mkdtemp()
+    for n in _wheel_names():
+        open(os.path.join(d, n), "wb").close()
+    code, r = _install(d)
+    assert code == 0 and r.cmd[r.cmd.index("--find-links") + 1] == os.path.abspath(d)
+    assert os.path.isdir(d)
+
+
+def _fails(pack, text, **kw):
+    try:
+        _install(pack, **kw)
+    except deps.PackError as e:
+        assert text in str(e), str(e)
+        return
+    raise AssertionError("expected PackError")
+
+
+def test_pack_missing_wheel_named():
+    d = tempfile.mkdtemp()
+    z = os.path.join(d, "p.zip")
+    _make_zip(z, _wheel_names(skip=("fairsample", "cligj")))
+    _fails(z, "missing: cligj, fairsample")
+
+
+def test_pack_wrong_python_tag_explained():
+    d = tempfile.mkdtemp()
+    z = os.path.join(d, "p.zip")
+    _make_zip(z, _wheel_names(ext_tag="cp311-cp311-win_amd64"))
+    _fails(z, "Python 3.12")
+    z2 = os.path.join(d, "q.zip")
+    _make_zip(z2, _wheel_names(ext_tag="cp312-cp312-manylinux_2_17_x86_64"))
+    _fails(z2, "another Python or system")
+
+
+def test_pack_not_a_zip_or_not_found_or_empty():
+    d = tempfile.mkdtemp()
+    bad = os.path.join(d, "bad.zip")
+    open(bad, "wb").write(b"nope")
+    _fails(bad, "not a valid .zip")
+    _fails(os.path.join(d, "none.zip"), "was not found")
+    _fails(tempfile.mkdtemp(), "No wheel")
+
+
+def test_pack_zip_path_traversal_refused():
+    d = tempfile.mkdtemp()
+    z = os.path.join(d, "evil.zip")
+    _make_zip(z, _wheel_names(), extra=["../evil-1-py3-none-any.whl"])
+    _fails(z, "unsafe path")
+    assert not os.path.exists(os.path.join(os.path.dirname(d), "evil-1-py3-none-any.whl"))
+
+
+def test_pack_pip_failure_code_returned():
+    d = tempfile.mkdtemp()
+    for n in _wheel_names():
+        open(os.path.join(d, n), "wb").close()
+    code, _ = _install(d, runner=Runner(code=1))
+    assert code == 1
+
+
+def test_wheel_fits_abi3_and_any():
+    assert deps.wheel_fits("a-1-cp39-abi3-win_amd64.whl", 12, PLAT)
+    assert deps.wheel_fits("a-1-py3-none-any.whl", 12, PLAT)
+    assert not deps.wheel_fits("a-1-cp313-cp313-win_amd64.whl", 12, PLAT)
+    assert not deps.wheel_fits("a-1-cp312-cp312-win32.whl", 12, PLAT)
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

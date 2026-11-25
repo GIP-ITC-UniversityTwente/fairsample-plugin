@@ -7,7 +7,7 @@ from qgis.PyQt.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QHBoxL
                                  QVBoxLayout)
 
 from ...core import deps, health
-from .deps_dialog import InstallTask
+from .deps_dialog import InstallTask, choose_pack
 
 MARKS = {health.OK: "\u2713", health.WARN: "!", health.FAIL: "\u2717"}
 
@@ -49,9 +49,9 @@ class HealthDialog(QDialog):
                                       "library again into the plugin's own folder.")
         self.reinstall_btn.clicked.connect(self._reinstall)
         self.file_btn = QPushButton("Install from file...")
-        self.file_btn.setEnabled(False)
-        self.file_btn.setToolTip("For PCs without internet. Comes with the offline pack "
-                                 "in a later release.")
+        self.file_btn.setToolTip("For PCs without internet: choose the FairSample "
+                                 "offline pack (.zip). Nothing is downloaded.")
+        self.file_btn.clicked.connect(self._install_from_file)
         self.copy_btn = QPushButton("Copy report for support")
         self.copy_btn.clicked.connect(self.copy_report)
         for b in (self.recheck_btn, self.reinstall_btn, self.file_btn, self.copy_btn):
@@ -126,11 +126,27 @@ class HealthDialog(QDialog):
         self.reinstall_btn.setEnabled(False)
         QgsApplication.taskManager().addTask(self.install_task)
 
+    def _install_from_file(self, checked=False, path=None):
+        path = path or choose_pack(self)
+        if not path or self.install_task is not None:
+            return
+        self.install_task = InstallTask(self.target, [], pack=path)
+        self.install_task.line.connect(self._on_line)
+        self.install_task.taskCompleted.connect(lambda: self._reinstalled(True))
+        self.install_task.taskTerminated.connect(lambda: self._reinstalled(False))
+        self.out.show()
+        self.reinstall_btn.setEnabled(False)
+        self.file_btn.setEnabled(False)
+        QgsApplication.taskManager().addTask(self.install_task)
+
     def _on_line(self, text):
         self.out.appendPlainText(text)
 
     def _reinstalled(self, ok):
-        self.install_task = None
+        task, self.install_task = self.install_task, None
+        self.file_btn.setEnabled(True)
+        if not ok and task is not None and task.exc is not None:
+            self.out.appendPlainText(str(task.exc))
         self.out.appendPlainText("Reinstalled. Restart QGIS, then check again." if ok
                                  else "Reinstall failed or was cancelled; see above.")
         self.start_check()

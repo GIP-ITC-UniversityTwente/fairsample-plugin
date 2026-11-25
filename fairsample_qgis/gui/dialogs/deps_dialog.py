@@ -2,8 +2,8 @@
 """Dependency dialog: status per package and a one-click install (ADR-03/18)."""
 from qgis.core import QgsApplication, QgsTask
 from qgis.PyQt.QtCore import pyqtSignal
-from qgis.PyQt.QtWidgets import (QDialog, QDialogButtonBox, QLabel,
-                                 QPlainTextEdit, QPushButton, QVBoxLayout)
+from qgis.PyQt.QtWidgets import (QDialog, QDialogButtonBox, QFileDialog,
+                                 QLabel, QPlainTextEdit, QPushButton, QVBoxLayout)
 
 from ...bridge import log
 from ...core import deps
@@ -12,19 +12,31 @@ from ...core import deps
 class InstallTask(QgsTask):
     line = pyqtSignal(str)
 
-    def __init__(self, target, packages):
+    def __init__(self, target, packages, pack=None):
         super().__init__("FairSample: install dependencies", QgsTask.Flag.CanCancel)
-        self.target, self.packages = target, packages
+        self.target, self.packages, self.pack = target, packages, pack
         self.code = None
         self.exc = None
 
     def run(self):  # worker thread: never touch widgets here
         try:
-            self.code = deps.install(self.target, self.packages, log=self.line.emit)
+            if self.pack:  # offline pack: no internet, no git
+                self.code = deps.install_from_pack(self.target, self.pack,
+                                                   log=self.line.emit)
+            else:
+                self.code = deps.install(self.target, self.packages, log=self.line.emit)
         except Exception as e:  # noqa: BLE001 (shown to the user, traceback to log)
             self.exc = e
             return False
         return self.code == 0
+
+
+def choose_pack(parent):
+    """Ask for the offline pack (.zip of wheels); '' if cancelled."""
+    path, _ = QFileDialog.getOpenFileName(
+        parent, "Choose the FairSample offline pack", "",
+        "Offline pack (*.zip);;All files (*)")
+    return path
 
 
 class DepsDialog(QDialog):
@@ -42,6 +54,11 @@ class DepsDialog(QDialog):
         self.install_btn = QPushButton("Install missing packages")
         self.install_btn.clicked.connect(self._install)
         lay.addWidget(self.install_btn)
+        self.file_btn = QPushButton("Install from file...")
+        self.file_btn.setToolTip("For PCs without internet: choose the FairSample "
+                                 "offline pack (.zip).")
+        self.file_btn.clicked.connect(self._install_from_file)
+        lay.addWidget(self.file_btn)
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         bb.rejected.connect(self.reject)
         lay.addWidget(bb)
@@ -71,6 +88,18 @@ class DepsDialog(QDialog):
         self.install_btn.setEnabled(False)
         QgsApplication.taskManager().addTask(self.task)
 
+    def _install_from_file(self, checked=False, path=None):
+        path = path or choose_pack(self)
+        if not path or self.task is not None:
+            return
+        self.task = InstallTask(self.target, [], pack=path)
+        self.task.line.connect(self._on_line)
+        self.task.taskCompleted.connect(lambda: self._done(True))
+        self.task.taskTerminated.connect(lambda: self._done(False))
+        self.install_btn.setEnabled(False)
+        self.file_btn.setEnabled(False)
+        QgsApplication.taskManager().addTask(self.task)
+
     def _on_line(self, text):
         self.out.appendPlainText(text)
         log.info(text)
@@ -85,4 +114,5 @@ class DepsDialog(QDialog):
         else:
             msg = "Installation failed or was cancelled; see the lines above."
         self.out.appendPlainText(msg)
+        self.file_btn.setEnabled(True)
         self.refresh()
