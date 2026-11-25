@@ -15,6 +15,7 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
 from ..bridge import log
 from ..core import study_file
 from .pages.labels import LabelPage
+from .pages.map_reference import MapReferencePage
 from .pages.results import ResultsPage
 from .pages.start import MODE_CHECK, StartPage
 
@@ -167,6 +168,10 @@ class FairSampleDock(QDockWidget):
                 self.label_page = LabelPage(self.iface)
                 self.pages.addWidget(self.label_page)
                 continue
+            if name == "Product":
+                self.map_page = MapReferencePage(self.iface)
+                self.pages.addWidget(self.map_page)
+                continue
             page = QLabel(f"<b>Step {i + 1}: {name}</b><br>Not built yet.")
             page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
             page.setWordWrap(True)
@@ -223,6 +228,7 @@ class FairSampleDock(QDockWidget):
     def _enter_study(self, mode, path, name):
         self.mode = mode
         self.study_path = path
+        self.map_page.set_study(path)
         mode_text = "check" if mode == MODE_CHECK else "plan"
         self.study_label.setText(f"Study: {name} ({mode_text})")
         self.drawer.show_file(path)

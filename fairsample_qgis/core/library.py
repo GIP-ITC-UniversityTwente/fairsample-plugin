@@ -30,3 +30,15 @@ def load_labels(path, sample, on="unit_id", layer=None):
     """``fairsample.io.load_labels``: refuses mismatched joins (ValueError)."""
     from fairsample.io import load_labels as _load
     return _load(path, sample, on=on, layer=layer)
+
+
+def filter_by_confidence(src, dst, column, minimum):
+    """Keep features with ``column >= minimum``; write them to ``dst``.
+    Returns ``(kept, total)``. A row subset only: no statistics."""
+    import geopandas as gpd
+    gdf = gpd.read_file(src)
+    if column not in gdf.columns:
+        raise KeyError(column)
+    kept = gdf[gdf[column] >= minimum]
+    kept.to_file(dst, driver="GPKG")
+    return len(kept), len(gdf)

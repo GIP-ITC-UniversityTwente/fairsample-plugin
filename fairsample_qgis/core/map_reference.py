@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Check mode, step "Map & reference": write the map, reference and
+audit_target fields into the study file and validate it with the library.
+No Qt.
+
+Field mapping (docs/UI_Design.md): map -> ``audit.predicted``,
+reference -> ``audit.reference``, report name -> ``design.audit_target``
+(required, invariant #7). The optional confidence filter saves a subset of
+the map layer under ``inputs/`` next to the study file. Nothing is computed
+here; the library validates. The file is rewritten as UTF-8 (comments in
+the old file are not kept).
+"""
+from __future__ import annotations
+
+import os
+import shutil
+from dataclasses import dataclass, field
+
+from . import library, study_file
+
+NEEDS_TARGET = ("Give the map a name (for example 'SAM3 roofs Kigali'). "
+                "The report uses it, and FairSample needs it to check "
+                "whether the map and the groups share the same data.")
+
+
+@dataclass
+class MapReference:
+    predicted: str = ""
+    reference: str = ""
+    audit_target: str = ""
+    confidence_field: str = ""
+    confidence_min: float | None = None
+
+
+@dataclass
+class ApplyResult:
+    ok: bool = False
+    message: str = ""
+    notes: list = field(default_factory=list)   # library warnings
+    path: str = ""
+    filtered: tuple | None = None               # (kept, total)
+
+
+def check_inputs(mr: MapReference) -> str:
+    """First missing input in plain words, or '' if complete."""
+    if not mr.predicted:
+        return "Choose the map you want to check."
+    if not mr.reference:
+        return "Choose your checked reference data."
+    for what, p in (("map", mr.predicted), ("reference", mr.reference)):
+        if not os.path.exists(p):
+            return f"The {what} file could not be found: {p}"
+    if not mr.audit_target.strip():
+        return NEEDS_TARGET
+    if mr.confidence_field and mr.confidence_min is None:
+        return "Enter the lowest confidence to keep, or clear the field."
+    return ""
+
+
+def _path_for(study_dir, p):
+    try:
+        return os.path.relpath(p, study_dir).replace("\\", "/")
+    except ValueError:  # other drive
+        return os.path.abspath(p).replace("\\", "/")
+
+
+def build_fields(data: dict, mr: MapReference, predicted_path=None,
+                 study_dir=".") -> dict:
+    """Return a copy of the study dict with the three fields set; other
+    ``audit:`` keys (classes, thresholds) are kept."""
+    out = dict(data or {})
+    design = dict(out.get("design") or {})
+    design["audit_target"] = mr.audit_target.strip()
+    audit = dict(out.get("audit") or {})
+    audit["predicted"] = _path_for(study_dir, predicted_path or mr.predicted)
+    audit["reference"] = _path_for(study_dir, mr.reference)
+    out["design"], out["audit"] = design, audit
+    return out
+
+
+def plain_problems(exc: BaseException) -> str:
+    probs = getattr(exc, "problems", None)
+    if probs:
+        parts = []
+        for p in probs:
+            txt = p.message
+            if p.hint:
+                txt += f" ({p.hint})"
+            parts.append(txt)
+        return " ".join(parts)
+    if isinstance(exc, FileNotFoundError):
+        return f"A file could not be found: {exc.filename or exc}"
+    return str(exc).strip() or type(exc).__name__
+
+
+def apply(study_path, mr: MapReference, filter_fn=None) -> ApplyResult:
+    """Validate and, only if the library accepts it, save to ``study_path``.
+    Slow for big layers when a confidence filter is set: run in a task."""
+    import yaml
+    problem = check_inputs(mr)
+    if problem:
+        return ApplyResult(message=problem)
+    study_path = os.fspath(study_path)
+    study_dir = os.path.dirname(os.path.abspath(study_path))
+    try:
+        text, bad = study_file.read_text(study_path)
+        if bad:
+            return ApplyResult(message=bad)
+        data = yaml.safe_load(text) or {}
+    except (OSError, yaml.YAMLError) as exc:
+        return ApplyResult(message="The study settings could not be read: "
+                           f"{plain_problems(exc)}")
+    pred, filtered = mr.predicted, None
+    if mr.confidence_field:
+        filter_fn = filter_fn or library.filter_by_confidence
+        stem = os.path.splitext(os.path.basename(mr.predicted))[0]
+        dst = os.path.join(study_dir, "inputs",
+                           f"{stem}_conf{mr.confidence_min:g}.gpkg")
+        try:
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            filtered = filter_fn(mr.predicted, dst, mr.confidence_field,
+                                 mr.confidence_min)
+        except KeyError:
+            return ApplyResult(message=f"The map has no column called "
+                               f"'{mr.confidence_field}'. Check the spelling.")
+        except Exception as exc:  # noqa: BLE001
+            return ApplyResult(message="The confidence filter failed: "
+                               f"{plain_problems(exc)}")
+        if not filtered[0]:
+            return ApplyResult(message="No predictions have a confidence of "
+                               f"{mr.confidence_min:g} or more. Lower the "
+                               "limit.")
+        pred = dst
+    new = build_fields(data, mr, pred, study_dir)
+    tmp = os.path.join(study_dir, ".fairsample_check.yaml")
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+            yaml.safe_dump(new, fh, sort_keys=False, allow_unicode=True)
+        try:
+            _cfg, notes = library.load_and_validate(tmp)
+        except Exception as exc:  # noqa: BLE001
+            return ApplyResult(message="FairSample cannot use these "
+                               f"settings: {plain_problems(exc)}")
+        shutil.move(tmp, study_path)
+    except PermissionError:
+        return ApplyResult(message="The study file is open in another "
+                           "program. Close it and try again.")
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+    msg = "Map and reference saved."
+    if filtered:
+        msg += (f" Kept {filtered[0]} of {filtered[1]} predictions with "
+                f"confidence {mr.confidence_min:g} or more; mention this "
+                "when you share the report.")
+    return ApplyResult(ok=True, message=msg, notes=list(notes),
+                       path=study_path, filtered=filtered)

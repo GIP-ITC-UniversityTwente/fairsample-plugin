@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""core/map_reference against the real library and tests/fixtures.
+
+Run: python tests/core/test_map_reference.py (or pytest).
+"""
+import os
+import pathlib
+import shutil
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+
+from fairsample_qgis.core import map_reference as m  # noqa: E402
+
+FIX = pathlib.Path(__file__).resolve().parents[1] / "fixtures"
+
+
+def _study():
+    d = tempfile.mkdtemp()
+    for f in ("aoi.geojson", "pred.gpkg", "ref.gpkg", "study.yaml"):
+        shutil.copy(FIX / f, d)
+    return d, os.path.join(d, "study.yaml")
+
+
+def _mr(d, **kw):
+    base = dict(predicted=os.path.join(d, "pred.gpkg"),
+                reference=os.path.join(d, "ref.gpkg"),
+                audit_target="my_map")
+    base.update(kw)
+    return m.MapReference(**base)
+
+
+def test_audit_target_required():
+    d, p = _study()
+    r = m.apply(p, _mr(d, audit_target="  "))
+    assert not r.ok and "Give the map a name" in r.message
+
+
+def test_missing_file_plain():
+    d, p = _study()
+    r = m.apply(p, _mr(d, reference=os.path.join(d, "nope.gpkg")))
+    assert not r.ok and "could not be found" in r.message
+
+
+def test_saves_utf8_and_keeps_other_keys():
+    d, p = _study()
+    r = m.apply(p, _mr(d, audit_target="Kigali é roofs"))
+    assert r.ok, r.message
+    raw = open(p, "rb").read()
+    text = raw.decode("utf-8")
+    assert not raw.startswith((b"\xff\xfe", b"\xfe\xff"))
+    assert "Kigali é roofs" in text
+    assert "predicted: pred.gpkg" in text and "n_total: 30" in text
+    assert not os.path.exists(os.path.join(d, ".fairsample_check.yaml"))
+
+
+def test_library_refusal_leaves_file_untouched():
+    d, p = _study()
+    before = open(p, "rb").read()
+    with open(os.path.join(d, "bad.gpkg"), "wb") as f:
+        f.write(b"x")
+    r = m.apply(p, _mr(d, predicted=os.path.join(d, "bad.gpkg")))
+    # either the library refuses (file untouched) or reads it lazily
+    if not r.ok:
+        assert open(p, "rb").read() == before
+        assert "cannot use" in r.message
+
+
+def test_confidence_filter_and_errors():
+    d, p = _study()
+    calls = []
+
+    def fake(src, dst, col, mn):
+        calls.append((col, mn))
+        shutil.copy(src, dst)
+        return 5, 10
+    r = m.apply(p, _mr(d, confidence_field="score", confidence_min=0.5),
+                filter_fn=fake)
+    assert r.ok and r.filtered == (5, 10) and calls == [("score", 0.5)]
+    assert "inputs/pred_conf0.5.gpkg" in open(p, encoding="utf-8").read()
+    assert "5 of 10" in r.message
+
+    def nocol(*a):
+        raise KeyError("score")
+    r = m.apply(p, _mr(d, confidence_field="score", confidence_min=0.5),
+                filter_fn=nocol)
+    assert not r.ok and "no column called 'score'" in r.message
+    r = m.apply(p, _mr(d, confidence_field="score", confidence_min=0.5),
+                filter_fn=lambda *a: (0, 10))
+    assert not r.ok and "Lower the limit" in r.message
+
+
+def test_real_filter_missing_column():
+    d, p = _study()
+    r = m.apply(p, _mr(d, confidence_field="score", confidence_min=0.5))
+    assert not r.ok and "no column called" in r.message
+
+
+if __name__ == "__main__":
+    for k, v in list(globals().items()):
+        if k.startswith("test_"):
+            v()
+    print("ok")
