@@ -6,7 +6,7 @@ outcome to the dock's message area.
 """
 from qgis.core import QgsApplication, QgsTask
 
-from ..core import checks
+from ..core import budget_fields, checks
 from . import log as qlog
 
 
@@ -30,6 +30,8 @@ class NotesTask(QgsTask):
 def start(dock, kind, study_path, on_done):
     func, title = {
         "validate": (checks.validate, "FairSample: validating the settings"),
+        "estimate": (budget_fields.estimate,
+                     "FairSample: working out the expected numbers"),
         "budget": (checks.budget, "FairSample: working out the budget"),
     }[kind]
     task = NotesTask(title, func, study_path, on_done)

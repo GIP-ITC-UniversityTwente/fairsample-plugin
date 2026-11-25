@@ -19,6 +19,7 @@ from .pages.area import AreaPage
 from .pages.labels import LabelPage
 from .pages.groups import GroupsPage
 from .pages.product import ProductPage
+from .pages.size import SizePage
 from .pages.results import ResultsPage
 from .pages.start import MODE_CHECK, StartPage
 
@@ -187,6 +188,11 @@ class FairSampleDock(QDockWidget):
                 self.groups_page.on_saved = self._area_saved
                 self.pages.addWidget(self.groups_page)
                 continue
+            if name == "Size":
+                self.size_page = SizePage(self.iface)
+                self.size_page.on_saved = self._area_saved
+                self.pages.addWidget(self.size_page)
+                continue
             page = QLabel(f"<b>Step {i + 1}: {name}</b><br>Not built yet.")
             page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
             page.setWordWrap(True)
@@ -312,6 +318,7 @@ class FairSampleDock(QDockWidget):
         self.product_page.set_study(path)
         self.area_page.set_study(path)
         self.groups_page.set_study(path)
+        self.size_page.set_study(path)
         mode_text = "check" if mode == MODE_CHECK else "plan"
         self.study_label.setText(f"Study: {name} ({mode_text})")
         self.drawer.show_file(path)
