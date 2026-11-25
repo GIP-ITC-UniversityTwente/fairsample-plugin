@@ -4,7 +4,8 @@
 Thin QGIS adapter over ``core.design_map``: the layers keep the CRS stored
 in the GeoPackage (invariant #1) -- it is never set or guessed here; QGIS
 reprojects on the fly for display only. ``frame_tiles`` is coloured by
-stratum, ``sample_tiles`` drawn on top with a bold outline.
+stratum (pale), ``sample_tiles`` on top in the same colours at full
+strength with a dark outline.
 """
 from qgis.core import (QgsCategorizedSymbolRenderer, QgsFillSymbol,
                        QgsProject, QgsRendererCategory, QgsVectorLayer)
@@ -13,21 +14,16 @@ from ..core import design_map
 from ..core.results import ResultsError
 
 
-def _frame_renderer(dm):
+def _renderer(dm, style):
+    """Categorized on stratum; same colours for frame and sample."""
     cats = []
     for c in dm.categories:
         sym = QgsFillSymbol.createSimple({
-            "color": c.colour, "outline_color": "#ffffff",
-            "outline_width": "0.1"})
-        sym.setOpacity(0.6)
+            "color": c.colour, "outline_color": style.outline_colour,
+            "outline_width": str(style.outline_width)})
+        sym.setOpacity(style.opacity)
         cats.append(QgsRendererCategory(c.value, sym, c.label))
     return QgsCategorizedSymbolRenderer(dm.field, cats)
-
-
-def _sample_symbol():
-    return QgsFillSymbol.createSimple({
-        "style": "no", "outline_color": design_map.SAMPLE_OUTLINE,
-        "outline_width": "0.8"})
 
 
 def _layer(spec):
@@ -46,8 +42,8 @@ def show(res, project=None):
     project = project or QgsProject.instance()
     dm = design_map.design_map(res)
     frame, sample = _layer(dm.frame), _layer(dm.sample)
-    frame.setRenderer(_frame_renderer(dm))
-    sample.renderer().setSymbol(_sample_symbol())
+    frame.setRenderer(_renderer(dm, dm.frame_style))
+    sample.setRenderer(_renderer(dm, dm.sample_style))
 
     root = project.layerTreeRoot()
     old = root.findGroup(dm.group)

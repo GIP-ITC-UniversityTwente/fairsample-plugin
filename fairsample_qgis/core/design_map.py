@@ -22,7 +22,15 @@ from .results import GPKG_LAYERS, Results, ResultsError, gpkg_layers, \
 PALETTE = ("#1f78b4", "#a6cee3", "#6a3d9a", "#cab2d6", "#b15928",
            "#ffff99", "#01665e", "#80cdc1", "#8c510a", "#dfc27d")
 OTHER_COLOUR = "#bdbdbd"  # strata beyond the palette
-SAMPLE_OUTLINE = "#d7191c"
+# The sample is full colour with a dark outline; the frame is the same colours
+# but pale and thin-lined, so the two read apart by lightness and outline, not
+# by hue (colour-blind safe). Never red: red belongs to the traffic lights.
+FRAME_OPACITY = 0.35
+FRAME_OUTLINE = "#ffffff"
+FRAME_OUTLINE_WIDTH = 0.1
+SAMPLE_OPACITY = 1.0
+SAMPLE_OUTLINE = "#1a1a1a"
+SAMPLE_OUTLINE_WIDTH = 0.6
 
 
 @dataclasses.dataclass
@@ -43,12 +51,25 @@ class LayerSpec:
 
 
 @dataclasses.dataclass
+class LayerStyle:
+    opacity: float
+    outline_colour: str
+    outline_width: float  # millimetres
+
+
+@dataclasses.dataclass
 class DesignMap:
     group: str
     frame: LayerSpec
     sample: LayerSpec
     field: str
     categories: list[Category]
+    frame_style: LayerStyle = dataclasses.field(
+        default_factory=lambda: LayerStyle(
+            FRAME_OPACITY, FRAME_OUTLINE, FRAME_OUTLINE_WIDTH))
+    sample_style: LayerStyle = dataclasses.field(
+        default_factory=lambda: LayerStyle(
+            SAMPLE_OPACITY, SAMPLE_OUTLINE, SAMPLE_OUTLINE_WIDTH))
 
 
 def _strata_from_gpkg(res: Results) -> list[str]:

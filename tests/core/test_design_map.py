@@ -28,6 +28,12 @@ def test_design_map():
     assert "Lambert" in dm.frame.crs_wkt or "LAEA" in dm.frame.crs_wkt.upper()
     assert dm.frame.crs_wkt == dm.sample.crs_wkt
     assert dm.field == "stratum"
+    # sample reads apart from the frame by strength and outline, not hue
+    assert dm.sample_style.opacity > dm.frame_style.opacity
+    assert dm.sample_style.outline_width > dm.frame_style.outline_width
+    assert dm.sample_style.outline_colour != dm.frame_style.outline_colour
+    banned = {"#4caf50", "#ffb300", "#e53935", "#9e9e9e", "#d7191c"}
+    assert dm.sample_style.outline_colour.lower() not in banned
 
 
 def test_categories_from_sidecar():
