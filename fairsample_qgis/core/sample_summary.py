@@ -86,6 +86,11 @@ def _groups(data) -> Item:
     for name, spec in layers.items():
         if not isinstance(spec, dict):
             continue
+        if spec.get("backend") == groups.OWN_BACKEND:
+            title = f"your layer '{name}' by {spec.get('field', '?')}"
+            (report if spec.get("role") == "report" else design).append(
+                title)
+            continue
         try:
             title = groups.entry(name).title
         except Exception:  # noqa: BLE001 - library missing or own layer
