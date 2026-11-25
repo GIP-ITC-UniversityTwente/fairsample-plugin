@@ -575,6 +575,68 @@ def building_labels_page():
     ensure(pg2.building_page.isHidden(), "buildings section shown for Damage")
 
 
+def land_cover_labels_page():
+    from fairsample_qgis.core import point_grid as pg
+    from fairsample_qgis.gui.pages.labels import LabelPage
+    text = open(STUDY, encoding="utf-8").read().replace(
+        "task: instance", "task: semantic").replace(
+        "audit:", "audit:\n  classes: [trees, crops, built]", 1)
+    st = fresh_study("lc.yaml", text)
+    for n in ("labelling.json", "land_cover_points.gpkg"):
+        stale = os.path.join(WORK, "inputs", n)
+        if os.path.exists(stale):
+            os.remove(stale)
+    pg_ = LabelPage(IFACE)
+    pg_.set_study(st)
+    pg_.set_sample(OUT, "testburg")
+    lc = pg_.land_page
+    ensure(lc.session is not None, "no session: " + lc.intro.text())
+    ensure(not lc.isHidden(), "land cover section hidden for Land cover")
+    ensure(lc.layer is not None and lc.layer.isValid(), "points layer")
+    ensure(lc.layer.featureCount() == 25, "layer shows more than one place: "
+           + str(lc.layer.featureCount()))
+    ensure(len(lc.class_buttons) == 3, "class buttons")
+    total = len(lc.session.order)
+    ensure(lc.counter.text() == "done 0, can't tell 0, remaining %d of %d"
+           % (total, total), lc.counter.text())
+    first = lc.current()
+    # 24 points by class buttons / number keys, then the check is refused
+    for _ in range(24):
+        lc.choose("trees")
+    ensure(lc.session.kind(first) == "partial", "24 points are not complete")
+    ensure(lc.current() == first and lc.point == 25, "did not stay on 25")
+    ensure("not finished yet" in pg.check_ready(st), "no completeness refusal")
+    lc.class_buttons[2].click()             # the 25th point: place is done
+    ensure(lc.session.status(first) == "done", "place not finished")
+    ensure(lc.current() != first, "did not move to the next open place")
+    ensure(lc.session.shares_of(first)["built"] == "0.040000", "share")
+    ensure("done 1," in lc.counter.text(), lc.counter.text())
+    # the map's classes are not shown: the label expression reads only our fields
+    ensure("map" not in lc.intro.text().lower().replace("map's own answer", ""),
+           "intro mentions the map")
+    # click a point (by number), then a class
+    lc.select_point(7)
+    lc.choose("crops")
+    ensure(lc.session.place_points(lc.current())[7] == "crops", "point 7")
+    lc.skip_btn.click()
+    ensure(lc.session.counts().skipped == 1, "can't tell not counted")
+    lc.back_btn.click()
+    ensure(lc.session.kind(lc.current()) == "cant_tell", "back status")
+    out = os.path.join(WORK, "lc_labels.csv")
+    ensure(lc.export_to(out), "export failed: " + lc.status.text())
+    ensure(open(out, encoding="utf-8").readline().strip()
+           == "unit_id,ref_trees,ref_crops,ref_built", "export header")
+    # a new page reloads the saved progress
+    pg2 = LabelPage(IFACE)
+    pg2.set_study(st)
+    pg2.set_sample(OUT, "testburg")
+    ensure(pg2.land_page.session.status(first) == "done", "not reloaded")
+    # Buildings study: the section stays hidden
+    pg3 = LabelPage(IFACE)
+    pg3.set_study(fresh_study("lc_inst.yaml"))
+    ensure(pg3.land_page.isHidden(), "land cover section shown for Buildings")
+
+
 def sample_page():
     from fairsample_qgis.gui.pages.sample import SamplePage
     p = SamplePage(IFACE)
@@ -719,6 +781,7 @@ def main():
     check("advanced drawer: check mode", advanced_check)
     check("label page: place-by-place labelling", field_labels_page)
     check("label page: buildings by digitising", building_labels_page)
+    check("label page: land cover point grid", land_cover_labels_page)
     check("sample page: incomplete vs complete", sample_page)
     check("results page: headline and design-only", results_page)
     check("notes dialog: save/remove", notes_dialog)

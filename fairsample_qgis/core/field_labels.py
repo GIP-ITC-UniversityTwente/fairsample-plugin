@@ -71,9 +71,9 @@ def unsupported_reason(task) -> str:
                   "the buildings you draw in each place, not a class. "
                   "Place-by-place class labels do not apply.")
     if task == "semantic":
-        return tr("For Land cover the check needs the share of each class "
-                  "in every place, not one class per place. Place-by-place "
-                  "class buttons do not apply.")
+        return tr("For Land cover you give a class to each of the points "
+                  "in every place (the point grid), not one class per "
+                  "place. Place-by-place class buttons do not apply.")
     return tr("This kind of check has no place-by-place labels.")
 
 

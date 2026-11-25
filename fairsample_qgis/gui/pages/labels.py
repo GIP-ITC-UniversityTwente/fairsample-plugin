@@ -14,6 +14,7 @@ from ...bridge import label_task
 from ...core import audit_fields
 from .building_labels import BuildingLabelPage
 from .field_labels import FieldLabelPage
+from .land_cover_labels import LandCoverLabelPage
 
 
 class LabelPage(QWidget):
@@ -27,6 +28,8 @@ class LabelPage(QWidget):
         lay.addWidget(self.field_page)
         self.building_page = BuildingLabelPage(iface)
         lay.addWidget(self.building_page)
+        self.land_page = LandCoverLabelPage(iface)
+        lay.addWidget(self.land_page)
         lay.addWidget(QLabel("<b>Step 6: Label</b><br>Load the labels you "
                              "interpreted for the sample tiles. Each row must "
                              "keep the <i>unit_id</i> from the sample file."))
@@ -67,11 +70,13 @@ class LabelPage(QWidget):
             self.sample_edit.setText(p)
         self.field_page.set_sample(folder, name)
         self.building_page.set_sample(folder, name)
+        self.land_page.set_sample(folder, name)
 
     def set_study(self, path):
         self.study_path = path
         self.field_page.set_study(path)
         self.building_page.set_study(path)
+        self.land_page.set_study(path)
 
     def label_cols(self):
         """(map column, checked column) for a Damage study, else None."""
