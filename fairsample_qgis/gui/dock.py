@@ -15,6 +15,7 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
 from ..bridge import design_layers, log
 from ..core import results as results_core
 from ..core import study_file
+from .pages.area import AreaPage
 from .pages.labels import LabelPage
 from .pages.map_reference import MapReferencePage
 from .pages.results import ResultsPage
@@ -169,6 +170,11 @@ class FairSampleDock(QDockWidget):
                 self.label_page = LabelPage(self.iface)
                 self.pages.addWidget(self.label_page)
                 continue
+            if name == "Area":
+                self.area_page = AreaPage(self.iface)
+                self.area_page.on_saved = self._area_saved
+                self.pages.addWidget(self.area_page)
+                continue
             if name == "Product":
                 self.map_page = MapReferencePage(self.iface)
                 self.pages.addWidget(self.map_page)
@@ -295,6 +301,7 @@ class FairSampleDock(QDockWidget):
         self.mode = mode
         self.study_path = path
         self.map_page.set_study(path)
+        self.area_page.set_study(path)
         mode_text = "check" if mode == MODE_CHECK else "plan"
         self.study_label.setText(f"Study: {name} ({mode_text})")
         self.drawer.show_file(path)
@@ -311,10 +318,19 @@ class FairSampleDock(QDockWidget):
         self.views.setCurrentIndex(1)
         self.go_to(0)
 
+    def _area_saved(self, _res):
+        self.drawer.show_file(self.study_path)
+
     def _new_study(self, mode):
-        # Skeleton: the study-folder dialog (name + folder) comes with Step 1.
-        log.info(f"New study, mode={mode}")
-        self._enter_study(mode, None, "new study")
+        from .dialogs.new_study_dialog import NewStudyDialog
+        dlg = NewStudyDialog(self)
+        if not dlg.exec():
+            return
+        path = dlg.result_study.path
+        log.info(f"New study {path}, mode={mode}")
+        QgsSettings().setValue(SETTINGS_PREFIX + "last_dir",
+                               os.path.dirname(path))
+        self._enter_study(mode, path, dlg.study_name)
 
     def _open_study(self, mode):
         s = QgsSettings()

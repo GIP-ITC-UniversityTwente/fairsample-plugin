@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""New study: study name, folder and the name of the map being checked
+(required, invariant #7). Creates the folder via ``core.new_study``."""
+import os
+
+from qgis.PyQt.QtWidgets import (QDialog, QDialogButtonBox, QFileDialog,
+                                 QFormLayout, QHBoxLayout, QLabel, QLineEdit,
+                                 QPushButton, QVBoxLayout)
+
+from ...core import new_study
+
+
+def documents_dir():
+    from qgis.PyQt.QtCore import QStandardPaths
+    d = QStandardPaths.writableLocation(
+        QStandardPaths.StandardLocation.DocumentsLocation)
+    return d or os.path.expanduser("~")
+
+
+class NewStudyDialog(QDialog):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("New study")
+        self.result_study = None   # core.new_study.Result on success
+        self.study_name = ""
+        self._folder_edited = False
+        lay = QVBoxLayout(self)
+        form = QFormLayout()
+        self.name = QLineEdit()
+        self.name.setPlaceholderText("e.g. Kigali 2026")
+        self.name.textChanged.connect(self._suggest)
+        self.target = QLineEdit()
+        self.target.setPlaceholderText("e.g. SAM3 roofs Kigali 30 cm")
+        self.folder = QLineEdit()
+        self.folder.textEdited.connect(self._mark_edited)
+        pick = QPushButton("...")
+        pick.clicked.connect(self._pick)
+        row = QHBoxLayout()
+        row.addWidget(self.folder, 1)
+        row.addWidget(pick)
+        form.addRow("Study name *", self.name)
+        form.addRow("Folder *", row)
+        form.addRow("Name of the map being checked *", self.target)
+        lay.addLayout(form)
+        self.status = QLabel("")
+        self.status.setWordWrap(True)
+        lay.addWidget(self.status)
+        bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok |
+                              QDialogButtonBox.StandardButton.Cancel)
+        bb.accepted.connect(self._create)
+        bb.rejected.connect(self.reject)
+        lay.addWidget(bb)
+
+    def _mark_edited(self, _text):
+        self._folder_edited = True
+
+    def _suggest(self, text):
+        if not self._folder_edited:
+            self.folder.setText(
+                new_study.default_folder(text, documents_dir())
+                if text.strip() else "")
+
+    def _pick(self):
+        d = QFileDialog.getExistingDirectory(self, "Study folder",
+                                             self.folder.text())
+        if d:
+            self.folder.setText(d)
+            self._folder_edited = True
+
+    def _create(self):
+        res = new_study.create_study(self.name.text(), self.folder.text(),
+                                     self.target.text())
+        if not res.ok:
+            self.status.setText(f"<span style='color:#c62828'>{res.message}"
+                                "</span>")
+            return
+        self.result_study = res
+        self.study_name = self.name.text().strip()
+        self.accept()
