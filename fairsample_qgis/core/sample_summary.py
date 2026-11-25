@@ -137,8 +137,13 @@ def summarise(study_path) -> Summary:
 # Files the library writes for a design (config.run: gpkg, csv, sidecar json,
 # and the GeoJSON when output.exports has it).
 DESIGN_SUFFIXES = ("gpkg", "csv", "json", "geojson")
-REPLACE_WARNING = ("This will replace the existing sample. Places already "
-                   "labelled will no longer match.")
+# Files the library writes for the report of that design (report builder:
+# <name>_report.json|html, plus the exports <name>_report_groups.csv and
+# <name>_report_tiles.geojson). The user's own label files are not listed.
+REPORT_TAILS = ("report.json", "report.html", "report_groups.csv",
+                "report_tiles.geojson")
+REPLACE_WARNING = ("This will replace the existing sample and its report. "
+                   "Places already labelled will no longer match.")
 
 
 class ArchiveError(Exception):
@@ -151,7 +156,8 @@ class Existing:
     changed: bool = False   # study.yaml is newer than the design
     name: str = ""
     folder: str = ""
-    files: list = field(default_factory=list)   # full paths found
+    files: list = field(default_factory=list)   # design files found
+    report_files: list = field(default_factory=list)   # report files found
 
     @property
     def needs_warning(self) -> bool:
@@ -184,36 +190,40 @@ def existing_design(study_path) -> Existing:
     files = [os.path.join(folder, f"{name}_design.{x}")
              for x in DESIGN_SUFFIXES]
     files = [f for f in files if os.path.isfile(f)]
+    reports = [os.path.join(folder, f"{name}_{t}") for t in REPORT_TAILS]
+    reports = [f for f in reports if os.path.isfile(f)]
     core = [os.path.join(folder, f"{name}_design.{x}") for x in ("json", "gpkg")]
     if not all(f in files for f in core):
-        return Existing(name=name, folder=folder, files=files)
+        return Existing(name=name, folder=folder, files=files,
+                        report_files=reports)
     try:
         changed = (os.path.getmtime(study_path)
                    > min(os.path.getmtime(f) for f in files))
     except OSError:
         changed = True
-    return Existing(True, changed, name, folder, files)
+    return Existing(True, changed, name, folder, files, reports)
 
 
 def archive_existing(study_path) -> str:
-    """Rename every design file of the study to ``<name>_vN_design.<ext>``
-    with the next free N (never overwrites). Returns the archive name
+    """Rename every design and report file of the study to
+    ``<name>_vN_design.<ext>`` / ``<name>_vN_report*.<ext>`` with the next N
+    that is free for all of them (never overwrites). Returns the archive name
     ``<name>_vN``. All-or-nothing: on failure the renames done are undone and
     ArchiveError says why."""
     ex = existing_design(study_path)
     if not ex.files:
         raise ArchiveError("There is no existing sample to keep.")
     n = 1
-    while any(os.path.exists(os.path.join(
-            ex.folder, f"{ex.name}_v{n}_design.{x}"))
-            for x in DESIGN_SUFFIXES):
+    tails = [f"design.{x}" for x in DESIGN_SUFFIXES] + list(REPORT_TAILS)
+    while any(os.path.exists(os.path.join(ex.folder, f"{ex.name}_v{n}_{t}"))
+              for t in tails):
         n += 1
     new = f"{ex.name}_v{n}"
     done = []
     try:
-        for src in ex.files:
-            ext = src.rsplit(".", 1)[1]
-            dst = os.path.join(ex.folder, f"{new}_design.{ext}")
+        for src in ex.files + ex.report_files:
+            tail = os.path.basename(src)[len(ex.name) + 1:]
+            dst = os.path.join(ex.folder, f"{new}_{tail}")
             os.rename(src, dst)
             done.append((src, dst))
     except OSError as exc:

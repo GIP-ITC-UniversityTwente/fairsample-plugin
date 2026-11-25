@@ -72,8 +72,8 @@ class SamplePage(QWidget):
         box.setIcon(QMessageBox.Icon.Warning)
         box.setWindowTitle("Replace the existing sample?")
         box.setText(sample_summary.REPLACE_WARNING)
-        box.setInformativeText("Create new keeps the old sample files "
-                               "with a version number (for example "
+        box.setInformativeText("Create new keeps the old sample and report "
+                               "files with a version number (for example "
                                f"{ex.name}_v1).")
         create = box.addButton("Create new", QMessageBox.ButtonRole.AcceptRole)
         box.addButton("Cancel", QMessageBox.ButtonRole.RejectRole)

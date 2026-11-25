@@ -139,6 +139,54 @@ def test_archive_failure_leaves_everything():
         f"kg_design.{x}" for x in ("gpkg", "csv", "json", "geojson"))
 
 
+REPORT = ("report.json", "report.html", "report_groups.csv",
+          "report_tiles.geojson")
+
+
+def _add_reports(out, name="kg"):
+    for t in REPORT:
+        with open(os.path.join(out, f"{name}_{t}"), "w") as fh:
+            fh.write(t)
+    with open(os.path.join(out, "labels.csv"), "w") as fh:
+        fh.write("mine")
+
+
+def test_archive_includes_report_with_same_n():
+    sp, out = _study_with_design()
+    _add_reports(out)
+    # v1 is taken by a report file only: design and report must both use v2
+    with open(os.path.join(out, "kg_v1_report.html"), "w") as fh:
+        fh.write("old")
+    assert ss.archive_existing(sp) == "kg_v2"
+    assert sorted(os.listdir(out)) == sorted(
+        ["kg_v1_report.html", "labels.csv"]
+        + [f"kg_v2_design.{x}" for x in ("gpkg", "csv", "json", "geojson")]
+        + [f"kg_v2_{t}" for t in REPORT])
+
+
+def test_archive_report_failure_undoes_design():
+    sp, out = _study_with_design()
+    _add_reports(out)
+    before = sorted(os.listdir(out))
+    real = os.rename
+
+    def flaky(a, b):
+        if a.endswith("kg_report.html"):
+            raise PermissionError(13, "in use", a)
+        real(a, b)
+    os.rename = flaky
+    try:
+        try:
+            ss.archive_existing(sp)
+            raise AssertionError("should fail")
+        except ss.ArchiveError as exc:
+            assert "kg_report.html may be open" in str(exc)
+            assert "Nothing was changed" in str(exc)
+    finally:
+        os.rename = real
+    assert sorted(os.listdir(out)) == before
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):
