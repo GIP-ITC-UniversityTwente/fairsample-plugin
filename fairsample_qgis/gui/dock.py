@@ -17,7 +17,7 @@ from ..core import results as results_core
 from ..core import study_file
 from .pages.area import AreaPage
 from .pages.labels import LabelPage
-from .pages.map_reference import MapReferencePage
+from .pages.product import ProductPage
 from .pages.results import ResultsPage
 from .pages.start import MODE_CHECK, StartPage
 
@@ -176,8 +176,10 @@ class FairSampleDock(QDockWidget):
                 self.pages.addWidget(self.area_page)
                 continue
             if name == "Product":
-                self.map_page = MapReferencePage(self.iface)
-                self.pages.addWidget(self.map_page)
+                self.product_page = ProductPage(self.iface)
+                self.product_page.on_saved = self._area_saved
+                self.map_page = self.product_page.map_page
+                self.pages.addWidget(self.product_page)
                 continue
             page = QLabel(f"<b>Step {i + 1}: {name}</b><br>Not built yet.")
             page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
@@ -300,7 +302,8 @@ class FairSampleDock(QDockWidget):
     def _enter_study(self, mode, path, name):
         self.mode = mode
         self.study_path = path
-        self.map_page.set_study(path)
+        self.product_page.set_mode(mode == MODE_CHECK)
+        self.product_page.set_study(path)
         self.area_page.set_study(path)
         mode_text = "check" if mode == MODE_CHECK else "plan"
         self.study_label.setText(f"Study: {name} ({mode_text})")
@@ -313,8 +316,7 @@ class FairSampleDock(QDockWidget):
         self.validate_btn.setEnabled(path is not None)
         self.budget_btn.setEnabled(path is not None)
         self.notes_box.clear()
-        # Map & reference (step 2) is for checking an existing map only.
-        self.stepper.buttons[STEPS.index("Product")].setVisible(check)
+        # Step 2 is Product in both modes; Check mode adds Map & reference.
         self.views.setCurrentIndex(1)
         self.go_to(0)
 

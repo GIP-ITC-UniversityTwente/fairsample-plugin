@@ -1,0 +1,215 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Step 2: Product. What the map shows (cards), why you are sampling, how big
+one place is, and the random seed (Advanced, dice button). All logic is in
+``core.design_fields``. Plan mode also asks for the map name; in Check mode
+the name stays on the Map & reference page below. There is no control for a
+non-probability selector (#19) whatever the purpose is.
+"""
+from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
+                                 QLabel, QLineEdit, QPushButton,
+                                 QRadioButton, QSpinBox, QToolButton,
+                                 QVBoxLayout, QWidget)
+
+from ...core import design_fields as df
+from .map_reference import MapReferencePage
+
+_CARD_HINT = {"instance": "outlines of buildings",
+              "semantic": "a map of classes",
+              "classification": "damage levels per building"}
+
+
+class ProductPage(QWidget):
+    def __init__(self, iface=None, parent=None):
+        super().__init__(parent)
+        self.study_path = None
+        self.check_mode = True
+        self.on_saved = None
+        lay = QVBoxLayout(self)
+        lay.addWidget(QLabel("<b>Step 2: Product</b><br>What map are you "
+                             "checking?"))
+        self.cards = QButtonGroup(self)
+        row = QHBoxLayout()
+        for label, task in df.CARDS:
+            b = QPushButton(f"{label}\n{_CARD_HINT[task]}")
+            b.setCheckable(True)
+            b.setProperty("task", task)
+            self.cards.addButton(b)
+            row.addWidget(b)
+        self.cards.buttons()[0].setChecked(True)
+        lay.addLayout(row)
+
+        self.name_label = QLabel("Name of the map / model being checked *")
+        self.name = QLineEdit()
+        self.name.setPlaceholderText("e.g. SAM3 roofs Kigali 30 cm")
+        lay.addWidget(self.name_label)
+        lay.addWidget(self.name)
+
+        self.purpose_label = QLabel("Why are you sampling?")
+        self.purposes = QButtonGroup(self)
+        self.purpose_box = QWidget()
+        prow = QVBoxLayout(self.purpose_box)
+        prow.setContentsMargins(0, 0, 0, 0)
+        for label, value in df.PURPOSES:
+            rb = QRadioButton(label)
+            rb.setProperty("purpose", value)
+            self.purposes.addButton(rb)
+            prow.addWidget(rb)
+        self.purposes.buttons()[0].setChecked(True)
+        self.purposes.buttonToggled.connect(self._purpose_changed)
+        self.training_note = QLabel(df.TRAINING_NOTE)
+        self.training_note.setWordWrap(True)
+        self.training_note.setVisible(False)
+        lay.addWidget(self.purpose_label)
+        lay.addWidget(self.purpose_box)
+        lay.addWidget(self.training_note)
+
+        lay.addWidget(QLabel("How big is one place to check?"))
+        self.sizes = QButtonGroup(self)
+        srow = QHBoxLayout()
+        for label, m in df.TILE_SIZES:
+            rb = QRadioButton(f"{label} {m} m")
+            rb.setProperty("size", m)
+            self.sizes.addButton(rb)
+            srow.addWidget(rb)
+        self.custom_rb = QRadioButton("Custom")
+        self.sizes.addButton(self.custom_rb)
+        self.custom = QDoubleSpinBox()
+        self.custom.setRange(1, 100000)
+        self.custom.setDecimals(1)
+        self.custom.setSuffix(" m")
+        self.custom.setValue(df.DEFAULT_TILE)
+        self.custom.setEnabled(False)
+        self.custom_rb.toggled.connect(self.custom.setEnabled)
+        srow.addWidget(self.custom_rb)
+        srow.addWidget(self.custom)
+        lay.addLayout(srow)
+        self._select_size(df.DEFAULT_TILE)
+
+        self.adv = QToolButton()
+        self.adv.setText("Advanced: random seed")
+        self.adv.setCheckable(True)
+        self.adv.setAutoRaise(True)
+        self.adv_box = QWidget()
+        arow = QHBoxLayout(self.adv_box)
+        arow.setContentsMargins(0, 0, 0, 0)
+        self.seed = QSpinBox()
+        self.seed.setRange(0, 2147483647)
+        dice = QPushButton("\U0001F3B2")
+        dice.setToolTip("New random seed")
+        dice.clicked.connect(lambda: self.seed.setValue(df.new_seed()))
+        arow.addWidget(QLabel("Seed"))
+        arow.addWidget(self.seed)
+        arow.addWidget(dice)
+        arow.addStretch(1)
+        self.adv_box.setVisible(False)
+        self.adv.toggled.connect(self.adv_box.setVisible)
+        lay.addWidget(self.adv)
+        lay.addWidget(self.adv_box)
+
+        self.save_btn = QPushButton("Check and save")
+        self.save_btn.clicked.connect(self.save)
+        lay.addWidget(self.save_btn)
+        self.status = QLabel("")
+        self.status.setWordWrap(True)
+        lay.addWidget(self.status)
+
+        # Check mode: the map name and reference live here, as before.
+        self.map_page = MapReferencePage(iface)
+        lay.addWidget(self.map_page)
+        lay.addStretch(1)
+        self.set_mode(True)
+
+    # -- mode and study ------------------------------------------------
+    def set_mode(self, check):
+        self.check_mode = check
+        self.name_label.setVisible(not check)
+        self.name.setVisible(not check)
+        # Check mode audits an existing map: purpose is validation.
+        self.purpose_label.setVisible(not check)
+        self.purpose_box.setVisible(not check)
+        self.training_note.setVisible(False)
+        self.map_page.setVisible(check)
+
+    def set_study(self, path):
+        self.study_path = path
+        self.map_page.set_study(path)
+        self.status.setText("")
+        if not path:
+            return
+        try:
+            f = df.read_fields(path)
+        except OSError:
+            return
+        self._set_task(f.task)
+        self._set_purpose(f.purpose)
+        self._select_size(f.tile_size_m)
+        self.seed.setValue(int(f.seed) if f.seed is not None else 0)
+        self.name.setText(f.audit_target or "")
+
+    def _set_task(self, task):
+        for b in self.cards.buttons():
+            b.setChecked(b.property("task") == task)
+
+    def _set_purpose(self, purpose):
+        for b in self.purposes.buttons():
+            b.setChecked(b.property("purpose") == purpose)
+
+    def _select_size(self, size):
+        for b in self.sizes.buttons():
+            if b.property("size") is not None and float(
+                    b.property("size")) == float(size):
+                b.setChecked(True)
+                return
+        self.custom_rb.setChecked(True)
+        self.custom.setValue(float(size))
+
+    def _purpose_changed(self, *_):
+        self.training_note.setVisible(
+            not self.check_mode and self._purpose() == "training")
+
+    # -- values --------------------------------------------------------
+    def _task(self):
+        b = self.cards.checkedButton()
+        return b.property("task") if b else ""
+
+    def _purpose(self):
+        b = self.purposes.checkedButton()
+        return b.property("purpose") if b else "validation"
+
+    def _size(self):
+        if self.custom_rb.isChecked():
+            return self.custom.value()
+        b = self.sizes.checkedButton()
+        return b.property("size") if b else df.DEFAULT_TILE
+
+    def fields(self):
+        return df.DesignFields(
+            task=self._task(),
+            purpose="validation" if self.check_mode else self._purpose(),
+            tile_size_m=self._size(), seed=self.seed.value(),
+            audit_target=None if self.check_mode else self.name.text())
+
+    def save(self):
+        if not self.study_path:
+            self._show("Create or open a study first.", False)
+            return
+        res = df.apply_fields(self.study_path, self.fields())
+        self._show(res.message, res.ok)
+        if res.ok:
+            for n in res.notes:
+                self.status.setText(self.status.text()
+                                    + f"<br>Note: {_esc(n)}")
+            if self.on_saved:
+                self.on_saved(res)
+
+    def _show(self, msg, ok):
+        if ok:
+            self.status.setText(f"<b>{_esc(msg)}</b>")
+        else:
+            self.status.setText(f"<span style='color:#c62828'>{_esc(msg)}"
+                                "</span>")
+
+
+def _esc(t):
+    return (str(t).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;"))
