@@ -19,6 +19,7 @@ from .pages.area import AreaPage
 from .pages.labels import LabelPage
 from .pages.groups import GroupsPage
 from .pages.product import ProductPage
+from .pages.sample import SamplePage
 from .pages.size import SizePage
 from .pages.results import ResultsPage
 from .pages.start import MODE_CHECK, StartPage
@@ -193,6 +194,11 @@ class FairSampleDock(QDockWidget):
                 self.size_page.on_saved = self._area_saved
                 self.pages.addWidget(self.size_page)
                 continue
+            if name == "Sample":
+                self.sample_page = SamplePage(self.iface)
+                self.sample_page.on_run = self.run_design
+                self.pages.addWidget(self.sample_page)
+                continue
             page = QLabel(f"<b>Step {i + 1}: {name}</b><br>Not built yet.")
             page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
             page.setWordWrap(True)
@@ -249,6 +255,8 @@ class FairSampleDock(QDockWidget):
         if not self.stepper.buttons[index].isEnabled():
             index = self.step
         self.step = index
+        if STEPS[index] == "Sample":
+            self._refresh_sample()
         self.pages.setCurrentIndex(index)
         self.stepper.set_current(index)
         self.back_btn.setEnabled(index > 0)
@@ -293,11 +301,24 @@ class FairSampleDock(QDockWidget):
         notes_task.start(self, kind, self.study_path,
                          lambda out: self.notes_box.setPlainText(out.text))
 
+    def _refresh_sample(self):
+        """Re-read the study; Run design stays off while something is missing."""
+        summary = self.sample_page.refresh()
+        self.design_btn.setEnabled(self.study_path is not None
+                                   and summary.ready)
+        self.design_btn.setToolTip(
+            summary.reason or "Draw the sample (runs in the background; "
+            "Cancel in the task list)")
+
     def run_design(self):
         """Draw the sample in a QgsTask, then show it on the map."""
         if not self.study_path:
             self.iface.messageBar().pushMessage(
                 "FairSample", "Open a study settings file first.", 1)
+            return
+        summary = self.sample_page.refresh()
+        if not summary.ready:
+            self.iface.messageBar().pushMessage("FairSample", summary.reason, 1)
             return
         from ..bridge.run_task import start_design
         start_design(self, self.study_path)
@@ -319,6 +340,7 @@ class FairSampleDock(QDockWidget):
         self.area_page.set_study(path)
         self.groups_page.set_study(path)
         self.size_page.set_study(path)
+        self.sample_page.set_study(path)
         mode_text = "check" if mode == MODE_CHECK else "plan"
         self.study_label.setText(f"Study: {name} ({mode_text})")
         self.drawer.show_file(path)
@@ -326,7 +348,7 @@ class FairSampleDock(QDockWidget):
         self.check_btn.setVisible(check)
         self.design_btn.setVisible(not check)
         self.check_btn.setEnabled(path is not None)
-        self.design_btn.setEnabled(path is not None)
+        self._refresh_sample()
         self.validate_btn.setEnabled(path is not None)
         self.budget_btn.setEnabled(path is not None)
         self.notes_box.clear()
