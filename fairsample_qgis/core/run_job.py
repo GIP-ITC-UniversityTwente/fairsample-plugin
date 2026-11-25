@@ -54,11 +54,13 @@ def plain_error(exc: BaseException, what: str = "check") -> str:
 
 
 def execute(path, progress=None, log=None, is_canceled=None,
-            load=None, run=None, stage="run") -> JobResult:
+            load=None, run=None, stage="run", precheck=None) -> JobResult:
     """Run the study at ``path``. ``progress(0..1)`` and ``log(line)`` are
     optional; ``is_canceled()`` is polled by the library between steps.
     ``load``/``run`` default to core.library (replaceable in tests).
-    ``stage`` is the library stage: "run" (check) or "design" (plan)."""
+    ``stage`` is the library stage: "run" (check) or "design" (plan).
+    ``precheck(path)`` returns a plain reason to refuse before the check
+    (default: every place of a drawn Buildings reference must be finished)."""
     what = "design" if stage == "design" else "check"
     load = load or library.load_and_validate
     run = run or library.run
@@ -70,6 +72,17 @@ def execute(path, progress=None, log=None, is_canceled=None,
             progress(fraction(STAGES.index(ev.stage), len(STAGES),
                               ev.fraction))
 
+    if stage != "design":
+        if precheck is None:
+            from . import digitise
+            precheck = digitise.check_ready
+        try:
+            why = precheck(path)
+        except Exception as exc:  # noqa: BLE001 - never block on a bug here
+            log(f"NOTE: completeness check skipped: {exc!r}")
+            why = ""
+        if why:
+            return JobResult(message=why)
     try:
         cfg, notes = load(path)
     except Exception as exc:  # noqa: BLE001 - shown plainly, detail logged

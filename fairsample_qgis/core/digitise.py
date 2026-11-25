@@ -1,0 +1,325 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Buildings reference by digitising, place by place (M4). No Qt.
+
+For Buildings (``instance``) the checked reference is a polygon layer, one
+feature per building, in ``audit.reference``. The plugin makes that layer
+(``inputs/reference_buildings.gpkg``, layer ``buildings``, in the design's
+local CRS, no attribute fields: the library reads geometry only) and the
+person draws the outlines in it, one sampled place at a time.
+
+What the library does with it (read 2026-11-25, io.per_tile_instance_metrics):
+
+* A building belongs to the tile holding its CENTROID (in the design CRS);
+  matching runs inside that tile. :func:`count_outlines` uses the same rule
+  (tile = [xmin, xmax) x (ymin, ymax], row from the top).
+* EVERY sampled tile is matched. There is no list of "labelled tiles": a tile
+  with no outline counts as "no buildings there", so a place nobody visited
+  would silently be scored as empty and bias omission and commission. The
+  plugin therefore REFUSES to run the check until every place is either
+  drawn or marked 'No buildings here' (:func:`check_ready`). It never drops
+  tiles itself. Places marked "Can't tell" block the run too: their
+  treatment waits on D5 / library PR-9 / O-1 (Caroline).
+
+Per-place progress is ``inputs/labelling.json`` in the same file format as
+``core.field_labels`` (and re-uses :class:`field_labels.FieldLabels`: same
+fixed order by unit_id, same counter, a place can be revisited, never
+added). The two "classes" here are DONE ("done, has outlines") and NONE
+("no buildings here"); "can't tell" is the skipped list; everything else is
+unvisited. This is what tells zero outlines from an unvisited place.
+
+The map's own outlines are never read here (blind labelling). Geometry I/O
+is behind two small functions (:func:`create_layer`, :func:`read_centroids`)
+so a PyQGIS/OGR backend can replace geopandas later.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import os
+from dataclasses import dataclass, field
+
+import yaml
+
+from . import field_labels, sample_summary, study_file
+from .field_labels import FieldLabelError, FieldLabels, tr
+
+REF_REL = "inputs/reference_buildings.gpkg"
+LAYER = "buildings"
+TASK = "instance"
+DONE = "outlines"
+NONE = "no buildings"
+
+EDGE_HINT = ("An outline belongs to the place that holds its centre. Draw "
+             "a building that crosses the edge of a place in full; it is "
+             "counted in the place that holds its centre, and outlines "
+             "whose centre is outside every sampled place are ignored.")
+
+
+# ---- paths ------------------------------------------------------------------
+def reference_path(study_path) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(study_path)),
+                        *REF_REL.split("/"))
+
+
+def design_paths(study_path):
+    """(design CSV, design JSON sidecar) from the study's output settings,
+    or (None, None)."""
+    name, folder = sample_summary._output(study_path)
+    if not name:
+        return None, None
+    return (os.path.join(folder, f"{name}_design.csv"),
+            os.path.join(folder, f"{name}_design.json"))
+
+
+def _data(study_path) -> dict:
+    try:
+        text, bad = study_file.read_text(study_path)
+        if bad:
+            return {}
+        d = yaml.safe_load(text)
+        return d if isinstance(d, dict) else {}
+    except (OSError, yaml.YAMLError):
+        return {}
+
+
+def reference_state(study_path) -> str:
+    """'unset', 'this' (the digitised file) or 'other' (a file the person
+    chose)."""
+    ref = (_data(study_path).get("audit") or {}).get("reference")
+    if not ref:
+        return "unset"
+    base = os.path.dirname(os.path.abspath(study_path))
+    got = os.path.normcase(os.path.normpath(os.path.join(base, str(ref))))
+    return "this" if got == os.path.normcase(
+        os.path.normpath(reference_path(study_path))) else "other"
+
+
+# ---- the design: tiles and CRS ----------------------------------------------
+def read_context(sidecar) -> tuple:
+    """(crs, tile_size_m) from the design sidecar's ``context``."""
+    try:
+        with open(sidecar, encoding="utf-8") as fh:
+            ctx = (json.load(fh) or {}).get("context") or {}
+        crs, size = ctx["crs"], float(ctx["tile_size_m"])
+    except FileNotFoundError:
+        raise FieldLabelError(tr("The sample was not found. Run the design "
+                                 "first.")) from None
+    except (OSError, ValueError, KeyError, TypeError):
+        raise FieldLabelError(tr("The sample's settings file could not be "
+                                 "read. Run the design again.")) from None
+    if not crs or size <= 0:
+        raise FieldLabelError(tr("The sample's settings file has no CRS or "
+                                 "tile size. Run the design again."))
+    return crs, size
+
+
+def read_tiles(design_csv, size) -> dict:
+    """{unit_id text: (xmin, ymin, xmax, ymax)} in the design CRS; x, y of
+    the design CSV are tile centres."""
+    out = {}
+    try:
+        with open(design_csv, newline="", encoding="utf-8-sig") as fh:
+            for r in csv.DictReader(fh):
+                x, y = float(r["x"]), float(r["y"])
+                out[str(r["unit_id"]).strip()] = (
+                    x - size / 2, y - size / 2, x + size / 2, y + size / 2)
+    except (OSError, ValueError, KeyError):
+        raise FieldLabelError(tr("The sample file could not be read. Run "
+                                 "the design again.")) from None
+    return out
+
+
+def count_outlines(centroids, tiles) -> tuple:
+    """({unit_id: n outlines whose centre is in the tile}, n outside every
+    sampled tile). ``centroids`` is a list of (x, y) in the design CRS."""
+    counts = {u: 0 for u in tiles}
+    outside = 0
+    for cx, cy in centroids:
+        for u, (x0, y0, x1, y1) in tiles.items():
+            if x0 <= cx < x1 and y0 < cy <= y1:
+                counts[u] += 1
+                break
+        else:
+            outside += 1
+    return counts, outside
+
+
+# ---- geometry I/O adapter ---------------------------------------------------
+def create_layer(path, crs, layer=LAYER) -> None:
+    """Make an empty polygon layer, no attribute fields, in ``crs`` (any
+    PROJ/WKT/EPSG text). The folder is made if needed."""
+    import geopandas as gpd
+    import pyogrio
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    empty = gpd.GeoDataFrame({"geometry": gpd.GeoSeries([], crs=crs)})
+    try:
+        pyogrio.write_dataframe(empty, path, layer=layer, driver="GPKG",
+                                geometry_type="Polygon")
+    except PermissionError:
+        raise FieldLabelError(tr("The outlines file is open in another "
+                                 "program. Close it and try again.")) \
+            from None
+
+
+def read_centroids(path, crs, layer=LAYER) -> list:
+    """Centroids of every outline, as (x, y) in ``crs``."""
+    import geopandas as gpd
+    gdf = gpd.read_file(path, layer=layer)
+    if gdf.crs is None:
+        raise FieldLabelError(tr("The outlines file has no CRS."))
+    gdf = gdf[gdf.geometry.notna() & ~gdf.geometry.is_empty]
+    if gdf.empty:
+        return []
+    c = gdf.geometry.to_crs(crs).centroid
+    return list(zip(c.x.tolist(), c.y.tolist()))
+
+
+# ---- the session --------------------------------------------------------------
+@dataclass
+class Tally:
+    counts: dict = field(default_factory=dict)
+    outside: int = 0
+
+
+class BuildingLabels(FieldLabels):
+    """Per-place progress for digitising. Re-uses the order, counter, save
+    and load of :class:`field_labels.FieldLabels`; the two stored values are
+    DONE and NONE, "can't tell" is the skipped list."""
+
+    def __init__(self, order, path, ref_path, crs, tiles, reader=None):
+        super().__init__(order, [DONE, NONE], path)
+        self.ref_path, self.crs, self.tiles = ref_path, crs, tiles
+        self._reader = reader or read_centroids
+
+    # -- what is in the file now
+    def tally(self) -> Tally:
+        if not os.path.exists(self.ref_path):
+            return Tally({u: 0 for u in self.tiles}, 0)
+        cents = self._reader(self.ref_path, self.crs)
+        c, out = count_outlines(cents, self.tiles)
+        return Tally(c, out)
+
+    def kind(self, uid) -> str:
+        """'outlines', 'none', 'cant_tell' or 'unvisited'."""
+        st = self.status(uid)
+        if st == "skipped":
+            return "cant_tell"
+        if st == "open":
+            return "unvisited"
+        return "outlines" if self.labels[str(uid)] == DONE else "none"
+
+    # -- changing a place (revisits allowed, additions never)
+    def mark_done(self, uid, n_outlines):
+        if n_outlines < 1:
+            raise FieldLabelError(tr(
+                "No outline is inside this place yet. Draw the buildings, "
+                "or press 'No buildings here'."))
+        self.label(uid, DONE)
+
+    def mark_none(self, uid, n_outlines):
+        if n_outlines > 0:
+            raise FieldLabelError(tr(
+                "This place has %1 outline(s). Delete them first, or press "
+                "'Mark place done'.").replace("%1", str(n_outlines)))
+        self.label(uid, NONE)
+
+    def cant_tell(self, uid):
+        self.skip(uid)
+
+    def summary_counts(self) -> dict:
+        k = {"outlines": 0, "none": 0, "cant_tell": 0, "unvisited": 0}
+        for u in self.order:
+            k[self.kind(u)] += 1
+        return k
+
+
+def open_session(study_path, reader=None) -> BuildingLabels:
+    """The session for a Buildings study. Raises FieldLabelError in plain
+    words. Does not create the outlines file (see :func:`ensure_layer`)."""
+    if _task(study_path) != TASK:
+        raise FieldLabelError(tr("Drawing outlines is for the Buildings "
+                                 "check only."))
+    csv_path, side = design_paths(study_path)
+    if not csv_path or not os.path.exists(csv_path):
+        raise FieldLabelError(tr("Run the design first to get the places "
+                                 "to draw in."))
+    crs, size = read_context(side)
+    tiles = read_tiles(csv_path, size)
+    order = field_labels.visiting_order(csv_path)
+    s = BuildingLabels(order, field_labels.labelling_path(study_path),
+                       reference_path(study_path), crs, tiles, reader)
+    s.load()
+    bad = sorted({v for v in s.labels.values() if v not in (DONE, NONE)})
+    if bad:
+        raise FieldLabelError(tr(
+            "The saved labelling is for another kind of check. Move "
+            "inputs/labelling.json out of the study folder to start "
+            "again."))
+    return s
+
+
+def _task(study_path) -> str:
+    return str((_data(study_path).get("design") or {}).get("task") or TASK)
+
+
+def ensure_layer(study_path, crs) -> str:
+    """Create the empty outlines file if it is missing; return its path."""
+    p = reference_path(study_path)
+    if not os.path.exists(p):
+        create_layer(p, crs)
+    return p
+
+
+def apply_reference(study_path):
+    """Write ``audit.reference`` (validate, then save; unchanged on any
+    refusal). Returns the new_study.Result."""
+    from . import new_study
+    data = _data(study_path)
+    audit = dict(data.get("audit") or {})
+    audit["reference"] = REF_REL
+    data["audit"] = audit
+    return new_study._write_validated(str(study_path), data)
+
+
+# ---- the completeness rule for Run check ------------------------------------
+def check_ready(study_path, reader=None) -> str:
+    """'' when the check may run, else the plain reason it may not.
+
+    Applies only to a Buildings study whose ``audit.reference`` is the
+    outlines file drawn here; any other reference is the person's own and is
+    not judged. The library has no way to leave places out, so an unfinished
+    place would count as 'no buildings' and bias the result."""
+    try:
+        if _task(study_path) != TASK \
+                or reference_state(study_path) != "this":
+            return ""
+        s = open_session(study_path, reader)
+        t = s.tally()
+    except FieldLabelError as exc:
+        return str(exc)
+    except OSError:
+        return ""
+    unv, cant, wrong = [], [], []
+    for u in s.order:
+        k = s.kind(u)
+        n = t.counts.get(u, 0)
+        if k == "unvisited":
+            unv.append(u)
+        elif k == "cant_tell":
+            cant.append(u)
+        elif k == "outlines" and n == 0:
+            wrong.append(u)      # drawn, then deleted
+        elif k == "none" and n > 0:
+            wrong.append(u)      # marked empty, then drawn in
+    msgs = []
+    if unv or wrong:
+        msgs.append(tr(
+            "%1 places are not finished yet. Finish them, or mark them "
+            "'No buildings here'.").replace("%1", str(len(unv) + len(wrong))))
+    if cant:
+        msgs.append(tr(
+            "%1 places are marked \"Can't tell\". How they are treated "
+            "waits on the method decision (D5), so the check cannot run "
+            "yet. Draw them, or mark 'No buildings here' if you can now.")
+            .replace("%1", str(len(cant))))
+    return " ".join(msgs)

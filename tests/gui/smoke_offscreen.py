@@ -504,6 +504,77 @@ def field_labels_page():
 
 
 
+def building_labels_page():
+    from fairsample_qgis.core import digitise as dg
+    from fairsample_qgis.gui.pages.labels import LabelPage
+    st = fresh_study("bld.yaml")
+    stale = os.path.join(WORK, "inputs", "labelling.json")   # Damage test's
+    if os.path.exists(stale):
+        os.remove(stale)
+    pg = LabelPage(IFACE)
+    pg.set_study(st)
+    pg.set_sample(OUT, "testburg")
+    b = pg.building_page
+    ensure(b.session is not None, "no session: " + b.intro.text())
+    ensure(not b.isHidden(), "buildings section hidden for Buildings")
+    ensure(os.path.exists(dg.reference_path(st)), "outlines file not made")
+    ensure(b.layer is not None and b.layer.isValid(), "scratch layer")
+    from qgis.core import Qgis
+    ensure(b.layer.geometryType() == Qgis.GeometryType.Polygon
+           and [f.name() for f in b.layer.fields()] in ([], ["fid"]),
+           "layer is not a polygon layer without fields")
+    ensure(b.layer.crs().isValid(), "layer has no CRS")
+    ensure(dg.reference_state(st) == "other", "reference_state")
+    ensure(b.use_btn.isVisibleTo(pg), "use-my-outlines button missing")
+    total = len(b.session.order)
+    ensure(b.counter.text() == "drawn 0, no buildings 0, can't tell 0, "
+           "not yet %d of %d" % (total, total), b.counter.text())
+    first = b.current()
+    b.none_btn.click()                      # empty file: zero outlines
+    ensure(b.session.kind(first) == "none", "no buildings not stored")
+    ensure(dg.reference_state(st) == "other", "reference was overwritten")
+    b.done_btn.click()                      # nothing drawn: refused
+    ensure("No outline" in b.status.text(), "done with no outlines allowed")
+    ensure(b.session.kind(b.current()) == "unvisited", "refused place stored")
+    b.skip_btn.click()
+    ensure(b.session.counts().skipped == 1, "can't tell not counted")
+    b.back_btn.click()
+    b.back_btn.click()
+    ensure(b.current() == first and "no buildings here" in b.place.text(),
+           "back did not show the status")
+    ensure("not yet" in b.counter.text() and "no buildings 1" in
+           b.counter.text(), b.counter.text())
+    ensure(os.path.exists(dg.field_labels.labelling_path(st)),
+           "progress not saved")
+    # completeness rule: the check is refused until all places are finished
+    b.use_btn.click()
+    ensure(dg.reference_state(st) == "this", "reference not written")
+    ensure("not finished yet" in dg.check_ready(st), "no completeness refusal")
+    # drawing in the layer: start/stop editing keeps the file in step
+    from qgis.core import QgsFeature, QgsGeometry
+    x0, y0, x1, y1 = b.session.tiles[b.current()]
+    b.edit_btn.click()
+    ensure(b.layer.isEditable(), "start drawing did not start editing")
+    f = QgsFeature(b.layer.fields())
+    f.setGeometry(QgsGeometry.fromWkt(
+        "POLYGON((%f %f,%f %f,%f %f,%f %f,%f %f))" % (
+            x0 + 20, y0 + 20, x0 + 60, y0 + 20, x0 + 60, y0 + 60,
+            x0 + 20, y0 + 60, x0 + 20, y0 + 20)))
+    ensure(b.layer.addFeature(f), "could not add outline")
+    b.done_btn.click()                      # commits, counts, marks, moves on
+    ensure(not b.layer.isEditable(), "still editing after done")
+    here = first      # revisited: was 'no buildings', now has an outline
+    ensure(b.session.kind(here) == "outlines", "place not marked done")
+    ensure(b.session.tally().counts[here] == 1, "outline not saved")
+    # Damage study: the buildings section stays hidden
+    dmg = fresh_study("bld_dmg.yaml", COMPLETE_STUDY.replace(
+        "task: instance", "task: classification") +
+        "audit: {classes: [none, minor, major]}\n")
+    pg2 = LabelPage(IFACE)
+    pg2.set_study(dmg)
+    ensure(pg2.building_page.isHidden(), "buildings section shown for Damage")
+
+
 def sample_page():
     from fairsample_qgis.gui.pages.sample import SamplePage
     p = SamplePage(IFACE)
@@ -647,6 +718,7 @@ def main():
     check("advanced drawers: size and sample", advanced_size_sample)
     check("advanced drawer: check mode", advanced_check)
     check("label page: place-by-place labelling", field_labels_page)
+    check("label page: buildings by digitising", building_labels_page)
     check("sample page: incomplete vs complete", sample_page)
     check("results page: headline and design-only", results_page)
     check("notes dialog: save/remove", notes_dialog)
