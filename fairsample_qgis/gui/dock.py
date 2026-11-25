@@ -180,6 +180,24 @@ class FairSampleDock(QDockWidget):
         lay.addWidget(self.pages, 1)
         self.problems = ProblemsBar()
         lay.addWidget(self.problems)
+        self.notes_box = QPlainTextEdit(readOnly=True)
+        self.notes_box.setMaximumHeight(110)
+        self.notes_box.setPlaceholderText(
+            "Validate checks the settings; Budget shows how many places "
+            "to label.")
+        lay.addWidget(self.notes_box)
+        tools = QHBoxLayout()
+        self.validate_btn = QPushButton("Validate")
+        self.validate_btn.setToolTip("Check the settings file. Refusals "
+                                     "cannot be overridden.")
+        self.validate_btn.clicked.connect(lambda: self.run_notes("validate"))
+        self.budget_btn = QPushButton("Budget")
+        self.budget_btn.setToolTip("How many places you will need to label")
+        self.budget_btn.clicked.connect(lambda: self.run_notes("budget"))
+        tools.addWidget(self.validate_btn)
+        tools.addWidget(self.budget_btn)
+        tools.addStretch(1)
+        lay.addLayout(tools)
         nav = QHBoxLayout()
         self.back_btn = QPushButton("‹ Back")
         self.next_btn = QPushButton("Next ›")
@@ -244,6 +262,17 @@ class FairSampleDock(QDockWidget):
             self.stepper.set_sample_ready(True)
             self.go_to(STEPS.index("Results"))
 
+    def run_notes(self, kind):
+        """Validate or Budget in a QgsTask; show the notes in the message area."""
+        if not self.study_path:
+            self.iface.messageBar().pushMessage(
+                "FairSample", "Open a study settings file first.", 1)
+            return
+        from ..bridge import notes_task
+        self.notes_box.setPlainText("Working...")
+        notes_task.start(self, kind, self.study_path,
+                         lambda out: self.notes_box.setPlainText(out.text))
+
     def run_design(self):
         """Draw the sample in a QgsTask, then show it on the map."""
         if not self.study_path:
@@ -274,6 +303,9 @@ class FairSampleDock(QDockWidget):
         self.design_btn.setVisible(not check)
         self.check_btn.setEnabled(path is not None)
         self.design_btn.setEnabled(path is not None)
+        self.validate_btn.setEnabled(path is not None)
+        self.budget_btn.setEnabled(path is not None)
+        self.notes_box.clear()
         # Map & reference (step 2) is for checking an existing map only.
         self.stepper.buttons[STEPS.index("Product")].setVisible(check)
         self.views.setCurrentIndex(1)

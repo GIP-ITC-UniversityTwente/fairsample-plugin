@@ -42,3 +42,22 @@ def filter_by_confidence(src, dst, column, minimum):
     kept = gdf[gdf[column] >= minimum]
     kept.to_file(dst, driver="GPKG")
     return len(kept), len(gdf)
+
+
+def budget_table(cfg, n_strata=None):
+    """Labelling budget for ``cfg``: ``(n_strata, assumed, rows, total)``.
+
+    ``rows`` are the library's ``budget_advice`` rows (dicts); ``total`` is
+    ``ctx.budget_for(n_strata)``. When ``n_strata`` is None the count is
+    estimated from the config as ``fairsample budget`` does; ``assumed`` is
+    True then (the real count is only known after the frame is built)."""
+    from fairsample.strata.recipes import budget_advice
+    ctx = cfg.context()
+    assumed = n_strata is None
+    if assumed:
+        fc = cfg.strata["from_counts"]
+        n_strata = ((int(fc.get("bins", 3)) + (1 if fc.get("zero_label") else 0))
+                    if fc else len(cfg.strata["layers"] or {}) or 3)
+    table = budget_advice(n_strata, assumed_accuracy=ctx.assumed_accuracy)
+    return (n_strata, assumed, table.to_dict("records"),
+            ctx.budget_for(n_strata), ctx)
