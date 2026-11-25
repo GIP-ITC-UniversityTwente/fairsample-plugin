@@ -240,6 +240,9 @@ class FairSampleDock(QDockWidget):
         self.iface.zoomToActiveLayer()
         if res.has_report:
             self.show_results(folder, name)
+        elif self.results_page.show_design_only(folder, name):
+            self.stepper.set_sample_ready(True)
+            self.go_to(STEPS.index("Results"))
 
     def run_design(self):
         """Draw the sample in a QgsTask, then show it on the map."""

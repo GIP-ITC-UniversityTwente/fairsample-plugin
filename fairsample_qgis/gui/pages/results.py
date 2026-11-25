@@ -15,7 +15,7 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QFileDialog,
                                  QWidget)
 
 from ...bridge import design_layers
-from ...core import exports, lights, results
+from ...core import design_view, exports, lights, results
 from ..dialogs import report_dialog
 
 COLOURS = {
@@ -90,6 +90,11 @@ class ResultsPage(QWidget):
         self.words.setTextFormat(Qt.TextFormat.RichText)
         lay.addWidget(self.words)
 
+        self.design_note = QLabel()
+        self.design_note.setWordWrap(True)
+        self.design_note.setTextFormat(Qt.TextFormat.RichText)
+        lay.addWidget(self.design_note)
+
         buttons = QHBoxLayout()
         self.map_btn = QPushButton("Show the design on the map")
         self.map_btn.setToolTip("Adds all places coloured by stratum and "
@@ -142,7 +147,51 @@ class ResultsPage(QWidget):
         self._show_axis(self.axis.currentText())
         return True
 
+    def show_design_only(self, folder, name=None):
+        """A design run with no report: strata/allocation table only."""
+        try:
+            res = results.locate(folder, name)
+            summary = design_view.summarise(results.read_design(res))
+        except results.ResultsError as exc:
+            self.res = self.report = None
+            self.message.setText(str(exc))
+            self._set_visible(False)
+            return False
+        self.res, self.report = res, None
+        self.title.setText(f"<b>Design — {_esc(res.name)}</b>")
+        self.message.setText("")
+        self.table.clear()
+        self.table.setColumnCount(len(design_view.COLUMNS))
+        self.table.setHorizontalHeaderLabels(list(design_view.COLUMNS))
+        self.table.setRowCount(len(summary.rows))
+        for r, row in enumerate(summary.rows):
+            for c, v in enumerate(row):
+                self.table.setItem(
+                    r, c, QTableWidgetItem(design_view.cell(v, c)))
+        self.table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch)
+        head = ""
+        if summary.n_total is not None:
+            head = f"<b>{summary.n_total} places sampled</b>"
+        if summary.design_effect is not None:
+            head += f" · design effect {summary.design_effect:.2f}"
+        self.headline.setText(head)
+        self.design_note.setText(_bullets(summary.notes))
+        self.map_btn.setEnabled(res.design_gpkg is not None)
+        self.export_menu.clear()
+        for exp in exports.available(res):
+            act = self.export_menu.addAction(exp.label)
+            act.triggered.connect(lambda _=False, e=exp: self._export(e))
+        self.export_btn.setEnabled(not self.export_menu.isEmpty())
+        self._set_visible(True)
+        for w in (self.axis, self.legend_btn, self.legend, self.words,
+                  self.html_btn):
+            w.setVisible(False)
+        self.design_note.setVisible(True)
+        return True
+
     def _set_visible(self, on):
+        self.design_note.setVisible(False)
         for w in (self.axis, self.headline, self.table, self.legend_btn,
                   self.words, self.map_btn, self.html_btn,
                   self.export_btn):
