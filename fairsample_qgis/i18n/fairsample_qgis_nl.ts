@@ -1,0 +1,1527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="nl_NL">
+<context>
+    <name>FairSample</name>
+    <message>
+        <location filename="../core/audit_fields.py" line="36"/>
+        <source>How much a drawn shape must overlap the checked shape to count as the same building. A looser overlap (25 %) counts more buildings as found, so both missed and invented buildings go down and some lights can look better. A stricter overlap (75 %) does the opposite. The report always also shows 25, 50 and 75 %, so you can see how much this matters.</source>
+        <translation>Hoeveel een getekende vorm moet overlappen met de gecontroleerde vorm om als hetzelfde gebouw te tellen. Een ruimere overlap (25 %) telt meer gebouwen als gevonden, zodat zowel gemiste als verzonnen gebouwen afnemen en sommige lichten er beter uit kunnen zien. Een strengere overlap (75 %) doet het tegenovergestelde. Het rapport toont altijd ook 25, 50 en 75 %, zodat u ziet hoeveel dit uitmaakt.</translation>
+    </message>
+    <message>
+        <location filename="../core/audit_fields.py" line="42"/>
+        <source>Names of the two columns in your labels file (step 6) that hold the map's class and the checked class for each place. Change them only if your file does not use the standard names.</source>
+        <translation>Namen van de twee kolommen in uw labelbestand (stap 6) met de klasse van de kaart en de gecontroleerde klasse voor elke plek. Wijzig ze alleen als uw bestand niet de standaardnamen gebruikt.</translation>
+    </message>
+    <message>
+        <location filename="../core/audit_fields.py" line="46"/>
+        <source>Choose 'around the sample' if the PC runs out of memory: only the parts of the map and the reference near the sampled places are read.</source>
+        <translation>Kies 'rond de steekproef' als de pc te weinig geheugen heeft: alleen de delen van de kaart en de referentie bij de bemonsterde plekken worden gelezen.</translation>
+    </message>
+    <message>
+        <location filename="../core/audit_fields.py" line="49"/>
+        <source>Around the whole area</source>
+        <translation>Rond het hele gebied</translation>
+    </message>
+    <message>
+        <location filename="../core/audit_fields.py" line="50"/>
+        <source>Around the sample only</source>
+        <translation>Alleen rond de steekproef</translation>
+    </message>
+    <message>
+        <location filename="../core/budget_fields.py" line="29"/>
+        <source>These numbers are an estimate from your settings. The exact figures come from the library once the sample is drawn.</source>
+        <translation>Deze aantallen zijn een schatting op basis van uw instellingen. De exacte cijfers komen van de bibliotheek zodra de steekproef is getrokken.</translation>
+    </message>
+    <message>
+        <location filename="../core/budget_fields.py" line="32"/>
+        <source>Give the number of places as a whole number above 0, or choose Recommended.</source>
+        <translation>Geef het aantal plekken als geheel getal groter dan 0, of kies Aanbevolen.</translation>
+    </message>
+    <message>
+        <location filename="../core/budget_fields.py" line="43"/>
+        <source>How narrow the margin of error should be for each group. It sets how many places the Recommended size asks for. It also decides when the results call a group 'too few places to say' (grey, not a verdict): the narrower you ask, the more groups end up grey. It never changes a measured value.</source>
+        <translation>Hoe smal de foutmarge voor elke groep moet zijn. Ze bepaalt hoeveel plekken de aanbevolen grootte vraagt. Ze bepaalt ook wanneer de resultaten een groep 'te weinig plekken om te oordelen' noemen (grijs, geen oordeel): hoe smaller u vraagt, hoe meer groepen grijs worden. Ze verandert nooit een gemeten waarde.</translation>
+    </message>
+    <message>
+        <location filename="../core/budget_fields.py" line="49"/>
+        <source>A guess, used only to work out how many places to check. The intervals in the results are measured from your checked places and do not use it.</source>
+        <translation>Een gok, alleen gebruikt om te berekenen hoeveel plekken u moet controleren. De intervallen in de resultaten worden gemeten aan de hand van uw gecontroleerde plekken en gebruiken haar niet.</translation>
+    </message>
+    <message>
+        <location filename="../core/budget_fields.py" line="52"/>
+        <source>With one guess for every group, 'Optimal allocation (Neyman)' gives the same split as 'In proportion to their size'; this guess does not make it better. The guess still sets the Recommended number of places.</source>
+        <translation>Met één gok voor alle groepen geeft 'Optimale verdeling (Neyman)' dezelfde verdeling als 'Naar verhouding van hun grootte'; deze gok maakt haar niet beter. Ze bepaalt wel het aanbevolen aantal plekken.</translation>
+    </message>
+    <message>
+        <location filename="../core/budget_fields.py" line="25"/>
+        <source>Same number for every group</source>
+        <translation>Evenveel voor elke groep</translation>
+    </message>
+    <message>
+        <location filename="../core/budget_fields.py" line="26"/>
+        <source>In proportion to their size</source>
+        <translation>Naar verhouding van hun grootte</translation>
+    </message>
+    <message>
+        <location filename="../core/budget_fields.py" line="27"/>
+        <source>Optimal allocation (Neyman)</source>
+        <translation>Optimale verdeling (Neyman)</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="32"/>
+        <source>Results from a training sample can't be used to report accuracy.</source>
+        <translation>Resultaten van een trainingssteekproef kunnen niet worden gebruikt om de nauwkeurigheid te rapporteren.</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="34"/>
+        <source>Give the size of one place in metres (a number above 0).</source>
+        <translation>Geef de grootte van één plek in meters (een getal groter dan 0).</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="49"/>
+        <source>Only fill this in if your map is not in the list. Say what it was made from (for example vhr_imagery or google_open_buildings_v3). FairSample then warns if a group layer was made from the same source. This can only add warnings, never remove one.</source>
+        <translation>Vul dit alleen in als uw kaart niet in de lijst staat. Geef aan waarvan hij is gemaakt (bijvoorbeeld vhr_imagery of google_open_buildings_v3). FairSample waarschuwt dan als een groepslaag van dezelfde bron is gemaakt. Dit kan alleen waarschuwingen toevoegen, nooit weghalen.</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="26"/>
+        <source>Buildings</source>
+        <translation>Gebouwen</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="26"/>
+        <source>Land cover</source>
+        <translation>Landbedekking</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="27"/>
+        <source>Damage</source>
+        <translation>Schade</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="28"/>
+        <source>To check accuracy</source>
+        <translation>Om de nauwkeurigheid te controleren</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="29"/>
+        <source>To collect training data</source>
+        <translation>Om trainingsdata te verzamelen</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="30"/>
+        <source>Small</source>
+        <translation>Klein</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="30"/>
+        <source>Standard</source>
+        <translation>Standaard</translation>
+    </message>
+    <message>
+        <location filename="../core/design_fields.py" line="30"/>
+        <source>Large</source>
+        <translation>Groot</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="111"/>
+        <source>The sample's settings file has no CRS or tile size. Run the design again.</source>
+        <translation>Het instellingenbestand van de steekproef heeft geen CRS of plekgrootte. Voer het ontwerp opnieuw uit.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="169"/>
+        <source>The outlines file has no CRS.</source>
+        <translation>Het omtrekkenbestand heeft geen CRS.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="240"/>
+        <source>Drawing outlines is for the Buildings check only.</source>
+        <translation>Omtrekken tekenen is alleen voor de controle van Gebouwen.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="244"/>
+        <source>Run the design first to get the places to draw in.</source>
+        <translation>Voer eerst het ontwerp uit om de plekken te krijgen waarin u tekent.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="254"/>
+        <source>The saved labelling is for another kind of check. Move inputs/labelling.json out of the study folder to start again.</source>
+        <translation>Het opgeslagen labelwerk hoort bij een ander soort controle. Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="105"/>
+        <source>The sample was not found. Run the design first.</source>
+        <translation>De steekproef is niet gevonden. Voer eerst het ontwerp uit.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="108"/>
+        <source>The sample's settings file could not be read. Run the design again.</source>
+        <translation>Het instellingenbestand van de steekproef kon niet worden gelezen. Voer het ontwerp opnieuw uit.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="127"/>
+        <source>The sample file could not be read. Run the design again.</source>
+        <translation>Het steekproefbestand kon niet worden gelezen. Voer het ontwerp opnieuw uit.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="159"/>
+        <source>The outlines file is open in another program. Close it and try again.</source>
+        <translation>Het omtrekkenbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="214"/>
+        <source>No outline is inside this place yet. Draw the buildings, or press 'No buildings here'.</source>
+        <translation>Er ligt nog geen omtrek in deze plek. Teken de gebouwen, of druk op 'Hier geen gebouwen'.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="316"/>
+        <source>%1 places are not finished yet. Finish them, or mark them 'No buildings here'.</source>
+        <translation>%1 plekken zijn nog niet klaar. Rond ze af, of markeer ze als 'Hier geen gebouwen'.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="320"/>
+        <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
+        <translation>%1 plekken zijn gemarkeerd als 'Kan ik niet zeggen'. Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Teken ze, of markeer 'Hier geen gebouwen' als u dat nu kunt.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="221"/>
+        <source>This place has %1 outline(s). Delete them first, or press 'Mark place done'.</source>
+        <translation>Deze plek heeft %1 omtrek(ken). Verwijder ze eerst, of druk op 'Plek als klaar markeren'.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="77"/>
+        <source>This kind of check has no place-by-place labels.</source>
+        <translation>Dit soort controle heeft geen labels per plek.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="70"/>
+        <source>For Buildings the checked reference is the outlines of the buildings you draw in each place, not a class. Place-by-place class labels do not apply.</source>
+        <translation>Voor Gebouwen is de gecontroleerde referentie de omtrek van de gebouwen die u in elke plek tekent, geen klasse. Klassenlabels per plek zijn niet van toepassing.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="74"/>
+        <source>For Land cover you give a class to each of the points in every place (the point grid), not one class per place. Place-by-place class buttons do not apply.</source>
+        <translation>Voor Landbedekking geeft u een klasse aan elk van de punten in elke plek (het puntenraster), niet één klasse per plek. Klassenknoppen per plek zijn niet van toepassing.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="129"/>
+        <source>The sample file has no usable 'unit_id' column.</source>
+        <translation>Het steekproefbestand heeft geen bruikbare kolom 'unit_id'.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="132"/>
+        <source>The sample file lists a place more than once.</source>
+        <translation>Het steekproefbestand vermeldt een plek meer dan één keer.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="247"/>
+        <source>Give the list of classes first (at least two) under 'Map and reference', then come back to label.</source>
+        <translation>Geef eerst de lijst met klassen (minstens twee) onder 'Kaart en referentie', en kom dan terug om te labelen.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="271"/>
+        <source>Some labels are not in the class list.</source>
+        <translation>Sommige labels staan niet in de klassenlijst.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="274"/>
+        <source>Nothing is labelled yet.</source>
+        <translation>Er is nog niets gelabeld.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="121"/>
+        <source>The sample file was not found. Run the design first.</source>
+        <translation>Het steekproefbestand is niet gevonden. Voer eerst het ontwerp uit.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="124"/>
+        <source>The sample file is open in another program (often Excel). Close it and try again.</source>
+        <translation>Het steekproefbestand is geopend in een ander programma (vaak Excel). Sluit het en probeer opnieuw.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="200"/>
+        <source>No place to save the labelling.</source>
+        <translation>Er is geen plek om het labelwerk op te slaan.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="230"/>
+        <source>The saved labelling has places that are not in this sample (the design was probably drawn again). Move inputs/labelling.json out of the study folder to start again.</source>
+        <translation>Het opgeslagen labelwerk bevat plekken die niet in deze steekproef zitten (het ontwerp is waarschijnlijk opnieuw getrokken). Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="292"/>
+        <source>The labels file is open in another program (often Excel). Close it and save again.</source>
+        <translation>Het labelbestand is geopend in een ander programma (vaak Excel). Sluit het en sla opnieuw op.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="211"/>
+        <source>The labelling file is open in another program. Close it and try again.</source>
+        <translation>Het labelwerkbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="224"/>
+        <source>The saved labelling could not be read. Move inputs/labelling.json out of the study folder to start again.</source>
+        <translation>Het opgeslagen labelwerk kon niet worden gelezen. Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="255"/>
+        <source>Some saved labels use classes that are no longer in the study's list: %1.</source>
+        <translation>Sommige opgeslagen labels gebruiken klassen die niet meer in de lijst van de studie staan: %1.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="151"/>
+        <source>Place %1 is not in the sample. Places cannot be added after the draw.</source>
+        <translation>Plek %1 zit niet in de steekproef. Na de trekking kunnen geen plekken worden toegevoegd.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="182"/>
+        <source>'%1' is not one of this study's classes.</source>
+        <translation>'%1' is geen van de klassen van deze studie.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="280"/>
+        <source>%1 labelled places have no map class.</source>
+        <translation>%1 gelabelde plekken hebben geen kaartklasse.</translation>
+    </message>
+    <message>
+        <location filename="../core/groups.py" line="40"/>
+        <source>The sample needs at least one way to split the area. Keep at least one group set to 'Sampling and results'.</source>
+        <translation>De steekproef heeft minstens één manier nodig om het gebied te verdelen. Houd minstens één groep op 'Steekproef en resultaten'.</translation>
+    </message>
+    <message>
+        <location filename="../core/groups.py" line="199"/>
+        <source>A place belongs to</source>
+        <translation>Een plek behoort tot</translation>
+    </message>
+    <message>
+        <location filename="../core/groups.py" line="200"/>
+        <source>Only if the layer was made from another map or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the map you check. This can only add warnings.</source>
+        <translation>Alleen als de laag is gemaakt van een andere kaart of een ander model (bijvoorbeeld google_open_buildings_v3). FairSample waarschuwt dan als ze te dicht bij de kaart ligt die u controleert. Dit kan alleen waarschuwingen toevoegen.</translation>
+    </message>
+    <message>
+        <location filename="../core/groups.py" line="204"/>
+        <source>Your settings file sets strata.min_units to {n}. That number decides which groups are merged and overrides this one. Change or remove it in the settings file.</source>
+        <translation>Uw instellingenbestand zet strata.min_units op {n}. Dat getal bepaalt welke groepen worden samengevoegd en vervangt dit getal. Wijzig of verwijder het in het instellingenbestand.</translation>
+    </message>
+    <message>
+        <location filename="../core/groups.py" line="207"/>
+        <source>Give the smallest group size as a whole number, 1 or more.</source>
+        <translation>Geef de kleinste groepsgrootte als geheel getal, 1 of meer.</translation>
+    </message>
+    <message>
+        <location filename="../core/groups.py" line="39"/>
+        <source>Sampling and results</source>
+        <translation>Steekproef en resultaten</translation>
+    </message>
+    <message>
+        <location filename="../core/groups.py" line="39"/>
+        <source>Results only</source>
+        <translation>Alleen resultaten</translation>
+    </message>
+    <message>
+        <location filename="../core/lights.py" line="33"/>
+        <source>no clear gap</source>
+        <translation>geen duidelijk verschil</translation>
+    </message>
+    <message>
+        <location filename="../core/lights.py" line="34"/>
+        <source>possible gap</source>
+        <translation>mogelijk verschil</translation>
+    </message>
+    <message>
+        <location filename="../core/lights.py" line="35"/>
+        <source>clear gap</source>
+        <translation>duidelijk verschil</translation>
+    </message>
+    <message>
+        <location filename="../core/lights.py" line="36"/>
+        <source>not enough data</source>
+        <translation>te weinig gegevens</translation>
+    </message>
+    <message>
+        <location filename="../core/lights.py" line="37"/>
+        <source>see technical report</source>
+        <translation>zie het technische rapport</translation>
+    </message>
+    <message>
+        <location filename="../core/lights.py" line="42"/>
+        <source>No clear gap: within {pp} points of the best group, or the difference cannot be told apart from chance.</source>
+        <translation>Geen duidelijk verschil: binnen {pp} punten van de beste groep, of het verschil is niet van toeval te onderscheiden.</translation>
+    </message>
+    <message>
+        <location filename="../core/lights.py" line="44"/>
+        <source>Possible gap: {pp} points or more worse than the best group, but not certain. More samples would tell.</source>
+        <translation>Mogelijk verschil: {pp} punten of meer slechter dan de beste groep, maar niet zeker. Meer steekproefplekken zouden dat duidelijk maken.</translation>
+    </message>
+    <message>
+        <location filename="../core/lights.py" line="46"/>
+        <source>Clear gap: worse than the best group, and the 95 % interval on the difference excludes zero.</source>
+        <translation>Duidelijk verschil: slechter dan de beste groep, en het 95 %-interval van het verschil sluit nul uit.</translation>
+    </message>
+    <message>
+        <location filename="../core/lights.py" line="48"/>
+        <source>Not enough data: too few places to tell. This is not the same as low accuracy.</source>
+        <translation>Te weinig gegevens: te weinig plekken om te oordelen. Dit is niet hetzelfde als een lage nauwkeurigheid.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="100"/>
+        <source>This place has no points.</source>
+        <translation>Deze plek heeft geen punten.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="102"/>
+        <source>Every point needs one of the study's classes first.</source>
+        <translation>Elk punt heeft eerst een van de klassen van de studie nodig.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="252"/>
+        <source>The point grid is for the Land cover check only.</source>
+        <translation>Het puntenraster is alleen voor de controle van Landbedekking.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="256"/>
+        <source>Run the design first to get the places to label.</source>
+        <translation>Voer eerst het ontwerp uit om de te labelen plekken te krijgen.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="297"/>
+        <source>No place is complete yet.</source>
+        <translation>Er is nog geen plek compleet.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="133"/>
+        <source>The points file is open in another program. Close it and try again.</source>
+        <translation>Het puntenbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="145"/>
+        <source>The points file could not be read.</source>
+        <translation>Het puntenbestand kon niet worden gelezen.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="332"/>
+        <source>%1 places are not finished yet. Give every point of every place a class.</source>
+        <translation>%1 plekken zijn nog niet klaar. Geef elk punt van elke plek een klasse.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="336"/>
+        <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
+        <translation>%1 plekken zijn gemarkeerd als 'Kan ik niet zeggen'. Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Label hun punten als u dat nu kunt.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/deps_dialog.py" line="38"/>
+        <source>Choose the FairSample offline pack</source>
+        <translation>Kies het offline-pakket van FairSample</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/deps_dialog.py" line="46"/>
+        <source>FairSample — installation</source>
+        <translation>FairSample — installatie</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/deps_dialog.py" line="55"/>
+        <source>Install missing packages</source>
+        <translation>Ontbrekende pakketten installeren</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/deps_dialog.py" line="58"/>
+        <source>Install from file...</source>
+        <translation>Installeren vanuit bestand...</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/deps_dialog.py" line="59"/>
+        <source>For PCs without internet: choose the FairSample offline pack (.zip).</source>
+        <translation>Voor pc's zonder internet: kies het offline-pakket van FairSample (.zip).</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/deps_dialog.py" line="72"/>
+        <source>Everything FairSample needs is installed.</source>
+        <translation>Alles wat FairSample nodig heeft is geïnstalleerd.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/deps_dialog.py" line="73"/>
+        <source>FairSample needs a few extra packages. They go into a folder in your QGIS profile; nothing else on your PC changes.</source>
+        <translation>FairSample heeft een paar extra pakketten nodig. Ze komen in een map in uw QGIS-profiel; verder verandert er niets op uw pc.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/deps_dialog.py" line="76"/>
+        <source>Folder: {folder}</source>
+        <translation>Map: {folder}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_dialog.py" line="52"/>
+        <source>FairSample — check installation</source>
+        <translation>FairSample — installatie controleren</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_dialog.py" line="58"/>
+        <source>Checking ...</source>
+        <translation>Bezig met controleren ...</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_dialog.py" line="64"/>
+        <source>Check again</source>
+        <translation>Opnieuw controleren</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_dialog.py" line="66"/>
+        <source>Copy report for support</source>
+        <translation>Rapport kopiëren voor ondersteuning</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_dialog.py" line="88"/>
+        <source>Checking ... this can take up to a minute.</source>
+        <translation>Bezig met controleren ... dit kan tot een minuut duren.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_dialog.py" line="111"/>
+        <source>The check did not finish. Use Check again.</source>
+        <translation>De controle is niet voltooid. Gebruik Opnieuw controleren.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_dialog.py" line="131"/>
+        <source>Report copied.</source>
+        <translation>Rapport gekopieerd.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_dialog.py" line="116"/>
+        <source>Everything FairSample needs is installed and working.</source>
+        <translation>Alles wat FairSample nodig heeft is geïnstalleerd en werkt.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_dialog.py" line="113"/>
+        <source>{n} problem(s) found. Suggested: {actions}.</source>
+        <translation>{n} probleem/problemen gevonden. Suggestie: {actions}.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_install.py" line="22"/>
+        <source>Reinstall</source>
+        <translation>Opnieuw installeren</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_install.py" line="23"/>
+        <source>Download and install rasterio and the FairSample library again into the plugin's own folder.</source>
+        <translation>Downloadt en installeert rasterio en de FairSample-bibliotheek opnieuw in de eigen map van de plug-in.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_install.py" line="27"/>
+        <source>For PCs without internet: choose the FairSample offline pack (.zip). Nothing is downloaded.</source>
+        <translation>Voor pc's zonder internet: kies het offline-pakket van FairSample (.zip). Er wordt niets gedownload.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_install.py" line="47"/>
+        <source>This downloads rasterio and the FairSample library again into the plugin's own folder. Nothing else on your PC changes. Continue?</source>
+        <translation>Dit downloadt rasterio en de FairSample-bibliotheek opnieuw naar de eigen map van de plug-in. Verder verandert er niets op uw pc. Doorgaan?</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="24"/>
+        <source>New study</source>
+        <translation>Nieuwe studie</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="31"/>
+        <source>e.g. Kigali 2026</source>
+        <translation>bijv. Kigali 2026</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="34"/>
+        <source>e.g. SAM3 roofs Kigali 30 cm</source>
+        <translation>bijv. SAM3 daken Kigali 30 cm</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="42"/>
+        <source>Study name *</source>
+        <translation>Naam van de studie *</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="43"/>
+        <source>Folder *</source>
+        <translation>Map *</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="44"/>
+        <source>Name of the map being checked *</source>
+        <translation>Naam van de gecontroleerde kaart *</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="65"/>
+        <source>Study folder</source>
+        <translation>Studiemap</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="22"/>
+        <source>FairSample — notes</source>
+        <translation>FairSample — notities</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="31"/>
+        <source>A group</source>
+        <translation>Een groep</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="32"/>
+        <source>A place</source>
+        <translation>Een plek</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="42"/>
+        <source>Write the note here</source>
+        <translation>Schrijf de notitie hier</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="46"/>
+        <source>Save note</source>
+        <translation>Notitie opslaan</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="48"/>
+        <source>Remove note</source>
+        <translation>Notitie verwijderen</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="64"/>
+        <source>Close</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="26"/>
+        <source>Notes are for you and your readers. They never change a number or the sample.</source>
+        <translation>Notities zijn voor u en uw lezers. Ze veranderen nooit een getal of de steekproef.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="36"/>
+        <source>Note on</source>
+        <translation>Notitie bij</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="59"/>
+        <source>&lt;b&gt;Notes so far&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Notities tot nu toe&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="91"/>
+        <source>Place number (unit_id)</source>
+        <translation>Plaatsnummer (unit_id)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="124"/>
+        <source>Saved the note on {kind} {key}.</source>
+        <translation>Notitie opgeslagen bij {kind} {key}.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/notes_dialog.py" line="72"/>
+        <source>Could not read the groups: {error}</source>
+        <translation>De groepen konden niet worden gelezen: {error}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/report_dialog.py" line="21"/>
+        <source>FairSample — technical report</source>
+        <translation>FairSample — technisch rapport</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/report_dialog.py" line="28"/>
+        <source>Open in browser</source>
+        <translation>Openen in de browser</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="28"/>
+        <source>Area</source>
+        <translation>Gebied</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="28"/>
+        <source>Product</source>
+        <translation>Product</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="28"/>
+        <source>Groups</source>
+        <translation>Groepen</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="28"/>
+        <source>Size</source>
+        <translation>Omvang</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="29"/>
+        <source>Sample</source>
+        <translation>Steekproef</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="29"/>
+        <source>Label</source>
+        <translation>Labels</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="29"/>
+        <source>Results</source>
+        <translation>Resultaten</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="71"/>
+        <source>Settings file</source>
+        <translation>Instellingenbestand</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="110"/>
+        <source>Show</source>
+        <translation>Tonen</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="138"/>
+        <source>No study open</source>
+        <translation>Geen studie geopend</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="142"/>
+        <source>Settings: check installation</source>
+        <translation>Instellingen: installatie controleren</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="214"/>
+        <source>Validate checks the settings; Budget shows how many places to label.</source>
+        <translation>Valideren controleert de instellingen; Budget toont hoeveel plekken u moet labelen.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="218"/>
+        <source>Validate</source>
+        <translation>Valideren</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="219"/>
+        <source>Check the settings file. Refusals cannot be overridden.</source>
+        <translation>Controleer het instellingenbestand. Weigeringen kunnen niet worden overschreven.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="222"/>
+        <source>Budget</source>
+        <translation>Budget</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="223"/>
+        <source>How many places you will need to label</source>
+        <translation>Hoeveel plekken u moet labelen</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="230"/>
+        <source>‹ Back</source>
+        <translation>‹ Terug</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="231"/>
+        <source>Next ›</source>
+        <translation>Volgende ›</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="234"/>
+        <source>Run check</source>
+        <translation>Controle uitvoeren</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="235"/>
+        <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
+        <translation>De kaart meten tegen de referentie (draait op de achtergrond; Annuleren in de takenlijst)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="239"/>
+        <source>Run design</source>
+        <translation>Ontwerp uitvoeren</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="240"/>
+        <source>Draw the sample (runs in the background; Cancel in the task list)</source>
+        <translation>De steekproef trekken (draait op de achtergrond; Annuleren in de takenlijst)</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="302"/>
+        <source>Working...</source>
+        <translation>Bezig...</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="349"/>
+        <source>check</source>
+        <translation>controle</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="349"/>
+        <source>plan</source>
+        <translation>planning</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="381"/>
+        <source>Open study</source>
+        <translation>Studie openen</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="299"/>
+        <source>FairSample</source>
+        <translation>FairSample</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="299"/>
+        <source>Open a study settings file first.</source>
+        <translation>Open eerst een instellingenbestand van een studie.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="350"/>
+        <source>Study: {name} ({mode})</source>
+        <translation>Studie: {name} ({mode})</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="204"/>
+        <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
+        <translation>&lt;b&gt;Stap {n}: {name}&lt;/b&gt;&lt;br&gt;Nog niet gebouwd.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="95"/>
+        <source>Could not open the file: {error}</source>
+        <translation>Het bestand kon niet worden geopend: {error}</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="41"/>
+        <source>A layer in this project</source>
+        <translation>Een laag in dit project</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="42"/>
+        <source>A file on my computer</source>
+        <translation>Een bestand op mijn computer</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="48"/>
+        <source>Shapefile, GeoPackage or GeoJSON</source>
+        <translation>Shapefile, GeoPackage of GeoJSON</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="58"/>
+        <source>Copy files into the study folder (recommended, keeps the study portable)</source>
+        <translation>Bestanden naar de studiemap kopiëren (aanbevolen, houdt de studie draagbaar)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="69"/>
+        <source>Add an area to keep...</source>
+        <translation>Een te behouden gebied toevoegen...</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="72"/>
+        <source>Places outside every area you keep are left out. Marking areas to leave out (for example unsafe places) is not available yet. This is decided before the places are drawn. You cannot add places by hand afterwards.</source>
+        <translation>Plekken buiten alle gebieden die u behoudt, worden weggelaten. Gebieden aanwijzen die worden uitgesloten (bijvoorbeeld onveilige plekken) kan nog niet. Dit wordt beslist voordat de plekken worden getrokken. Achteraf kunt u geen plekken met de hand toevoegen.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="79"/>
+        <source>Check and save</source>
+        <translation>Controleren en opslaan</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="110"/>
+        <source>Why only this area? (e.g. 'built-up area 2020', 'project districts')</source>
+        <translation>Waarom alleen dit gebied? (bijv. 'bebouwd gebied 2020', 'projectdistricten')</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="112"/>
+        <source>Remove</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="145"/>
+        <source>Choose the area</source>
+        <translation>Gebied kiezen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="37"/>
+        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to check the map? Choose the area your team will cover.</source>
+        <translation>&lt;b&gt;Stap 1: Gebied&lt;/b&gt;&lt;br&gt;Waar wilt u de kaart controleren? Kies het gebied dat uw team gaat bestrijken.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="63"/>
+        <source>&lt;b&gt;Only check inside these areas (optional)&lt;/b&gt;. Add one row per area, with the reason. With several rows, places inside any of them are kept.</source>
+        <translation>&lt;b&gt;Alleen binnen deze gebieden controleren (optioneel)&lt;/b&gt;. Voeg één rij per gebied toe, met de reden. Bij meerdere rijen blijven plekken binnen één van die gebieden behouden.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="166"/>
+        <source>Create or open a study first.</source>
+        <translation>Maak of open eerst een studie.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="179"/>
+        <source>Note: {note}</source>
+        <translation>Opmerking: {note}</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="45"/>
+        <source>◀ Back</source>
+        <translation>◀ Terug</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="46"/>
+        <source>Zoom to place</source>
+        <translation>Inzoomen op plek</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="47"/>
+        <source>Next ▶</source>
+        <translation>Volgende ▶</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="51"/>
+        <source>Start drawing</source>
+        <translation>Beginnen met tekenen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="55"/>
+        <source>Mark place done</source>
+        <translation>Plek als klaar markeren</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="56"/>
+        <source>No buildings here</source>
+        <translation>Hier geen gebouwen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="57"/>
+        <source>Can't tell</source>
+        <translation>Kan ik niet zeggen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="63"/>
+        <source>Use my outlines as the reference</source>
+        <translation>Mijn omtrekken als referentie gebruiken</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="215"/>
+        <source>done</source>
+        <translation>klaar</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="215"/>
+        <source>no buildings here</source>
+        <translation>hier geen gebouwen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="216"/>
+        <source>can't tell</source>
+        <translation>kan ik niet zeggen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="216"/>
+        <source>not yet</source>
+        <translation>nog niet</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="137"/>
+        <source>The outlines file could not be opened.</source>
+        <translation>Het omtrekkenbestand kon niet worden geopend.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="169"/>
+        <source>Stop drawing</source>
+        <translation>Stoppen met tekenen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="276"/>
+        <source>Saved: the check now uses your outlines as the reference.</source>
+        <translation>Opgeslagen: de controle gebruikt nu uw omtrekken als referentie.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="98"/>
+        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Only the image is shown, not the map's own answer. </source>
+        <translation>Teken de omtrek van elk gebouw dat u in elke plek ziet en druk dan op 'Plek als klaar markeren'. Zijn er geen, druk dan op 'Hier geen gebouwen'. Alleen het beeld wordt getoond, niet het eigen antwoord van de kaart. </translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="181"/>
+        <source>The outlines could not be saved. Is the file open in another program?</source>
+        <translation>De omtrekken konden niet worden opgeslagen. Is het bestand geopend in een ander programma?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="112"/>
+        <source>Drawing outlines is not available: %1</source>
+        <translation>Omtrekken tekenen is niet beschikbaar: %1</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="217"/>
+        <source>Place %1 of %2 (unit_id %3): %4</source>
+        <translation>Plek %1 van %2 (unit_id %3): %4</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="224"/>
+        <source>drawn %1, no buildings %2, can't tell %3, not yet %4 of %5</source>
+        <translation>getekend %1, geen gebouwen %2, kan ik niet zeggen %3, nog niet %4 van %5</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="60"/>
+        <source>Save labels file...</source>
+        <translation>Labelbestand opslaan...</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="89"/>
+        <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
+        <translation>Label elke bemonsterde plek. Kijk alleen naar het beeld; het eigen antwoord van de kaart wordt niet getoond.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="219"/>
+        <source>Save labels file</source>
+        <translation>Labelbestand opslaan</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="229"/>
+        <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
+        <translation>%1 gelabelde plekken opgeslagen in %2. Plekken gemarkeerd als 'Kan ik niet zeggen' staan niet in het bestand.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="140"/>
+        <source>Place %1 of %2 (unit_id %3)</source>
+        <translation>Plek %1 van %2 (unit_id %3)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="151"/>
+        <source>done %1, skipped %2, remaining %3 of %4</source>
+        <translation>klaar %1, overgeslagen %2, resterend %3 van %4</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="50"/>
+        <source>How is this group made, and what are its limits?</source>
+        <translation>Hoe is deze groep gemaakt en wat zijn de beperkingen?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="111"/>
+        <source>Your own layer</source>
+        <translation>Uw eigen laag</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="135"/>
+        <source>Split the numbers into:</source>
+        <translation>De cijfers verdelen naar:</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="158"/>
+        <source>Advanced</source>
+        <translation>Geavanceerd</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="177"/>
+        <source>only if it came from another map</source>
+        <translation>alleen als ze van een andere kaart komt</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="297"/>
+        <source>Advanced: smallest group size</source>
+        <translation>Geavanceerd: kleinste groepsgrootte</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="57"/>
+        <source>Use for:</source>
+        <translation>Gebruiken voor:</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="114"/>
+        <source>Any polygon layer: districts, remoteness, damage, assistance received.</source>
+        <translation>Elke polygonenlaag: districten, afgelegenheid, schade, ontvangen hulp.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="120"/>
+        <source>Layer:</source>
+        <translation>Laag:</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="126"/>
+        <source>Field:</source>
+        <translation>Veld:</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="175"/>
+        <source>What was this layer made from?</source>
+        <translation>Waarvan is deze laag gemaakt?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="279"/>
+        <source>&lt;b&gt;Step 3: Groups&lt;/b&gt;&lt;br&gt;Which communities do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
+        <translation>&lt;b&gt;Stap 3: Groepen&lt;/b&gt;&lt;br&gt;Welke gemeenschappen wilt u vergelijken?&lt;br&gt;De steekproef bestrijkt elke groep eerlijk en de resultaten worden per groep gerapporteerd.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="304"/>
+        <source>Smallest group size (places); smaller groups are merged</source>
+        <translation>Kleinste groepsgrootte (plekken); kleinere groepen worden samengevoegd</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="69"/>
+        <source>Detail:</source>
+        <translation>Detail:</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="42"/>
+        <source>Load labels</source>
+        <translation>Labels laden</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="62"/>
+        <source>Choose file</source>
+        <translation>Bestand kiezen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="94"/>
+        <source>Loading…</source>
+        <translation>Laden…</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="34"/>
+        <source>&lt;b&gt;Step 6: Label&lt;/b&gt;&lt;br&gt;Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
+        <translation>&lt;b&gt;Stap 6: Labels&lt;/b&gt;&lt;br&gt;Laad de labels die u voor de steekproefplekken hebt geïnterpreteerd. Elke rij moet de &lt;i&gt;unit_id&lt;/i&gt; uit het steekproefbestand behouden.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="70"/>
+        <source>Click a point on the map</source>
+        <translation>Klik op een punt op de kaart</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="297"/>
+        <source>in progress</source>
+        <translation>bezig</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="343"/>
+        <source>The class could not be saved. Is the points file open in another program?</source>
+        <translation>De klasse kon niet worden opgeslagen. Is het puntenbestand geopend in een ander programma?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="107"/>
+        <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the map's own answer.</source>
+        <translation>Bekijk elk punt op het beeld en geef het één klasse: klik op het punt en dan op een klassenknop of op de cijfertoets van de klasse. Een plek is klaar als al haar punten een klasse hebben; als u het niet kunt zeggen, druk dan op 'Kan ik niet zeggen' voor de hele plek. Alleen het beeld wordt getoond, niet het eigen antwoord van de kaart.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="152"/>
+        <source>The points file could not be opened.</source>
+        <translation>Het puntenbestand kon niet worden geopend.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="172"/>
+        <source>not set</source>
+        <translation>niet ingesteld</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="307"/>
+        <source>no class yet</source>
+        <translation>nog geen klasse</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="437"/>
+        <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" or not finished are not in the file. The map's own shares are not in it: the library has to read them from the map (planned).</source>
+        <translation>De klassenaandelen van %1 afgeronde plekken zijn opgeslagen in %2. Plekken gemarkeerd als 'Kan ik niet zeggen' of niet afgerond staan niet in het bestand. De eigen aandelen van de kaart staan er niet in: de bibliotheek moet ze uit de kaart lezen (gepland).</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="124"/>
+        <source>The point grid is not available: %1</source>
+        <translation>Het puntenraster is niet beschikbaar: %1</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="303"/>
+        <source>Point %1 of %2: %3 (points with a class: %4)</source>
+        <translation>Punt %1 van %2: %3 (punten met een klasse: %4)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="316"/>
+        <source>done %1, can't tell %2, remaining %3 of %4</source>
+        <translation>klaar %1, kan ik niet zeggen %2, resterend %3 van %4</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="32"/>
+        <source>Name for the report *</source>
+        <translation>Naam voor het rapport *</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="35"/>
+        <source>column name (optional)</source>
+        <translation>kolomnaam (optioneel)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="37"/>
+        <source>e.g. 0.5</source>
+        <translation>bijv. 0.5</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="38"/>
+        <source>Confidence column</source>
+        <translation>Betrouwbaarheidskolom</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="39"/>
+        <source>Only keep confidence &gt;=</source>
+        <translation>Alleen betrouwbaarheid &gt;= behouden</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="53"/>
+        <source>Advanced: overlap, label columns, memory</source>
+        <translation>Geavanceerd: overlap, labelkolommen, geheugen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="80"/>
+        <source>Column with the map's class</source>
+        <translation>Kolom met de klasse van de kaart</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="81"/>
+        <source>Column with the checked class</source>
+        <translation>Kolom met de gecontroleerde klasse</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="99"/>
+        <source>Save these settings</source>
+        <translation>Deze instellingen opslaan</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="227"/>
+        <source>Checking...</source>
+        <translation>Bezig met controleren...</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="25"/>
+        <source>&lt;b&gt;Step 2: Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
+        <translation>&lt;b&gt;Stap 2: Kaart en referentie&lt;/b&gt;&lt;br&gt;Welke kaart controleert u, en waartegen?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="63"/>
+        <source>How much overlap counts as a match</source>
+        <translation>Hoeveel overlap als overeenkomst telt</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="87"/>
+        <source>Where to read the map and the reference</source>
+        <translation>Waar de kaart en de referentie worden gelezen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="169"/>
+        <source>Open or create a study first.</source>
+        <translation>Open of maak eerst een studie.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="219"/>
+        <source>The confidence limit must be a number, for example 0.5.</source>
+        <translation>De betrouwbaarheidsgrens moet een getal zijn, bijvoorbeeld 0.5.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="18"/>
+        <source>outlines of buildings</source>
+        <translation>omtrekken van gebouwen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="19"/>
+        <source>a map of classes</source>
+        <translation>een kaart van klassen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="20"/>
+        <source>damage levels per building</source>
+        <translation>schadeniveaus per gebouw</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="43"/>
+        <source>Name of the map / model being checked *</source>
+        <translation>Naam van de gecontroleerde kaart / het model *</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="49"/>
+        <source>Why are you sampling?</source>
+        <translation>Waarom neemt u een steekproef?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="76"/>
+        <source>Custom</source>
+        <translation>Aangepast</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="91"/>
+        <source>Advanced: random seed, map sources, cores</source>
+        <translation>Geavanceerd: willekeurige seed, kaartbronnen, kernen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="102"/>
+        <source>New random seed</source>
+        <translation>Nieuwe willekeurige seed</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="113"/>
+        <source>e.g. vhr_imagery, another_model</source>
+        <translation>bijv. vhr_imagery, een_ander_model</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="30"/>
+        <source>&lt;b&gt;Step 2: Product&lt;/b&gt;&lt;br&gt;What map are you checking?</source>
+        <translation>&lt;b&gt;Stap 2: Product&lt;/b&gt;&lt;br&gt;Welke kaart controleert u?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="68"/>
+        <source>How big is one place to check?</source>
+        <translation>Hoe groot is één te controleren plek?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="104"/>
+        <source>Seed</source>
+        <translation>Seed</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="110"/>
+        <source>What was this map made from? (only if not in the list)</source>
+        <translation>Waarvan is deze kaart gemaakt? (alleen als ze niet in de lijst staat)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="127"/>
+        <source>Use up to</source>
+        <translation>Gebruik maximaal</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="129"/>
+        <source>cores</source>
+        <translation>kernen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="49"/>
+        <source>&lt;b&gt;Results&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Resultaten&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="50"/>
+        <source>Open results folder…</source>
+        <translation>Resultatenmap openen…</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="56"/>
+        <source>No results yet. Run the check first, or open a results folder.</source>
+        <translation>Nog geen resultaten. Voer eerst de controle uit, of open een resultatenmap.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="81"/>
+        <source>ⓘ What do the colours mean?</source>
+        <translation>ⓘ Wat betekenen de kleuren?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="100"/>
+        <source>Show the design on the map</source>
+        <translation>Het ontwerp op de kaart tonen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="101"/>
+        <source>Adds all places coloured by stratum and the sampled places outlined</source>
+        <translation>Voegt alle plekken toe, gekleurd per stratum, en de bemonsterde plekken omlijnd</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="104"/>
+        <source>Full technical report (HTML)</source>
+        <translation>Volledig technisch rapport (HTML)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="106"/>
+        <source>Notes…</source>
+        <translation>Notities…</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="107"/>
+        <source>Write notes on a group or a place. Notes never change a number.</source>
+        <translation>Schrijf notities bij een groep of een plek. Notities veranderen nooit een getal.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="110"/>
+        <source>Save a copy…</source>
+        <translation>Een kopie opslaan…</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="111"/>
+        <source>Save the results or the design as CSV or GeoJSON. PDF comes later.</source>
+        <translation>Sla de resultaten of het ontwerp op als CSV of GeoJSON. PDF komt later.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="246"/>
+        <source>Open results folder</source>
+        <translation>Resultatenmap openen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="62"/>
+        <source>Groups by</source>
+        <translation>Groepen naar</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="136"/>
+        <source>&lt;b&gt;Results — {name}&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Resultaten — {name}&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="167"/>
+        <source>&lt;b&gt;Design — {name}&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Ontwerp — {name}&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="282"/>
+        <source>Could not save</source>
+        <translation>Kon niet opslaan</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="284"/>
+        <source>Saved {path}</source>
+        <translation>{path} opgeslagen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="240"/>
+        <source>{n} places</source>
+        <translation>{n} plekken</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="37"/>
+        <source>To include an area, add it as a group (or keep only some areas) before the draw. Places cannot be added afterwards.</source>
+        <translation>Om een gebied op te nemen, voegt u het toe als groep (of behoudt u alleen sommige gebieden) vóór de trekking. Achteraf kunnen geen plekken worden toegevoegd.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="48"/>
+        <source>Advanced: extra files to save</source>
+        <translation>Geavanceerd: extra bestanden om op te slaan</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="70"/>
+        <source>Save this choice</source>
+        <translation>Deze keuze opslaan</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="134"/>
+        <source>Replace the existing sample?</source>
+        <translation>De bestaande steekproef vervangen?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="139"/>
+        <source>Create new</source>
+        <translation>Nieuwe maken</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="140"/>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="23"/>
+        <source>&lt;b&gt;Step 5: Sample&lt;/b&gt;&lt;br&gt;Create the sample</source>
+        <translation>&lt;b&gt;Stap 5: Steekproef&lt;/b&gt;&lt;br&gt;De steekproef maken</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="54"/>
+        <source>Also save:</source>
+        <translation>Ook opslaan:</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="24"/>
+        <source>Recommended (worked out from your settings)</source>
+        <translation>Aanbevolen (berekend uit uw instellingen)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="26"/>
+        <source>Our own number</source>
+        <translation>Ons eigen aantal</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="78"/>
+        <source>Some groups get more (set in the settings file)</source>
+        <translation>Sommige groepen krijgen meer (ingesteld in het instellingenbestand)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="87"/>
+        <source>Advanced: optimal allocation</source>
+        <translation>Geavanceerd: optimale verdeling</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="100"/>
+        <source>Show expected numbers</source>
+        <translation>Verwachte aantallen tonen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="101"/>
+        <source>An estimate from the saved settings</source>
+        <translation>Een schatting op basis van de opgeslagen instellingen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="126"/>
+        <source>Advanced: precision and expected accuracy</source>
+        <translation>Geavanceerd: precisie en verwachte nauwkeurigheid</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="254"/>
+        <source>Working it out...</source>
+        <translation>Bezig met berekenen...</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="22"/>
+        <source>&lt;b&gt;Step 4: Size&lt;/b&gt;&lt;br&gt;How many places can your team check?</source>
+        <translation>&lt;b&gt;Stap 4: Omvang&lt;/b&gt;&lt;br&gt;Hoeveel plekken kan uw team controleren?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="46"/>
+        <source>Minutes per place (your estimate)</source>
+        <translation>Minuten per plek (uw schatting)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="59"/>
+        <source>How should places be shared between groups?</source>
+        <translation>Hoe moeten de plekken over de groepen worden verdeeld?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="134"/>
+        <source>Precision wanted per group (plus or minus)</source>
+        <translation>Gewenste precisie per groep (plus of min)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="145"/>
+        <source>How accurate do you expect the map to be? (a guess)</source>
+        <translation>Hoe nauwkeurig verwacht u dat de kaart is? (een gok)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="237"/>
+        <source>Choose your own number to see the time it needs, or use Show expected numbers below.</source>
+        <translation>Kies uw eigen aantal om de benodigde tijd te zien, of gebruik hieronder Verwachte aantallen tonen.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="234"/>
+        <source>Your own number: {n}</source>
+        <translation>Uw eigen aantal: {n}</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="12"/>
+        <source>Check an existing map</source>
+        <translation>Een bestaande kaart controleren</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="13"/>
+        <source>Find out whether an AI map (e.g. building footprints) works equally well for different communities.</source>
+        <translation>Ontdek of een AI-kaart (bijv. gebouwcontouren) even goed werkt voor verschillende gemeenschappen.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="15"/>
+        <source>Plan where to collect samples</source>
+        <translation>Plannen waar steekproefgegevens worden verzameld</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="16"/>
+        <source>Get a list of places to label so every community is covered fairly.</source>
+        <translation>Krijg een lijst met te labelen plekken zodat elke gemeenschap eerlijk wordt bestreken.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="27"/>
+        <source>&lt;h3&gt;Welcome to FairSample&lt;/h3&gt;What do you want to do?</source>
+        <translation>&lt;h3&gt;Welkom bij FairSample&lt;/h3&gt;Wat wilt u doen?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="44"/>
+        <source>+ New study</source>
+        <translation>+ Nieuwe studie</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="45"/>
+        <source>Open study…</source>
+        <translation>Studie openen…</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="51"/>
+        <source>Recent: none yet</source>
+        <translation>Recent: nog geen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="34"/>
+        <source>(default)</source>
+        <translation>(standaard)</translation>
+    </message>
+</context>
+</TS>

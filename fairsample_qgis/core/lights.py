@@ -14,6 +14,7 @@ library's numbers. Nothing is recomputed.
 from __future__ import annotations
 
 import dataclasses
+from .i18n import tr, tr_noop
 
 GREEN = "green"
 AMBER = "amber"
@@ -29,27 +30,30 @@ _STATE = {
 }
 
 SHORT = {
-    GREEN: "no clear gap",
-    AMBER: "possible gap",
-    RED: "clear gap",
-    UNINFORMATIVE: "not enough data",
-    UNKNOWN: "see technical report",
+    GREEN: tr_noop("no clear gap"),
+    AMBER: tr_noop("possible gap"),
+    RED: tr_noop("clear gap"),
+    UNINFORMATIVE: tr_noop("not enough data"),
+    UNKNOWN: tr_noop("see technical report"),
 }
+
+
+_LEGEND = (
+    (GREEN, tr_noop("No clear gap: within {pp} points of the best group, "
+                    "or the difference cannot be told apart from chance.")),
+    (AMBER, tr_noop("Possible gap: {pp} points or more worse than the best "
+                    "group, but not certain. More samples would tell.")),
+    (RED, tr_noop("Clear gap: worse than the best group, and the 95 % "
+                  "interval on the difference excludes zero.")),
+    (UNINFORMATIVE, tr_noop("Not enough data: too few places to tell. "
+                            "This is not the same as low accuracy.")),
+)
 
 
 def legend(materiality: float = 0.05) -> list[tuple[str, str]]:
     """The "What do the colours mean?" tip: (state, explanation)."""
     pp = _pp(materiality)
-    return [
-        (GREEN, f"No clear gap: within {pp} points of the best group, "
-                "or the difference cannot be told apart from chance."),
-        (AMBER, f"Possible gap: {pp} points or more worse than the best "
-                "group, but not certain. More samples would tell."),
-        (RED, "Clear gap: worse than the best group, and the 95 % "
-              "interval on the difference excludes zero."),
-        (UNINFORMATIVE, "Not enough data: too few places to tell. "
-                        "This is not the same as low accuracy."),
-    ]
+    return [(state, tr(text).format(pp=pp)) for state, text in _LEGEND]
 
 
 @dataclasses.dataclass

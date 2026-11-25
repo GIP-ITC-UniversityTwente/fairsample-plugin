@@ -10,6 +10,7 @@ from qgis.PyQt.QtWidgets import (QCheckBox, QLabel, QMessageBox,
                                  QWidget)
 
 from ...core import export_fields, sample_summary
+from ..i18n import tr
 
 
 class SamplePage(QWidget):
@@ -19,7 +20,7 @@ class SamplePage(QWidget):
         self.on_run = None      # callable(): the dock starts the design run
         self.summary = sample_summary.Summary()
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel("<b>Step 5: Sample</b><br>Create the sample"))
+        lay.addWidget(QLabel(tr("<b>Step 5: Sample</b><br>Create the sample")))
         self.head = QLabel("")
         self.head.setWordWrap(True)
         lay.addWidget(self.head)
@@ -27,15 +28,15 @@ class SamplePage(QWidget):
         self.lines.setWordWrap(True)
         lay.addWidget(self.lines)
         self._build_exports(lay)
-        self.run_btn = QPushButton("Run design")
+        self.run_btn = QPushButton(tr("Run design"))
         self.run_btn.clicked.connect(self._run)
         lay.addWidget(self.run_btn)
         self.reason = QLabel("")
         self.reason.setWordWrap(True)
         lay.addWidget(self.reason)
-        self.note = QLabel("To include an area, add it as a group (or "
+        self.note = QLabel(tr("To include an area, add it as a group (or "
                            "keep only some areas) before the draw. Places "
-                           "cannot be added afterwards.")
+                              "cannot be added afterwards."))
         self.note.setWordWrap(True)
         lay.addWidget(self.note)
         lay.addStretch(1)
@@ -44,13 +45,13 @@ class SamplePage(QWidget):
     def _build_exports(self, lay):
         """Advanced drawer (closed): output.exports, the extra files."""
         self.adv = QToolButton()
-        self.adv.setText("Advanced: extra files to save")
+        self.adv.setText(tr("Advanced: extra files to save"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
         self.adv_box = QWidget()
         ab = QVBoxLayout(self.adv_box)
         ab.setContentsMargins(0, 0, 0, 0)
-        ab.addWidget(QLabel("Also save:"))
+        ab.addWidget(QLabel(tr("Also save:")))
         self.export_boxes = {}
         try:
             allowed = export_fields.allowed()
@@ -66,7 +67,7 @@ class SamplePage(QWidget):
         hint = QLabel(export_fields.HINT)
         hint.setWordWrap(True)
         ab.addWidget(hint)
-        self.exports_btn = QPushButton("Save this choice")
+        self.exports_btn = QPushButton(tr("Save this choice"))
         self.exports_btn.clicked.connect(self.save_exports)
         ab.addWidget(self.exports_btn)
         self.exports_status = QLabel("")
@@ -83,7 +84,7 @@ class SamplePage(QWidget):
 
     def save_exports(self):
         if not self.study_path:
-            self.exports_status.setText("Create or open a study first.")
+            self.exports_status.setText(tr("Create or open a study first."))
             return
         res = export_fields.apply_fields(self.study_path,
                                          self.export_fields())
@@ -130,13 +131,13 @@ class SamplePage(QWidget):
             return True
         box = QMessageBox(self)
         box.setIcon(QMessageBox.Icon.Warning)
-        box.setWindowTitle("Replace the existing sample?")
+        box.setWindowTitle(tr("Replace the existing sample?"))
         box.setText(sample_summary.REPLACE_WARNING)
         box.setInformativeText("Create new keeps the old sample and report "
                                "files with a version number (for example "
                                f"{ex.name}_v1).")
-        create = box.addButton("Create new", QMessageBox.ButtonRole.AcceptRole)
-        box.addButton("Cancel", QMessageBox.ButtonRole.RejectRole)
+        create = box.addButton(tr("Create new"), QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(tr("Cancel"), QMessageBox.ButtonRole.RejectRole)
         self.confirm_box = box
         self._ask(box)
         if box.clickedButton() is not create:
@@ -145,7 +146,7 @@ class SamplePage(QWidget):
             sample_summary.archive_existing(self.study_path)
         except sample_summary.ArchiveError as exc:
             self.reason.setText(_esc(str(exc)))
-            QMessageBox.warning(self, "FairSample", str(exc))
+            QMessageBox.warning(self, tr("FairSample"), str(exc))
             return False
         return True
 

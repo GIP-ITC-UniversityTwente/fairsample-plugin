@@ -30,7 +30,7 @@ REQUIRED = ("name", "qgisMinimumVersion", "description", "about", "version",
             "author", "email", "repository", "tracker", "supportsQt6")
 BAD_PARTS = {"tests", "data", "venv", ".venv", "dist", "build", "__pycache__", ".git",
              "deps", "wheels", "offline"}
-BAD_SUFFIXES = (".pyc", ".pyo", ".whl", ".zip", ".gpkg", ".tif")
+BAD_SUFFIXES = (".pyc", ".pyo", ".whl", ".zip", ".gpkg", ".tif", ".ts")  # .ts: source of the shipped .qm
 PLACEHOLDER_TOKENS = ("todo", "changeme", "placeholder", "example.com", "your-", "<")
 # The metadata URLs currently point at the library repo; the plugin has no repo yet.
 LIBRARY_REPO = "github.com/robertohuru/fairsample"

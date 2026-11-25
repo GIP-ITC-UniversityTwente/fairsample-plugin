@@ -28,6 +28,8 @@ def test_zip_contents():
     assert "fairsample_qgis/metadata.txt" in names
     assert "fairsample_qgis/LICENSE" in names
     assert "fairsample_qgis/__init__.py" in names
+    for lang in ("fr", "es", "pt", "nl"):
+        assert "fairsample_qgis/i18n/fairsample_qgis_%s.qm" % lang in names
     for n in names:
         parts = n.split("/")
         assert not set(parts) & {"tests", "data", "venv", "dist", "__pycache__", ".git"}, n

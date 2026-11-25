@@ -7,6 +7,7 @@ from qgis.PyQt.QtWidgets import (QDialog, QDialogButtonBox, QFileDialog,
 
 from ...bridge import log
 from ...core import deps, deps_install
+from ..i18n import tr
 
 
 class InstallTask(QgsTask):
@@ -22,7 +23,7 @@ class InstallTask(QgsTask):
         try:
             if self.pack:  # offline pack: no internet, no git
                 self.code = deps_install.install_from_pack(self.target, self.pack,
-                                                   log=self.line.emit)
+                                                           log=self.line.emit)
             else:
                 self.code = deps_install.install(self.target, self.packages, log=self.line.emit)
         except Exception as e:  # noqa: BLE001 (shown to the user, traceback to log)
@@ -34,7 +35,7 @@ class InstallTask(QgsTask):
 def choose_pack(parent):
     """Ask for the offline pack (.zip of wheels); '' if cancelled."""
     path, _ = QFileDialog.getOpenFileName(
-        parent, "Choose the FairSample offline pack", "",
+        parent, tr("Choose the FairSample offline pack"), "",
         "Offline pack (*.zip);;All files (*)")
     return path
 
@@ -42,7 +43,7 @@ def choose_pack(parent):
 class DepsDialog(QDialog):
     def __init__(self, target, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("FairSample — installation")
+        self.setWindowTitle(tr("FairSample — installation"))
         self.target = target
         self.task = None
         lay = QVBoxLayout(self)
@@ -51,12 +52,12 @@ class DepsDialog(QDialog):
         lay.addWidget(self.status)
         self.out = QPlainTextEdit(readOnly=True)
         lay.addWidget(self.out)
-        self.install_btn = QPushButton("Install missing packages")
+        self.install_btn = QPushButton(tr("Install missing packages"))
         self.install_btn.clicked.connect(self._install)
         lay.addWidget(self.install_btn)
-        self.file_btn = QPushButton("Install from file...")
-        self.file_btn.setToolTip("For PCs without internet: choose the FairSample "
-                                 "offline pack (.zip).")
+        self.file_btn = QPushButton(tr("Install from file..."))
+        self.file_btn.setToolTip(tr("For PCs without internet: choose the FairSample "
+                                 "offline pack (.zip)."))
         self.file_btn.clicked.connect(self._install_from_file)
         lay.addWidget(self.file_btn)
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
@@ -68,10 +69,11 @@ class DepsDialog(QDialog):
         rows = deps.check()
         lines = [("✓ " if s.found else "✗ ") + s.pip_name for s in rows]
         gone = deps.missing(rows)
-        head = ("Everything FairSample needs is installed." if not gone else
-                "FairSample needs a few extra packages. They go into a folder in your "
-                "QGIS profile; nothing else on your PC changes.")
-        self.status.setText(head + "\n\n" + "   ".join(lines) + f"\n\nFolder: {self.target}")
+        head = (tr("Everything FairSample needs is installed.") if not gone else
+                tr("FairSample needs a few extra packages. They go into a folder in your "
+                   "QGIS profile; nothing else on your PC changes."))
+        self.status.setText(head + "\n\n" + "   ".join(lines)
+                            + "\n\n" + tr("Folder: {folder}").format(folder=self.target))
         self.install_btn.setEnabled(bool(gone) and self.task is None)
 
     def _install(self):

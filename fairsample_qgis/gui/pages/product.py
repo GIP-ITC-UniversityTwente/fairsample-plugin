@@ -13,10 +13,11 @@ from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
 from ...core import design_fields as df
 from ...core import performance as perf
 from .map_reference import MapReferencePage
+from ..i18n import tr, tr_noop
 
-_CARD_HINT = {"instance": "outlines of buildings",
-              "semantic": "a map of classes",
-              "classification": "damage levels per building"}
+_CARD_HINT = {"instance": tr_noop("outlines of buildings"),
+              "semantic": tr_noop("a map of classes"),
+              "classification": tr_noop("damage levels per building")}
 
 
 class ProductPage(QWidget):
@@ -26,12 +27,12 @@ class ProductPage(QWidget):
         self.check_mode = True
         self.on_saved = None
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel("<b>Step 2: Product</b><br>What map are you "
-                             "checking?"))
+        lay.addWidget(QLabel(tr("<b>Step 2: Product</b><br>What map are you "
+                             "checking?")))
         self.cards = QButtonGroup(self)
         row = QHBoxLayout()
         for label, task in df.CARDS:
-            b = QPushButton(f"{label}\n{_CARD_HINT[task]}")
+            b = QPushButton(f"{tr(label)}\n{tr(_CARD_HINT[task])}")
             b.setCheckable(True)
             b.setProperty("task", task)
             self.cards.addButton(b)
@@ -39,40 +40,40 @@ class ProductPage(QWidget):
         self.cards.buttons()[0].setChecked(True)
         lay.addLayout(row)
 
-        self.name_label = QLabel("Name of the map / model being checked *")
+        self.name_label = QLabel(tr("Name of the map / model being checked *"))
         self.name = QLineEdit()
-        self.name.setPlaceholderText("e.g. SAM3 roofs Kigali 30 cm")
+        self.name.setPlaceholderText(tr("e.g. SAM3 roofs Kigali 30 cm"))
         lay.addWidget(self.name_label)
         lay.addWidget(self.name)
 
-        self.purpose_label = QLabel("Why are you sampling?")
+        self.purpose_label = QLabel(tr("Why are you sampling?"))
         self.purposes = QButtonGroup(self)
         self.purpose_box = QWidget()
         prow = QVBoxLayout(self.purpose_box)
         prow.setContentsMargins(0, 0, 0, 0)
         for label, value in df.PURPOSES:
-            rb = QRadioButton(label)
+            rb = QRadioButton(tr(label))
             rb.setProperty("purpose", value)
             self.purposes.addButton(rb)
             prow.addWidget(rb)
         self.purposes.buttons()[0].setChecked(True)
         self.purposes.buttonToggled.connect(self._purpose_changed)
-        self.training_note = QLabel(df.TRAINING_NOTE)
+        self.training_note = QLabel(tr(df.TRAINING_NOTE))
         self.training_note.setWordWrap(True)
         self.training_note.setVisible(False)
         lay.addWidget(self.purpose_label)
         lay.addWidget(self.purpose_box)
         lay.addWidget(self.training_note)
 
-        lay.addWidget(QLabel("How big is one place to check?"))
+        lay.addWidget(QLabel(tr("How big is one place to check?")))
         self.sizes = QButtonGroup(self)
         srow = QHBoxLayout()
         for label, m in df.TILE_SIZES:
-            rb = QRadioButton(f"{label} {m} m")
+            rb = QRadioButton(f"{tr(label)} {m} m")
             rb.setProperty("tile_m", m)
             self.sizes.addButton(rb)
             srow.addWidget(rb)
-        self.custom_rb = QRadioButton("Custom")
+        self.custom_rb = QRadioButton(tr("Custom"))
         self.sizes.addButton(self.custom_rb)
         self.custom = QDoubleSpinBox()
         self.custom.setRange(1, 100000)
@@ -87,7 +88,7 @@ class ProductPage(QWidget):
         self._select_size(df.DEFAULT_TILE)
 
         self.adv = QToolButton()
-        self.adv.setText("Advanced: random seed, map sources, cores")
+        self.adv.setText(tr("Advanced: random seed, map sources, cores"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
         self.adv_box = QWidget()
@@ -98,21 +99,21 @@ class ProductPage(QWidget):
         self.seed = QSpinBox()
         self.seed.setRange(0, 2147483647)
         dice = QPushButton("\U0001F3B2")
-        dice.setToolTip("New random seed")
+        dice.setToolTip(tr("New random seed"))
         dice.clicked.connect(lambda: self.seed.setValue(df.new_seed()))
-        arow.addWidget(QLabel("Seed"))
+        arow.addWidget(QLabel(tr("Seed")))
         arow.addWidget(self.seed)
         arow.addWidget(dice)
         arow.addStretch(1)
         avl.addLayout(arow)
         irow = QHBoxLayout()
-        irow.addWidget(QLabel("What was this map made from? (only if not "
-                              "in the list)"))
+        irow.addWidget(QLabel(tr("What was this map made from? (only if not "
+                              "in the list)")))
         self.inputs = QLineEdit()
-        self.inputs.setPlaceholderText("e.g. vhr_imagery, another_model")
+        self.inputs.setPlaceholderText(tr("e.g. vhr_imagery, another_model"))
         irow.addWidget(self.inputs, 1)
         avl.addLayout(irow)
-        self.inputs_hint = QLabel(df.INPUTS_HINT)
+        self.inputs_hint = QLabel(tr(df.INPUTS_HINT))
         self.inputs_hint.setWordWrap(True)
         self.inputs_hint.setStyleSheet("color: gray")
         avl.addWidget(self.inputs_hint)
@@ -123,9 +124,9 @@ class ProductPage(QWidget):
         self.cores.setRange(1, perf.max_cores())
         self.cores.setValue(perf.DEFAULT_JOBS)
         self.cores.setToolTip(perf.HINT)
-        crow.addWidget(QLabel("Use up to"))
+        crow.addWidget(QLabel(tr("Use up to")))
         crow.addWidget(self.cores)
-        crow.addWidget(QLabel("cores"))
+        crow.addWidget(QLabel(tr("cores")))
         crow.addStretch(1)
         self.cores_hint = QLabel(perf.HINT)
         self.cores_hint.setWordWrap(True)
@@ -142,7 +143,7 @@ class ProductPage(QWidget):
         lay.addWidget(self.adv_box)
         lay.addWidget(self.cores_wrap)
 
-        self.save_btn = QPushButton("Check and save")
+        self.save_btn = QPushButton(tr("Check and save"))
         self.save_btn.clicked.connect(self.save)
         lay.addWidget(self.save_btn)
         self.status = QLabel("")
@@ -235,7 +236,7 @@ class ProductPage(QWidget):
 
     def save(self):
         if not self.study_path:
-            self._show("Create or open a study first.", False)
+            self._show(tr("Create or open a study first."), False)
             return
         res = df.apply_fields(self.study_path, self.fields())
         if res.ok and self.check_mode:
@@ -248,15 +249,15 @@ class ProductPage(QWidget):
         if res.ok:
             for n in res.notes:
                 self.status.setText(self.status.text()
-                                    + f"<br>Note: {_esc(n)}")
+                                    + "<br>" + tr("Note: {note}").format(note=_esc(n)))
             if self.on_saved:
                 self.on_saved(res)
 
     def _show(self, msg, ok):
         if ok:
-            self.status.setText(f"<b>{_esc(msg)}</b>")
+            self.status.setText(f"<b>{_esc(tr(msg))}</b>")
         else:
-            self.status.setText(f"<span style='color:#c62828'>{_esc(msg)}"
+            self.status.setText(f"<span style='color:#c62828'>{_esc(tr(msg))}"
                                 "</span>")
 
 

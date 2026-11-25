@@ -15,6 +15,7 @@ from ...core import audit_fields
 from .building_labels import BuildingLabelPage
 from .field_labels import FieldLabelPage
 from .land_cover_labels import LandCoverLabelPage
+from ..i18n import tr
 
 
 class LabelPage(QWidget):
@@ -30,15 +31,15 @@ class LabelPage(QWidget):
         lay.addWidget(self.building_page)
         self.land_page = LandCoverLabelPage(iface)
         lay.addWidget(self.land_page)
-        lay.addWidget(QLabel("<b>Step 6: Label</b><br>Load the labels you "
+        lay.addWidget(QLabel(tr("<b>Step 6: Label</b><br>Load the labels you "
                              "interpreted for the sample tiles. Each row must "
-                             "keep the <i>unit_id</i> from the sample file."))
+                                "keep the <i>unit_id</i> from the sample file.")))
         self.sample_edit = self._row(lay, "Sample file (…_design.csv)",
                                      "Choose sample…", "*.csv")
         self.labels_edit = self._row(lay, "Labels file (CSV or GIS layer)",
                                      "Choose labels…",
                                      "Labels (*.csv *.gpkg *.geojson *.shp)")
-        self.load_btn = QPushButton("Load labels")
+        self.load_btn = QPushButton(tr("Load labels"))
         self.load_btn.clicked.connect(self.load)
         lay.addWidget(self.load_btn)
         self.status = QLabel("")
@@ -58,7 +59,7 @@ class LabelPage(QWidget):
         return edit
 
     def _pick(self, edit, flt):
-        path, _ = QFileDialog.getOpenFileName(self, "Choose file",
+        path, _ = QFileDialog.getOpenFileName(self, tr("Choose file"),
                                               edit.text(), flt)
         if path:
             edit.setText(path)
@@ -90,7 +91,7 @@ class LabelPage(QWidget):
 
     def load(self):
         self.load_btn.setEnabled(False)
-        self.status.setText("Loading…")
+        self.status.setText(tr("Loading…"))
         label_task.start_load(self, self.labels_edit.text().strip(),
                               self.sample_edit.text().strip(), self._done,
                               label_cols=self.label_cols())

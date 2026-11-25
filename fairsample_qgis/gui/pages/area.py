@@ -16,6 +16,7 @@ from qgis.PyQt.QtWidgets import (QButtonGroup, QCheckBox, QFileDialog,
 
 from ...bridge import layer_export
 from ...core import new_study
+from ..i18n import tr
 
 _FLT = "Areas (*.gpkg *.geojson *.json *.shp)"
 
@@ -33,18 +34,18 @@ class AreaPage(QWidget):
         self.study_path = None
         self.on_saved = None
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel("<b>Step 1: Area</b><br>Where do you want to "
+        lay.addWidget(QLabel(tr("<b>Step 1: Area</b><br>Where do you want to "
                              "check the map? Choose the area your team will "
-                             "cover."))
+                                "cover.")))
         self.group = QButtonGroup(self)
-        self.rb_layer = QRadioButton("A layer in this project")
-        self.rb_file = QRadioButton("A file on my computer")
+        self.rb_layer = QRadioButton(tr("A layer in this project"))
+        self.rb_file = QRadioButton(tr("A file on my computer"))
         self.rb_layer.setChecked(True)
         self.group.addButton(self.rb_layer)
         self.group.addButton(self.rb_file)
         self.layer_box = _combo()
         self.file_edit = QLineEdit()
-        self.file_edit.setPlaceholderText("Shapefile, GeoPackage or GeoJSON")
+        self.file_edit.setPlaceholderText(tr("Shapefile, GeoPackage or GeoJSON"))
         browse = QPushButton("...")
         browse.clicked.connect(self._browse)
         lay.addWidget(self.rb_layer)
@@ -54,28 +55,28 @@ class AreaPage(QWidget):
         row.addWidget(self.file_edit, 1)
         row.addWidget(browse)
         lay.addLayout(row)
-        self.copy_cb = QCheckBox("Copy files into the study folder "
-                                 "(recommended, keeps the study portable)")
+        self.copy_cb = QCheckBox(tr("Copy files into the study folder "
+                                 "(recommended, keeps the study portable)"))
         self.copy_cb.setChecked(True)
         lay.addWidget(self.copy_cb)
 
-        lay.addWidget(QLabel("<b>Only check inside these areas (optional)</b>. Add one row "
+        lay.addWidget(QLabel(tr("<b>Only check inside these areas (optional)</b>. Add one row "
                              "per area, with the reason. With several rows, places inside "
-                             "any of them are kept."))
+                                "any of them are kept.")))
         self.mask_rows = QVBoxLayout()
         self._rows = []
         lay.addLayout(self.mask_rows)
-        add = QPushButton("Add an area to keep...")
+        add = QPushButton(tr("Add an area to keep..."))
         add.clicked.connect(lambda: self.add_row())
         lay.addWidget(add)
-        hint = QLabel("Places outside every area you keep are left out. "
+        hint = QLabel(tr("Places outside every area you keep are left out. "
                       "Marking areas to leave out (for example unsafe places) "
-                      "is not available yet. This is decided before the places are drawn. You "
-                      "cannot add places by hand afterwards.")
+                         "is not available yet. This is decided before the places are drawn. You "
+                         "cannot add places by hand afterwards."))
         hint.setWordWrap(True)
         lay.addWidget(hint)
 
-        self.save_btn = QPushButton("Check and save")
+        self.save_btn = QPushButton(tr("Check and save"))
         self.save_btn.clicked.connect(self.save)
         lay.addWidget(self.save_btn)
         self.status = QLabel("")
@@ -106,9 +107,9 @@ class AreaPage(QWidget):
             combo.setAllowEmptyLayer(True, os.path.basename(file))
             combo.setLayer(None)
         edit = QLineEdit(reason)
-        edit.setPlaceholderText("Why only this area? (e.g. 'built-up area "
-                                "2020', 'project districts')")
-        rm = QPushButton("Remove")
+        edit.setPlaceholderText(tr("Why only this area? (e.g. 'built-up area "
+                                "2020', 'project districts')"))
+        rm = QPushButton(tr("Remove"))
         h.addWidget(combo, 2)
         h.addWidget(edit, 2)
         h.addWidget(rm)
@@ -141,7 +142,7 @@ class AreaPage(QWidget):
         return out
 
     def _browse(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Choose the area",
+        path, _ = QFileDialog.getOpenFileName(self, tr("Choose the area"),
                                               self.file_edit.text(), _FLT)
         if path:
             self.file_edit.setText(path)
@@ -162,7 +163,7 @@ class AreaPage(QWidget):
 
     def save(self):
         if not self.study_path:
-            self._show("Create or open a study first.", False)
+            self._show(tr("Create or open a study first."), False)
             return
         study_dir = os.path.dirname(os.path.abspath(self.study_path))
         try:
@@ -175,15 +176,15 @@ class AreaPage(QWidget):
         if res.ok:
             for n in res.notes:
                 self.status.setText(self.status.text() +
-                                    f"<br>Note: {_esc(n)}")
+                                    "<br>" + tr("Note: {note}").format(note=_esc(n)))
             if self.on_saved:
                 self.on_saved(res)
 
     def _show(self, msg, ok):
         if ok:
-            self.status.setText(f"<b>{_esc(msg)}</b>")
+            self.status.setText(f"<b>{_esc(tr(msg))}</b>")
         else:
-            self.status.setText(f"<span style='color:#c62828'>{_esc(msg)}"
+            self.status.setText(f"<span style='color:#c62828'>{_esc(tr(msg))}"
                                 "</span>")
 
 

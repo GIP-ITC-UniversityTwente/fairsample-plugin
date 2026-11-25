@@ -19,7 +19,7 @@ LAYER_TITLE = "Buildings you draw"
 
 
 def tr(text):
-    return QCoreApplication.translate("BuildingLabels", text)
+    return QCoreApplication.translate("FairSample", text)
 
 
 dg.field_labels.set_translator(tr)

@@ -28,25 +28,26 @@ from dataclasses import dataclass
 import yaml
 
 from . import map_reference, new_study, study_file
+from .i18n import tr_noop
 
 # TEMPORARY until library PR (m) gives audit.iou_threshold a range: the three
 # levels the library's own sensitivity sweep uses (invariant #5).
 IOU_CHOICES = (0.25, 0.5, 0.75)
-IOU_HINT = ("How much a drawn shape must overlap the checked shape to count "
+IOU_HINT = (tr_noop("How much a drawn shape must overlap the checked shape to count "
             "as the same building. A looser overlap (25 %) counts more "
-            "buildings as found, so both missed and invented buildings go "
-            "down and some lights can look better. A stricter overlap "
-            "(75 %) does the opposite. The report always also shows 25, 50 "
-            "and 75 %, so you can see how much this matters.")
-LABEL_HINT = ("Names of the two columns in your labels file (step 6) that "
+                    "buildings as found, so both missed and invented buildings go "
+                    "down and some lights can look better. A stricter overlap "
+                    "(75 %) does the opposite. The report always also shows 25, 50 "
+                    "and 75 %, so you can see how much this matters."))
+LABEL_HINT = (tr_noop("Names of the two columns in your labels file (step 6) that "
               "hold the map's class and the checked class for each place. "
-              "Change them only if your file does not use the standard "
-              "names.")
-EXTENT_HINT = ("Choose 'around the sample' if the PC runs out of memory: "
+                      "Change them only if your file does not use the standard "
+                      "names."))
+EXTENT_HINT = (tr_noop("Choose 'around the sample' if the PC runs out of memory: "
                "only the parts of the map and the reference near the "
-               "sampled places are read.")
-EXTENT_LABELS = {"aoi": "Around the whole area",
-                 "sample": "Around the sample only"}
+                       "sampled places are read."))
+EXTENT_LABELS = {"aoi": tr_noop("Around the whole area"),
+                 "sample": tr_noop("Around the sample only")}
 TASK_INSTANCE = "instance"
 TASK_CLASSIFICATION = "classification"
 

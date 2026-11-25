@@ -20,17 +20,18 @@ from dataclasses import dataclass
 import yaml
 
 from . import map_reference, new_study, study_file
+from .i18n import tr_noop
 
 # Card label -> library task value (UI_Design Step 2).
-CARDS = (("Buildings", "instance"), ("Land cover", "semantic"),
-         ("Damage", "classification"))
-PURPOSES = (("To check accuracy", "validation"),
-            ("To collect training data", "training"))
-TILE_SIZES = (("Small", 100), ("Standard", 250), ("Large", 500))
+CARDS = ((tr_noop("Buildings"), "instance"), (tr_noop("Land cover"), "semantic"),
+         (tr_noop("Damage"), "classification"))
+PURPOSES = ((tr_noop("To check accuracy"), "validation"),
+            (tr_noop("To collect training data"), "training"))
+TILE_SIZES = ((tr_noop("Small"), 100), (tr_noop("Standard"), 250), (tr_noop("Large"), 500))
 DEFAULT_TILE = 250
-TRAINING_NOTE = ("Results from a training sample can't be used to report "
-                 "accuracy.")
-NEEDS_TILE = "Give the size of one place in metres (a number above 0)."
+TRAINING_NOTE = (tr_noop("Results from a training sample can't be used to report "
+                 "accuracy."))
+NEEDS_TILE = tr_noop("Give the size of one place in metres (a number above 0).")
 
 
 @dataclass
@@ -45,11 +46,11 @@ class DesignFields:
     target_inputs: list | None = None
 
 
-INPUTS_HINT = ("Only fill this in if your map is not in the list. Say what "
+INPUTS_HINT = (tr_noop("Only fill this in if your map is not in the list. Say what "
                "it was made from (for example vhr_imagery or "
-               "google_open_buildings_v3). FairSample then warns if a group "
-               "layer was made from the same source. This can only add "
-               "warnings, never remove one.")
+                       "google_open_buildings_v3). FairSample then warns if a group "
+                       "layer was made from the same source. This can only add "
+                       "warnings, never remove one."))
 
 
 def parse_ids(text) -> list:

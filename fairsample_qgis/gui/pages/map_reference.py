@@ -10,6 +10,7 @@ from qgis.PyQt.QtWidgets import (QComboBox, QFileDialog, QFormLayout,
 from ...bridge import map_reference_task
 from ...core import audit_fields
 from ...core.map_reference import MapReference, check_inputs
+from ..i18n import tr
 
 _FLT = "Layers (*.gpkg *.geojson *.shp *.parquet)"
 
@@ -21,23 +22,23 @@ class MapReferencePage(QWidget):
         self.study_path = None
         self.on_saved = None
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel("<b>Step 2: Map and reference</b><br>Which map "
+        lay.addWidget(QLabel(tr("<b>Step 2: Map and reference</b><br>Which map "
                              "are you checking, and what is it checked "
-                             "against?"))
+                                "against?")))
         form = QFormLayout()
         self.pred = self._file_row(form, "Map being checked *")
         self.name = QLineEdit()
-        self.name.setPlaceholderText("e.g. SAM3 roofs Kigali 30 cm")
-        form.addRow("Name for the report *", self.name)
+        self.name.setPlaceholderText(tr("e.g. SAM3 roofs Kigali 30 cm"))
+        form.addRow(tr("Name for the report *"), self.name)
         self.ref = self._file_row(form, "Checked reference *")
         self.conf_field = QLineEdit()
-        self.conf_field.setPlaceholderText("column name (optional)")
+        self.conf_field.setPlaceholderText(tr("column name (optional)"))
         self.conf_min = QLineEdit()
-        self.conf_min.setPlaceholderText("e.g. 0.5")
-        form.addRow("Confidence column", self.conf_field)
-        form.addRow("Only keep confidence >=", self.conf_min)
+        self.conf_min.setPlaceholderText(tr("e.g. 0.5"))
+        form.addRow(tr("Confidence column"), self.conf_field)
+        form.addRow(tr("Only keep confidence >="), self.conf_min)
         lay.addLayout(form)
-        self.save_btn = QPushButton("Check and save")
+        self.save_btn = QPushButton(tr("Check and save"))
         self.save_btn.clicked.connect(self.save)
         lay.addWidget(self.save_btn)
         self.status = QLabel("")
@@ -49,7 +50,7 @@ class MapReferencePage(QWidget):
     def _build_advanced(self, lay):
         """Advanced drawer (closed): overlap, label columns, read extent."""
         self.adv = QToolButton()
-        self.adv.setText("Advanced: overlap, label columns, memory")
+        self.adv.setText(tr("Advanced: overlap, label columns, memory"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
         self.adv_box = QWidget()
@@ -59,12 +60,12 @@ class MapReferencePage(QWidget):
         self.iou_wrap = QWidget()
         iw = QVBoxLayout(self.iou_wrap)
         iw.setContentsMargins(0, 0, 0, 0)
-        iw.addWidget(QLabel("How much overlap counts as a match"))
+        iw.addWidget(QLabel(tr("How much overlap counts as a match")))
         self.iou = QComboBox()
         for v in audit_fields.IOU_CHOICES:   # TEMPORARY until library PR (m)
             self.iou.addItem(f"{v * 100:g} %", v)
         iw.addWidget(self.iou)
-        self.iou_hint = QLabel(audit_fields.IOU_HINT)
+        self.iou_hint = QLabel(tr(audit_fields.IOU_HINT))
         self.iou_hint.setWordWrap(True)
         iw.addWidget(self.iou_hint)
         ab.addWidget(self.iou_wrap)
@@ -76,26 +77,26 @@ class MapReferencePage(QWidget):
         self.ref_col = QComboBox()
         for c in (self.map_col, self.ref_col):
             c.setEditable(True)
-        cw.addRow("Column with the map's class", self.map_col)
-        cw.addRow("Column with the checked class", self.ref_col)
-        self.cols_hint = QLabel(audit_fields.LABEL_HINT)
+        cw.addRow(tr("Column with the map's class"), self.map_col)
+        cw.addRow(tr("Column with the checked class"), self.ref_col)
+        self.cols_hint = QLabel(tr(audit_fields.LABEL_HINT))
         self.cols_hint.setWordWrap(True)
         cw.addRow(self.cols_hint)
         ab.addWidget(self.cols_wrap)
         # memory
-        ab.addWidget(QLabel("Where to read the map and the reference"))
+        ab.addWidget(QLabel(tr("Where to read the map and the reference")))
         self.extent = QComboBox()
         try:
             values = audit_fields.extent_values()
         except Exception:  # noqa: BLE001 - library missing: no choices
             values = []
         for v in values:
-            self.extent.addItem(audit_fields.EXTENT_LABELS.get(v, v), v)
+            self.extent.addItem(tr(audit_fields.EXTENT_LABELS.get(v, v)), v)
         ab.addWidget(self.extent)
-        hint = QLabel(audit_fields.EXTENT_HINT)
+        hint = QLabel(tr(audit_fields.EXTENT_HINT))
         hint.setWordWrap(True)
         ab.addWidget(hint)
-        self.adv_btn = QPushButton("Save these settings")
+        self.adv_btn = QPushButton(tr("Save these settings"))
         self.adv_btn.clicked.connect(self.save_advanced)
         ab.addWidget(self.adv_btn)
         self.adv_status = QLabel("")
@@ -165,7 +166,7 @@ class MapReferencePage(QWidget):
 
     def save_advanced(self):
         if not self.study_path:
-            self._adv_show("Open or create a study first.", False)
+            self._adv_show(tr("Open or create a study first."), False)
             return
         res = audit_fields.apply_fields(self.study_path,
                                         self.advanced_fields())
@@ -173,10 +174,10 @@ class MapReferencePage(QWidget):
 
     def _adv_show(self, msg, ok):
         if ok:
-            self.adv_status.setText(f"<b>{_esc(msg)}</b>")
+            self.adv_status.setText(f"<b>{_esc(tr(msg))}</b>")
         else:
             self.adv_status.setText(
-                f"<span style='color:#c62828'>{_esc(msg)}</span>")
+                f"<span style='color:#c62828'>{_esc(tr(msg))}</span>")
 
     def _file_row(self, form, caption):
         row = QHBoxLayout()
@@ -189,7 +190,7 @@ class MapReferencePage(QWidget):
         return edit
 
     def _pick(self, edit):
-        path, _ = QFileDialog.getOpenFileName(self, "Choose file",
+        path, _ = QFileDialog.getOpenFileName(self, tr("Choose file"),
                                               edit.text(), _FLT)
         if path:
             edit.setText(path)
@@ -211,19 +212,19 @@ class MapReferencePage(QWidget):
 
     def save(self):
         if not self.study_path:
-            self._show("Open or create a study first.", False)
+            self._show(tr("Open or create a study first."), False)
             return
         mr = self.inputs()
         if self.conf_min.text().strip() and mr.confidence_min is None:
-            self._show("The confidence limit must be a number, "
-                       "for example 0.5.", False)
+            self._show(tr("The confidence limit must be a number, "
+                       "for example 0.5."), False)
             return
         problem = check_inputs(mr)
         if problem:
             self._show(problem, False)
             return
         self.save_btn.setEnabled(False)
-        self.status.setText("Checking...")
+        self.status.setText(tr("Checking..."))
         map_reference_task.start(self, self.study_path, mr, self._done)
 
     def _done(self, res):
@@ -232,15 +233,15 @@ class MapReferencePage(QWidget):
         if res.ok:
             for n in res.notes:
                 self.status.setText(self.status.text() +
-                                    f"<br>Note: {_esc(n)}")
+                                    "<br>" + tr("Note: {note}").format(note=_esc(n)))
             if self.on_saved:
                 self.on_saved(res)
 
     def _show(self, msg, ok):
         if ok:
-            self.status.setText(f"<b>{_esc(msg)}</b>")
+            self.status.setText(f"<b>{_esc(tr(msg))}</b>")
         else:
-            self.status.setText(f"<span style='color:#c62828'>{_esc(msg)}"
+            self.status.setText(f"<span style='color:#c62828'>{_esc(tr(msg))}"
                                 "</span>")
 
 

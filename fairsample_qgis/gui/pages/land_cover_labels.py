@@ -23,7 +23,7 @@ PALETTE = ["#2e7d32", "#f9a825", "#6d4c41", "#1565c0", "#8e24aa", "#00838f",
 
 
 def tr(text):
-    return QCoreApplication.translate("LandCoverLabels", text)
+    return QCoreApplication.translate("FairSample", text)
 
 
 field_labels.set_translator(tr)

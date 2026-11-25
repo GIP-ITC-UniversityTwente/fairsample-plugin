@@ -23,8 +23,10 @@ from .pages.sample import SamplePage
 from .pages.size import SizePage
 from .pages.results import ResultsPage
 from .pages.start import MODE_CHECK, StartPage
+from .i18n import tr, tr_noop
 
-STEPS = ["Area", "Product", "Groups", "Size", "Sample", "Label", "Results"]
+STEPS = [tr_noop("Area"), tr_noop("Product"), tr_noop("Groups"), tr_noop("Size"),
+         tr_noop("Sample"), tr_noop("Label"), tr_noop("Results")]
 NEEDS_SAMPLE = {"Label", "Results"}  # locked until a sample exists
 SETTINGS_PREFIX = "fairsample/"
 
@@ -39,7 +41,7 @@ class Stepper(QWidget):
         self.buttons = []
         for i, name in enumerate(STEPS):
             b = QToolButton()
-            b.setText(f"{i + 1} {name}")
+            b.setText(f"{i + 1} {tr(name)}")
             b.setCheckable(True)
             b.setAutoRaise(True)
             b.clicked.connect(lambda _=False, i=i: on_select(i))
@@ -66,7 +68,7 @@ class Drawer(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         self.toggle = QToolButton()
-        self.toggle.setText("Settings file")
+        self.toggle.setText(tr("Settings file"))
         self.toggle.setCheckable(True)
         self.toggle.setArrowType(Qt.ArrowType.RightArrow)
         self.toggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
@@ -90,7 +92,7 @@ class Drawer(QWidget):
         try:
             text, problem = study_file.read_text(path)
         except OSError as e:
-            self.text.setPlainText(f"Could not open the file: {e.strerror or e}")
+            self.text.setPlainText(tr("Could not open the file: {error}").format(error=e.strerror or e))
             return
         if problem:
             log.warning(f"{path}: {problem}")
@@ -105,7 +107,7 @@ class ProblemsBar(QFrame):
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         self.label = QLabel()
-        self.show_btn = QPushButton("Show")
+        self.show_btn = QPushButton(tr("Show"))
         lay.addWidget(self.label, 1)
         lay.addWidget(self.show_btn)
         self.set_problems([])
@@ -133,11 +135,11 @@ class FairSampleDock(QDockWidget):
 
         # Header: study, save state, settings cog
         head = QHBoxLayout()
-        self.study_label = QLabel("No study open")
+        self.study_label = QLabel(tr("No study open"))
         self.save_state = QLabel("")
         cog = QToolButton()
         cog.setText("⚙")
-        cog.setToolTip("Settings: check installation")
+        cog.setToolTip(tr("Settings: check installation"))
         cog.clicked.connect(self.open_health_dialog)
         head.addWidget(self.study_label, 1)
         head.addWidget(self.save_state)
@@ -199,7 +201,7 @@ class FairSampleDock(QDockWidget):
                 self.sample_page.on_run = self.run_design
                 self.pages.addWidget(self.sample_page)
                 continue
-            page = QLabel(f"<b>Step {i + 1}: {name}</b><br>Not built yet.")
+            page = QLabel(tr("<b>Step {n}: {name}</b><br>Not built yet.").format(n=i + 1, name=tr(name)))
             page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
             page.setWordWrap(True)
             self.pages.addWidget(page)
@@ -209,34 +211,34 @@ class FairSampleDock(QDockWidget):
         self.notes_box = QPlainTextEdit(readOnly=True)
         self.notes_box.setMaximumHeight(110)
         self.notes_box.setPlaceholderText(
-            "Validate checks the settings; Budget shows how many places "
-            "to label.")
+            tr("Validate checks the settings; Budget shows how many places "
+               "to label."))
         lay.addWidget(self.notes_box)
         tools = QHBoxLayout()
-        self.validate_btn = QPushButton("Validate")
-        self.validate_btn.setToolTip("Check the settings file. Refusals "
-                                     "cannot be overridden.")
+        self.validate_btn = QPushButton(tr("Validate"))
+        self.validate_btn.setToolTip(tr("Check the settings file. Refusals "
+                                     "cannot be overridden."))
         self.validate_btn.clicked.connect(lambda: self.run_notes("validate"))
-        self.budget_btn = QPushButton("Budget")
-        self.budget_btn.setToolTip("How many places you will need to label")
+        self.budget_btn = QPushButton(tr("Budget"))
+        self.budget_btn.setToolTip(tr("How many places you will need to label"))
         self.budget_btn.clicked.connect(lambda: self.run_notes("budget"))
         tools.addWidget(self.validate_btn)
         tools.addWidget(self.budget_btn)
         tools.addStretch(1)
         lay.addLayout(tools)
         nav = QHBoxLayout()
-        self.back_btn = QPushButton("‹ Back")
-        self.next_btn = QPushButton("Next ›")
+        self.back_btn = QPushButton(tr("‹ Back"))
+        self.next_btn = QPushButton(tr("Next ›"))
         self.back_btn.clicked.connect(lambda: self.go_to(self.step - 1))
         self.next_btn.clicked.connect(lambda: self.go_to(self.step + 1))
-        self.check_btn = QPushButton("Run check")
-        self.check_btn.setToolTip("Measure the map against the reference "
+        self.check_btn = QPushButton(tr("Run check"))
+        self.check_btn.setToolTip(tr("Measure the map against the reference "
                                   "(runs in the background; Cancel in the "
-                                  "task list)")
+                                     "task list)"))
         self.check_btn.clicked.connect(self.run_check)
-        self.design_btn = QPushButton("Run design")
-        self.design_btn.setToolTip("Draw the sample (runs in the background; "
-                                   "Cancel in the task list)")
+        self.design_btn = QPushButton(tr("Run design"))
+        self.design_btn.setToolTip(tr("Draw the sample (runs in the background; "
+                                   "Cancel in the task list)"))
         self.design_btn.clicked.connect(self.run_design)
         nav.addWidget(self.back_btn)
         nav.addStretch(1)
@@ -280,7 +282,7 @@ class FairSampleDock(QDockWidget):
             res = results_core.locate(folder, name)
             frame, _ = design_layers.show(res)
         except results_core.ResultsError as exc:
-            self.iface.messageBar().pushMessage("FairSample", str(exc), 1)
+            self.iface.messageBar().pushMessage(tr("FairSample"), str(exc), 1)
             return
         self.iface.setActiveLayer(frame)
         self.iface.zoomToActiveLayer()
@@ -294,10 +296,10 @@ class FairSampleDock(QDockWidget):
         """Validate or Budget in a QgsTask; show the notes in the message area."""
         if not self.study_path:
             self.iface.messageBar().pushMessage(
-                "FairSample", "Open a study settings file first.", 1)
+                tr("FairSample"), tr("Open a study settings file first."), 1)
             return
         from ..bridge import notes_task
-        self.notes_box.setPlainText("Working...")
+        self.notes_box.setPlainText(tr("Working..."))
         notes_task.start(self, kind, self.study_path,
                          lambda out: self.notes_box.setPlainText(out.text))
 
@@ -314,11 +316,11 @@ class FairSampleDock(QDockWidget):
         """Draw the sample in a QgsTask, then show it on the map."""
         if not self.study_path:
             self.iface.messageBar().pushMessage(
-                "FairSample", "Open a study settings file first.", 1)
+                tr("FairSample"), tr("Open a study settings file first."), 1)
             return
         summary = self.sample_page.refresh()
         if not summary.ready:
-            self.iface.messageBar().pushMessage("FairSample", summary.reason, 1)
+            self.iface.messageBar().pushMessage(tr("FairSample"), summary.reason, 1)
             return
         if not self.sample_page.confirm_replace():
             return
@@ -329,7 +331,7 @@ class FairSampleDock(QDockWidget):
         """Run the study's measurement in a QgsTask, then show the results."""
         if not self.study_path:
             self.iface.messageBar().pushMessage(
-                "FairSample", "Open a study settings file first.", 1)
+                tr("FairSample"), tr("Open a study settings file first."), 1)
             return
         from ..bridge.run_task import start_check
         start_check(self, self.study_path)
@@ -344,8 +346,8 @@ class FairSampleDock(QDockWidget):
         self.size_page.set_study(path)
         self.sample_page.set_study(path)
         self.label_page.set_study(path)
-        mode_text = "check" if mode == MODE_CHECK else "plan"
-        self.study_label.setText(f"Study: {name} ({mode_text})")
+        mode_text = tr("check") if mode == MODE_CHECK else tr("plan")
+        self.study_label.setText(tr("Study: {name} ({mode})").format(name=name, mode=mode_text))
         self.drawer.show_file(path)
         check = mode == MODE_CHECK
         self.check_btn.setVisible(check)
@@ -376,7 +378,7 @@ class FairSampleDock(QDockWidget):
     def _open_study(self, mode):
         s = QgsSettings()
         last = s.value(SETTINGS_PREFIX + "last_dir", "")
-        path, _ = QFileDialog.getOpenFileName(self, "Open study", last,
+        path, _ = QFileDialog.getOpenFileName(self, tr("Open study"), last,
                                               "Study settings (*.yaml *.yml *.toml)")
         if not path:
             return

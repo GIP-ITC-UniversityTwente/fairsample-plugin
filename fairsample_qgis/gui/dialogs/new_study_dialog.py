@@ -8,6 +8,7 @@ from qgis.PyQt.QtWidgets import (QDialog, QDialogButtonBox, QFileDialog,
                                  QPushButton, QVBoxLayout)
 
 from ...core import new_study
+from ..i18n import tr
 
 
 def documents_dir():
@@ -20,17 +21,17 @@ def documents_dir():
 class NewStudyDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("New study")
+        self.setWindowTitle(tr("New study"))
         self.result_study = None   # core.new_study.Result on success
         self.study_name = ""
         self._folder_edited = False
         lay = QVBoxLayout(self)
         form = QFormLayout()
         self.name = QLineEdit()
-        self.name.setPlaceholderText("e.g. Kigali 2026")
+        self.name.setPlaceholderText(tr("e.g. Kigali 2026"))
         self.name.textChanged.connect(self._suggest)
         self.target = QLineEdit()
-        self.target.setPlaceholderText("e.g. SAM3 roofs Kigali 30 cm")
+        self.target.setPlaceholderText(tr("e.g. SAM3 roofs Kigali 30 cm"))
         self.folder = QLineEdit()
         self.folder.textEdited.connect(self._mark_edited)
         pick = QPushButton("...")
@@ -38,9 +39,9 @@ class NewStudyDialog(QDialog):
         row = QHBoxLayout()
         row.addWidget(self.folder, 1)
         row.addWidget(pick)
-        form.addRow("Study name *", self.name)
-        form.addRow("Folder *", row)
-        form.addRow("Name of the map being checked *", self.target)
+        form.addRow(tr("Study name *"), self.name)
+        form.addRow(tr("Folder *"), row)
+        form.addRow(tr("Name of the map being checked *"), self.target)
         lay.addLayout(form)
         self.status = QLabel("")
         self.status.setWordWrap(True)
@@ -61,7 +62,7 @@ class NewStudyDialog(QDialog):
                 if text.strip() else "")
 
     def _pick(self):
-        d = QFileDialog.getExistingDirectory(self, "Study folder",
+        d = QFileDialog.getExistingDirectory(self, tr("Study folder"),
                                              self.folder.text())
         if d:
             self.folder.setText(d)

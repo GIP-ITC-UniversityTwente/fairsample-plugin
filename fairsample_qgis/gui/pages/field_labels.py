@@ -17,7 +17,7 @@ from ...core import field_labels as fl
 
 
 def tr(text):
-    return QCoreApplication.translate("FieldLabels", text)
+    return QCoreApplication.translate("FairSample", text)
 
 
 fl.set_translator(tr)

@@ -9,6 +9,7 @@ from qgis.PyQt.QtWidgets import QMessageBox, QPlainTextEdit, QPushButton
 
 from ...core import deps_install, health
 from .deps_dialog import InstallTask, choose_pack
+from ..i18n import tr
 
 
 class InstallMixin:
@@ -18,13 +19,13 @@ class InstallMixin:
     out = None
 
     def build_install_buttons(self, row):
-        self.reinstall_btn = QPushButton("Reinstall")
-        self.reinstall_btn.setToolTip("Download and install rasterio and the FairSample "
-                                      "library again into the plugin's own folder.")
+        self.reinstall_btn = QPushButton(tr("Reinstall"))
+        self.reinstall_btn.setToolTip(tr("Download and install rasterio and the FairSample "
+                                      "library again into the plugin's own folder."))
         self.reinstall_btn.clicked.connect(self._reinstall)
-        self.file_btn = QPushButton("Install from file...")
-        self.file_btn.setToolTip("For PCs without internet: choose the FairSample "
-                                 "offline pack (.zip). Nothing is downloaded.")
+        self.file_btn = QPushButton(tr("Install from file..."))
+        self.file_btn.setToolTip(tr("For PCs without internet: choose the FairSample "
+                                 "offline pack (.zip). Nothing is downloaded."))
         self.file_btn.clicked.connect(self._install_from_file)
         row.addWidget(self.reinstall_btn)
         row.addWidget(self.file_btn)
@@ -42,9 +43,9 @@ class InstallMixin:
 
     def _reinstall(self):
         ask = QMessageBox.question(
-            self, "Reinstall",
-            "This downloads rasterio and the FairSample library again into the "
-            "plugin's own folder. Nothing else on your PC changes. Continue?")
+            self, tr("Reinstall"),
+            tr("This downloads rasterio and the FairSample library again into the "
+               "plugin's own folder. Nothing else on your PC changes. Continue?"))
         if ask != QMessageBox.StandardButton.Yes:
             return
         self.install_task = InstallTask(self.target, deps_install.full_plan())

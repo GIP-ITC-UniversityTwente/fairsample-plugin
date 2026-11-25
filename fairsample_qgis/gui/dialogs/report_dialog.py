@@ -11,22 +11,23 @@ from qgis.PyQt.QtWidgets import (QDialog, QHBoxLayout, QPushButton,
                                  QTextBrowser, QVBoxLayout)
 
 from ...core import report_view
+from ..i18n import tr
 
 
 class ReportDialog(QDialog):
     def __init__(self, report_html, parent=None):
         super().__init__(parent)
         self.report_html = report_html
-        self.setWindowTitle("FairSample — technical report")
+        self.setWindowTitle(tr("FairSample — technical report"))
         self.resize(900, 700)
         lay = QVBoxLayout(self)
         self.browser = QTextBrowser()
         self.browser.setOpenExternalLinks(True)
         lay.addWidget(self.browser)
         row = QHBoxLayout()
-        browser_btn = QPushButton("Open in browser")
+        browser_btn = QPushButton(tr("Open in browser"))
         browser_btn.clicked.connect(self.open_in_browser)
-        close_btn = QPushButton("Close")
+        close_btn = QPushButton(tr("Close"))
         close_btn.clicked.connect(self.close)
         row.addWidget(browser_btn)
         row.addStretch(1)

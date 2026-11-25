@@ -10,6 +10,7 @@ from qgis.PyQt.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QHBoxL
                                  QLabel, QPlainTextEdit, QPushButton, QVBoxLayout)
 
 from ...core import deps, health, install_help
+from ..i18n import tr
 
 try:  # the official build leaves the install code out: no install buttons then
     from .health_install import InstallMixin
@@ -48,21 +49,21 @@ class HealthTask(QgsTask):
 class HealthDialog(InstallMixin, QDialog):
     def __init__(self, target, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("FairSample \u2014 check installation")
+        self.setWindowTitle(tr("FairSample \u2014 check installation"))
         self.resize(720, 520)
         self.target = target
         self.lines = []
         self.task = None
         lay = QVBoxLayout(self)
-        self.summary = QLabel("Checking ...")
+        self.summary = QLabel(tr("Checking ..."))
         self.summary.setWordWrap(True)
         lay.addWidget(self.summary)
         self.report = QPlainTextEdit(readOnly=True)
         lay.addWidget(self.report)
         row = QHBoxLayout()
-        self.recheck_btn = QPushButton("Check again")
+        self.recheck_btn = QPushButton(tr("Check again"))
         self.recheck_btn.clicked.connect(self.start_check)
-        self.copy_btn = QPushButton("Copy report for support")
+        self.copy_btn = QPushButton(tr("Copy report for support"))
         self.copy_btn.clicked.connect(self.copy_report)
         row.addWidget(self.recheck_btn)
         self.build_install_buttons(row)
@@ -84,7 +85,7 @@ class HealthDialog(InstallMixin, QDialog):
         """Run the checks in a background task and show them when done."""
         if self.task is not None:
             return
-        self.summary.setText("Checking ... this can take up to a minute.")
+        self.summary.setText(tr("Checking ... this can take up to a minute."))
         self.recheck_btn.setEnabled(False)
         self.task = HealthTask(self.target, Qgis.version())
         self.task.taskCompleted.connect(self._check_done)
@@ -107,12 +108,12 @@ class HealthDialog(InstallMixin, QDialog):
         bad = health.failed(lines)
         actions = health.repair_actions(lines)
         if not lines:
-            self.summary.setText("The check did not finish. Use Check again.")
+            self.summary.setText(tr("The check did not finish. Use Check again."))
         elif bad:
-            self.summary.setText(f"{len(bad)} problem(s) found. Suggested: "
-                                 + ", ".join(actions) + ".")
+            self.summary.setText(tr("{n} problem(s) found. Suggested: {actions}.").format(
+                n=len(bad), actions=", ".join(actions)))
         else:
-            self.summary.setText("Everything FairSample needs is installed and working.")
+            self.summary.setText(tr("Everything FairSample needs is installed and working."))
         self.update_install_buttons(actions)
         if health.HOWTO in actions:
             names = [s.pip_name for s in deps.missing()]
@@ -127,4 +128,4 @@ class HealthDialog(InstallMixin, QDialog):
 
     def copy_report(self):
         QApplication.clipboard().setText(self.report_text())
-        self.summary.setText(self.summary.text() + "  Report copied.")
+        self.summary.setText(self.summary.text() + "  " + tr("Report copied."))

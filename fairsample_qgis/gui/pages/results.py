@@ -17,6 +17,7 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QFileDialog,
 from ...bridge import design_layers
 from ...core import design_view, exports, lights, results
 from ..dialogs import notes_dialog, report_dialog
+from ..i18n import tr
 
 COLOURS = {
     lights.GREEN: "#4caf50",
@@ -45,20 +46,20 @@ class ResultsPage(QWidget):
         lay = QVBoxLayout(self)
 
         top = QHBoxLayout()
-        self.title = QLabel("<b>Results</b>")
-        open_btn = QPushButton("Open results folder…")
+        self.title = QLabel(tr("<b>Results</b>"))
+        open_btn = QPushButton(tr("Open results folder…"))
         open_btn.clicked.connect(self._choose_folder)
         top.addWidget(self.title, 1)
         top.addWidget(open_btn)
         lay.addLayout(top)
 
-        self.message = QLabel("No results yet. Run the check first, or open "
-                              "a results folder.")
+        self.message = QLabel(tr("No results yet. Run the check first, or open "
+                              "a results folder."))
         self.message.setWordWrap(True)
         lay.addWidget(self.message)
 
         axis_row = QHBoxLayout()
-        axis_row.addWidget(QLabel("Groups by"))
+        axis_row.addWidget(QLabel(tr("Groups by")))
         self.axis = QComboBox()
         self.axis.currentTextChanged.connect(self._show_axis)
         axis_row.addWidget(self.axis, 1)
@@ -77,7 +78,7 @@ class ResultsPage(QWidget):
         self.legend = QLabel()
         self.legend.setWordWrap(True)
         self.legend.setTextFormat(Qt.TextFormat.RichText)
-        self.legend_btn = QPushButton("ⓘ What do the colours mean?")
+        self.legend_btn = QPushButton(tr("ⓘ What do the colours mean?"))
         self.legend_btn.setFlat(True)
         self.legend_btn.setCheckable(True)
         self.legend_btn.toggled.connect(self.legend.setVisible)
@@ -96,19 +97,19 @@ class ResultsPage(QWidget):
         lay.addWidget(self.design_note)
 
         buttons = QHBoxLayout()
-        self.map_btn = QPushButton("Show the design on the map")
-        self.map_btn.setToolTip("Adds all places coloured by stratum and "
-                                "the sampled places outlined")
+        self.map_btn = QPushButton(tr("Show the design on the map"))
+        self.map_btn.setToolTip(tr("Adds all places coloured by stratum and "
+                                "the sampled places outlined"))
         self.map_btn.clicked.connect(self._show_on_map)
-        self.html_btn = QPushButton("Full technical report (HTML)")
+        self.html_btn = QPushButton(tr("Full technical report (HTML)"))
         self.html_btn.clicked.connect(self._open_html)
-        self.notes_btn = QPushButton("Notes…")
-        self.notes_btn.setToolTip("Write notes on a group or a place. Notes "
-                                  "never change a number.")
+        self.notes_btn = QPushButton(tr("Notes…"))
+        self.notes_btn.setToolTip(tr("Write notes on a group or a place. Notes "
+                                  "never change a number."))
         self.notes_btn.clicked.connect(self._open_notes)
-        self.export_btn = QPushButton("Save a copy…")
-        self.export_btn.setToolTip("Save the results or the design as CSV "
-                                   "or GeoJSON. PDF comes later.")
+        self.export_btn = QPushButton(tr("Save a copy…"))
+        self.export_btn.setToolTip(tr("Save the results or the design as CSV "
+                                   "or GeoJSON. PDF comes later."))
         self.export_menu = QMenu(self.export_btn)
         self.export_btn.setMenu(self.export_menu)
         buttons.addWidget(self.map_btn)
@@ -132,14 +133,14 @@ class ResultsPage(QWidget):
             return False
         self.res, self.report = res, report
         aoi = report.get("context", {}).get("aoi_name") or res.name
-        self.title.setText(f"<b>Results — {_esc(aoi)}</b>")
+        self.title.setText(tr("<b>Results — {name}</b>").format(name=_esc(aoi)))
         self.message.setText("")
         self.axis.blockSignals(True)
         self.axis.clear()
         self.axis.addItems(lights.axes(report))
         self.axis.blockSignals(False)
         self.legend.setText(_bullets(
-            f"{lights.SHORT[s]}: {t}"
+            f"{tr(lights.SHORT[s])}: {t}"
             for s, t in lights.legend(lights.materiality(report))))
         self.html_btn.setEnabled(res.report_html is not None)
         self.map_btn.setEnabled(res.design_gpkg is not None)
@@ -163,7 +164,7 @@ class ResultsPage(QWidget):
             self._set_visible(False)
             return False
         self.res, self.report = res, None
-        self.title.setText(f"<b>Design — {_esc(res.name)}</b>")
+        self.title.setText(tr("<b>Design — {name}</b>").format(name=_esc(res.name)))
         self.message.setText("")
         self.table.clear()
         self.table.setColumnCount(len(design_view.COLUMNS))
@@ -236,13 +237,13 @@ class ResultsPage(QWidget):
         item.setData(Qt.ItemDataRole.DecorationRole, colour)  # swatch
         if light.state == lights.UNINFORMATIVE:
             item.setBackground(QBrush(colour, Qt.BrushStyle.BDiagPattern))
-        n = "" if light.n is None else f" · {light.n} places"
-        item.setToolTip(f"{lights.SHORT[light.state]}{n}")
+        n = "" if light.n is None else " · " + tr("{n} places").format(n=light.n)
+        item.setToolTip(f"{tr(lights.SHORT[light.state])}{n}")
         return item
 
     # ------------------------------------------------------------ actions
     def _choose_folder(self):
-        folder = QFileDialog.getExistingDirectory(self, "Open results folder")
+        folder = QFileDialog.getExistingDirectory(self, tr("Open results folder"))
         if folder:
             self.show_folder(folder)
 
@@ -278,6 +279,6 @@ class ResultsPage(QWidget):
         try:
             exports.save_copy(exp, dest)
         except exports.ExportError as exc:
-            QMessageBox.warning(self, "Could not save", str(exc))
+            QMessageBox.warning(self, tr("Could not save"), str(exc))
             return
-        self.message.setText(f"Saved {dest}")
+        self.message.setText(tr("Saved {path}").format(path=dest))

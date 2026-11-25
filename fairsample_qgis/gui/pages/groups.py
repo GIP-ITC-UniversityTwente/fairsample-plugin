@@ -16,6 +16,7 @@ from qgis.PyQt.QtWidgets import (QButtonGroup, QCheckBox, QComboBox,
 from ...bridge import layer_export
 from ...core import design_fields as _df
 from ...core import groups as gr
+from ..i18n import tr
 
 gr_ids = _df.parse_ids
 
@@ -46,17 +47,17 @@ class _Card(QFrame):
         info = QLabel(_esc(entry.info()))
         info.setWordWrap(True)
         info.setStyleSheet("color: gray")
-        info.setToolTip("How is this group made, and what are its limits?")
+        info.setToolTip(tr("How is this group made, and what are its limits?"))
         lay.addWidget(info)
 
         self.body = QWidget()
         b = QVBoxLayout(self.body)
         b.setContentsMargins(0, 0, 0, 0)
         row = QHBoxLayout()
-        row.addWidget(QLabel("Use for:"))
+        row.addWidget(QLabel(tr("Use for:")))
         self.roles = QButtonGroup(self)
         for role in (gr.DESIGN, gr.REPORT):
-            rb = QRadioButton(gr.ROLE_TEXT[role])
+            rb = QRadioButton(tr(gr.ROLE_TEXT[role]))
             rb.setProperty("role", role)
             self.roles.addButton(rb)
             row.addWidget(rb)
@@ -65,7 +66,7 @@ class _Card(QFrame):
         self.table = QComboBox()
         if len(entry.class_tables) > 1:
             trow = QHBoxLayout()
-            trow.addWidget(QLabel("Detail:"))
+            trow.addWidget(QLabel(tr("Detail:")))
             for t in entry.class_tables:
                 self.table.addItem(t, t)
             trow.addWidget(self.table)
@@ -107,22 +108,22 @@ class _OwnCard(QFrame):
         super().__init__()
         self.setFrameShape(QFrame.Shape.StyledPanel)
         lay = QVBoxLayout(self)
-        self.tick = QCheckBox("Your own layer")
+        self.tick = QCheckBox(tr("Your own layer"))
         lay.addWidget(self.tick)
         lay.addWidget(QLabel(
-            "Any polygon layer: districts, remoteness, damage, assistance "
-            "received."))
+            tr("Any polygon layer: districts, remoteness, damage, assistance "
+               "received.")))
         self.body = QWidget()
         b = QVBoxLayout(self.body)
         b.setContentsMargins(0, 0, 0, 0)
         row = QHBoxLayout()
-        row.addWidget(QLabel("Layer:"))
+        row.addWidget(QLabel(tr("Layer:")))
         self.layer_box = QgsMapLayerComboBox()
         self.layer_box.setFilters(QgsMapLayerProxyModel.Filter.PolygonLayer)
         row.addWidget(self.layer_box, 1)
         b.addLayout(row)
         row = QHBoxLayout()
-        row.addWidget(QLabel("Field:"))
+        row.addWidget(QLabel(tr("Field:")))
         self.field_box = QgsFieldComboBox()
         self.field_box.setLayer(self.layer_box.currentLayer())
         row.addWidget(self.field_box, 1)
@@ -131,7 +132,7 @@ class _OwnCard(QFrame):
         self.kind_note.setWordWrap(True)
         b.addWidget(self.kind_note)
         row = QHBoxLayout()
-        self.bins_label = QLabel("Split the numbers into:")
+        self.bins_label = QLabel(tr("Split the numbers into:"))
         row.addWidget(self.bins_label)
         self.bins = QSpinBox()
         self.bins.setRange(min(gr.OWN_BINS), max(gr.OWN_BINS))
@@ -141,10 +142,10 @@ class _OwnCard(QFrame):
         row.addStretch(1)
         b.addLayout(row)
         row = QHBoxLayout()
-        row.addWidget(QLabel("Use for:"))
+        row.addWidget(QLabel(tr("Use for:")))
         self.roles = QButtonGroup(self)
         for role in (gr.DESIGN, gr.REPORT):
-            rb = QRadioButton(gr.ROLE_TEXT[role])
+            rb = QRadioButton(tr(gr.ROLE_TEXT[role]))
             rb.setProperty("role", role)
             self.roles.addButton(rb)
             row.addWidget(rb)
@@ -154,7 +155,7 @@ class _OwnCard(QFrame):
         b.addLayout(row)
         # Advanced drawer (default closed): assign rule + what it was made from
         self.adv = QToolButton()
-        self.adv.setText("Advanced")
+        self.adv.setText(tr("Advanced"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
         self.adv_box = QWidget()
@@ -171,12 +172,12 @@ class _OwnCard(QFrame):
         row.addWidget(self.assign, 1)
         av.addLayout(row)
         row = QHBoxLayout()
-        row.addWidget(QLabel("What was this layer made from?"))
+        row.addWidget(QLabel(tr("What was this layer made from?")))
         self.inputs = QLineEdit()
-        self.inputs.setPlaceholderText("only if it came from another map")
+        self.inputs.setPlaceholderText(tr("only if it came from another map"))
         row.addWidget(self.inputs, 1)
         av.addLayout(row)
-        hint = QLabel(gr.OWN_INPUTS_HINT)
+        hint = QLabel(tr(gr.OWN_INPUTS_HINT))
         hint.setWordWrap(True)
         hint.setStyleSheet("color: gray")
         av.addWidget(hint)
@@ -275,9 +276,9 @@ class GroupsPage(QWidget):
         self.on_saved = None
         lay = QVBoxLayout(self)
         lay.addWidget(QLabel(
-            "<b>Step 3: Groups</b><br>Which communities do you want to "
-            "compare?<br>The sample will cover each group fairly, and "
-            "results are reported per group."))
+            tr("<b>Step 3: Groups</b><br>Which communities do you want to "
+               "compare?<br>The sample will cover each group fairly, and "
+               "results are reported per group.")))
         inner = QWidget()
         cl = QVBoxLayout(inner)
         self.cards = []
@@ -293,15 +294,15 @@ class GroupsPage(QWidget):
         cl.addWidget(self.own_card)
         # Advanced drawer (default closed): smallest group size
         self.adv = QToolButton()
-        self.adv.setText("Advanced: smallest group size")
+        self.adv.setText(tr("Advanced: smallest group size"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
         self.adv_box = QWidget()
         av = QVBoxLayout(self.adv_box)
         av.setContentsMargins(0, 0, 0, 0)
         row = QHBoxLayout()
-        row.addWidget(QLabel("Smallest group size (places); smaller groups "
-                             "are merged"))
+        row.addWidget(QLabel(tr("Smallest group size (places); smaller groups "
+                             "are merged")))
         self.min_units = QSpinBox()
         self.min_units.setRange(1, 1000000)
         self.min_units.setValue(gr.min_units_default())
@@ -322,7 +323,7 @@ class GroupsPage(QWidget):
         scroll.setWidgetResizable(True)
         scroll.setWidget(inner)
         lay.addWidget(scroll, 1)
-        self.save_btn = QPushButton("Check and save")
+        self.save_btn = QPushButton(tr("Check and save"))
         self.save_btn.clicked.connect(self.save)
         lay.addWidget(self.save_btn)
         self.status = QLabel("")
@@ -367,12 +368,12 @@ class GroupsPage(QWidget):
             else:
                 card.set_value(gr.Choice(card.entry.id, gr.DESIGN,
                                          card.choice().class_table))
-            self._show(gr.NEEDS_ONE, False)
+            self._show(tr(gr.NEEDS_ONE), False)
 
     # -- save ----------------------------------------------------------
     def save(self):
         if not self.study_path:
-            self._show("Create or open a study first.", False)
+            self._show(tr("Create or open a study first."), False)
             return
         own = self.own_card.own(os.path.dirname(
             os.path.abspath(self.study_path)))
@@ -387,13 +388,13 @@ class GroupsPage(QWidget):
         if res.ok:
             for n in res.notes:
                 self.status.setText(self.status.text()
-                                    + f"<br>Note: {_esc(n)}")
+                                    + "<br>" + tr("Note: {note}").format(note=_esc(n)))
             if self.on_saved:
                 self.on_saved(res)
 
     def _show(self, msg, ok):
         if ok:
-            self.status.setText(f"<b>{_esc(msg)}</b>")
+            self.status.setText(f"<b>{_esc(tr(msg))}</b>")
         else:
-            self.status.setText(f"<span style='color:#c62828'>{_esc(msg)}"
+            self.status.setText(f"<span style='color:#c62828'>{_esc(tr(msg))}"
                                 "</span>")

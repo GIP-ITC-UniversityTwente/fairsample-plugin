@@ -106,6 +106,6 @@ def execute(path, progress=None, log=None, is_canceled=None,
     out = cfg.output or {}
     folder = out.get("dir")
     return JobResult(ok=True, message=("Design finished." if what == "design"
-                              else "Check finished."),
+                                       else "Check finished."),
                      folder=os.fspath(folder) if folder else None,
                      name=out.get("name"), notes=list(notes))

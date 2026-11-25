@@ -32,12 +32,13 @@ from dataclasses import dataclass, field
 import yaml
 
 from . import map_reference, new_study, study_file
+from .i18n import tr_noop
 
 DESIGN = "design"
 REPORT = "report"
-ROLE_TEXT = {DESIGN: "Sampling and results", REPORT: "Results only"}
-NEEDS_ONE = ("The sample needs at least one way to split the area. Keep at "
-             "least one group set to 'Sampling and results'.")
+ROLE_TEXT = {DESIGN: tr_noop("Sampling and results"), REPORT: tr_noop("Results only")}
+NEEDS_ONE = (tr_noop("The sample needs at least one way to split the area. Keep at "
+             "least one group set to 'Sampling and results'."))
 BACKEND = "ghsl"
 OWN_BACKEND = "vector"
 OWN_SIDECAR = "own_layers.json"   # inputs/: original layer + field per group
@@ -195,15 +196,15 @@ class OwnLayer:
 
 ASSIGN_TEXT = {"centroid": "the area under its centre",
                "majority": "the area covering most of it"}
-ASSIGN_LABEL = "A place belongs to"
-OWN_INPUTS_HINT = ("Only if the layer was made from another map or model "
+ASSIGN_LABEL = tr_noop("A place belongs to")
+OWN_INPUTS_HINT = (tr_noop("Only if the layer was made from another map or model "
                    "(for example google_open_buildings_v3). FairSample then "
-                   "warns if it is too close to the map you check. This can "
-                   "only add warnings.")
-MIN_LOCKED = ("Your settings file sets strata.min_units to {n}. That number "
+                           "warns if it is too close to the map you check. This can "
+                           "only add warnings."))
+MIN_LOCKED = (tr_noop("Your settings file sets strata.min_units to {n}. That number "
               "decides which groups are merged and overrides this one. "
-              "Change or remove it in the settings file.")
-NEEDS_MIN = "Give the smallest group size as a whole number, 1 or more."
+                      "Change or remove it in the settings file."))
+NEEDS_MIN = tr_noop("Give the smallest group size as a whole number, 1 or more.")
 
 
 def _own_schema() -> dict:

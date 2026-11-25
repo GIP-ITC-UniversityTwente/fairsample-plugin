@@ -17,19 +17,20 @@ from dataclasses import dataclass
 import yaml
 
 from . import checks, map_reference, new_study, study_file
+from .i18n import tr_noop
 
 AUTO = "auto"
 # Method value -> plain label (UI_Design Step 4). Only values the schema
 # allows are offered; "priority" is shown only when the file already has it.
-METHOD_LABELS = (("equal", "Same number for every group"),
-                 ("proportional", "In proportion to their size"),
-                 ("neyman", "Optimal allocation (Neyman)"))
+METHOD_LABELS = (("equal", tr_noop("Same number for every group")),
+                 ("proportional", tr_noop("In proportion to their size")),
+                 ("neyman", tr_noop("Optimal allocation (Neyman)")))
 MAIN_METHODS = ("equal", "proportional")
-ESTIMATE_NOTE = ("These numbers are an estimate from your settings. The "
+ESTIMATE_NOTE = (tr_noop("These numbers are an estimate from your settings. The "
                  "exact figures come from the library once the sample is "
-                 "drawn.")
-NEEDS_N = ("Give the number of places as a whole number above 0, or choose "
-           "Recommended.")
+                         "drawn."))
+NEEDS_N = (tr_noop("Give the number of places as a whole number above 0, or choose "
+           "Recommended."))
 
 
 # Advanced (UI_Design 10.3): design.target_halfwidth, design.assumed_accuracy.
@@ -39,19 +40,19 @@ NEEDS_N = ("Give the number of places as a whole number above 0, or choose "
 # TEMPORARY until library PR (m) puts min/max in config.schema().
 HALFWIDTH_MIN_PCT, HALFWIDTH_MAX_PCT = 5, 20      # TEMPORARY (PR m)
 ACCURACY_MIN_PCT, ACCURACY_MAX_PCT = 50, 99       # TEMPORARY (PR m)
-HALFWIDTH_HINT = ("How narrow the margin of error should be for each group. "
+HALFWIDTH_HINT = (tr_noop("How narrow the margin of error should be for each group. "
                   "It sets how many places the Recommended size asks for. "
-                  "It also decides when the results call a group 'too few "
-                  "places to say' (grey, not a verdict): the narrower you "
-                  "ask, the more groups end up grey. It never changes a "
-                  "measured value.")
-ACCURACY_HINT = ("A guess, used only to work out how many places to check. "
+                          "It also decides when the results call a group 'too few "
+                          "places to say' (grey, not a verdict): the narrower you "
+                          "ask, the more groups end up grey. It never changes a "
+                          "measured value."))
+ACCURACY_HINT = (tr_noop("A guess, used only to work out how many places to check. "
                  "The intervals in the results are measured from your "
-                 "checked places and do not use it.")
-NEYMAN_NOTE = ("With one guess for every group, 'Optimal allocation "
+                         "checked places and do not use it."))
+NEYMAN_NOTE = (tr_noop("With one guess for every group, 'Optimal allocation "
                "(Neyman)' gives the same split as 'In proportion to their "
-               "size'; this guess does not make it better. The guess still "
-               "sets the Recommended number of places.")
+                       "size'; this guess does not make it better. The guess still "
+                       "sets the Recommended number of places."))
 NEEDS_HALFWIDTH = (f"Choose a precision between {HALFWIDTH_MIN_PCT} and "
                    f"{HALFWIDTH_MAX_PCT} %.")
 NEEDS_ACCURACY = (f"Choose an expected accuracy between {ACCURACY_MIN_PCT} "

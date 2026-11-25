@@ -10,6 +10,7 @@ from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
                                  QSpinBox, QToolButton, QVBoxLayout, QWidget)
 
 from ...core import budget_fields as bf
+from ..i18n import tr
 
 
 class SizePage(QWidget):
@@ -18,11 +19,11 @@ class SizePage(QWidget):
         self.study_path = None
         self.on_saved = None
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel("<b>Step 4: Size</b><br>How many places can "
-                             "your team check?"))
-        self.auto_rb = QRadioButton("Recommended (worked out from your "
-                                    "settings)")
-        self.own_rb = QRadioButton("Our own number")
+        lay.addWidget(QLabel(tr("<b>Step 4: Size</b><br>How many places can "
+                             "your team check?")))
+        self.auto_rb = QRadioButton(tr("Recommended (worked out from your "
+                                    "settings)"))
+        self.own_rb = QRadioButton(tr("Our own number"))
         self.n_choice = QButtonGroup(self)
         self.n_choice.addButton(self.auto_rb)
         self.n_choice.addButton(self.own_rb)
@@ -42,7 +43,7 @@ class SizePage(QWidget):
         lay.addLayout(orow)
 
         mrow = QHBoxLayout()
-        mrow.addWidget(QLabel("Minutes per place (your estimate)"))
+        mrow.addWidget(QLabel(tr("Minutes per place (your estimate)")))
         self.minutes = QDoubleSpinBox()
         self.minutes.setRange(0.5, 600)
         self.minutes.setDecimals(1)
@@ -55,7 +56,7 @@ class SizePage(QWidget):
         self.time_label.setWordWrap(True)
         lay.addWidget(self.time_label)
 
-        lay.addWidget(QLabel("How should places be shared between groups?"))
+        lay.addWidget(QLabel(tr("How should places be shared between groups?")))
         self.methods = QButtonGroup(self)
         self.method_box = QWidget()
         vb = QVBoxLayout(self.method_box)
@@ -69,13 +70,13 @@ class SizePage(QWidget):
         except Exception:  # noqa: BLE001 - library missing: show the main two
             allowed = list(bf.MAIN_METHODS)
         for value in [m for m in labels if m in allowed]:
-            rb = QRadioButton(labels[value])
+            rb = QRadioButton(tr(labels[value]))
             rb.setProperty("method_val", value)
             self.methods.addButton(rb)
             (vb if value in bf.MAIN_METHODS else ab).addWidget(rb)
         # A study that already weights some groups keeps that choice.
-        self.priority_rb = QRadioButton("Some groups get more (set in the "
-                                        "settings file)")
+        self.priority_rb = QRadioButton(tr("Some groups get more (set in the "
+                                        "settings file)"))
         self.priority_rb.setProperty("method_val", "priority")
         self.priority_rb.setVisible(False)
         self.methods.addButton(self.priority_rb)
@@ -83,7 +84,7 @@ class SizePage(QWidget):
         self._check_method("equal")
         lay.addWidget(self.method_box)
         self.adv = QToolButton()
-        self.adv.setText("Advanced: optimal allocation")
+        self.adv.setText(tr("Advanced: optimal allocation"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
         self.adv_box.setVisible(False)
@@ -93,11 +94,11 @@ class SizePage(QWidget):
 
         self._build_precision(lay)
 
-        self.save_btn = QPushButton("Check and save")
+        self.save_btn = QPushButton(tr("Check and save"))
         self.save_btn.clicked.connect(self.save)
         lay.addWidget(self.save_btn)
-        self.table_btn = QPushButton("Show expected numbers")
-        self.table_btn.setToolTip("An estimate from the saved settings")
+        self.table_btn = QPushButton(tr("Show expected numbers"))
+        self.table_btn.setToolTip(tr("An estimate from the saved settings"))
         self.table_btn.clicked.connect(self.show_table)
         lay.addWidget(self.table_btn)
         self.status = QLabel("")
@@ -122,7 +123,7 @@ class SizePage(QWidget):
         self._hw_touched = False
         self._acc_touched = False
         self.prec_adv = QToolButton()
-        self.prec_adv.setText("Advanced: precision and expected accuracy")
+        self.prec_adv.setText(tr("Advanced: precision and expected accuracy"))
         self.prec_adv.setCheckable(True)
         self.prec_adv.setAutoRaise(True)
         self.prec_box = QWidget()
@@ -130,7 +131,7 @@ class SizePage(QWidget):
         pb.setContentsMargins(0, 0, 0, 0)
         hw_def = round(bf.halfwidth_default() * 100)
         acc_def = round(bf.accuracy_default() * 100)
-        pb.addWidget(QLabel("Precision wanted per group (plus or minus)"))
+        pb.addWidget(QLabel(tr("Precision wanted per group (plus or minus)")))
         hrow = QHBoxLayout()
         self.hw_slider = self._slider(bf.HALFWIDTH_MIN_PCT,
                                       bf.HALFWIDTH_MAX_PCT, hw_def)
@@ -138,11 +139,11 @@ class SizePage(QWidget):
         hrow.addWidget(self.hw_slider, 1)
         hrow.addWidget(self.hw_value)
         pb.addLayout(hrow)
-        self.hw_hint = QLabel(bf.HALFWIDTH_HINT)
+        self.hw_hint = QLabel(tr(bf.HALFWIDTH_HINT))
         self.hw_hint.setWordWrap(True)
         pb.addWidget(self.hw_hint)
-        pb.addWidget(QLabel("How accurate do you expect the map to be? "
-                            "(a guess)"))
+        pb.addWidget(QLabel(tr("How accurate do you expect the map to be? "
+                            "(a guess)")))
         arow = QHBoxLayout()
         self.acc_slider = self._slider(bf.ACCURACY_MIN_PCT,
                                        bf.ACCURACY_MAX_PCT, acc_def)
@@ -150,10 +151,10 @@ class SizePage(QWidget):
         arow.addWidget(self.acc_slider, 1)
         arow.addWidget(self.acc_value)
         pb.addLayout(arow)
-        self.acc_hint = QLabel(bf.ACCURACY_HINT)
+        self.acc_hint = QLabel(tr(bf.ACCURACY_HINT))
         self.acc_hint.setWordWrap(True)
         pb.addWidget(self.acc_hint)
-        self.neyman_note = QLabel(bf.NEYMAN_NOTE)
+        self.neyman_note = QLabel(tr(bf.NEYMAN_NOTE))
         self.neyman_note.setWordWrap(True)
         self.neyman_note.setVisible(False)
         pb.addWidget(self.neyman_note)
@@ -230,16 +231,16 @@ class SizePage(QWidget):
     def _update_time(self):
         if self.own_rb.isChecked():
             t = bf.hours_text(self.own_n.value(), self.minutes.value())
-            self.time_label.setText(f"Your own number: {t}" if t else "")
+            self.time_label.setText(tr("Your own number: {n}").format(n=t) if t else "")
         else:
             self.time_label.setText(
-                "Choose your own number to see the time it needs, or use "
-                "Show expected numbers below.")
+                tr("Choose your own number to see the time it needs, or use "
+                   "Show expected numbers below."))
 
     # -- actions -------------------------------------------------------
     def save(self):
         if not self.study_path:
-            self._show("Create or open a study first.", False)
+            self._show(tr("Create or open a study first."), False)
             return
         res = bf.apply_fields(self.study_path, self.fields())
         self._show(res.message, res.ok)
@@ -248,9 +249,9 @@ class SizePage(QWidget):
 
     def show_table(self):
         if not self.study_path:
-            self._show("Create or open a study first.", False)
+            self._show(tr("Create or open a study first."), False)
             return
-        self.table.setText("Working it out...")
+        self.table.setText(tr("Working it out..."))
         from ...bridge import notes_task
         notes_task.start(self, "estimate", self.study_path, self._table_done)
 
@@ -260,9 +261,9 @@ class SizePage(QWidget):
 
     def _show(self, msg, ok):
         if ok:
-            self.status.setText(f"<b>{_esc(msg)}</b>")
+            self.status.setText(f"<b>{_esc(tr(msg))}</b>")
         else:
-            self.status.setText(f"<span style='color:#c62828'>{_esc(msg)}"
+            self.status.setText(f"<span style='color:#c62828'>{_esc(tr(msg))}"
                                 "</span>")
 
 
