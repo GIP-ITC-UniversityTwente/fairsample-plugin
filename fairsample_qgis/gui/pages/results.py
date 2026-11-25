@@ -16,7 +16,7 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QFileDialog,
 
 from ...bridge import design_layers
 from ...core import design_view, exports, lights, results
-from ..dialogs import report_dialog
+from ..dialogs import notes_dialog, report_dialog
 
 COLOURS = {
     lights.GREEN: "#4caf50",
@@ -102,6 +102,10 @@ class ResultsPage(QWidget):
         self.map_btn.clicked.connect(self._show_on_map)
         self.html_btn = QPushButton("Full technical report (HTML)")
         self.html_btn.clicked.connect(self._open_html)
+        self.notes_btn = QPushButton("Notes…")
+        self.notes_btn.setToolTip("Write notes on a group or a place. Notes "
+                                  "never change a number.")
+        self.notes_btn.clicked.connect(self._open_notes)
         self.export_btn = QPushButton("Save a copy…")
         self.export_btn.setToolTip("Save the results or the design as CSV "
                                    "or GeoJSON. PDF comes later.")
@@ -109,6 +113,7 @@ class ResultsPage(QWidget):
         self.export_btn.setMenu(self.export_menu)
         buttons.addWidget(self.map_btn)
         buttons.addWidget(self.html_btn)
+        buttons.addWidget(self.notes_btn)
         buttons.addWidget(self.export_btn)
         buttons.addStretch(1)
         lay.addLayout(buttons)
@@ -194,7 +199,7 @@ class ResultsPage(QWidget):
         self.design_note.setVisible(False)
         for w in (self.axis, self.headline, self.table, self.legend_btn,
                   self.words, self.map_btn, self.html_btn,
-                  self.export_btn):
+                  self.notes_btn, self.export_btn):
             w.setVisible(on)
         self.legend.setVisible(on and self.legend_btn.isChecked())
 
@@ -253,6 +258,10 @@ class ResultsPage(QWidget):
         if self.iface is not None:
             self.iface.setActiveLayer(frame)
             self.iface.zoomToActiveLayer()
+
+    def _open_notes(self):
+        if self.res:
+            notes_dialog.NotesDialog(self.res, self).exec()
 
     def _open_html(self):
         if self.res and self.res.report_html:
