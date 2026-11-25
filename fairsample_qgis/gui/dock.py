@@ -14,6 +14,7 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
 
 from ..bridge import log
 from ..core import study_file
+from .pages.labels import LabelPage
 from .pages.results import ResultsPage
 from .pages.start import MODE_CHECK, StartPage
 
@@ -162,6 +163,10 @@ class FairSampleDock(QDockWidget):
                 self.results_page = ResultsPage(self.iface)
                 self.pages.addWidget(self.results_page)
                 continue
+            if name == "Label":
+                self.label_page = LabelPage(self.iface)
+                self.pages.addWidget(self.label_page)
+                continue
             page = QLabel(f"<b>Step {i + 1}: {name}</b><br>Not built yet.")
             page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
             page.setWordWrap(True)
@@ -202,6 +207,8 @@ class FairSampleDock(QDockWidget):
         """Open a finished run on the Results step."""
         if self.results_page.show_folder(folder, name):
             self.stepper.set_sample_ready(True)
+            if name:
+                self.label_page.set_sample(folder, name)
             self.go_to(STEPS.index("Results"))
 
     def run_check(self):

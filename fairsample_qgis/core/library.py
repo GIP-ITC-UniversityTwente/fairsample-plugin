@@ -18,3 +18,15 @@ def run(cfg, stage="design", log=None, on_event=None, should_cancel=None):
     kw = {} if log is None else {"log": log}
     return _run(cfg, stage=stage, on_event=on_event,
                 should_cancel=should_cancel, **kw)
+
+
+def read_sample(path):
+    """Read an exported design CSV (``<name>_design.csv``) as the sample."""
+    import pandas as pd
+    return pd.read_csv(path)
+
+
+def load_labels(path, sample, on="unit_id", layer=None):
+    """``fairsample.io.load_labels``: refuses mismatched joins (ValueError)."""
+    from fairsample.io import load_labels as _load
+    return _load(path, sample, on=on, layer=layer)
