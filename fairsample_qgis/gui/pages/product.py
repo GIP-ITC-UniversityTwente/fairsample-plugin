@@ -68,7 +68,7 @@ class ProductPage(QWidget):
         srow = QHBoxLayout()
         for label, m in df.TILE_SIZES:
             rb = QRadioButton(f"{label} {m} m")
-            rb.setProperty("size", m)
+            rb.setProperty("tile_m", m)
             self.sizes.addButton(rb)
             srow.addWidget(rb)
         self.custom_rb = QRadioButton("Custom")
@@ -156,8 +156,8 @@ class ProductPage(QWidget):
 
     def _select_size(self, size):
         for b in self.sizes.buttons():
-            if b.property("size") is not None and float(
-                    b.property("size")) == float(size):
+            if b.property("tile_m") is not None and float(
+                    b.property("tile_m")) == float(size):
                 b.setChecked(True)
                 return
         self.custom_rb.setChecked(True)
@@ -180,7 +180,7 @@ class ProductPage(QWidget):
         if self.custom_rb.isChecked():
             return self.custom.value()
         b = self.sizes.checkedButton()
-        return b.property("size") if b else df.DEFAULT_TILE
+        return b.property("tile_m") if b else df.DEFAULT_TILE
 
     def fields(self):
         return df.DesignFields(
