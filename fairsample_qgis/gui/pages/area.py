@@ -58,19 +58,15 @@ class AreaPage(QWidget):
         self.copy_cb.setChecked(True)
         lay.addWidget(self.copy_cb)
 
-        self.mask_cb = QCheckBox("Leave some places out: only check inside "
-                                 "this layer")
-        self.mask_box = _combo()
-        self.reason = QLineEdit()
-        self.reason.setPlaceholderText("Why are you leaving places out? "
-                                       "(required)")
-        self.mask_box.setEnabled(False)
-        self.reason.setEnabled(False)
-        self.mask_cb.toggled.connect(self.mask_box.setEnabled)
-        self.mask_cb.toggled.connect(self.reason.setEnabled)
-        lay.addWidget(self.mask_cb)
-        lay.addWidget(self.mask_box)
-        lay.addWidget(self.reason)
+        lay.addWidget(QLabel("<b>Leave some places out</b> (optional): "
+                             "only check inside these layers. Add one row "
+                             "per reason."))
+        self.mask_rows = QVBoxLayout()
+        self._rows = []
+        lay.addLayout(self.mask_rows)
+        add = QPushButton("Add a layer to leave places out...")
+        add.clicked.connect(lambda: self.add_row())
+        lay.addWidget(add)
         hint = QLabel("This is decided before the places are drawn. You "
                       "cannot add places by hand afterwards.")
         hint.setWordWrap(True)
@@ -87,6 +83,58 @@ class AreaPage(QWidget):
     def set_study(self, path):
         self.study_path = path
         self.status.setText("")
+        self.clear_rows()
+        for m in (new_study.read_masks(path) if path else []):
+            self.add_row(file=m.path, layer_name=m.layer, reason=m.reason)
+
+    def clear_rows(self):
+        for row in list(self._rows):
+            self.remove_row(row)
+
+    def add_row(self, file=None, layer_name=None, reason=""):
+        """One row: a project layer (or a saved file) and its reason."""
+        box = QWidget()
+        h = QHBoxLayout(box)
+        h.setContentsMargins(0, 0, 0, 0)
+        combo = _combo()
+        saved = None
+        if file:
+            saved = (file, layer_name)
+            combo.setAllowEmptyLayer(True, os.path.basename(file))
+            combo.setLayer(None)
+        edit = QLineEdit(reason)
+        edit.setPlaceholderText("Why? (required, e.g. insecure)")
+        rm = QPushButton("Remove")
+        h.addWidget(combo, 2)
+        h.addWidget(edit, 2)
+        h.addWidget(rm)
+        row = {"widget": box, "combo": combo, "reason": edit,
+               "saved": saved}
+        rm.clicked.connect(lambda: self.remove_row(row))
+        self._rows.append(row)
+        self.mask_rows.addWidget(box)
+        return row
+
+    def remove_row(self, row):
+        if row in self._rows:
+            self._rows.remove(row)
+        row["widget"].setParent(None)
+        row["widget"].deleteLater()
+
+    def masks(self, study_dir):
+        """core Mask list from the rows; exports QGIS layers as needed."""
+        out = []
+        for row in self._rows:
+            layer = row["combo"].currentLayer()
+            if layer is not None:
+                path, name = layer_export.resolve(layer, study_dir)
+            elif row["saved"]:
+                path, name = row["saved"]
+            else:
+                raise RuntimeError("Choose a layer for each row that leaves "
+                                   "places out, or remove the row.")
+            out.append(new_study.Mask(path, row["reason"].text(), name))
+        return out
 
     def _browse(self):
         path, _ = QFileDialog.getOpenFileName(self, "Choose the area",
@@ -105,11 +153,7 @@ class AreaPage(QWidget):
             a.aoi, a.aoi_layer = layer_export.resolve(layer, study_dir)
         else:
             a.aoi = self.file_edit.text().strip()
-        if self.mask_cb.isChecked():
-            layer = self.mask_box.currentLayer()
-            if layer is not None:
-                a.mask, _name = layer_export.resolve(layer, study_dir)
-            a.mask_description = self.reason.text()
+        a.masks = self.masks(study_dir)
         return a
 
     def save(self):

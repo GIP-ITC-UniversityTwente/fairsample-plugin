@@ -138,6 +138,64 @@ def test_mask_needs_reason():
     assert "mask_description" not in _load(path)["aoi"]
 
 
+def _poly(d, name, box, crs="EPSG:4326"):
+    import geopandas as gpd
+    from shapely.geometry import box as mk
+    p = os.path.join(d, name)
+    gpd.GeoDataFrame({"a": [1]}, geometry=[mk(*box)], crs=crs).to_file(
+        p, driver="GPKG")
+    return p
+
+
+def test_several_masks_merged_with_reasons():
+    import geopandas as gpd
+    d, folder, path = _study()
+    m1 = _poly(d, "a.gpkg", (0, 0, 1, 1))
+    m2 = _poly(d, "b.gpkg", (3000000, 0, 3000001, 1), "EPSG:3857")
+    area = Area(aoi=_file(d), masks=[
+        new_study.Mask(m1, "insecure"),
+        new_study.Mask(m2, " no road   access "),
+        new_study.Mask(m1, "insecure")])
+    # a row without a reason is refused
+    bad = Area(aoi=_file(d), masks=[new_study.Mask(m1, "insecure"),
+                                    new_study.Mask(m2, "  ")])
+    r = _apply(path, bad)
+    assert not r.ok and r.message == new_study.NEEDS_REASON
+    r = _apply(path, area)
+    assert r.ok, r.message
+    a = _load(path)["aoi"]
+    assert a["mask"] == "inputs/mask_merged.gpkg"
+    assert a["mask_description"] == "insecure; no road access"
+    g = gpd.read_file(os.path.join(folder, a["mask"]))
+    assert list(g["reason"]) == ["insecure", "no road access", "insecure"]
+    assert g.crs.to_epsg() == 4326
+    # reopening gives the rows back, in order
+    rows = new_study.read_masks(path)
+    assert [m.reason for m in rows] == ["insecure", "no road access",
+                                        "insecure"]
+    assert all(os.path.exists(m.path) for m in rows)
+    # back to one mask: file used directly, merged file removed
+    r = _apply(path, Area(aoi=_file(d), masks=[new_study.Mask(m1, "x")]))
+    assert r.ok and _load(path)["aoi"]["mask"] == "inputs/a.gpkg"
+    assert not os.path.exists(os.path.join(folder, "inputs",
+                                           "mask_merged.gpkg"))
+    assert [m.reason for m in new_study.read_masks(path)] == ["x"]
+    # none: everything cleared
+    assert _apply(path, Area(aoi=_file(d))).ok
+    assert "mask" not in _load(path)["aoi"]
+    assert new_study.read_masks(path) == []
+
+
+def test_read_masks_single_from_study_only():
+    d, folder, path = _study()
+    m = _file(d, "builtup.gpkg")
+    assert _apply(path, Area(aoi=_file(d), mask=m,
+                             mask_description="insecure")).ok
+    os.remove(os.path.join(folder, "inputs", "mask_sources.json"))
+    rows = new_study.read_masks(path)
+    assert len(rows) == 1 and rows[0].reason == "insecure"
+
+
 def test_library_refusal_keeps_old_file():
     d, folder, path = _study()
     before = open(path, "rb").read()

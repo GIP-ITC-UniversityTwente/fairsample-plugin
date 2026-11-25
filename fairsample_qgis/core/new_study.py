@@ -14,6 +14,7 @@ rewritten as UTF-8 only after the library accepts it.
 """
 from __future__ import annotations
 
+import json
 import os
 import random
 import re
@@ -149,12 +150,30 @@ def split_source(source: str):
 
 
 @dataclass
+class Mask:
+    path: str                      # polygon file
+    reason: str = ""               # required, listed in the report
+    layer: str | None = None       # layer inside a multi-layer file
+
+
+MASK_MERGED = "mask_merged.gpkg"   # inputs/: several masks, one file
+MASK_SOURCES = "mask_sources.json"  # inputs/: the rows, to show again
+
+
+@dataclass
 class Area:
     aoi: str = ""                  # file path
     aoi_layer: str | None = None   # layer inside a multi-layer file
-    mask: str = ""                 # optional "only check inside" file
+    mask: str = ""                 # one "only check inside" file (legacy)
     mask_description: str = ""
+    masks: list = field(default_factory=list)   # list[Mask], one per reason
     copy: bool = True              # copy files into inputs/ (portable)
+
+    def all_masks(self) -> list:
+        out = list(self.masks)
+        if self.mask:
+            out.insert(0, Mask(self.mask, self.mask_description))
+        return out
 
 
 def check_area(a: Area) -> str:
@@ -162,13 +181,78 @@ def check_area(a: Area) -> str:
         return NEEDS_AOI
     if not os.path.exists(a.aoi):
         return f"The area file could not be found: {a.aoi}"
-    if a.mask:
-        if not os.path.exists(a.mask):
+    for m in a.all_masks():
+        if not m.path or not os.path.exists(m.path):
             return ("The file for leaving places out could not be found: "
-                    f"{a.mask}")
-        if not a.mask_description.strip():
+                    f"{m.path}")
+        if not (m.reason or "").strip():
             return NEEDS_REASON
     return ""
+
+
+def join_reasons(masks) -> str:
+    """One description for ``aoi.mask_description`` (distinct, in order)."""
+    seen = []
+    for m in masks:
+        r = " ".join((m.reason or "").split())
+        if r and r not in seen:
+            seen.append(r)
+    return "; ".join(seen)
+
+
+def read_masks(study_path) -> list:
+    """The saved rows (absolute paths) so the Area page can show them again:
+    from ``inputs/mask_sources.json`` when present, else the single
+    ``aoi.mask`` + ``aoi.mask_description``."""
+    import json
+    import yaml
+    study_path = os.fspath(study_path)
+    study_dir = os.path.dirname(os.path.abspath(study_path))
+    try:
+        with open(os.path.join(study_dir, "inputs", MASK_SOURCES),
+                  encoding="utf-8") as fh:
+            rows = json.load(fh)
+        out = [Mask(os.path.normpath(os.path.join(study_dir, r["path"])),
+                    r.get("reason", ""), r.get("layer")) for r in rows]
+        if out:
+            return out
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    try:
+        text, bad = study_file.read_text(study_path)
+        aoi = (yaml.safe_load(text) or {}).get("aoi") or {} if not bad else {}
+    except (OSError, yaml.YAMLError):
+        return []
+    if aoi.get("mask"):
+        return [Mask(os.path.normpath(os.path.join(study_dir, aoi["mask"])),
+                     aoi.get("mask_description") or "")]
+    return []
+
+
+def merge_masks(masks, dest) -> None:
+    """Write all mask polygons to one GeoPackage ``dest`` with a ``reason``
+    column per feature (traceable). Plain geometry I/O, no statistics; later
+    masks are reprojected to the first one's CRS."""
+    import geopandas as gpd
+    import pandas as pd
+    parts, crs = [], None
+    for m in masks:
+        gdf = gpd.read_file(m.path, layer=m.layer) if m.layer else (
+            gpd.read_file(m.path))
+        if gdf.crs is None:
+            raise ValueError(f"{os.path.basename(m.path)} has no coordinate "
+                             "system, so it cannot be combined.")
+        if crs is None:
+            crs = gdf.crs
+        elif gdf.crs != crs:
+            gdf = gdf.to_crs(crs)
+        gdf = gdf[["geometry"]].copy()
+        gdf["reason"] = " ".join(m.reason.split())
+        parts.append(gdf)
+    merged = gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), crs=crs)
+    if os.path.exists(dest):
+        os.remove(dest)
+    merged.to_file(dest, layer="mask", driver="GPKG")
 
 
 def _inside(folder, path) -> bool:
@@ -200,6 +284,10 @@ def bring_in(study_dir, src, copy=True) -> str:
     return map_reference._path_for(study_dir, dst)
 
 
+def _rel(study_dir, p):
+    return map_reference._path_for(study_dir, p)
+
+
 def apply_area(study_path, a: Area) -> Result:
     """Write the area (and optional mask) into the study, validate, save."""
     import yaml
@@ -219,13 +307,34 @@ def apply_area(study_path, a: Area) -> Result:
             aoi["layer"] = a.aoi_layer
         else:
             aoi.pop("layer", None)
-        if a.mask:
-            aoi["mask"] = bring_in(study_dir, a.mask, a.copy)
-            aoi["mask_description"] = a.mask_description.strip()
+        masks = a.all_masks()
+        inputs = os.path.join(study_dir, "inputs")
+        merged = os.path.join(inputs, MASK_MERGED)
+        sources = os.path.join(inputs, MASK_SOURCES)
+        if masks:
+            os.makedirs(inputs, exist_ok=True)
+            rows = [{"path": bring_in(study_dir, m.path, a.copy),
+                     "reason": " ".join(m.reason.split()), "layer": m.layer}
+                    for m in masks]
+            if len(masks) == 1 and not masks[0].layer:
+                aoi["mask"] = rows[0]["path"]
+                if os.path.exists(merged):
+                    os.remove(merged)
+            else:
+                merge_masks(masks, merged)
+                aoi["mask"] = _rel(study_dir, merged)
+            aoi["mask_description"] = join_reasons(masks)
+            with open(sources, "w", encoding="utf-8", newline="\n") as fh:
+                json.dump(rows, fh, indent=1, ensure_ascii=False)
         else:
             aoi.pop("mask", None)
             aoi.pop("mask_description", None)
+            for f in (merged, sources):
+                if os.path.exists(f):
+                    os.remove(f)
         data["aoi"] = aoi
+    except ValueError as exc:
+        return Result(message=str(exc))
     except (OSError, yaml.YAMLError) as exc:
         return Result(message="The study settings could not be read or the "
                       f"area copied: {map_reference.plain_problems(exc)}")
