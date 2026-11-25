@@ -5,10 +5,11 @@ what is set and what is missing, then offers the existing "Run design" action
 after the draw (#18), no way around a validation refusal (#19) and no single
 fairness score (#12).
 """
-from qgis.PyQt.QtWidgets import (QLabel, QMessageBox, QPushButton,
-                                 QVBoxLayout, QWidget)
+from qgis.PyQt.QtWidgets import (QCheckBox, QLabel, QMessageBox,
+                                 QPushButton, QToolButton, QVBoxLayout,
+                                 QWidget)
 
-from ...core import sample_summary
+from ...core import export_fields, sample_summary
 
 
 class SamplePage(QWidget):
@@ -25,6 +26,7 @@ class SamplePage(QWidget):
         self.lines = QLabel("")
         self.lines.setWordWrap(True)
         lay.addWidget(self.lines)
+        self._build_exports(lay)
         self.run_btn = QPushButton("Run design")
         self.run_btn.clicked.connect(self._run)
         lay.addWidget(self.run_btn)
@@ -39,8 +41,66 @@ class SamplePage(QWidget):
         lay.addStretch(1)
         self.refresh()
 
+    def _build_exports(self, lay):
+        """Advanced drawer (closed): output.exports, the extra files."""
+        self.adv = QToolButton()
+        self.adv.setText("Advanced: extra files to save")
+        self.adv.setCheckable(True)
+        self.adv.setAutoRaise(True)
+        self.adv_box = QWidget()
+        ab = QVBoxLayout(self.adv_box)
+        ab.setContentsMargins(0, 0, 0, 0)
+        ab.addWidget(QLabel("Also save:"))
+        self.export_boxes = {}
+        try:
+            allowed = export_fields.allowed()
+        except Exception:  # noqa: BLE001 - library missing: no drawer
+            allowed = []
+        for value, label in export_fields.LABELS:
+            if value in allowed:
+                cb = QCheckBox(label)
+                cb.setChecked(value in export_fields.default()
+                              if allowed else False)
+                self.export_boxes[value] = cb
+                ab.addWidget(cb)
+        hint = QLabel(export_fields.HINT)
+        hint.setWordWrap(True)
+        ab.addWidget(hint)
+        self.exports_btn = QPushButton("Save this choice")
+        self.exports_btn.clicked.connect(self.save_exports)
+        ab.addWidget(self.exports_btn)
+        self.exports_status = QLabel("")
+        self.exports_status.setWordWrap(True)
+        ab.addWidget(self.exports_status)
+        self.adv_box.setVisible(False)
+        self.adv.toggled.connect(self.adv_box.setVisible)
+        lay.addWidget(self.adv)
+        lay.addWidget(self.adv_box)
+
+    def export_fields(self):
+        return export_fields.ExportFields(
+            [v for v, cb in self.export_boxes.items() if cb.isChecked()])
+
+    def save_exports(self):
+        if not self.study_path:
+            self.exports_status.setText("Create or open a study first.")
+            return
+        res = export_fields.apply_fields(self.study_path,
+                                         self.export_fields())
+        self.exports_status.setText(_esc(res.message))
+        if res.ok:
+            self.refresh()
+
     def set_study(self, path):
         self.study_path = path
+        self.exports_status.setText("")
+        if path:
+            try:
+                chosen = export_fields.read_fields(path).exports
+            except OSError:
+                chosen = export_fields.default()
+            for v, cb in self.export_boxes.items():
+                cb.setChecked(v in chosen)
         self.refresh()
 
     def refresh(self):

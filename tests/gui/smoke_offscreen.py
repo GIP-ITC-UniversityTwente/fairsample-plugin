@@ -360,6 +360,45 @@ def advanced_drawers():
     g.deleteLater()
 
 
+def advanced_size_sample():
+    from fairsample_qgis.core import budget_fields as bf
+    from fairsample_qgis.core import export_fields as ef
+    from fairsample_qgis.gui.pages.sample import SamplePage
+    from fairsample_qgis.gui.pages.size import SizePage
+    p = SizePage(IFACE)
+    ensure(p.prec_box.isHidden() and not p.prec_adv.isChecked(), "size open")
+    p.set_study(fresh_study("adv_size.yaml", COMPLETE_STUDY))
+    ensure(p.hw_slider.value() == 10 and p.acc_slider.value() == 85, "defaults")
+    ensure(p.fields().halfwidth is None, "untouched slider must not write")
+    p.hw_slider.setValue(15)
+    p.acc_slider.setValue(70)
+    p.save()
+    ensure("Size saved" in p.status.text(), p.status.text())
+    f = bf.read_fields(p.study_path)
+    ensure((f.halfwidth, f.accuracy) == (0.15, 0.7), "not read back")
+    for m in p.methods.buttons():
+        if m.property("method_val") == "neyman":
+            m.setChecked(True)
+    ensure(not p.neyman_note.isHidden(), "Neyman note not shown")
+    p.deleteLater()
+    s = SamplePage(IFACE)
+    ensure(s.adv_box.isHidden() and not s.adv.isChecked(), "sample open")
+    s.set_study(fresh_study("adv_exp.yaml", COMPLETE_STUDY))
+    ensure(all(cb.isChecked() for cb in s.export_boxes.values()), "default")
+    s.export_boxes["geojson"].setChecked(False)
+    s.save_exports()
+    ensure(ef.read_fields(s.study_path).exports == ["csv"],
+           s.exports_status.text())
+    for cb in s.export_boxes.values():
+        cb.setChecked(False)
+    s.save_exports()
+    ensure(ef.read_fields(s.study_path).exports == [], "none not saved")
+    s.set_study(s.study_path)
+    ensure(not any(cb.isChecked() for cb in s.export_boxes.values()),
+           "none not shown")
+    s.deleteLater()
+
+
 COMPLETE_STUDY = """
 aoi: {path: aoi.geojson}
 design: {audit_target: SAM3 roofs, task: instance, purpose: validation}
@@ -510,6 +549,7 @@ def main():
     check("area page: add/remove keep-area row", area_page)
     check("groups page: cards", groups_page)
     check("advanced drawers: product and groups", advanced_drawers)
+    check("advanced drawers: size and sample", advanced_size_sample)
     check("sample page: incomplete vs complete", sample_page)
     check("results page: headline and design-only", results_page)
     check("notes dialog: save/remove", notes_dialog)

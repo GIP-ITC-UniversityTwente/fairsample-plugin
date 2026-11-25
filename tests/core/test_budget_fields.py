@@ -104,6 +104,54 @@ def test_estimate_marked_as_estimate():
     assert not bad.ok and bf.ESTIMATE_NOTE not in bad.lines
 
 
+def test_advanced_defaults_from_schema_and_temp_bounds():
+    assert bf.halfwidth_default() == 0.10
+    assert bf.accuracy_default() == 0.85
+    assert (bf.HALFWIDTH_MIN_PCT, bf.HALFWIDTH_MAX_PCT) == (5, 20)
+    assert (bf.ACCURACY_MIN_PCT, bf.ACCURACY_MAX_PCT) == (50, 99)
+    with open(bf.__file__, encoding="utf-8") as fh:
+        assert fh.read().count("TEMPORARY") >= 2
+
+
+def test_advanced_written_only_when_not_default():
+    p = _study()
+    f = bf.read_fields(p)
+    assert (f.halfwidth, f.accuracy) == (0.10, 0.85)
+    assert _fake(p, bf.BudgetFields(halfwidth=0.15, accuracy=0.7)).ok
+    d = _load(p)["design"]
+    assert d["target_halfwidth"] == 0.15 and d["assumed_accuracy"] == 0.7
+    g = bf.read_fields(p)
+    assert (g.halfwidth, g.accuracy) == (0.15, 0.7)
+    # back to the default removes the keys; None leaves the file alone
+    assert _fake(p, bf.BudgetFields(halfwidth=0.10)).ok
+    d = _load(p)["design"]
+    assert "target_halfwidth" not in d and d["assumed_accuracy"] == 0.7
+    assert _fake(p, bf.BudgetFields(accuracy=0.85)).ok
+    assert "assumed_accuracy" not in _load(p)["design"]
+    # other design keys survive
+    assert _load(p)["design"]["audit_target"] == "SAM3 roofs"
+
+
+def test_advanced_refused_plainly_file_unchanged():
+    p = _study()
+    before = open(p, encoding="utf-8").read()
+    for bad, msg in ((dict(halfwidth=0.01), bf.NEEDS_HALFWIDTH),
+                     (dict(halfwidth=0.5), bf.NEEDS_HALFWIDTH),
+                     (dict(halfwidth="x"), bf.NEEDS_HALFWIDTH),
+                     (dict(accuracy=0.4), bf.NEEDS_ACCURACY),
+                     (dict(accuracy=1.0), bf.NEEDS_ACCURACY),
+                     (dict(accuracy=True), bf.NEEDS_ACCURACY)):
+        res = bf.apply_fields(p, bf.BudgetFields(**bad))
+        assert not res.ok and res.message == msg, bad
+    assert open(p, encoding="utf-8").read() == before
+
+
+def test_hints_are_honest():
+    assert "never changes a measured value" in bf.HALFWIDTH_HINT
+    assert "do not use it" in bf.ACCURACY_HINT
+    assert "same split" in bf.NEYMAN_NOTE
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

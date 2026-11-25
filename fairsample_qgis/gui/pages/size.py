@@ -4,9 +4,10 @@ they shared between groups. Logic in ``core.budget_fields``; the table of
 expected numbers is the library's budget (marked as an estimate). No fairness
 score is shown and no non-probability option exists (#12, #19).
 """
+from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
-                                 QLabel, QPushButton, QRadioButton, QSpinBox,
-                                 QToolButton, QVBoxLayout, QWidget)
+                                 QLabel, QPushButton, QRadioButton, QSlider,
+                                 QSpinBox, QToolButton, QVBoxLayout, QWidget)
 
 from ...core import budget_fields as bf
 
@@ -90,6 +91,8 @@ class SizePage(QWidget):
         lay.addWidget(self.adv)
         lay.addWidget(self.adv_box)
 
+        self._build_precision(lay)
+
         self.save_btn = QPushButton("Check and save")
         self.save_btn.clicked.connect(self.save)
         lay.addWidget(self.save_btn)
@@ -105,6 +108,78 @@ class SizePage(QWidget):
         lay.addWidget(self.table)
         lay.addStretch(1)
         self._update_time()
+
+    def _slider(self, lo, hi, dflt_pct):
+        sl = QSlider(Qt.Orientation.Horizontal)
+        sl.setRange(lo, hi)
+        sl.setValue(min(max(dflt_pct, lo), hi))
+        return sl
+
+    def _build_precision(self, lay):
+        """Advanced drawer (closed): precision wanted and expected accuracy.
+        Slider bounds are the plugin's own (TEMPORARY until library PR m)."""
+        self._loading = False
+        self._hw_touched = False
+        self._acc_touched = False
+        self.prec_adv = QToolButton()
+        self.prec_adv.setText("Advanced: precision and expected accuracy")
+        self.prec_adv.setCheckable(True)
+        self.prec_adv.setAutoRaise(True)
+        self.prec_box = QWidget()
+        pb = QVBoxLayout(self.prec_box)
+        pb.setContentsMargins(0, 0, 0, 0)
+        hw_def = round(bf.halfwidth_default() * 100)
+        acc_def = round(bf.accuracy_default() * 100)
+        pb.addWidget(QLabel("Precision wanted per group (plus or minus)"))
+        hrow = QHBoxLayout()
+        self.hw_slider = self._slider(bf.HALFWIDTH_MIN_PCT,
+                                      bf.HALFWIDTH_MAX_PCT, hw_def)
+        self.hw_value = QLabel("")
+        hrow.addWidget(self.hw_slider, 1)
+        hrow.addWidget(self.hw_value)
+        pb.addLayout(hrow)
+        self.hw_hint = QLabel(bf.HALFWIDTH_HINT)
+        self.hw_hint.setWordWrap(True)
+        pb.addWidget(self.hw_hint)
+        pb.addWidget(QLabel("How accurate do you expect the map to be? "
+                            "(a guess)"))
+        arow = QHBoxLayout()
+        self.acc_slider = self._slider(bf.ACCURACY_MIN_PCT,
+                                       bf.ACCURACY_MAX_PCT, acc_def)
+        self.acc_value = QLabel("")
+        arow.addWidget(self.acc_slider, 1)
+        arow.addWidget(self.acc_value)
+        pb.addLayout(arow)
+        self.acc_hint = QLabel(bf.ACCURACY_HINT)
+        self.acc_hint.setWordWrap(True)
+        pb.addWidget(self.acc_hint)
+        self.neyman_note = QLabel(bf.NEYMAN_NOTE)
+        self.neyman_note.setWordWrap(True)
+        self.neyman_note.setVisible(False)
+        pb.addWidget(self.neyman_note)
+        self.hw_slider.valueChanged.connect(self._hw_changed)
+        self.acc_slider.valueChanged.connect(self._acc_changed)
+        self.methods.buttonToggled.connect(
+            lambda *_: self._update_neyman_note())
+        self._hw_changed(self.hw_slider.value())
+        self._acc_changed(self.acc_slider.value())
+        self.prec_box.setVisible(False)
+        self.prec_adv.toggled.connect(self.prec_box.setVisible)
+        lay.addWidget(self.prec_adv)
+        lay.addWidget(self.prec_box)
+
+    def _hw_changed(self, v):
+        self.hw_value.setText(f"± {v} %")
+        if not self._loading:
+            self._hw_touched = True
+
+    def _acc_changed(self, v):
+        self.acc_value.setText(f"{v} %")
+        if not self._loading:
+            self._acc_touched = True
+
+    def _update_neyman_note(self):
+        self.neyman_note.setVisible(self._method() == "neyman")
 
     # -- study ---------------------------------------------------------
     def set_study(self, path):
@@ -122,10 +197,16 @@ class SizePage(QWidget):
         else:
             self.own_rb.setChecked(True)
             self.own_n.setValue(int(f.n_total))
+        self._loading = True
+        self.hw_slider.setValue(round(f.halfwidth * 100))
+        self.acc_slider.setValue(round(f.accuracy * 100))
+        self._loading = False
+        self._hw_touched = self._acc_touched = False
         self.priority_rb.setVisible(f.method == "priority")
         self._check_method(f.method)
         if f.method == "neyman":
             self.adv.setChecked(True)
+        self._update_neyman_note()
         self._update_time()
 
     def _check_method(self, method):
@@ -139,7 +220,12 @@ class SizePage(QWidget):
 
     def fields(self):
         n = self.own_n.value() if self.own_rb.isChecked() else bf.AUTO
-        return bf.BudgetFields(n_total=n, method=self._method())
+        # A slider that was not moved leaves the file's value alone (it may
+        # lie outside the slider range, or be the default).
+        hw = self.hw_slider.value() / 100.0 if self._hw_touched else None
+        acc = self.acc_slider.value() / 100.0 if self._acc_touched else None
+        return bf.BudgetFields(n_total=n, method=self._method(),
+                               halfwidth=hw, accuracy=acc)
 
     def _update_time(self):
         if self.own_rb.isChecked():

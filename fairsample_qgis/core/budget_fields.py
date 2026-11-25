@@ -32,10 +32,69 @@ NEEDS_N = ("Give the number of places as a whole number above 0, or choose "
            "Recommended.")
 
 
+# Advanced (UI_Design 10.3): design.target_halfwidth, design.assumed_accuracy.
+# The library schema gives no range for either (the only library rule is
+# 0 < halfwidth < 1; assumed_accuracy is checked in DesignContext at run
+# time, not by validate_config). These bounds are the plugin's own choice.
+# TEMPORARY until library PR (m) puts min/max in config.schema().
+HALFWIDTH_MIN_PCT, HALFWIDTH_MAX_PCT = 5, 20      # TEMPORARY (PR m)
+ACCURACY_MIN_PCT, ACCURACY_MAX_PCT = 50, 99       # TEMPORARY (PR m)
+HALFWIDTH_HINT = ("How narrow the margin of error should be for each group. "
+                  "It sets how many places the Recommended size asks for. "
+                  "It also decides when the results call a group 'too few "
+                  "places to say' (grey, not a verdict): the narrower you "
+                  "ask, the more groups end up grey. It never changes a "
+                  "measured value.")
+ACCURACY_HINT = ("A guess, used only to work out how many places to check. "
+                 "The intervals in the results are measured from your "
+                 "checked places and do not use it.")
+NEYMAN_NOTE = ("With one guess for every group, 'Optimal allocation "
+               "(Neyman)' gives the same split as 'In proportion to their "
+               "size'; this guess does not make it better. The guess still "
+               "sets the Recommended number of places.")
+NEEDS_HALFWIDTH = (f"Choose a precision between {HALFWIDTH_MIN_PCT} and "
+                   f"{HALFWIDTH_MAX_PCT} %.")
+NEEDS_ACCURACY = (f"Choose an expected accuracy between {ACCURACY_MIN_PCT} "
+                  f"and {ACCURACY_MAX_PCT} %.")
+
+
 @dataclass
 class BudgetFields:
     n_total: object = AUTO      # "auto" or a positive int
     method: str = "equal"
+    # fractions (0.10 = 10 %); None = leave whatever the file has
+    halfwidth: object = None
+    accuracy: object = None
+
+
+def _design_schema(key) -> dict:
+    from fairsample.config import schema
+    return schema()["design"][key]
+
+
+def halfwidth_default() -> float:
+    return float(_design_schema("target_halfwidth")["default"])
+
+
+def accuracy_default() -> float:
+    return float(_design_schema("assumed_accuracy")["default"])
+
+
+def _pct_ok(v, lo, hi) -> bool:
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return False
+    return lo - 1e-9 <= v * 100 <= hi + 1e-9
+
+
+def _same(a, b) -> bool:
+    return abs(float(a) - float(b)) < 1e-9
+
+
+def _num(v, default):
+    """A number from the file, else the library default."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return default
+    return float(v)
 
 
 def allowed_methods() -> list:
@@ -48,6 +107,12 @@ def check_fields(f: BudgetFields) -> str:
     """Plain-language problem, or '' when fine."""
     if f.method not in allowed_methods():
         return "Choose how places are shared between groups."
+    if f.halfwidth is not None and not _pct_ok(
+            f.halfwidth, HALFWIDTH_MIN_PCT, HALFWIDTH_MAX_PCT):
+        return NEEDS_HALFWIDTH
+    if f.accuracy is not None and not _pct_ok(
+            f.accuracy, ACCURACY_MIN_PCT, ACCURACY_MAX_PCT):
+        return NEEDS_ACCURACY
     n = f.n_total
     if n == AUTO:
         return ""
@@ -67,6 +132,9 @@ def read_fields(study_path) -> BudgetFields:
         n = int(n)
     f.n_total = n if (n == AUTO or isinstance(n, int)) else AUTO
     f.method = b.get("method", f.method)
+    d = (yaml.safe_load(text) or {}).get("design") or {}
+    f.halfwidth = _num(d.get("target_halfwidth"), halfwidth_default())
+    f.accuracy = _num(d.get("assumed_accuracy"), accuracy_default())
     return f
 
 
@@ -89,6 +157,19 @@ def apply_fields(study_path, f: BudgetFields) -> new_study.Result:
     budget["n_total"] = f.n_total
     budget["method"] = f.method
     data["budget"] = budget
+    # Advanced numbers: a key is written only when it differs from the
+    # library default; a value equal to the default removes it.
+    design = dict(data.get("design") or {})
+    for key, val, dflt in (("target_halfwidth", f.halfwidth, halfwidth_default),
+                           ("assumed_accuracy", f.accuracy, accuracy_default)):
+        if val is None:
+            continue
+        if _same(val, dflt()):
+            design.pop(key, None)
+        else:
+            design[key] = round(float(val), 4)
+    if design or "design" in data:
+        data["design"] = design
     res = new_study._write_validated(study_path, data)
     if res.ok:
         res.message = "Size saved."
