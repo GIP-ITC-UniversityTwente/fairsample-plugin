@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from dataclasses import dataclass
 
 import yaml
@@ -39,6 +40,31 @@ class DesignFields:
     tile_size_m: float = DEFAULT_TILE
     seed: int | None = None
     audit_target: str | None = None   # None: leave as it is (Check mode)
+    # Advanced: what an unlisted map was made from. None leaves the file as
+    # it is; [] removes the key.
+    target_inputs: list | None = None
+
+
+INPUTS_HINT = ("Only fill this in if your map is not in the list. Say what "
+               "it was made from (for example vhr_imagery or "
+               "google_open_buildings_v3). FairSample then warns if a group "
+               "layer was made from the same source. This can only add "
+               "warnings, never remove one.")
+
+
+def parse_ids(text) -> list:
+    """'a, b; c' (or a list) -> ['a', 'b', 'c']; blanks and repeats dropped.
+    The library wants a list of non-empty names (``_is_id_list``)."""
+    if isinstance(text, (list, tuple)):
+        parts = [str(t) for t in text]
+    else:
+        parts = re.split(r"[,;\n]+", str(text or ""))
+    out = []
+    for t in parts:
+        t = t.strip()
+        if t and t not in out:
+            out.append(t)
+    return out
 
 
 def allowed(key: str) -> list:
@@ -64,6 +90,9 @@ def check_fields(f: DesignFields) -> str:
         return "The random seed must be a whole number (0 or more)."
     if f.audit_target is not None and not f.audit_target.strip():
         return map_reference.NEEDS_TARGET
+    if f.target_inputs is not None and parse_ids(f.target_inputs) != [
+            str(t).strip() for t in f.target_inputs]:
+        return "Give each source as a short name, one after the other."
     return ""
 
 
@@ -90,6 +119,8 @@ def read_fields(study_path) -> DesignFields:
     f.tile_size_m = design.get("tile_size_m", f.tile_size_m)
     f.seed = design.get("seed")
     f.audit_target = design.get("audit_target")
+    ids = design.get("audit_target_inputs")
+    f.target_inputs = [str(t) for t in ids] if isinstance(ids, list) else []
     return f
 
 
@@ -116,6 +147,12 @@ def apply_fields(study_path, f: DesignFields) -> new_study.Result:
         design["seed"] = f.seed
     if f.audit_target is not None:
         design["audit_target"] = f.audit_target.strip()
+    if f.target_inputs is not None:
+        ids = parse_ids(f.target_inputs)
+        if ids:
+            design["audit_target_inputs"] = ids
+        else:
+            design.pop("audit_target_inputs", None)
     if not str(design.get("audit_target") or "").strip():
         return new_study.Result(message=map_reference.NEEDS_TARGET)
     data["design"] = design

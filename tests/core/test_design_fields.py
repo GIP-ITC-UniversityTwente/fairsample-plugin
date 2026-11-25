@@ -121,6 +121,42 @@ def test_seed_dice():
     assert 1000 <= df.new_seed(random.Random(3)) <= 9999
 
 
+def test_parse_ids():
+    assert df.parse_ids("a, b;c\n a ,,") == ["a", "b", "c"]
+    assert df.parse_ids(None) == [] and df.parse_ids(["x ", "x"]) == ["x"]
+
+
+def test_target_inputs_write_read_remove_and_keep():
+    p = _study()
+    assert _fake(p, df.DesignFields(
+        target_inputs=["vhr_imagery", "google_open_buildings_v3"])).ok
+    assert _load(p)["design"]["audit_target_inputs"] == [
+        "vhr_imagery", "google_open_buildings_v3"]
+    assert df.read_fields(p).target_inputs == [
+        "vhr_imagery", "google_open_buildings_v3"]
+    assert _fake(p, df.DesignFields()).ok            # None: left alone
+    assert "audit_target_inputs" in _load(p)["design"]
+    assert _fake(p, df.DesignFields(target_inputs=[])).ok   # [] removes
+    assert "audit_target_inputs" not in _load(p)["design"]
+    assert df.read_fields(p).target_inputs == []
+
+
+def test_target_inputs_real_library_and_hint():
+    p = _study()
+    d = _load(p)
+    gj = os.path.join(os.path.dirname(p), "aoi.geojson")
+    with open(gj, "w", encoding="utf-8") as fh:
+        fh.write("{}")
+    d["aoi"] = {"path": gj}
+    with open(p, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(d, fh)
+    res = df.apply_fields(p, df.DesignFields(target_inputs=["vhr_imagery"]))
+    assert res.ok, res.message
+    assert "only add" in df.INPUTS_HINT or "only add" in " ".join(
+        df.INPUTS_HINT.split())
+    assert "never remove" in df.INPUTS_HINT
+
+
 if __name__ == "__main__":
     for n, fn in list(globals().items()):
         if n.startswith("test_"):

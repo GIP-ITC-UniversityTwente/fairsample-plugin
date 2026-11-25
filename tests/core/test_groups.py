@@ -251,6 +251,90 @@ def test_no_combined_score_or_bypass():
     assert "coreset" not in src and "fairness_score" not in src
 
 
+def test_min_units_default_from_library_and_rule():
+    from fairsample.config import schema
+    assert g.min_units_default() == schema()["design"][
+        "min_units_per_stratum"]["default"] == 30
+    assert g.check_min_units(1) == "" and g.check_min_units(30) == ""
+    for bad in (0, -1, 2.5, "5", True, None):
+        assert g.check_min_units(bad) == g.NEEDS_MIN
+
+
+def test_min_units_write_read_default_removes_key():
+    p = _study()
+    ch = {"ghs_smod": g.Choice("ghs_smod")}
+    assert g.read_min_units(p) == (30, None)
+    res = _fake(g.apply_choices, p, ch, g._UNSET, 12)
+    assert res.ok, res.message
+    assert _load(p)["design"]["min_units_per_stratum"] == 12
+    assert g.read_min_units(p) == (12, None)
+    assert _fake(g.apply_choices, p, ch, g._UNSET, 30).ok
+    assert "min_units_per_stratum" not in _load(p)["design"]
+    # omitted: left alone
+    assert _fake(g.apply_choices, p, ch, g._UNSET, 7).ok
+    assert _fake(g.apply_choices, p, ch).ok
+    assert _load(p)["design"]["min_units_per_stratum"] == 7
+    assert not _fake(g.apply_choices, p, ch, g._UNSET, 0).ok
+
+
+def test_strata_min_units_overrides_so_control_is_refused():
+    p = _study()
+    ch = {"ghs_smod": g.Choice("ghs_smod")}
+    assert _fake(g.apply_choices, p, ch).ok
+    data = _load(p)
+    data["strata"]["min_units"] = 50
+    with open(p, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(data, fh, sort_keys=False)
+    assert g.read_min_units(p) == (30, 50)
+    with open(p, "rb") as fh:
+        before = fh.read()
+    res = _fake(g.apply_choices, p, ch, g._UNSET, 10)
+    with open(p, "rb") as fh:
+        assert not res.ok and fh.read() == before
+    assert "50" in res.message and "overrides" in res.message
+    # saving the cards without the control still works
+    assert _fake(g.apply_choices, p, ch).ok
+
+
+def test_assign_values_from_schema():
+    assert g.assign_values() == ["centroid", "majority"]
+    assert g.assign_default() == "centroid"
+    assert set(g.ASSIGN_TEXT) == set(g.assign_values())
+
+
+def test_own_layer_assign_and_inputs():
+    p = _study()
+    src = _polys()
+    own = g.OwnLayer("districts", src, "grp", layer="districts",
+                     assign="majority", inputs=["google_open_buildings_v3"])
+    assert _fake(g.apply_choices, p, {}, own).ok
+    sp = _load(p)["strata"]["layers"]["districts"]
+    assert sp["assign"] == "majority"
+    assert sp["inputs"] == ["google_open_buildings_v3"]
+    back = g.read_own(p)
+    assert back.assign == "majority"
+    assert back.inputs == ["google_open_buildings_v3"]
+    # default assign and no inputs: keys are not written
+    own2 = g.OwnLayer("districts", src, "grp", layer="districts",
+                      assign="centroid")
+    assert _fake(g.apply_choices, p, {}, own2).ok
+    sp = _load(p)["strata"]["layers"]["districts"]
+    assert "assign" not in sp and "inputs" not in sp
+    assert g.check_own(g.OwnLayer("d", src, "grp", assign="nearest"))
+
+
+def test_own_assign_inputs_real_library():
+    p = _study()
+    d = _load(p)
+    d["aoi"] = {"path": _polys()}
+    with open(p, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(d, fh)
+    own = g.OwnLayer("districts", _polys(), "grp", layer="districts",
+                     assign="majority", inputs=["vhr_imagery"])
+    res = g.apply_choices(p, {}, own, 20)
+    assert res.ok, res.message
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

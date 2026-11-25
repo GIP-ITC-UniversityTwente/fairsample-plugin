@@ -319,6 +319,47 @@ def groups_page():
     p.deleteLater()
 
 
+def advanced_drawers():
+    from fairsample_qgis.core import design_fields as df
+    from fairsample_qgis.core import groups as gr
+    from fairsample_qgis.gui.pages.groups import GroupsPage
+    from fairsample_qgis.gui.pages.product import ProductPage
+    # Product: closed by default, inputs round trip, never-list absent
+    p = ProductPage(IFACE)
+    p.set_study(fresh_study("adv_prod.yaml"))
+    ensure(not p.adv.isChecked() and p.adv_box.isHidden(), "product open")
+    p.adv.setChecked(True)
+    ensure(not p.adv_box.isHidden(), "product drawer did not open")
+    p.inputs.setText("vhr_imagery, other_model")
+    ensure(p.fields().target_inputs == ["vhr_imagery", "other_model"])
+    ensure(df.INPUTS_HINT in p.inputs_hint.text())
+    p.set_mode(False)
+    ensure(not p.adv_box.isHidden(), "inputs hidden in plan mode")
+    p.deleteLater()
+    # Groups: closed by default, min units round trip, locked note
+    g = GroupsPage(IFACE)
+    ensure(g.adv_box.isHidden() and g.own_card.adv_box.isHidden(),
+           "groups drawers open")
+    ensure(g.min_units.value() == gr.min_units_default(), "min default")
+    g.set_study(fresh_study("adv_groups.yaml", COMPLETE_STUDY))
+    g.min_units.setValue(12)
+    g.cards[0].tick.setChecked(True)
+    g.save()
+    ensure(gr.read_min_units(g.study_path)[0] == 12,
+           f"min units not saved: {g.status.text()}")
+    g.set_study(g.study_path)
+    ensure(g.min_units.value() == 12, "min units not read back")
+    ensure(g.own_card.assign.count() == len(gr.assign_values()))
+    ensure(g.own_card.assign.currentData() == gr.assign_default())
+    locked = fresh_study("adv_locked.yaml", COMPLETE_STUDY.replace(
+        "strata:\n", "strata:\n  min_units: 50\n"))
+    g.set_study(locked)
+    ensure(not g.min_units.isEnabled() and not g.min_note.isHidden(),
+           "locked control not shown as locked")
+    ensure("50" in g.min_note.text(), "locked note missing the value")
+    g.deleteLater()
+
+
 COMPLETE_STUDY = """
 aoi: {path: aoi.geojson}
 design: {audit_target: SAM3 roofs, task: instance, purpose: validation}
@@ -468,6 +509,7 @@ def main():
     check("size page: own number, minutes", size_page)
     check("area page: add/remove keep-area row", area_page)
     check("groups page: cards", groups_page)
+    check("advanced drawers: product and groups", advanced_drawers)
     check("sample page: incomplete vs complete", sample_page)
     check("results page: headline and design-only", results_page)
     check("notes dialog: save/remove", notes_dialog)

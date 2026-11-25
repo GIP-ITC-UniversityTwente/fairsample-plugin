@@ -8,12 +8,16 @@ import os
 from qgis.core import QgsMapLayerProxyModel, QgsProject
 from qgis.gui import QgsFieldComboBox, QgsMapLayerComboBox
 from qgis.PyQt.QtWidgets import (QButtonGroup, QCheckBox, QComboBox,
-                                 QFrame, QHBoxLayout, QLabel, QPushButton,
-                                 QRadioButton, QScrollArea, QSpinBox,
-                                 QVBoxLayout, QWidget)
+                                 QFrame, QHBoxLayout, QLabel, QLineEdit,
+                                 QPushButton, QRadioButton, QScrollArea,
+                                 QSpinBox, QToolButton, QVBoxLayout,
+                                 QWidget)
 
 from ...bridge import layer_export
+from ...core import design_fields as _df
 from ...core import groups as gr
+
+gr_ids = _df.parse_ids
 
 
 def _esc(t):
@@ -148,6 +152,38 @@ class _OwnCard(QFrame):
                 rb.setChecked(True)
         row.addStretch(1)
         b.addLayout(row)
+        # Advanced drawer (default closed): assign rule + what it was made from
+        self.adv = QToolButton()
+        self.adv.setText("Advanced")
+        self.adv.setCheckable(True)
+        self.adv.setAutoRaise(True)
+        self.adv_box = QWidget()
+        av = QVBoxLayout(self.adv_box)
+        av.setContentsMargins(0, 0, 0, 0)
+        row = QHBoxLayout()
+        row.addWidget(QLabel(gr.ASSIGN_LABEL))
+        self.assign = QComboBox()
+        for v in gr.assign_values():
+            self.assign.addItem(gr.ASSIGN_TEXT.get(v, v), v)
+        i = self.assign.findData(gr.assign_default())
+        if i >= 0:
+            self.assign.setCurrentIndex(i)
+        row.addWidget(self.assign, 1)
+        av.addLayout(row)
+        row = QHBoxLayout()
+        row.addWidget(QLabel("What was this layer made from?"))
+        self.inputs = QLineEdit()
+        self.inputs.setPlaceholderText("only if it came from another map")
+        row.addWidget(self.inputs, 1)
+        av.addLayout(row)
+        hint = QLabel(gr.OWN_INPUTS_HINT)
+        hint.setWordWrap(True)
+        hint.setStyleSheet("color: gray")
+        av.addWidget(hint)
+        self.adv_box.setVisible(False)
+        self.adv.toggled.connect(self.adv_box.setVisible)
+        b.addWidget(self.adv)
+        b.addWidget(self.adv_box)
         self.saved_note = QLabel("")
         self.saved_note.setStyleSheet("color: gray")
         self.saved_note.setWordWrap(True)
@@ -193,6 +229,10 @@ class _OwnCard(QFrame):
             self.saved_note.setText("")
             return
         self.set_role(own.role)
+        i = self.assign.findData(own.assign or gr.assign_default())
+        if i >= 0:
+            self.assign.setCurrentIndex(i)
+        self.inputs.setText(", ".join(own.inputs or []))
         found = (QgsProject.instance().mapLayersByName(own.source_name)
                  if own.source_name else [])
         if found:
@@ -223,7 +263,9 @@ class _OwnCard(QFrame):
             name=gr.own_name(layer.name()), path=path,
             field=self.field_box.currentField(), layer=lname,
             role=self.role(), bins=self.bins.value() if num else None,
-            source_name=layer.name())
+            source_name=layer.name(),
+            assign=self.assign.currentData(),
+            inputs=gr_ids(self.inputs.text()))
 
 
 class GroupsPage(QWidget):
@@ -249,6 +291,32 @@ class GroupsPage(QWidget):
         self.own_card.tick.toggled.connect(
             lambda *_: self._role_changed(None))
         cl.addWidget(self.own_card)
+        # Advanced drawer (default closed): smallest group size
+        self.adv = QToolButton()
+        self.adv.setText("Advanced: smallest group size")
+        self.adv.setCheckable(True)
+        self.adv.setAutoRaise(True)
+        self.adv_box = QWidget()
+        av = QVBoxLayout(self.adv_box)
+        av.setContentsMargins(0, 0, 0, 0)
+        row = QHBoxLayout()
+        row.addWidget(QLabel("Smallest group size (places); smaller groups "
+                             "are merged"))
+        self.min_units = QSpinBox()
+        self.min_units.setRange(1, 1000000)
+        self.min_units.setValue(gr.min_units_default())
+        row.addWidget(self.min_units)
+        row.addStretch(1)
+        av.addLayout(row)
+        self.min_note = QLabel("")
+        self.min_note.setWordWrap(True)
+        self.min_note.setStyleSheet("color: #c62828")
+        self.min_note.setVisible(False)
+        av.addWidget(self.min_note)
+        self.adv_box.setVisible(False)
+        self.adv.toggled.connect(self.adv_box.setVisible)
+        cl.addWidget(self.adv)
+        cl.addWidget(self.adv_box)
         cl.addStretch(1)
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -275,6 +343,12 @@ class GroupsPage(QWidget):
             if c is not None:
                 card.set_value(c)
         self.own_card.set_value(gr.read_own(path))
+        n, locked = gr.read_min_units(path)
+        self.min_units.setValue(int(n))
+        self.min_units.setEnabled(locked is None)
+        self.min_note.setText(gr.MIN_LOCKED.format(n=locked)
+                              if locked is not None else "")
+        self.min_note.setVisible(locked is not None)
 
     # -- rules ---------------------------------------------------------
     def choices(self):
@@ -305,7 +379,10 @@ class GroupsPage(QWidget):
         if isinstance(own, str):
             self._show(own, False)
             return
-        res = gr.apply_choices(self.study_path, self.choices(), own)
+        res = gr.apply_choices(
+            self.study_path, self.choices(), own,
+            min_units=(self.min_units.value()
+                       if self.min_units.isEnabled() else gr._UNSET))
         self._show(res.message, res.ok)
         if res.ok:
             for n in res.notes:

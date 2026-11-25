@@ -87,11 +87,13 @@ class ProductPage(QWidget):
         self._select_size(df.DEFAULT_TILE)
 
         self.adv = QToolButton()
-        self.adv.setText("Advanced: random seed, cores")
+        self.adv.setText("Advanced: random seed, map sources, cores")
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
         self.adv_box = QWidget()
-        arow = QHBoxLayout(self.adv_box)
+        avl = QVBoxLayout(self.adv_box)
+        avl.setContentsMargins(0, 0, 0, 0)
+        arow = QHBoxLayout()
         arow.setContentsMargins(0, 0, 0, 0)
         self.seed = QSpinBox()
         self.seed.setRange(0, 2147483647)
@@ -102,6 +104,18 @@ class ProductPage(QWidget):
         arow.addWidget(self.seed)
         arow.addWidget(dice)
         arow.addStretch(1)
+        avl.addLayout(arow)
+        irow = QHBoxLayout()
+        irow.addWidget(QLabel("What was this map made from? (only if not "
+                              "in the list)"))
+        self.inputs = QLineEdit()
+        self.inputs.setPlaceholderText("e.g. vhr_imagery, another_model")
+        irow.addWidget(self.inputs, 1)
+        avl.addLayout(irow)
+        self.inputs_hint = QLabel(df.INPUTS_HINT)
+        self.inputs_hint.setWordWrap(True)
+        self.inputs_hint.setStyleSheet("color: gray")
+        avl.addWidget(self.inputs_hint)
         self.cores_box = QWidget()
         crow = QHBoxLayout(self.cores_box)
         crow.setContentsMargins(0, 0, 0, 0)
@@ -173,6 +187,7 @@ class ProductPage(QWidget):
         self.seed.setValue(int(f.seed) if f.seed is not None else 0)
         self.cores.setValue(perf.read_cores(path))
         self.name.setText(f.audit_target or "")
+        self.inputs.setText(", ".join(f.target_inputs or []))
 
     def _set_task(self, task):
         for b in self.cards.buttons():
@@ -215,7 +230,8 @@ class ProductPage(QWidget):
             task=self._task(),
             purpose="validation" if self.check_mode else self._purpose(),
             tile_size_m=self._size(), seed=self.seed.value(),
-            audit_target=None if self.check_mode else self.name.text())
+            audit_target=None if self.check_mode else self.name.text(),
+            target_inputs=df.parse_ids(self.inputs.text()))
 
     def save(self):
         if not self.study_path:

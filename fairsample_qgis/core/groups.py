@@ -183,10 +183,67 @@ class OwnLayer:
     bins: int | None = None        # number field only: 2 to 4 groups
     labels: list = field(default_factory=list)
     source_name: str = ""          # the QGIS layer name, for display
+    # Advanced: None = the library default (centroid); inputs = what the
+    # layer was made from (add-only circularity declaration, #7).
+    assign: str | None = None
+    inputs: list = field(default_factory=list)
 
     @property
     def axis(self) -> str:
         return f"{self.name}_class"
+
+
+ASSIGN_TEXT = {"centroid": "the area under its centre",
+               "majority": "the area covering most of it"}
+ASSIGN_LABEL = "A place belongs to"
+OWN_INPUTS_HINT = ("Only if the layer was made from another map or model "
+                   "(for example google_open_buildings_v3). FairSample then "
+                   "warns if it is too close to the map you check. This can "
+                   "only add warnings.")
+MIN_LOCKED = ("Your settings file sets strata.min_units to {n}. That number "
+              "decides which groups are merged and overrides this one. "
+              "Change or remove it in the settings file.")
+NEEDS_MIN = "Give the smallest group size as a whole number, 1 or more."
+
+
+def _own_schema() -> dict:
+    from fairsample.config import schema
+    return schema()["strata"]["layers"]["fields"]["assign"]
+
+
+def assign_values() -> list:
+    """Allowed ``assign`` values, from the library schema."""
+    return list(_own_schema().get("allowed") or [])
+
+
+def assign_default() -> str:
+    return _own_schema().get("default", "centroid")
+
+
+def min_units_default() -> int:
+    from fairsample.config import schema
+    return int(schema()["design"]["min_units_per_stratum"]["default"])
+
+
+def check_min_units(n) -> str:
+    """Library rule (``DesignContext``): a whole number of at least 1."""
+    if isinstance(n, bool) or not isinstance(n, int) or n < 1:
+        return NEEDS_MIN
+    return ""
+
+
+def read_min_units(study_path):
+    """(value, locked_by). ``locked_by`` is ``strata.min_units`` when the
+    file sets it: the library uses it INSTEAD of the design value when it
+    crosses layers (``strata_from_recipe``: floor = min_units if not None
+    else ctx.min_units_per_stratum), so the control must not pretend."""
+    data, bad = _load(study_path)
+    if bad:
+        return min_units_default(), None
+    n = (data.get("design") or {}).get("min_units_per_stratum")
+    locked = (data.get("strata") or {}).get("min_units")
+    return (n if isinstance(n, int) and not isinstance(n, bool)
+            else min_units_default()), locked
 
 
 def own_name(layer_name: str) -> str:
@@ -206,6 +263,11 @@ def check_own(o: OwnLayer) -> str:
         return "Choose the field that says which group each polygon is in."
     if o.role not in ROLE_TEXT:
         return "Choose 'Sampling and results' or 'Results only'."
+    if o.assign is not None and o.assign not in assign_values():
+        return "Choose how a place is matched to the layer's areas."
+    if o.inputs and not all(isinstance(t, str) and t.strip()
+                            for t in o.inputs):
+        return "Give each source as a short name."
     if o.bins is not None:
         if o.bins not in OWN_BINS:
             return "Split a number into 2, 3 or 4 groups."
@@ -236,6 +298,7 @@ def read_own(study_path):
         except (OSError, ValueError, AttributeError):
             pass
         bins = sp.get("bins")
+        ids = sp.get("inputs")
         return OwnLayer(
             name=n, path=os.path.normpath(
                 os.path.join(study_dir, sp.get("path", ""))),
@@ -243,7 +306,9 @@ def read_own(study_path):
             role=sp.get("role", DESIGN),
             bins=bins if isinstance(bins, int) else None,
             labels=list(sp.get("labels") or []),
-            source_name=meta.get("layer_name", ""))
+            source_name=meta.get("layer_name", ""),
+            assign=sp.get("assign"),
+            inputs=[str(t) for t in ids] if isinstance(ids, list) else [])
     return None
 
 
@@ -260,12 +325,16 @@ def _write_sidecar(study_dir, o):
                             "field": o.field}}, fh, indent=2)
 
 
-def apply_choices(study_path, choices: dict, own=_UNSET) -> new_study.Result:
+def apply_choices(study_path, choices: dict, own=_UNSET,
+                  min_units=_UNSET) -> new_study.Result:
     """Write/remove the catalogue layers in ``strata.layers`` and keep
     ``output.report_axes`` in step; validate, then save.
 
     ``own``: left alone when omitted; None removes the own layer; an
-    ``OwnLayer`` replaces it (its file is copied into ``inputs/``)."""
+    ``OwnLayer`` replaces it (its file is copied into ``inputs/``).
+    ``min_units``: ``design.min_units_per_stratum`` (left alone when omitted;
+    the library default removes the key). Refused while the file sets
+    ``strata.min_units``, which would override it silently."""
     study_path = str(study_path)
     data, bad = _load(study_path)
     if bad:
@@ -291,6 +360,11 @@ def apply_choices(study_path, choices: dict, own=_UNSET) -> new_study.Result:
                   "field": own.field}
             if own.layer:
                 sp["layer"] = own.layer
+            if own.assign and own.assign != assign_default():
+                sp["assign"] = own.assign
+            ids = [t.strip() for t in own.inputs or []]
+            if ids:
+                sp["inputs"] = ids
             if own.bins:
                 sp["bins"] = own.bins
                 if own.labels:
@@ -301,6 +375,19 @@ def apply_choices(study_path, choices: dict, own=_UNSET) -> new_study.Result:
                     axes.insert(0, "stratum")
                 axes.append(own.axis)
             layers[own.name] = sp
+    if min_units is not _UNSET:
+        problem = check_min_units(min_units)
+        if problem:
+            return new_study.Result(message=problem)
+        if strata.get("min_units") is not None:
+            return new_study.Result(
+                message=MIN_LOCKED.format(n=strata["min_units"]))
+        design = dict(data.get("design") or {})
+        if min_units == min_units_default():
+            design.pop("min_units_per_stratum", None)
+        else:
+            design["min_units_per_stratum"] = min_units
+        data["design"] = design
     other_design = sum(
         1 for n, sp in layers.items() if n not in cat
         and isinstance(sp, dict) and sp.get("role", DESIGN) == DESIGN)
