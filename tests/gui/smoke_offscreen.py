@@ -399,6 +399,53 @@ def advanced_size_sample():
     s.deleteLater()
 
 
+def advanced_check():
+    from fairsample_qgis.core import audit_fields as af
+    from fairsample_qgis.gui.pages.map_reference import MapReferencePage
+    for n in ("adv_pred.gpkg", "adv_ref.gpkg"):
+        open(os.path.join(WORK, n), "w").close()   # existence is validated
+    base = COMPLETE_STUDY + (
+        "audit: {predicted: adv_pred.gpkg, reference: adv_ref.gpkg%s}\n")
+    m = MapReferencePage(IFACE)
+    ensure(m.adv_box.isHidden() and not m.adv.isChecked(), "check open")
+    m.set_study(fresh_study("adv_check.yaml", base % ""))
+    m.adv.setChecked(True)
+    ensure(not m.adv_box.isHidden(), "drawer did not open")
+    # buildings: overlap shown, label columns hidden, 'all' never offered
+    ensure(not m.iou_wrap.isHidden() and m.cols_wrap.isHidden(), "instance")
+    ensure(m.iou.currentData() == 0.5 and m.iou.count() == 3, "iou default")
+    ensure([m.extent.itemData(i) for i in range(m.extent.count())]
+           == ["aoi", "sample"], "extent choices")
+    ensure("25" in m.iou_hint.text() and "75" in m.iou_hint.text(), "hint")
+    m.iou.setCurrentIndex(m.iou.findData(0.25))
+    m.extent.setCurrentIndex(m.extent.findData("sample"))
+    m.save_advanced()
+    ensure("saved" in m.adv_status.text(), m.adv_status.text())
+    f = af.read_fields(m.study_path)
+    ensure((f.iou, f.read_extent) == (0.25, "sample"), "not read back")
+    m.set_study(m.study_path)
+    ensure(m.iou.currentData() == 0.25, "not shown after reopen")
+    # damage: label columns shown, overlap hidden
+    dmg = fresh_study("adv_check_dmg.yaml", (base % ", classes: [a, b]").replace(
+        "task: instance", "task: classification"))
+    m.set_study(dmg)
+    ensure(m.iou_wrap.isHidden() and not m.cols_wrap.isHidden(), "damage")
+    ensure(m.map_col.currentText() == "map_label", "column default")
+    m.map_col.setEditText("dmg_map")
+    m.ref_col.setEditText("dmg_map")
+    m.save_advanced()
+    ensure("different" in m.adv_status.text(), m.adv_status.text())
+    m.ref_col.setEditText("dmg_ref")
+    m.save_advanced()
+    ensure(af.read_fields(dmg).map_col == "dmg_map", "columns not saved")
+    # land cover: neither
+    sem = fresh_study("adv_check_sem.yaml", (base % ", classes: [a, b]").replace(
+        "task: instance", "task: semantic"))
+    m.set_study(sem)
+    ensure(m.iou_wrap.isHidden() and m.cols_wrap.isHidden(), "semantic")
+    m.deleteLater()
+
+
 COMPLETE_STUDY = """
 aoi: {path: aoi.geojson}
 design: {audit_target: SAM3 roofs, task: instance, purpose: validation}
@@ -550,6 +597,7 @@ def main():
     check("groups page: cards", groups_page)
     check("advanced drawers: product and groups", advanced_drawers)
     check("advanced drawers: size and sample", advanced_size_sample)
+    check("advanced drawer: check mode", advanced_check)
     check("sample page: incomplete vs complete", sample_page)
     check("results page: headline and design-only", results_page)
     check("notes dialog: save/remove", notes_dialog)

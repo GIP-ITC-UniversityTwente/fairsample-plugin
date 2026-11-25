@@ -52,9 +52,11 @@ def plain_error(exc: BaseException, on: str = "unit_id") -> str:
 
 
 def load(labels_path, sample_path, on="unit_id", layer=None,
-         read_sample=None, load_labels=None) -> LabelResult:
+         read_sample=None, load_labels=None, label_cols=None) -> LabelResult:
     """Load ``labels_path`` and rejoin onto the sample CSV at ``sample_path``.
-    ``read_sample``/``load_labels`` are replaceable in tests."""
+    ``read_sample``/``load_labels`` are replaceable in tests. ``label_cols``
+    is an optional (map column, checked column) pair from the study; a missing
+    one is reported as a warning here, not as a late error in the report."""
     read_sample = read_sample or library.read_sample
     load_labels = load_labels or library.load_labels
     if not labels_path or not os.path.exists(os.fspath(labels_path)):
@@ -81,6 +83,11 @@ def load(labels_path, sample_path, on="unit_id", layer=None,
                 pass
     plain = [f"{n} Interpret them or leave them out; the check uses only "
              "labelled tiles." if NO_LABEL_RE in n else n for n in notes]
+    if label_cols:
+        from .audit_fields import missing_label_columns
+        miss = missing_label_columns(merged.columns, *label_cols)
+        if miss:
+            plain.append(miss)
     n_tiles = len(merged)
     return LabelResult(ok=True, labelled=merged, warnings=plain,
                        n_tiles=n_tiles, n_missing=missing,

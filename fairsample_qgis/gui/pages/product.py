@@ -243,6 +243,7 @@ class ProductPage(QWidget):
             res = perf.apply_cores(self.study_path, self.cores.value())
             if res.ok:
                 res.message = msg
+                self.map_page.refresh_advanced()   # the task may have changed
         self._show(res.message, res.ok)
         if res.ok:
             for n in res.notes:
