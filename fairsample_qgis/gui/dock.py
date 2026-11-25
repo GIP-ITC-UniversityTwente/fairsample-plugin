@@ -138,7 +138,7 @@ class FairSampleDock(QDockWidget):
         cog = QToolButton()
         cog.setText("⚙")
         cog.setToolTip("Settings: check installation")
-        cog.clicked.connect(self.open_deps_dialog)
+        cog.clicked.connect(self.open_health_dialog)
         head.addWidget(self.study_label, 1)
         head.addWidget(self.save_state)
         head.addWidget(cog)
@@ -382,6 +382,12 @@ class FairSampleDock(QDockWidget):
         s.setValue(SETTINGS_PREFIX + "last_dir", os.path.dirname(path))
         log.info(f"Open study {path}, mode={mode}")
         self._enter_study(mode, path, os.path.splitext(os.path.basename(path))[0])
+
+    def open_health_dialog(self):
+        from .dialogs.health_dialog import HealthDialog
+        dlg = HealthDialog(self.deps_folder, self)
+        dlg.start_check()
+        dlg.exec()
 
     def open_deps_dialog(self):
         from .dialogs.deps_dialog import DepsDialog

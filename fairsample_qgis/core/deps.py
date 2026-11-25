@@ -95,6 +95,14 @@ def install_plan(statuses=None):
     return plan
 
 
+def full_plan():
+    """pip arguments to (re)install everything the plugin installs itself."""
+    plan = []
+    for packages in INSTALLABLE.values():
+        plan.extend(packages)
+    return plan
+
+
 def python_executable():
     """The real python for pip. Inside QGIS, sys.executable is qgis-bin.exe."""
     candidates = [os.path.join(sys.prefix, "python.exe"),
