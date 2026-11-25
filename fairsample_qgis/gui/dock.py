@@ -174,8 +174,14 @@ class FairSampleDock(QDockWidget):
         self.next_btn = QPushButton("Next ›")
         self.back_btn.clicked.connect(lambda: self.go_to(self.step - 1))
         self.next_btn.clicked.connect(lambda: self.go_to(self.step + 1))
+        self.check_btn = QPushButton("Run check")
+        self.check_btn.setToolTip("Measure the map against the reference "
+                                  "(runs in the background; Cancel in the "
+                                  "task list)")
+        self.check_btn.clicked.connect(self.run_check)
         nav.addWidget(self.back_btn)
         nav.addStretch(1)
+        nav.addWidget(self.check_btn)
         nav.addWidget(self.next_btn)
         lay.addLayout(nav)
         return w
@@ -198,12 +204,22 @@ class FairSampleDock(QDockWidget):
             self.stepper.set_sample_ready(True)
             self.go_to(STEPS.index("Results"))
 
+    def run_check(self):
+        """Run the study's measurement in a QgsTask, then show the results."""
+        if not self.study_path:
+            self.iface.messageBar().pushMessage(
+                "FairSample", "Open a study settings file first.", 1)
+            return
+        from ..bridge.run_task import start_check
+        start_check(self, self.study_path)
+
     def _enter_study(self, mode, path, name):
         self.mode = mode
         self.study_path = path
         mode_text = "check" if mode == MODE_CHECK else "plan"
         self.study_label.setText(f"Study: {name} ({mode_text})")
         self.drawer.show_file(path)
+        self.check_btn.setEnabled(path is not None)
         self.views.setCurrentIndex(1)
         self.go_to(0)
 

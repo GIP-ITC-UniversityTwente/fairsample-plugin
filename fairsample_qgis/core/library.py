@@ -9,7 +9,12 @@ def load_and_validate(path):
     return cfg, list(validate_config(cfg))
 
 
-def run(cfg, stage="design", log=None):
-    """Synchronous and slow: call from a worker (QgsTask), never the UI thread."""
+def run(cfg, stage="design", log=None, on_event=None, should_cancel=None):
+    """Synchronous and slow: call from a worker (QgsTask), not the UI thread.
+
+    ``on_event`` / ``should_cancel`` are the library's progress and
+    cancellation channels (fairsample.progress)."""
     from fairsample.config import run as _run
-    return _run(cfg, stage=stage, log=log)
+    kw = {} if log is None else {"log": log}
+    return _run(cfg, stage=stage, on_event=on_event,
+                should_cancel=should_cancel, **kw)
