@@ -11,6 +11,7 @@ from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
                                  QVBoxLayout, QWidget)
 
 from ...core import design_fields as df
+from ...core import performance as perf
 from .map_reference import MapReferencePage
 
 _CARD_HINT = {"instance": "outlines of buildings",
@@ -86,7 +87,7 @@ class ProductPage(QWidget):
         self._select_size(df.DEFAULT_TILE)
 
         self.adv = QToolButton()
-        self.adv.setText("Advanced: random seed")
+        self.adv.setText("Advanced: random seed, cores")
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
         self.adv_box = QWidget()
@@ -101,10 +102,31 @@ class ProductPage(QWidget):
         arow.addWidget(self.seed)
         arow.addWidget(dice)
         arow.addStretch(1)
+        self.cores_box = QWidget()
+        crow = QHBoxLayout(self.cores_box)
+        crow.setContentsMargins(0, 0, 0, 0)
+        self.cores = QSpinBox()
+        self.cores.setRange(1, perf.max_cores())
+        self.cores.setValue(perf.DEFAULT_JOBS)
+        self.cores.setToolTip(perf.HINT)
+        crow.addWidget(QLabel("Use up to"))
+        crow.addWidget(self.cores)
+        crow.addWidget(QLabel("cores"))
+        crow.addStretch(1)
+        self.cores_hint = QLabel(perf.HINT)
+        self.cores_hint.setWordWrap(True)
+        self.cores_wrap = QWidget()
+        cl = QVBoxLayout(self.cores_wrap)
+        cl.setContentsMargins(0, 0, 0, 0)
+        cl.addWidget(self.cores_box)
+        cl.addWidget(self.cores_hint)
         self.adv_box.setVisible(False)
+        self.cores_wrap.setVisible(False)
         self.adv.toggled.connect(self.adv_box.setVisible)
+        self.adv.toggled.connect(self._cores_visible)
         lay.addWidget(self.adv)
         lay.addWidget(self.adv_box)
+        lay.addWidget(self.cores_wrap)
 
         self.save_btn = QPushButton("Check and save")
         self.save_btn.clicked.connect(self.save)
@@ -129,6 +151,11 @@ class ProductPage(QWidget):
         self.purpose_box.setVisible(not check)
         self.training_note.setVisible(False)
         self.map_page.setVisible(check)
+        self._cores_visible()
+
+    def _cores_visible(self, *_):
+        # audit.n_jobs only affects the measure stage, so Check mode only.
+        self.cores_wrap.setVisible(self.check_mode and self.adv.isChecked())
 
     def set_study(self, path):
         self.study_path = path
@@ -144,6 +171,7 @@ class ProductPage(QWidget):
         self._set_purpose(f.purpose)
         self._select_size(f.tile_size_m)
         self.seed.setValue(int(f.seed) if f.seed is not None else 0)
+        self.cores.setValue(perf.read_cores(path))
         self.name.setText(f.audit_target or "")
 
     def _set_task(self, task):
@@ -194,6 +222,11 @@ class ProductPage(QWidget):
             self._show("Create or open a study first.", False)
             return
         res = df.apply_fields(self.study_path, self.fields())
+        if res.ok and self.check_mode:
+            msg = res.message
+            res = perf.apply_cores(self.study_path, self.cores.value())
+            if res.ok:
+                res.message = msg
         self._show(res.message, res.ok)
         if res.ok:
             for n in res.notes:
