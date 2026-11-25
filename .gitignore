@@ -26,3 +26,4 @@ build/
 
 # Small synthetic test fixture (tests/fixtures/make_fixture.py) is committed.
 !tests/fixtures/**/*.gpkg
+tests/gui/smoke.log

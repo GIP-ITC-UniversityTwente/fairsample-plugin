@@ -1,0 +1,416 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Offscreen GUI smoke test for the whole plugin (plain script, not pytest).
+
+Run through run_smoke.ps1 (QGIS 4.0's Python, QT_QPA_PLATFORM=offscreen). It
+builds the dock, every page and every dialog, and pokes the cheap, library-free
+paths. No QgsTask that runs the library is started; nothing is written into the
+repo (the fixtures are copied to a temp folder). The last log line is
+"SMOKE: N passed, M failed" (python-qgis.bat may crash at teardown, so the
+caller reads the log, not the exit code).
+
+Usage: python smoke_offscreen.py [logfile]
+"""
+import importlib
+import inspect
+import os
+import pkgutil
+import shutil
+import sys
+import tempfile
+import traceback
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PLUGIN_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+REPO_ROOT = os.path.abspath(os.path.join(PLUGIN_ROOT, ".."))
+FIXTURES = os.path.join(PLUGIN_ROOT, "tests", "fixtures")
+LOG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "smoke.log")
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+sys.path.insert(0, PLUGIN_ROOT)
+
+_log = open(LOG, "w", encoding="utf-8")
+
+
+def out(line):
+    print(line, flush=True)
+    _log.write(line + "\n")
+    _log.flush()
+
+
+# ---- harness --------------------------------------------------------------
+RESULTS = []          # (status, name, reason)
+ASYNC_ERRORS = []     # exceptions seen by excepthook / Qt message handler
+
+
+def _hook(tp, val, tb):
+    ASYNC_ERRORS.append("".join(traceback.format_exception(tp, val, tb)).strip())
+
+
+sys.excepthook = _hook
+
+
+def record(status, name, reason=""):
+    RESULTS.append((status, name, reason))
+    out(f"{status:5} {name}" + (f" - {reason}" if reason else ""))
+
+
+def check(name, fn, xfail=None):
+    """Run fn; PASS if it raises nothing and no slot error appeared."""
+    before = len(ASYNC_ERRORS)
+    try:
+        fn()
+        err = ASYNC_ERRORS[before:]
+        if err:
+            raise RuntimeError("exception in a slot: " + err[-1].splitlines()[-1])
+    except Exception as exc:  # noqa: BLE001
+        reason = f"{type(exc).__name__}: {exc}"
+        if xfail:
+            record("XFAIL", name, f"{xfail} ({reason})")
+        else:
+            record("FAIL", name, reason)
+            out("      " + traceback.format_exc().strip().replace("\n", "\n      "))
+        return False
+    if xfail:
+        record("FAIL", name, "expected to fail but passed (remove XFAIL): " + xfail)
+        return False
+    record("PASS", name)
+    return True
+
+
+def ensure(cond, msg="assertion failed"):
+    if not cond:
+        raise AssertionError(msg)
+
+
+# ---- environment ----------------------------------------------------------
+try:
+    import fairsample  # noqa: F401
+    FS_SOURCE = "importable already (" + os.path.dirname(fairsample.__file__) + ")"
+except ImportError:
+    pkg = os.path.join(REPO_ROOT, "package")
+    sys.path.insert(0, pkg)
+    try:
+        import fairsample  # noqa: F401,F811
+        FS_SOURCE = "NOT installed; used package/ on sys.path"
+    except ImportError as exc:
+        FS_SOURCE = f"UNAVAILABLE ({exc})"
+out(f"python {sys.version.split()[0]}; fairsample: {FS_SOURCE}")
+
+from qgis.core import Qgis, QgsApplication  # noqa: E402
+from qgis.PyQt import QtCore  # noqa: E402
+from qgis.PyQt.QtWidgets import QWidget  # noqa: E402
+
+app = QgsApplication([], False)
+app.initQgis()
+out(f"QGIS {Qgis.version()}")
+
+
+def _qt_msg(mode, ctx, msg):
+    low = msg.lower()
+    if "setproperty" in low or "unknown property" in low or \
+            mode in (QtCore.QtMsgType.QtCriticalMsg, QtCore.QtMsgType.QtFatalMsg):
+        ASYNC_ERRORS.append(f"Qt message: {msg}")
+
+
+QtCore.qInstallMessageHandler(_qt_msg)
+
+TMP = tempfile.mkdtemp(prefix="fs_smoke_")
+WORK = os.path.join(TMP, "fixtures")
+shutil.copytree(FIXTURES, WORK)
+STUDY = os.path.join(WORK, "study.yaml")
+OUT = os.path.join(WORK, "out")
+DEPS = os.path.join(TMP, "deps")
+os.makedirs(DEPS, exist_ok=True)
+out(f"work folder: {WORK}")
+
+
+class _Iface:
+    """Permissive stand-in for QgisInterface."""
+
+    def __init__(self):
+        self.messages = []
+
+    def mainWindow(self):
+        return None
+
+    def messageBar(self):
+        me = self
+
+        class _Bar:
+            def pushMessage(self, *a, **k):
+                me.messages.append(a)
+
+            def __getattr__(self, n):
+                return lambda *a, **k: None
+        return _Bar()
+
+    def __getattr__(self, name):
+        return lambda *a, **k: None
+
+
+IFACE = _Iface()
+
+from fairsample_qgis.gui import dock as dock_mod  # noqa: E402
+from fairsample_qgis.gui.pages.start import MODE_CHECK, MODE_PLAN  # noqa: E402
+from fairsample_qgis.core import results as results_core  # noqa: E402
+import fairsample_qgis.gui.dialogs as dialogs_pkg  # noqa: E402
+import fairsample_qgis.gui.pages as pages_pkg  # noqa: E402
+
+
+# ---- discovery ------------------------------------------------------------
+def discover(pkg):
+    found = []
+    for m in pkgutil.iter_modules(pkg.__path__):
+        mod = importlib.import_module(f"{pkg.__name__}.{m.name}")
+        for n, cls in inspect.getmembers(mod, inspect.isclass):
+            if cls.__module__ == mod.__name__ and issubclass(cls, QWidget):
+                found.append((f"{m.name}.{n}", cls))
+    return found
+
+
+def build(cls):
+    """Instantiate with whatever args we can supply; return (obj|None, why)."""
+    params = [p for p in inspect.signature(cls.__init__).parameters.values()
+              if p.name != "self" and p.default is p.empty
+              and p.kind in (p.POSITIONAL_OR_KEYWORD, p.POSITIONAL_ONLY)]
+    res = results_core.locate(OUT, None)
+    supply = {"iface": IFACE, "target": DEPS, "folder": DEPS, "res": res,
+              "report_html": res.report_html, "on_select": lambda i: None}
+    args = []
+    for p in params:
+        if p.name not in supply:
+            return None, f"needs argument '{p.name}'"
+        args.append(supply[p.name])
+    return cls(*args), ""
+
+
+def check_discovered():
+    for kind, pkg in (("page", pages_pkg), ("dialog", dialogs_pkg)):
+        for name, cls in discover(pkg):
+            label = f"construct {kind} {name}"
+            before = len(ASYNC_ERRORS)
+            try:
+                obj, why = build(cls)
+            except Exception as exc:  # noqa: BLE001
+                record("FAIL", label, f"{type(exc).__name__}: {exc}")
+                out("      " + traceback.format_exc().strip().replace("\n", "\n      "))
+                continue
+            if obj is None:
+                record("SKIP", label, why)
+                continue
+            if len(ASYNC_ERRORS) > before:
+                record("FAIL", label, ASYNC_ERRORS[-1].splitlines()[-1])
+            else:
+                record("PASS", label)
+            obj.deleteLater()
+
+
+# ---- dock -----------------------------------------------------------------
+def dock_walk(mode):
+    d = dock_mod.FairSampleDock(IFACE, DEPS)
+    d._enter_study(mode, STUDY, "study")
+    ensure(d.mode == mode)
+    n = len(dock_mod.STEPS)
+    ensure(d.pages.count() == n, "page count != steps")
+    locked = {dock_mod.STEPS[i] for i, b in enumerate(d.stepper.buttons)
+              if not b.isEnabled()}
+    ensure(locked == dock_mod.NEEDS_SAMPLE, f"locked steps {sorted(locked)}")
+    ensure(d.check_btn.isHidden() == (mode != MODE_CHECK), "Run check visibility")
+    ensure(d.design_btn.isHidden() == (mode == MODE_CHECK), "Run design visibility")
+    for i in range(n):
+        d.go_to(i)
+        name = dock_mod.STEPS[i]
+        if name in dock_mod.NEEDS_SAMPLE:
+            ensure(d.step != i, f"locked step {name} was entered")
+        else:
+            ensure(d.step == i, f"step {name} not reachable")
+    d.stepper.set_sample_ready(True)
+    for i in range(n):
+        d.go_to(i)
+        ensure(d.step == i or d.stepper.buttons[i].isHidden(), f"step {i}")
+    d.go_to(0)
+    ensure(not d.back_btn.isEnabled(), "Back enabled on first step")
+    d.deleteLater()
+
+
+def dock_start_screen():
+    d = dock_mod.FairSampleDock(IFACE, DEPS)
+    ensure(d.views.currentIndex() == 0, "start screen first")
+    d.deleteLater()
+
+
+def dock_show_results():
+    d = dock_mod.FairSampleDock(IFACE, DEPS)
+    d._enter_study(MODE_CHECK, STUDY, "study")
+    d.show_results(OUT, "testburg")
+    ensure(d.step == dock_mod.STEPS.index("Results"), "Results not opened")
+    d.deleteLater()
+
+
+# ---- exercised paths ------------------------------------------------------
+def fresh_study(name, text=None):
+    p = os.path.join(WORK, name)
+    if text is None:
+        shutil.copy(STUDY, p)
+    else:
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    return p
+
+
+def product_sizes():
+    from fairsample_qgis.gui.pages.product import ProductPage
+    p = ProductPage(IFACE)
+    p.set_study(fresh_study("prod.yaml"))
+    ensure(p._size() == 250.0, f"size read back {p._size()}")
+    for b in p.sizes.buttons():
+        b.setChecked(True)
+        ensure(p._size() is not None, "size None")
+    p.custom_rb.setChecked(True)
+    p.custom.setValue(333.0)
+    ensure(p._size() == 333.0)
+    p.set_mode(False)
+    p.set_mode(True)
+    p.deleteLater()
+
+
+def size_page():
+    from fairsample_qgis.gui.pages.size import SizePage
+    p = SizePage(IFACE)
+    p.set_study(fresh_study("size.yaml"))
+    p.own_rb.setChecked(True)
+    p.own_n.setValue(50)
+    p.minutes.setValue(2.0)
+    p.fields()
+    p.auto_rb.setChecked(True)
+    p.deleteLater()
+
+
+def area_page():
+    from fairsample_qgis.gui.pages.area import AreaPage
+    p = AreaPage(IFACE)
+    p.set_study(fresh_study("area.yaml"))
+    n0 = len(p._rows)
+    row = p.add_row(reason="smoke")
+    ensure(len(p._rows) == n0 + 1)
+    p.remove_row(row)
+    ensure(len(p._rows) == n0)
+    p.deleteLater()
+
+
+def groups_page():
+    from fairsample_qgis.gui.pages.groups import GroupsPage
+    p = GroupsPage(IFACE)
+    ensure(len(p.cards) > 0, "no group cards")
+    p.set_study(fresh_study("groups.yaml"))
+    p.cards[0].tick.setChecked(True)
+    p.choices()
+    p.cards[0].tick.setChecked(False)
+    p.own_card.tick.setChecked(True)
+    p.own_card.tick.setChecked(False)
+    p.deleteLater()
+
+
+COMPLETE_STUDY = """
+aoi: {path: aoi.geojson}
+design: {audit_target: SAM3 roofs, task: instance, purpose: validation}
+strata:
+  layers:
+    ghs_smod: {backend: ghsl, class_table: l1}
+budget: {n_total: 100, method: equal}
+"""
+
+
+def sample_page():
+    from fairsample_qgis.gui.pages.sample import SamplePage
+    p = SamplePage(IFACE)
+    p.set_study(None)
+    ensure(not p.refresh().ready, "no study should not be ready")
+    p.set_study(fresh_study("incomplete.yaml", "design:\n  task: instance\n"))
+    ensure(not p.refresh().ready, "incomplete study reported ready")
+    ensure(not p.run_btn.isEnabled(), "Run enabled on incomplete study")
+    p.set_study(fresh_study("complete.yaml", COMPLETE_STUDY))
+    s_ok = p.refresh()
+    ensure(s_ok.ready, f"complete study not ready: {s_ok.reason}")
+    ensure(p.run_btn.isEnabled(), "Run disabled on complete study")
+    p.deleteLater()
+
+
+def results_page():
+    from fairsample_qgis.gui.pages.results import ResultsPage
+    p = ResultsPage(IFACE)
+    ensure(p.show_folder(OUT, "testburg"), "show_folder failed: " + p.message.text())
+    ensure(p.axis.count() > 0, "no axes")
+    ensure(p.table.rowCount() > 0, "headline table empty")
+    ensure(p.show_design_only(OUT, "testburg"), "design-only failed")
+    ensure(p.table.rowCount() > 0, "design table empty")
+    ensure(not p.show_folder(os.path.join(TMP, "nope")), "missing folder accepted")
+    p.deleteLater()
+
+
+def notes_dialog():
+    from fairsample_qgis.core import notes
+    from fairsample_qgis.gui.dialogs.notes_dialog import NotesDialog
+    res = results_core.locate(OUT, None)
+    d = NotesDialog(res)
+    ensure(d.key.count() > 0, "no groups to note")
+    d.text.setPlainText("smoke note")
+    ensure(d.save_note(), "save group note: " + d.message.text())
+    ensure(d.listing.count() == 1, "note not listed")
+    places = notes.places(res)
+    if places:
+        d.kind.setCurrentIndex(1)
+        d.key.setEditText(str(places[0]))
+        d.text.setPlainText("place note")
+        ensure(d.save_note(), "save place note: " + d.message.text())
+    d.kind.setCurrentIndex(0)
+    ensure(d.remove_note(), "remove note")
+    d.deleteLater()
+
+
+def health_dialog():
+    from fairsample_qgis.gui.dialogs.health_dialog import HealthDialog
+    d = HealthDialog(DEPS)
+    ensure(d.reinstall_btn is not None and d.file_btn is not None)
+    d.report_text()  # buttons deliberately not clicked (pip / network)
+    d.deleteLater()
+
+
+def start_page():
+    from fairsample_qgis.gui.pages.start import StartPage
+    p = StartPage()
+    ensure(p.mode() in (MODE_CHECK, MODE_PLAN), "mode()")
+    p.deleteLater()
+
+
+def main():
+    check("dock: start screen", dock_start_screen)
+    check("dock: plan mode, every step", lambda: dock_walk(MODE_PLAN))
+    check("dock: check mode, every step", lambda: dock_walk(MODE_CHECK))
+    check("dock: show_results opens Results", dock_show_results)
+    check_discovered()
+    check("start page: mode", start_page)
+    check("product page: sizes select/read back", product_sizes)
+    check("size page: own number, minutes", size_page)
+    check("area page: add/remove keep-area row", area_page)
+    check("groups page: cards", groups_page)
+    check("sample page: incomplete vs complete", sample_page)
+    check("results page: headline and design-only", results_page)
+    check("notes dialog: save/remove", notes_dialog)
+    check("health dialog: construct, report text", health_dialog)
+    app.processEvents()
+    n = {s: sum(1 for r in RESULTS if r[0] == s)
+         for s in ("PASS", "FAIL", "SKIP", "XFAIL")}
+    out(f"SKIPPED {n['SKIP']}, XFAIL {n['XFAIL']}")
+    out(f"SMOKE: {n['PASS']} passed, {n['FAIL']} failed")
+
+
+try:
+    main()
+except Exception:  # noqa: BLE001
+    out(traceback.format_exc())
+    out("SMOKE: 0 passed, 1 failed")
+finally:
+    _log.close()
+    shutil.rmtree(TMP, ignore_errors=True)
+    os._exit(0)  # skip the QGIS teardown crash
