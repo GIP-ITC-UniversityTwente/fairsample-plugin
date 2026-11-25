@@ -68,6 +68,77 @@ def test_unreadable_and_no_study():
     assert not s.ready and "UTF-16" in s.reason
 
 
+def _study_with_design(exts=("gpkg", "csv", "json", "geojson"), name="kg"):
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "outputs"))
+    sp = os.path.join(d, "study.yaml")
+    with open(sp, "w", encoding="utf-8") as fh:
+        fh.write(FULL + f"output: {{dir: outputs, name: {name}}}\n")
+    for x in exts:
+        with open(os.path.join(d, "outputs", f"{name}_design.{x}"), "w") as fh:
+            fh.write(x)
+    return sp, os.path.join(d, "outputs")
+
+
+def _touch_study(sp, delta):
+    t = os.path.getmtime(sp) + delta
+    os.utime(sp, (t, t))
+
+
+def test_existing_none_and_unchanged_and_changed():
+    assert not ss.existing_design(None).exists
+    sp, out = _study_with_design(exts=("gpkg",))
+    assert not ss.existing_design(sp).exists      # json missing
+    sp, out = _study_with_design()
+    _touch_study(sp, -100)
+    ex = ss.existing_design(sp)
+    assert ex.exists and not ex.changed and not ex.needs_warning
+    assert len(ex.files) == 4
+    _touch_study(sp, 200)
+    assert ss.existing_design(sp).needs_warning
+
+
+def test_archive_renames_all_and_picks_next_free():
+    sp, out = _study_with_design()
+    assert ss.archive_existing(sp) == "kg_v1"
+    assert sorted(os.listdir(out)) == sorted(
+        f"kg_v1_design.{x}" for x in ("gpkg", "csv", "json", "geojson"))
+    for x in ("gpkg", "json"):
+        with open(os.path.join(out, f"kg_design.{x}"), "w") as fh:
+            fh.write("new")
+    assert ss.archive_existing(sp) == "kg_v2"
+    with open(os.path.join(out, "kg_v1_design.json")) as fh:
+        assert fh.read() == "json"                # old archive untouched
+    try:
+        ss.archive_existing(sp)
+        raise AssertionError("nothing left to archive")
+    except ss.ArchiveError:
+        pass
+
+
+def test_archive_failure_leaves_everything():
+    sp, out = _study_with_design()
+    real = os.rename
+    calls = []
+
+    def flaky(a, b):
+        calls.append(a)
+        if len(calls) == 3:
+            raise PermissionError(13, "in use", a)
+        real(a, b)
+    os.rename = flaky
+    try:
+        try:
+            ss.archive_existing(sp)
+            raise AssertionError("should fail")
+        except ss.ArchiveError as exc:
+            assert "Nothing was changed" in str(exc)
+    finally:
+        os.rename = real
+    assert sorted(os.listdir(out)) == sorted(
+        f"kg_design.{x}" for x in ("gpkg", "csv", "json", "geojson"))
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

@@ -320,6 +320,8 @@ class FairSampleDock(QDockWidget):
         if not summary.ready:
             self.iface.messageBar().pushMessage("FairSample", summary.reason, 1)
             return
+        if not self.sample_page.confirm_replace():
+            return
         from ..bridge.run_task import start_design
         start_design(self, self.study_path)
 

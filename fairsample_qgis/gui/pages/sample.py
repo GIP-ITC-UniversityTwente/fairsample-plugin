@@ -5,7 +5,8 @@ what is set and what is missing, then offers the existing "Run design" action
 after the draw (#18), no way around a validation refusal (#19) and no single
 fairness score (#12).
 """
-from qgis.PyQt.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
+from qgis.PyQt.QtWidgets import (QLabel, QMessageBox, QPushButton,
+                                 QVBoxLayout, QWidget)
 
 from ...core import sample_summary
 
@@ -59,6 +60,37 @@ class SamplePage(QWidget):
         self.run_btn.setToolTip(s.reason)
         self.reason.setText(_esc(s.reason))
         return s
+
+    def confirm_replace(self):
+        """True when the run may start. If a sample already exists and the
+        study changed since, ask; Create new keeps the old files as
+        ``<name>_vN``. Nothing is renamed unless every file can be."""
+        ex = sample_summary.existing_design(self.study_path)
+        if not ex.needs_warning:
+            return True
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setWindowTitle("Replace the existing sample?")
+        box.setText(sample_summary.REPLACE_WARNING)
+        box.setInformativeText("Create new keeps the old sample files "
+                               "with a version number (for example "
+                               f"{ex.name}_v1).")
+        create = box.addButton("Create new", QMessageBox.ButtonRole.AcceptRole)
+        box.addButton("Cancel", QMessageBox.ButtonRole.RejectRole)
+        self.confirm_box = box
+        self._ask(box)
+        if box.clickedButton() is not create:
+            return False
+        try:
+            sample_summary.archive_existing(self.study_path)
+        except sample_summary.ArchiveError as exc:
+            self.reason.setText(_esc(str(exc)))
+            QMessageBox.warning(self, "FairSample", str(exc))
+            return False
+        return True
+
+    def _ask(self, box):
+        box.exec()
 
     def _run(self):
         if self.summary.ready and self.on_run:
