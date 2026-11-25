@@ -62,7 +62,7 @@ def _area(data) -> Item:
     if aoi.get("layer"):
         text += f" (layer {aoi['layer']})"
     if aoi.get("mask"):
-        text += ", with places left out"
+        text += ", only inside the areas to keep"
     return Item("Area", True, text)
 
 

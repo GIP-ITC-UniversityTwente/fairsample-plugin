@@ -8,7 +8,8 @@ here. Only what the plugin asks for is written on top: the study name, the
 map name (``design.audit_target``, required, invariant #7), a random seed and
 the area. Strata and audit are left to the library defaults / later steps.
 
-Local knowledge goes in before the draw as ``aoi.mask`` with a required
+Local knowledge goes in before the draw as ``aoi.mask`` (the library KEEPS only
+places inside it; several rows = inside any of them) with a required
 reason (#18); nothing here adds tiles after the draw. The settings file is
 rewritten as UTF-8 only after the library accepts it.
 """
@@ -27,8 +28,9 @@ STUDY_FILE = "study.yaml"
 NEEDS_NAME = "Give the study a name."
 NEEDS_FOLDER = "Choose a folder for the study."
 NEEDS_AOI = "Choose the area (a layer or a file) first."
-NEEDS_REASON = ("Say why you are leaving places out (for example "
-                "'insecure' or 'no road access'). The report lists it.")
+NEEDS_REASON = ("Say why you only check this area (for example "
+                "'built-up area 2020' or 'project districts'). The report "
+                "lists it.")
 _SIDECARS = (".shx", ".dbf", ".prj", ".cpg", ".qpj", ".sbn", ".sbx")
 
 
@@ -183,7 +185,7 @@ def check_area(a: Area) -> str:
         return f"The area file could not be found: {a.aoi}"
     for m in a.all_masks():
         if not m.path or not os.path.exists(m.path):
-            return ("The file for leaving places out could not be found: "
+            return ("The file for an area to keep could not be found: "
                     f"{m.path}")
         if not (m.reason or "").strip():
             return NEEDS_REASON
@@ -230,7 +232,7 @@ def read_masks(study_path) -> list:
 
 
 def merge_masks(masks, dest) -> None:
-    """Write all mask polygons to one GeoPackage ``dest`` with a ``reason``
+    """Write all kept-area polygons to one GeoPackage ``dest`` with a ``reason``
     column per feature (traceable). Plain geometry I/O, no statistics; later
     masks are reprojected to the first one's CRS."""
     import geopandas as gpd

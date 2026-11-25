@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Step 1: Area. Pick the area as a layer of the project or a file, and
-optionally leave places out (local knowledge, ADR-17). The exclusion is a
+optionally keep only some areas (local knowledge, ADR-17). The library KEEPS
+only places inside the mask; leaving places out is not available yet. It is a
 mask applied *before* the draw with a required reason (invariant #18); no
 tiles are added afterwards. All logic is in ``core.new_study``; a QGIS layer
 is written to a file by ``bridge.layer_export``.
@@ -58,16 +59,18 @@ class AreaPage(QWidget):
         self.copy_cb.setChecked(True)
         lay.addWidget(self.copy_cb)
 
-        lay.addWidget(QLabel("<b>Leave some places out</b> (optional): "
-                             "only check inside these layers. Add one row "
-                             "per reason."))
+        lay.addWidget(QLabel("<b>Only check inside these areas (optional)</b>. Add one row "
+                             "per area, with the reason. With several rows, places inside "
+                             "any of them are kept."))
         self.mask_rows = QVBoxLayout()
         self._rows = []
         lay.addLayout(self.mask_rows)
-        add = QPushButton("Add a layer to leave places out...")
+        add = QPushButton("Add an area to keep...")
         add.clicked.connect(lambda: self.add_row())
         lay.addWidget(add)
-        hint = QLabel("This is decided before the places are drawn. You "
+        hint = QLabel("Places outside every area you keep are left out. "
+                      "Marking areas to leave out (for example unsafe places) "
+                      "is not available yet. This is decided before the places are drawn. You "
                       "cannot add places by hand afterwards.")
         hint.setWordWrap(True)
         lay.addWidget(hint)
@@ -103,7 +106,8 @@ class AreaPage(QWidget):
             combo.setAllowEmptyLayer(True, os.path.basename(file))
             combo.setLayer(None)
         edit = QLineEdit(reason)
-        edit.setPlaceholderText("Why? (required, e.g. insecure)")
+        edit.setPlaceholderText("Why only this area? (e.g. 'built-up area "
+                                "2020', 'project districts')")
         rm = QPushButton("Remove")
         h.addWidget(combo, 2)
         h.addWidget(edit, 2)
@@ -131,8 +135,8 @@ class AreaPage(QWidget):
             elif row["saved"]:
                 path, name = row["saved"]
             else:
-                raise RuntimeError("Choose a layer for each row that leaves "
-                                   "places out, or remove the row.")
+                raise RuntimeError("Choose a layer for each area to keep, "
+                                   "or remove the row.")
             out.append(new_study.Mask(path, row["reason"].text(), name))
         return out
 

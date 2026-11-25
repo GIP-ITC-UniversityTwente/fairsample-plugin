@@ -32,7 +32,7 @@ class SamplePage(QWidget):
         self.reason.setWordWrap(True)
         lay.addWidget(self.reason)
         self.note = QLabel("To include an area, add it as a group (or "
-                           "leave places out) before the draw. Places "
+                           "keep only some areas) before the draw. Places "
                            "cannot be added afterwards.")
         self.note.setWordWrap(True)
         lay.addWidget(self.note)
