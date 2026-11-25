@@ -65,6 +65,7 @@ def test_pip_env_puts_git_on_path():
 
 # -- offline pack (fake wheels, fake pip runner: nothing is installed)
 
+import json  # noqa: E402
 import tempfile  # noqa: E402
 import zipfile  # noqa: E402
 
@@ -83,10 +84,18 @@ def _wheel_names(ext_tag="cp312-cp312-win_amd64", skip=()):
     return names
 
 
-def _make_zip(path, names, extra=()):
+def _manifest(commit=None):
+    from fairsample_qgis.core.version import FAIRSAMPLE_REQUIRED
+    return json.dumps({"plugin_version": "0.1.0",
+                       "fairsample_commit": commit or FAIRSAMPLE_REQUIRED})
+
+
+def _make_zip(path, names, extra=(), manifest="ok"):
     with zipfile.ZipFile(path, "w") as zf:
         for n in list(names) + list(extra):
             zf.writestr(n, b"fake")
+        if manifest:
+            zf.writestr("pack.json", _manifest(None if manifest == "ok" else manifest))
 
 
 class Runner:
@@ -117,7 +126,7 @@ def test_pack_zip_installs_offline():
     for flag in ("--no-index", "--no-deps", "--target", "--find-links"):
         assert flag in r.cmd
     assert "rasterio" in r.cmd and "fairsample" in r.cmd
-    assert "readme.txt" not in r.seen and len(r.seen) == len(_wheel_names()) + 1
+    assert "readme.txt" not in r.seen and len(r.seen) == len(_wheel_names()) + 2
     assert not os.path.exists(r.cmd[r.cmd.index("--find-links") + 1])  # temp removed
 
 
@@ -125,6 +134,7 @@ def test_pack_folder_is_used_in_place():
     d = tempfile.mkdtemp()
     for n in _wheel_names():
         open(os.path.join(d, n), "wb").close()
+    open(os.path.join(d, "pack.json"), "w").write(_manifest())
     code, r = _install(d)
     assert code == 0 and r.cmd[r.cmd.index("--find-links") + 1] == os.path.abspath(d)
     assert os.path.isdir(d)
@@ -177,8 +187,42 @@ def test_pack_pip_failure_code_returned():
     d = tempfile.mkdtemp()
     for n in _wheel_names():
         open(os.path.join(d, n), "wb").close()
+    open(os.path.join(d, "pack.json"), "w").write(_manifest())
     code, _ = _install(d, runner=Runner(code=1))
     assert code == 1
+
+
+def test_pack_without_manifest_refused():
+    d = tempfile.mkdtemp()
+    z = os.path.join(d, "p.zip")
+    _make_zip(z, _wheel_names(), manifest=None)
+    _fails(z, "not made for this plugin version")
+
+
+def test_pack_wrong_commit_refused_with_both_versions():
+    from fairsample_qgis.core.version import FAIRSAMPLE_REQUIRED
+    d = tempfile.mkdtemp()
+    z = os.path.join(d, "p.zip")
+    _make_zip(z, _wheel_names(), manifest="abcdef0" + "0" * 33)
+    _fails(z, "carries fairsample abcdef0")
+    _fails(z, "needs " + FAIRSAMPLE_REQUIRED[:7])
+
+
+def test_pack_right_commit_writes_pin_marker():
+    from fairsample_qgis.core.version import FAIRSAMPLE_REQUIRED
+    d = tempfile.mkdtemp()
+    z = os.path.join(d, "p.zip")
+    _make_zip(z, _wheel_names())
+    target = tempfile.mkdtemp()
+    code = deps.install_from_pack(target, z, log=lambda s: None, python="py",
+                                  runner=Runner(), py_minor=PY, platform=PLAT)
+    assert code == 0
+    with open(os.path.join(target, "fairsample_pin.json"), encoding="utf-8") as f:
+        assert json.load(f) == {"commit": FAIRSAMPLE_REQUIRED, "source": "offline pack"}
+    t2 = tempfile.mkdtemp()  # a failed pip run leaves no marker
+    deps.install_from_pack(t2, z, log=lambda s: None, python="py", runner=Runner(1),
+                           py_minor=PY, platform=PLAT)
+    assert not os.path.exists(os.path.join(t2, "fairsample_pin.json"))
 
 
 def test_wheel_fits_abi3_and_any():

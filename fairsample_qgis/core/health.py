@@ -156,6 +156,17 @@ def probe_dependencies(import_results=None):
     return lines
 
 
+def _marker_commit(dist):
+    """Pin recorded by an offline-pack install (fairsample_pin.json beside the package)."""
+    try:
+        path = os.path.join(str(dist.locate_file("")), deps.PIN_MARKER)
+        with open(path, encoding="utf-8") as f:
+            commit = str(json.load(f).get("commit", ""))
+    except (OSError, ValueError, AttributeError):
+        return "unknown", ""
+    return ("git", commit) if commit else ("unknown", "")
+
+
 def installed_commit(dist_name="fairsample"):
     """(kind, commit): kind is 'git', 'editable', 'none' or 'unknown'."""
     try:
@@ -164,7 +175,7 @@ def installed_commit(dist_name="fairsample"):
         return "none", ""
     raw = dist.read_text("direct_url.json")
     if not raw:
-        return "unknown", ""
+        return _marker_commit(dist)
     info = json.loads(raw)
     if info.get("dir_info", {}).get("editable"):
         return "editable", ""

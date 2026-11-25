@@ -48,6 +48,30 @@ def test_pin_match_mismatch_missing_editable():
     assert h.probe_pin(lambda: ("editable", "")).status == h.WARN
 
 
+def test_pin_marker_read_when_direct_url_absent():
+    d = tempfile.mkdtemp()
+    info = os.path.join(d, "fairsample-0.1.0.dist-info")
+    os.makedirs(info)
+    with open(os.path.join(info, "METADATA"), "w") as f:
+        f.write("Metadata-Version: 2.1\nName: fairsample\nVersion: 0.1.0\n")
+    marker = os.path.join(d, "fairsample_pin.json")
+
+    def read():
+        sys.path.insert(0, d)
+        try:
+            return h.installed_commit()
+        finally:
+            sys.path.remove(d)
+    assert read() == ("unknown", "")  # no marker yet
+    with open(marker, "w") as f:
+        json.dump({"commit": FAIRSAMPLE_REQUIRED, "source": "offline pack"}, f)
+    assert h.probe_pin(read).status == h.OK
+    with open(marker, "w") as f:
+        json.dump({"commit": "0" * 40, "source": "offline pack"}, f)
+    bad = h.probe_pin(read)
+    assert bad.status == h.FAIL and bad.repair == h.REINSTALL
+
+
 def test_proj_env_foreign_and_own():
     own = [r"C:\QGIS"]
     ok = h.probe_proj_env({"PROJ_DATA": r"C:\QGIS\share\proj"}, own)

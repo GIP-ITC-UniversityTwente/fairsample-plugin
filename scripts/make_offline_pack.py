@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Build the offline pack: fairsample-deps-win64-<plugin version>.zip (ADR-18, UR-30).
+"""Build the offline pack: fairsample-deps-win64-<plugin version>-<short sha>.zip (ADR-18, UR-30).
 
 Needs internet and (for the pinned fairsample) git, once, on the build PC. The zip
 holds rasterio + its small dependencies (Windows, Python 3.12 wheels, what QGIS 4
@@ -11,6 +11,7 @@ installation -> "Install from file...".
 Run it from any Python 3.9+ with pip; it does not touch that Python's packages.
 """
 import argparse
+import json
 import os
 import shutil
 import subprocess
@@ -22,7 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 
 from fairsample_qgis.core import deps  # noqa: E402
-from fairsample_qgis.core.version import FAIRSAMPLE_URL, PLUGIN_VERSION  # noqa: E402
+from fairsample_qgis.core.version import (FAIRSAMPLE_REPO, FAIRSAMPLE_REQUIRED,  # noqa: E402
+                                          FAIRSAMPLE_URL, PLUGIN_VERSION)
 
 PY_VERSION = "3.12"
 PLATFORM = "win_amd64"
@@ -40,7 +42,8 @@ def main():
     args = ap.parse_args()
     out = os.path.abspath(args.out)
     os.makedirs(out, exist_ok=True)
-    zip_path = os.path.join(out, f"fairsample-deps-win64-{PLUGIN_VERSION}.zip")
+    zip_path = os.path.join(
+        out, f"fairsample-deps-win64-{PLUGIN_VERSION}-{FAIRSAMPLE_REQUIRED[:7]}.zip")
 
     with tempfile.TemporaryDirectory(prefix="fairsample_wheels_") as wheels:
         pip = [sys.executable, "-m", "pip"]
@@ -58,6 +61,14 @@ def main():
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
             for f in found:
                 zf.write(os.path.join(wheels, f), f)
+            zf.writestr(deps.PACK_MANIFEST, json.dumps({
+                "plugin_version": PLUGIN_VERSION,
+                "fairsample_repo": FAIRSAMPLE_REPO,
+                "fairsample_commit": FAIRSAMPLE_REQUIRED,
+                "python": "cp" + PY_VERSION.replace(".", ""),
+                "platform": PLATFORM,
+                "wheels": found,
+            }, indent=2))
     print(f"Built {zip_path} ({len(found)} wheels, "
           f"{os.path.getsize(zip_path) // 1024} KB)")
 

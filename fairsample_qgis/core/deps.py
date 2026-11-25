@@ -9,6 +9,7 @@ are never shadowed. The deps folder is *appended* to ``sys.path``: anything
 QGIS ships takes precedence.
 """
 import importlib.util
+import json
 import os
 import re
 import shutil
@@ -19,9 +20,11 @@ import tempfile
 import zipfile
 from dataclasses import dataclass
 
-from .version import FAIRSAMPLE_URL
+from .version import FAIRSAMPLE_REQUIRED, FAIRSAMPLE_URL, PLUGIN_VERSION
 
 DEPS_FOLDER_NAME = "fairsample_deps"
+PACK_MANIFEST = "pack.json"
+PIN_MARKER = "fairsample_pin.json"
 
 # Importable module -> pip name, for everything the library needs at run time.
 REQUIRED_MODULES = {
@@ -183,6 +186,10 @@ def install(target, packages, log=print, python=None, runner=None):
            "--target", target, *packages]
     code = (runner or _run_pip)(cmd, env, log)
     if code == 0:
+        try:  # pip's own direct_url.json records the pin now
+            os.remove(os.path.join(target, PIN_MARKER))
+        except OSError:
+            pass
         add_to_path(target)
     return code
 
@@ -252,7 +259,8 @@ def _extract_wheels(zip_path, dest):
     with zf:
         for info in zf.infolist():
             name = info.filename.replace("\\", "/")
-            if info.is_dir() or not name.lower().endswith(".whl"):
+            if info.is_dir() or not (name.lower().endswith(".whl")
+                                     or name == PACK_MANIFEST):
                 continue
             if name.startswith("/") or re.match(r"^[A-Za-z]:", name)                     or ".." in name.split("/"):
                 raise PackError("The pack contains an unsafe path (" + info.filename
@@ -262,6 +270,38 @@ def _extract_wheels(zip_path, dest):
                 raise PackError("The pack contains an unsafe path. It was not unpacked.")
             with zf.open(info) as src, open(out, "wb") as dst:
                 shutil.copyfileobj(src, dst)
+
+
+def _short(sha):
+    return (sha or "unknown")[:7]
+
+
+def read_manifest(folder):
+    """The pack's pack.json as a dict; PackError if missing or unreadable."""
+    try:
+        with open(os.path.join(folder, PACK_MANIFEST), encoding="utf-8") as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            raise ValueError("not an object")
+        return data
+    except (OSError, ValueError):
+        raise PackError(
+            "This file was not made for this plugin version: it has no readable "
+            f"{PACK_MANIFEST} saying which fairsample library it carries. Build the "
+            "offline pack with this plugin's scripts/make_offline_pack.py, or ask for "
+            f"a pack for plugin {PLUGIN_VERSION}.")
+
+
+def check_manifest(folder):
+    """Refuse a pack whose fairsample commit is not the plugin's pin."""
+    data = read_manifest(folder)
+    commit = str(data.get("fairsample_commit", "")).lower()
+    if not (len(commit) >= 7 and FAIRSAMPLE_REQUIRED.lower().startswith(commit)):
+        raise PackError(
+            f"This pack carries fairsample {_short(commit)}, but this plugin "
+            f"({PLUGIN_VERSION}) needs {_short(FAIRSAMPLE_REQUIRED)}. Ask for a pack "
+            "made for this plugin version.")
+    return data
 
 
 def check_pack(folder, py_minor=None, platform=None):
@@ -308,6 +348,7 @@ def install_from_pack(target, pack_path, log=print, python=None, runner=None,
         else:
             raise PackError("The pack was not found: " + pack_path)
         fits = check_pack(folder, py_minor, platform)
+        check_manifest(folder)
         log(f"Pack OK: {len(fits)} wheel(s).")
         os.makedirs(target, exist_ok=True)
         names = sorted(required_dists())
@@ -316,6 +357,8 @@ def install_from_pack(target, pack_path, log=print, python=None, runner=None,
                "--disable-pip-version-check", "--target", target, *names]
         code = (runner or _run_pip)(cmd, os.environ.copy(), log)
         if code == 0:
+            with open(os.path.join(target, PIN_MARKER), "w", encoding="utf-8") as f:
+                json.dump({"commit": FAIRSAMPLE_REQUIRED, "source": "offline pack"}, f)
             add_to_path(target)
         return code
     finally:
