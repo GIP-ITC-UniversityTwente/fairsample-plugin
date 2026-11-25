@@ -384,6 +384,40 @@ def health_dialog():
     d.deleteLater()
 
 
+def health_dialog_official():
+    """Official build: install modules absent (import blocked) -> no install buttons."""
+    blocked = ["fairsample_qgis.core.deps_install",
+               "fairsample_qgis.gui.dialogs.deps_dialog",
+               "fairsample_qgis.gui.dialogs.health_install",
+               "fairsample_qgis.gui.dialogs.health_dialog"]
+    saved = {k: sys.modules.get(k, "absent") for k in blocked}
+    try:
+        for k in blocked:
+            sys.modules[k] = None  # import raises ImportError, as if the file were gone
+        del sys.modules["fairsample_qgis.gui.dialogs.health_dialog"]
+        from qgis.PyQt.QtWidgets import QPushButton
+        from fairsample_qgis.core import deps, health
+        from fairsample_qgis.gui.dialogs.health_dialog import HealthDialog
+        ensure(not deps.install_available(), "install_available() should be False")
+        d = HealthDialog(DEPS)
+        ensure(d.reinstall_btn is None and d.file_btn is None, "install buttons present")
+        labels = [b.text() for b in d.findChildren(QPushButton)]
+        ensure(not any("nstall" in t for t in labels), "button labels: %s" % labels)
+        d.show_lines([health.Line("Package rasterio", health.FAIL, "not installed",
+                                  health.REINSTALL)])
+        ensure(not d.howto.isHidden() and "offline pack" in d.howto.text(),
+               "instructions not shown")
+        ensure(health.HOWTO in d.summary.text(), d.summary.text())
+        d.deleteLater()
+    finally:
+        sys.modules.pop("fairsample_qgis.gui.dialogs.health_dialog", None)
+        for k, v in saved.items():
+            if v == "absent":
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
+
+
 def real_design_task():
     """Start the real DesignTask on the local fixture and wait for it."""
     missing = [m for m in ("fairsample", "rasterio", "geopandas")
@@ -438,6 +472,7 @@ def main():
     check("results page: headline and design-only", results_page)
     check("notes dialog: save/remove", notes_dialog)
     check("health dialog: construct, report text", health_dialog)
+    check("health dialog: official build has no install buttons", health_dialog_official)
     app.processEvents()
     n = {s: sum(1 for r in RESULTS if r[0] == s)
          for s in ("PASS", "FAIL", "SKIP", "XFAIL")}

@@ -17,18 +17,20 @@ from dataclasses import dataclass
 from importlib import metadata
 
 from . import deps
+from ..flavour import FLAVOUR
 from .version import FAIRSAMPLE_REQUIRED, PLUGIN_VERSION
 
 OK, WARN, FAIL = "ok", "warn", "fail"
 REINSTALL = "Reinstall"
 FROM_FILE = "Install from file"
 COPY_REPORT = "Copy report"
+HOWTO = "See the install instructions"  # official build: replaces Reinstall / Install from file
 
 PROBE_TIMEOUT_S = 90
 TEST_EPSG = 32736
 
 # Runs in a separate python. Loads QGIS's own GDAL first (as QGIS does), then the
-# wheels. Each step is separate so one failure does not hide the others.
+# the packages. Each step is separate so one failure does not hide the others.
 PROBE = r'''
 import json, sys
 sys.path.append(sys.argv[1])
@@ -69,7 +71,7 @@ class Line:
         if self.detail:
             out += f": {self.detail}"
         if self.repair and self.status != OK:
-            out += f"  -> {self.repair}"
+            out += f"  -> {_shown(self.repair)}"
         return out
 
 
@@ -99,7 +101,7 @@ def _replace_ci(text, old, new):
 def format_report(lines, home=None, header=True):
     body = [ln.text for ln in lines]
     if header:
-        body.insert(0, f"FairSample plugin {PLUGIN_VERSION} - installation report")
+        body.insert(0, f"FairSample plugin {PLUGIN_VERSION} ({FLAVOUR} build) - installation report")
     return redact("\n".join(body), home)
 
 
@@ -109,8 +111,15 @@ def failed(lines):
 
 def repair_actions(lines):
     """Distinct repair actions needed, in a stable order."""
-    need = {ln.repair for ln in lines if ln.repair and ln.status != OK}
-    return [a for a in (REINSTALL, FROM_FILE, COPY_REPORT) if a in need]
+    need = {_shown(ln.repair) for ln in lines if ln.repair and ln.status != OK}
+    return [a for a in (REINSTALL, FROM_FILE, HOWTO, COPY_REPORT) if a in need]
+
+
+def _shown(repair):
+    """Official build: no installer, so Reinstall / Install from file become instructions."""
+    if repair in (REINSTALL, FROM_FILE) and not deps.install_available():
+        return HOWTO
+    return repair
 
 
 def _guard(label, fn, repair=COPY_REPORT):
@@ -126,7 +135,8 @@ def _guard(label, fn, repair=COPY_REPORT):
 
 def probe_versions(qgis_version=""):
     py = f"{platform.python_version()} ({platform.architecture()[0]}, {platform.system()})"
-    return [Line("Python", OK, py),
+    return [Line("Plugin", OK, f"{PLUGIN_VERSION}, {FLAVOUR} build"),
+            Line("Python", OK, py),
             Line("QGIS", OK if qgis_version else WARN, qgis_version or "version not given")]
 
 
@@ -142,7 +152,7 @@ def probe_dependencies(import_results=None):
     lines = []
     for status in deps.check():
         label = f"Package {status.pip_name}"
-        repair = REINSTALL if status.module in deps.INSTALLABLE else COPY_REPORT
+        repair = REINSTALL if status.module in deps.INSTALLABLE_MODULES else COPY_REPORT
         if not status.found:
             lines.append(Line(label, FAIL, "not installed", repair))
             continue

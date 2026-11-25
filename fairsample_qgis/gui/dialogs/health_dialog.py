@@ -1,13 +1,32 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Settings -> Check installation (ADR-18): the health report and repair buttons."""
-from qgis.core import Qgis, QgsApplication, QgsTask
-from qgis.PyQt.QtCore import pyqtSignal
-from qgis.PyQt.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QHBoxLayout,
-                                 QLabel, QMessageBox, QPlainTextEdit, QPushButton,
-                                 QVBoxLayout)
+"""Settings -> Check installation (ADR-18): the health report and repair buttons.
 
-from ...core import deps, health
-from .deps_dialog import InstallTask, choose_pack
+Install buttons come from a separate module (field build); the official build has none
+and shows plain instructions (core/install_help.py) instead.
+"""
+from qgis.core import Qgis, QgsApplication, QgsTask
+from qgis.PyQt.QtCore import Qt, pyqtSignal
+from qgis.PyQt.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QHBoxLayout,
+                                 QLabel, QPlainTextEdit, QPushButton, QVBoxLayout)
+
+from ...core import deps, health, install_help
+
+try:  # the official build leaves the install code out: no install buttons then
+    from .health_install import InstallMixin
+except ImportError:
+    class InstallMixin:
+        install_task = None
+        reinstall_btn = None
+        file_btn = None
+
+        def build_install_buttons(self, row):
+            pass
+
+        def build_install_output(self, lay):
+            pass
+
+        def update_install_buttons(self, actions):
+            pass
 
 MARKS = {health.OK: "\u2713", health.WARN: "!", health.FAIL: "\u2717"}
 
@@ -26,7 +45,7 @@ class HealthTask(QgsTask):
         return True
 
 
-class HealthDialog(QDialog):
+class HealthDialog(InstallMixin, QDialog):
     def __init__(self, target, parent=None):
         super().__init__(parent)
         self.setWindowTitle("FairSample \u2014 check installation")
@@ -34,7 +53,6 @@ class HealthDialog(QDialog):
         self.target = target
         self.lines = []
         self.task = None
-        self.install_task = None
         lay = QVBoxLayout(self)
         self.summary = QLabel("Checking ...")
         self.summary.setWordWrap(True)
@@ -44,27 +62,22 @@ class HealthDialog(QDialog):
         row = QHBoxLayout()
         self.recheck_btn = QPushButton("Check again")
         self.recheck_btn.clicked.connect(self.start_check)
-        self.reinstall_btn = QPushButton("Reinstall")
-        self.reinstall_btn.setToolTip("Download and install rasterio and the FairSample "
-                                      "library again into the plugin's own folder.")
-        self.reinstall_btn.clicked.connect(self._reinstall)
-        self.file_btn = QPushButton("Install from file...")
-        self.file_btn.setToolTip("For PCs without internet: choose the FairSample "
-                                 "offline pack (.zip). Nothing is downloaded.")
-        self.file_btn.clicked.connect(self._install_from_file)
         self.copy_btn = QPushButton("Copy report for support")
         self.copy_btn.clicked.connect(self.copy_report)
-        for b in (self.recheck_btn, self.reinstall_btn, self.file_btn, self.copy_btn):
-            row.addWidget(b)
+        row.addWidget(self.recheck_btn)
+        self.build_install_buttons(row)
+        row.addWidget(self.copy_btn)
         lay.addLayout(row)
-        self.out = QPlainTextEdit(readOnly=True)
-        self.out.setMaximumHeight(90)
-        self.out.hide()
-        lay.addWidget(self.out)
+        self.howto = QLabel()
+        self.howto.setWordWrap(True)
+        self.howto.setOpenExternalLinks(True)
+        self.howto.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+        self.howto.hide()
+        lay.addWidget(self.howto)
+        self.build_install_output(lay)
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         bb.rejected.connect(self.reject)
         lay.addWidget(bb)
-        self.reinstall_btn.setEnabled(False)
 
     # -- checking
     def start_check(self):
@@ -100,8 +113,13 @@ class HealthDialog(QDialog):
                                  + ", ".join(actions) + ".")
         else:
             self.summary.setText("Everything FairSample needs is installed and working.")
-        self.reinstall_btn.setEnabled(health.REINSTALL in actions
-                                      and self.install_task is None)
+        self.update_install_buttons(actions)
+        if health.HOWTO in actions:
+            names = [s.pip_name for s in deps.missing()]
+            self.howto.setText(install_help.instructions_html(names, self.target))
+            self.howto.show()
+        else:
+            self.howto.hide()
 
     # -- repair
     def report_text(self):
@@ -110,43 +128,3 @@ class HealthDialog(QDialog):
     def copy_report(self):
         QApplication.clipboard().setText(self.report_text())
         self.summary.setText(self.summary.text() + "  Report copied.")
-
-    def _reinstall(self):
-        ask = QMessageBox.question(
-            self, "Reinstall",
-            "This downloads rasterio and the FairSample library again into the "
-            "plugin's own folder. Nothing else on your PC changes. Continue?")
-        if ask != QMessageBox.StandardButton.Yes:
-            return
-        self.install_task = InstallTask(self.target, deps.full_plan())
-        self.install_task.line.connect(self._on_line)
-        self.install_task.taskCompleted.connect(lambda: self._reinstalled(True))
-        self.install_task.taskTerminated.connect(lambda: self._reinstalled(False))
-        self.out.show()
-        self.reinstall_btn.setEnabled(False)
-        QgsApplication.taskManager().addTask(self.install_task)
-
-    def _install_from_file(self, checked=False, path=None):
-        path = path or choose_pack(self)
-        if not path or self.install_task is not None:
-            return
-        self.install_task = InstallTask(self.target, [], pack=path)
-        self.install_task.line.connect(self._on_line)
-        self.install_task.taskCompleted.connect(lambda: self._reinstalled(True))
-        self.install_task.taskTerminated.connect(lambda: self._reinstalled(False))
-        self.out.show()
-        self.reinstall_btn.setEnabled(False)
-        self.file_btn.setEnabled(False)
-        QgsApplication.taskManager().addTask(self.install_task)
-
-    def _on_line(self, text):
-        self.out.appendPlainText(text)
-
-    def _reinstalled(self, ok):
-        task, self.install_task = self.install_task, None
-        self.file_btn.setEnabled(True)
-        if not ok and task is not None and task.exc is not None:
-            self.out.appendPlainText(str(task.exc))
-        self.out.appendPlainText("Reinstalled. Restart QGIS, then check again." if ok
-                                 else "Reinstall failed or was cancelled; see above.")
-        self.start_check()

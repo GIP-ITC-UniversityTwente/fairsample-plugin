@@ -174,9 +174,9 @@ def test_report_is_redacted_and_actions_listed():
 
 
 def test_full_plan_has_rasterio_and_library():
-    from fairsample_qgis.core import deps
-    plan = deps.full_plan()
-    assert "rasterio" in plan and plan[-1] == deps.FAIRSAMPLE_URL
+    from fairsample_qgis.core import deps_install as di
+    plan = di.full_plan()
+    assert "rasterio" in plan and plan[-1] == di.FAIRSAMPLE_URL
 
 
 if __name__ == "__main__":

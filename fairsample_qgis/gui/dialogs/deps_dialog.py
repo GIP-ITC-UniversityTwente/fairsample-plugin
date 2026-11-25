@@ -6,7 +6,7 @@ from qgis.PyQt.QtWidgets import (QDialog, QDialogButtonBox, QFileDialog,
                                  QLabel, QPlainTextEdit, QPushButton, QVBoxLayout)
 
 from ...bridge import log
-from ...core import deps
+from ...core import deps, deps_install
 
 
 class InstallTask(QgsTask):
@@ -21,10 +21,10 @@ class InstallTask(QgsTask):
     def run(self):  # worker thread: never touch widgets here
         try:
             if self.pack:  # offline pack: no internet, no git
-                self.code = deps.install_from_pack(self.target, self.pack,
+                self.code = deps_install.install_from_pack(self.target, self.pack,
                                                    log=self.line.emit)
             else:
-                self.code = deps.install(self.target, self.packages, log=self.line.emit)
+                self.code = deps_install.install(self.target, self.packages, log=self.line.emit)
         except Exception as e:  # noqa: BLE001 (shown to the user, traceback to log)
             self.exc = e
             return False
@@ -76,7 +76,7 @@ class DepsDialog(QDialog):
 
     def _install(self):
         try:
-            packages = deps.install_plan()
+            packages = deps_install.install_plan()
         except RuntimeError as e:
             self.out.appendPlainText(str(e))
             log.error(e)

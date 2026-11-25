@@ -22,9 +22,10 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 
-from fairsample_qgis.core import deps  # noqa: E402
+from fairsample_qgis.core import deps_install as deps  # noqa: E402
+from fairsample_qgis.core.deps_install import FAIRSAMPLE_URL  # noqa: E402
 from fairsample_qgis.core.version import (FAIRSAMPLE_REPO, FAIRSAMPLE_REQUIRED,  # noqa: E402
-                                          FAIRSAMPLE_URL, PLUGIN_VERSION)
+                                          PLUGIN_VERSION)
 
 PY_VERSION = "3.12"
 PLATFORM = "win_amd64"
@@ -50,18 +51,18 @@ def main():
         run(pip + ["download", "--no-deps", "--only-binary=:all:",
                    "--platform", PLATFORM, "--python-version", PY_VERSION,
                    "--implementation", "cp", "--abi", "cp" + PY_VERSION.replace(".", ""),
-                   "-d", wheels, *deps.RASTERIO_PACKAGES])
+                   "-d", wheels, *di.RASTERIO_PACKAGES])
         # pure-Python wheel built from the pinned commit (git needed here, not on the target)
         run(pip + ["wheel", "--no-deps", "-w", wheels, FAIRSAMPLE_URL])
         found = sorted(f for f in os.listdir(wheels) if f.endswith(".whl"))
-        have = {deps.parse_wheel(f)[0] for f in found}
-        gone = sorted(deps.required_dists() - have)
+        have = {di.parse_wheel(f)[0] for f in found}
+        gone = sorted(di.required_dists() - have)
         if gone:
             sys.exit("Pack incomplete, missing: " + ", ".join(gone))
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
             for f in found:
                 zf.write(os.path.join(wheels, f), f)
-            zf.writestr(deps.PACK_MANIFEST, json.dumps({
+            zf.writestr(di.PACK_MANIFEST, json.dumps({
                 "plugin_version": PLUGIN_VERSION,
                 "fairsample_repo": FAIRSAMPLE_REPO,
                 "fairsample_commit": FAIRSAMPLE_REQUIRED,

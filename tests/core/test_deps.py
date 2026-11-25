@@ -6,6 +6,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
 from fairsample_qgis.core import deps  # noqa: E402
+from fairsample_qgis.core import deps_install as di  # noqa: E402
 
 
 def S(module, found):
@@ -20,15 +21,15 @@ def test_check_reports_every_module():
 
 def test_plan_installs_only_rasterio_and_library():
     rows = [S(m, m not in ("rasterio", "fairsample")) for m in deps.REQUIRED_MODULES]
-    plan = deps.install_plan(rows)
-    assert plan[:len(deps.RASTERIO_PACKAGES)] == deps.RASTERIO_PACKAGES
-    assert plan[-1] == deps.FAIRSAMPLE_URL and "fairsample" in plan[-1]
+    plan = di.install_plan(rows)
+    assert plan[:len(di.RASTERIO_PACKAGES)] == di.RASTERIO_PACKAGES
+    assert plan[-1] == di.FAIRSAMPLE_URL and "fairsample" in plan[-1]
 
 
 def test_plan_refuses_packages_qgis_should_ship():
     rows = [S(m, m != "geopandas") for m in deps.REQUIRED_MODULES]
     try:
-        deps.install_plan(rows)
+        di.install_plan(rows)
     except RuntimeError as e:
         assert "geopandas" in str(e)
     else:
@@ -57,8 +58,8 @@ def test_no_qt_or_qgis_in_core():
 
 
 def test_pip_env_puts_git_on_path():
-    env = deps._pip_env(["git+https://example/x.git@abc"], log=lambda s: None)
-    assert os.path.dirname(deps.find_git()) in env["PATH"].split(os.pathsep)
+    env = di._pip_env(["git+https://example/x.git@abc"], log=lambda s: None)
+    assert os.path.dirname(di.find_git()) in env["PATH"].split(os.pathsep)
 
 
 
@@ -74,7 +75,7 @@ PY, PLAT = 12, "win_amd64"
 
 def _wheel_names(ext_tag="cp312-cp312-win_amd64", skip=()):
     names = []
-    for n in sorted(deps.required_dists()):
+    for n in sorted(di.required_dists()):
         if n in skip:
             continue
         tag = "py3-none-any" if n in ("fairsample", "affine", "attrs", "click",
@@ -112,7 +113,7 @@ class Runner:
 def _install(pack, runner=None, **kw):
     target = tempfile.mkdtemp()
     r = runner or Runner()
-    code = deps.install_from_pack(target, pack, log=lambda s: None, python="py",
+    code = di.install_from_pack(target, pack, log=lambda s: None, python="py",
                                   runner=r, py_minor=PY, platform=PLAT, **kw)
     return code, r
 
@@ -143,7 +144,7 @@ def test_pack_folder_is_used_in_place():
 def _fails(pack, text, **kw):
     try:
         _install(pack, **kw)
-    except deps.PackError as e:
+    except di.PackError as e:
         assert text in str(e), str(e)
         return
     raise AssertionError("expected PackError")
@@ -214,22 +215,22 @@ def test_pack_right_commit_writes_pin_marker():
     z = os.path.join(d, "p.zip")
     _make_zip(z, _wheel_names())
     target = tempfile.mkdtemp()
-    code = deps.install_from_pack(target, z, log=lambda s: None, python="py",
+    code = di.install_from_pack(target, z, log=lambda s: None, python="py",
                                   runner=Runner(), py_minor=PY, platform=PLAT)
     assert code == 0
     with open(os.path.join(target, "fairsample_pin.json"), encoding="utf-8") as f:
         assert json.load(f) == {"commit": FAIRSAMPLE_REQUIRED, "source": "offline pack"}
     t2 = tempfile.mkdtemp()  # a failed pip run leaves no marker
-    deps.install_from_pack(t2, z, log=lambda s: None, python="py", runner=Runner(1),
+    di.install_from_pack(t2, z, log=lambda s: None, python="py", runner=Runner(1),
                            py_minor=PY, platform=PLAT)
     assert not os.path.exists(os.path.join(t2, "fairsample_pin.json"))
 
 
 def test_wheel_fits_abi3_and_any():
-    assert deps.wheel_fits("a-1-cp39-abi3-win_amd64.whl", 12, PLAT)
-    assert deps.wheel_fits("a-1-py3-none-any.whl", 12, PLAT)
-    assert not deps.wheel_fits("a-1-cp313-cp313-win_amd64.whl", 12, PLAT)
-    assert not deps.wheel_fits("a-1-cp312-cp312-win32.whl", 12, PLAT)
+    assert di.wheel_fits("a-1-cp39-abi3-win_amd64.whl", 12, PLAT)
+    assert di.wheel_fits("a-1-py3-none-any.whl", 12, PLAT)
+    assert not di.wheel_fits("a-1-cp313-cp313-win_amd64.whl", 12, PLAT)
+    assert not di.wheel_fits("a-1-cp312-cp312-win32.whl", 12, PLAT)
 
 
 if __name__ == "__main__":

@@ -389,6 +389,12 @@ class FairSampleDock(QDockWidget):
         dlg.start_check()
         dlg.exec()
 
-    def open_deps_dialog(self):
-        from .dialogs.deps_dialog import DepsDialog
+    def open_setup_dialog(self):
+        """First run with missing packages: the installer (field build) or the health
+        dialog with plain instructions (official build, no installer)."""
+        try:
+            from .dialogs.deps_dialog import DepsDialog
+        except ImportError:
+            self.open_health_dialog()
+            return
         DepsDialog(self.deps_folder, self).exec()

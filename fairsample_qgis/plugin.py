@@ -48,5 +48,5 @@ class FairSamplePlugin:
             self.dock.visibilityChanged.connect(self.action.setChecked)
             self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.dock)
             if deps.missing():
-                self.dock.open_deps_dialog()
+                self.dock.open_setup_dialog()
         self.dock.setVisible(visible)
