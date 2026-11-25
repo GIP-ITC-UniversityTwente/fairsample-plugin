@@ -6,14 +6,16 @@ from ..core import labels
 
 
 class LabelTask(QgsTask):
-    def __init__(self, labels_path, sample_path, on_done):
+    def __init__(self, labels_path, sample_path, on_done, label_cols=None):
         super().__init__("FairSample: loading labels")
         self.args = (labels_path, sample_path)
+        self.label_cols = label_cols
         self.on_done = on_done  # callable(LabelResult), UI thread
         self.result = None
 
     def run(self):
-        self.result = labels.load(*self.args)  # worker thread: no widgets
+        # worker thread: no widgets
+        self.result = labels.load(*self.args, label_cols=self.label_cols)
         return self.result.ok
 
     def finished(self, ok):
@@ -21,8 +23,8 @@ class LabelTask(QgsTask):
             message="Loading the labels stopped unexpectedly."))
 
 
-def start_load(owner, labels_path, sample_path, on_done):
-    task = LabelTask(labels_path, sample_path, on_done)
+def start_load(owner, labels_path, sample_path, on_done, label_cols=None):
+    task = LabelTask(labels_path, sample_path, on_done, label_cols)
     owner._label_task = task  # keep a reference until it finishes
     QgsApplication.taskManager().addTask(task)
     return task

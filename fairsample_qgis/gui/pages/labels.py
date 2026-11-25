@@ -11,6 +11,8 @@ from qgis.PyQt.QtWidgets import (QFileDialog, QHBoxLayout, QLabel,
                                  QLineEdit, QPushButton, QVBoxLayout, QWidget)
 
 from ...bridge import label_task
+from ...core import audit_fields
+from .field_labels import FieldLabelPage
 
 
 class LabelPage(QWidget):
@@ -18,7 +20,10 @@ class LabelPage(QWidget):
         super().__init__(parent)
         self.iface = iface
         self.result = None
+        self.study_path = None
         lay = QVBoxLayout(self)
+        self.field_page = FieldLabelPage(iface)
+        lay.addWidget(self.field_page)
         lay.addWidget(QLabel("<b>Step 6: Label</b><br>Load the labels you "
                              "interpreted for the sample tiles. Each row must "
                              "keep the <i>unit_id</i> from the sample file."))
@@ -57,12 +62,28 @@ class LabelPage(QWidget):
         p = os.path.join(folder, f"{name}_design.csv")
         if name and os.path.exists(p):
             self.sample_edit.setText(p)
+        self.field_page.set_sample(folder, name)
+
+    def set_study(self, path):
+        self.study_path = path
+        self.field_page.set_study(path)
+
+    def label_cols(self):
+        """(map column, checked column) for a Damage study, else None."""
+        if not self.study_path:
+            return None
+        task = audit_fields.read_task(self.study_path)
+        if not audit_fields.shows_label_cols(task):
+            return None
+        f = audit_fields.read_fields(self.study_path)
+        return (f.map_col, f.ref_col)
 
     def load(self):
         self.load_btn.setEnabled(False)
         self.status.setText("Loading…")
         label_task.start_load(self, self.labels_edit.text().strip(),
-                              self.sample_edit.text().strip(), self._done)
+                              self.sample_edit.text().strip(), self._done,
+                              label_cols=self.label_cols())
 
     def _done(self, res):
         self.load_btn.setEnabled(True)

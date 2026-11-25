@@ -456,6 +456,54 @@ budget: {n_total: 100, method: equal}
 """
 
 
+def field_labels_page():
+    from fairsample_qgis.core import field_labels as fl
+    from fairsample_qgis.gui.pages.labels import LabelPage
+    dmg = fresh_study("fl_dmg.yaml", COMPLETE_STUDY.replace(
+        "task: instance", "task: classification") +
+        "audit: {classes: [none, minor, major]}\n")
+    pg = LabelPage(IFACE)
+    pg.set_study(dmg)
+    pg.set_sample(OUT, "testburg")
+    f = pg.field_page
+    ensure(f.session is not None, "no session: " + f.intro.text())
+    ensure([b.text() for b in f.class_buttons] == ["none", "minor", "major"],
+           "class buttons")
+    ensure(pg.label_cols() == ("map_label", "ref_label"), "label_cols")
+    total = len(f.session.order)
+    ensure(f.counter.text() == "done 0, skipped 0, remaining %d of %d"
+           % (total, total), f.counter.text())
+    first = f.current()
+    f.class_buttons[1].click()
+    ensure(f.session.labels[first] == "minor", "label not stored")
+    f.skip_btn.click()
+    c = f.session.counts()
+    ensure((c.done, c.skipped) == (1, 1), "counts %s" % (c,))
+    ensure("skipped 1" in f.counter.text(), f.counter.text())
+    f.back_btn.click()
+    f.back_btn.click()
+    ensure(f.current() == first and f.class_buttons[1].isChecked(),
+           "back did not show the label")
+    ensure(os.path.exists(fl.labelling_path(dmg)), "progress not saved")
+    out = os.path.join(WORK, "fl_labels.csv")
+    ensure(f.export_to(out), f.status.text())
+    ensure(open(out, encoding="utf-8").readline().strip()
+           == "unit_id,ref_label", "export header")
+    # a new page picks the saved progress up again
+    pg2 = LabelPage(IFACE)
+    pg2.set_study(dmg)
+    pg2.set_sample(OUT, "testburg")
+    ensure(pg2.field_page.session.counts().done == 1, "progress not reloaded")
+    # Buildings: no class buttons, plain reason
+    pg3 = LabelPage(IFACE)
+    pg3.set_study(fresh_study("fl_inst.yaml", COMPLETE_STUDY))
+    pg3.set_sample(OUT, "testburg")
+    ensure(pg3.field_page.session is None and not pg3.field_page.class_buttons
+           and "outlines" in pg3.field_page.intro.text(), "buildings page")
+    ensure(pg3.label_cols() is None, "label_cols for buildings")
+
+
+
 def sample_page():
     from fairsample_qgis.gui.pages.sample import SamplePage
     p = SamplePage(IFACE)
@@ -598,6 +646,7 @@ def main():
     check("advanced drawers: product and groups", advanced_drawers)
     check("advanced drawers: size and sample", advanced_size_sample)
     check("advanced drawer: check mode", advanced_check)
+    check("label page: place-by-place labelling", field_labels_page)
     check("sample page: incomplete vs complete", sample_page)
     check("results page: headline and design-only", results_page)
     check("notes dialog: save/remove", notes_dialog)

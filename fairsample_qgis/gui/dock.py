@@ -343,6 +343,7 @@ class FairSampleDock(QDockWidget):
         self.groups_page.set_study(path)
         self.size_page.set_study(path)
         self.sample_page.set_study(path)
+        self.label_page.set_study(path)
         mode_text = "check" if mode == MODE_CHECK else "plan"
         self.study_label.setText(f"Study: {name} ({mode_text})")
         self.drawer.show_file(path)
