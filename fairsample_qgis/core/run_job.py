@@ -17,7 +17,7 @@ CANCELLED_MSG = "Cancelled. Nothing was saved."
 PERMISSION_MSG = (
     "FairSample could not write a results file because it is open in "
     "another program (often Excel) or the folder is read-only. Close the "
-    "file and run the check again.")
+    "file and run it again.")
 STAGES = ("validate", "frame", "read_inputs", "strata", "allocate",
           "select", "export", "measure", "report")
 
@@ -40,7 +40,7 @@ def fraction(stage_index: int, n_stages: int, within: float) -> float:
                    0.0), 1.0)
 
 
-def plain_error(exc: BaseException) -> str:
+def plain_error(exc: BaseException, what: str = "check") -> str:
     """One plain sentence (or two) for a failure; the detail goes to the log."""
     if isinstance(exc, PermissionError):
         return PERMISSION_MSG
@@ -50,14 +50,16 @@ def plain_error(exc: BaseException) -> str:
     if type(exc).__name__ == "Cancelled":
         return CANCELLED_MSG
     text = str(exc).strip() or type(exc).__name__
-    return f"The check could not be completed: {text}"
+    return f"The {what} could not be completed: {text}"
 
 
 def execute(path, progress=None, log=None, is_canceled=None,
-            load=None, run=None) -> JobResult:
+            load=None, run=None, stage="run") -> JobResult:
     """Run the study at ``path``. ``progress(0..1)`` and ``log(line)`` are
     optional; ``is_canceled()`` is polled by the library between steps.
-    ``load``/``run`` default to core.library (replaceable in tests)."""
+    ``load``/``run`` default to core.library (replaceable in tests).
+    ``stage`` is the library stage: "run" (check) or "design" (plan)."""
+    what = "design" if stage == "design" else "check"
     load = load or library.load_and_validate
     run = run or library.run
     log = log or (lambda line: None)
@@ -72,20 +74,21 @@ def execute(path, progress=None, log=None, is_canceled=None,
         cfg, notes = load(path)
     except Exception as exc:  # noqa: BLE001 - shown plainly, detail logged
         log(f"ERROR loading {path}: {exc!r}")
-        return JobResult(message=plain_error(exc))
+        return JobResult(message=plain_error(exc, what))
     for n in notes:
         log(f"NOTE: {n}")
     try:
-        run(cfg, stage="run", log=log, on_event=on_event,
+        run(cfg, stage=stage, log=log, on_event=on_event,
             should_cancel=is_canceled)
     except Exception as exc:  # noqa: BLE001
         log(f"ERROR: {exc!r}")
         if type(exc).__name__ == "Cancelled":
             return JobResult(cancelled=True, message=CANCELLED_MSG,
                              notes=list(notes))
-        return JobResult(message=plain_error(exc), notes=list(notes))
+        return JobResult(message=plain_error(exc, what), notes=list(notes))
     out = cfg.output or {}
     folder = out.get("dir")
-    return JobResult(ok=True, message="Check finished.",
+    return JobResult(ok=True, message=("Design finished." if what == "design"
+                              else "Check finished."),
                      folder=os.fspath(folder) if folder else None,
                      name=out.get("name"), notes=list(notes))

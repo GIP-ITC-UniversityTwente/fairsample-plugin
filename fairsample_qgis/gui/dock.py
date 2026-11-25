@@ -12,7 +12,8 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
                                  QHBoxLayout, QLabel, QPlainTextEdit, QPushButton,
                                  QStackedWidget, QToolButton, QVBoxLayout, QWidget)
 
-from ..bridge import log
+from ..bridge import design_layers, log
+from ..core import results as results_core
 from ..core import study_file
 from .pages.labels import LabelPage
 from .pages.map_reference import MapReferencePage
@@ -189,16 +190,24 @@ class FairSampleDock(QDockWidget):
                                   "(runs in the background; Cancel in the "
                                   "task list)")
         self.check_btn.clicked.connect(self.run_check)
+        self.design_btn = QPushButton("Run design")
+        self.design_btn.setToolTip("Draw the sample (runs in the background; "
+                                   "Cancel in the task list)")
+        self.design_btn.clicked.connect(self.run_design)
         nav.addWidget(self.back_btn)
         nav.addStretch(1)
         nav.addWidget(self.check_btn)
+        nav.addWidget(self.design_btn)
         nav.addWidget(self.next_btn)
         lay.addLayout(nav)
         return w
 
     def go_to(self, index):
         last = len(STEPS) - 1
+        direction = 1 if index >= self.step else -1
         index = max(0, min(index, last))
+        while 0 < index < last and self.stepper.buttons[index].isHidden():
+            index += direction  # skip steps hidden in this mode
         if not self.stepper.buttons[index].isEnabled():
             index = self.step
         self.step = index
@@ -206,6 +215,8 @@ class FairSampleDock(QDockWidget):
         self.stepper.set_current(index)
         self.back_btn.setEnabled(index > 0)
         nxt = index + 1
+        while nxt < last and self.stepper.buttons[nxt].isHidden():
+            nxt += 1
         self.next_btn.setEnabled(nxt <= last and self.stepper.buttons[nxt].isEnabled())
 
     def show_results(self, folder, name=None):
@@ -215,6 +226,29 @@ class FairSampleDock(QDockWidget):
             if name:
                 self.label_page.set_sample(folder, name)
             self.go_to(STEPS.index("Results"))
+
+    def show_design(self, folder, name=None):
+        """A finished design run: sampled places on the canvas, read-only.
+        Opens Results when the run also produced a report."""
+        try:
+            res = results_core.locate(folder, name)
+            frame, _ = design_layers.show(res)
+        except results_core.ResultsError as exc:
+            self.iface.messageBar().pushMessage("FairSample", str(exc), 1)
+            return
+        self.iface.setActiveLayer(frame)
+        self.iface.zoomToActiveLayer()
+        if res.has_report:
+            self.show_results(folder, name)
+
+    def run_design(self):
+        """Draw the sample in a QgsTask, then show it on the map."""
+        if not self.study_path:
+            self.iface.messageBar().pushMessage(
+                "FairSample", "Open a study settings file first.", 1)
+            return
+        from ..bridge.run_task import start_design
+        start_design(self, self.study_path)
 
     def run_check(self):
         """Run the study's measurement in a QgsTask, then show the results."""
@@ -232,7 +266,13 @@ class FairSampleDock(QDockWidget):
         mode_text = "check" if mode == MODE_CHECK else "plan"
         self.study_label.setText(f"Study: {name} ({mode_text})")
         self.drawer.show_file(path)
+        check = mode == MODE_CHECK
+        self.check_btn.setVisible(check)
+        self.design_btn.setVisible(not check)
         self.check_btn.setEnabled(path is not None)
+        self.design_btn.setEnabled(path is not None)
+        # Map & reference (step 2) is for checking an existing map only.
+        self.stepper.buttons[STEPS.index("Product")].setVisible(check)
         self.views.setCurrentIndex(1)
         self.go_to(0)
 

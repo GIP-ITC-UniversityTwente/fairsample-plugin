@@ -74,6 +74,30 @@ def test_other_error_and_load_error():
     assert "pred.gpkg" in r.message
 
 
+def test_design_stage():
+    seen = []
+
+    def run(cfg, stage, log, on_event, should_cancel):
+        seen.append(stage)
+        on_event(Ev("export", 1.0))
+
+    r = run_job.execute(STUDY, load=_load, run=run, stage="design")
+    assert seen == ["design"] and r.ok and r.message == "Design finished."
+    assert r.folder == "out" and r.name == "testburg"
+
+
+def test_design_errors_say_design():
+    def run(cfg, **kw):
+        raise PermissionError(13, "denied", "x_design.csv")
+    r = run_job.execute(STUDY, load=_load, run=run, stage="design")
+    assert "open in" in r.message and "Excel" in r.message
+
+    def run2(cfg, **kw):
+        raise ValueError("empty frame")
+    r = run_job.execute(STUDY, load=_load, run=run2, stage="design")
+    assert r.message.startswith("The design could not be completed")
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

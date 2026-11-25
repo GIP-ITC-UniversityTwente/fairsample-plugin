@@ -12,8 +12,11 @@ from . import log as qlog
 
 
 class CheckTask(QgsTask):
+    STAGE = "run"
+    TITLE = "FairSample: checking the map"
+
     def __init__(self, study_path, on_done=None):
-        super().__init__("FairSample: checking the map", QgsTask.Flag.CanCancel)
+        super().__init__(self.TITLE, QgsTask.Flag.CanCancel)
         self.study_path = study_path
         self.on_done = on_done  # callable(JobResult), runs on the UI thread
         self.result = None
@@ -24,7 +27,7 @@ class CheckTask(QgsTask):
             self.study_path,
             progress=lambda f: self.setProgress(f * 100.0),
             log=qlog.info,
-            is_canceled=self.isCanceled)
+            is_canceled=self.isCanceled, stage=self.STAGE)
         return self.result.ok or self.result.cancelled
 
     def finished(self, ok):
@@ -33,6 +36,12 @@ class CheckTask(QgsTask):
             message="The check stopped unexpectedly. See the FairSample log.")
         if self.on_done:
             self.on_done(res)
+
+
+class DesignTask(CheckTask):
+    """Same job, library stage "design" (draw the sample, no measuring)."""
+    STAGE = "design"
+    TITLE = "FairSample: designing the sample"
 
 
 def start_check(dock, study_path):
@@ -52,5 +61,27 @@ def start_check(dock, study_path):
 
     task = CheckTask(study_path, done)
     dock._check_task = task  # keep a reference until it finishes
+    QgsApplication.taskManager().addTask(task)
+    return task
+
+
+def start_design(dock, study_path):
+    """Queue a design run; on success draw it on the canvas (frame by
+    stratum, sampled places on top). Read-only: no tile editing (#18)."""
+    def done(res):
+        bar = dock.iface.messageBar()
+        if res.ok:
+            bar.pushMessage("FairSample", res.message, Qgis.MessageLevel.Success)
+            if res.folder:
+                dock.show_design(res.folder, res.name)
+        elif res.cancelled:
+            bar.pushMessage("FairSample", res.message, Qgis.MessageLevel.Info)
+        else:
+            qlog.error(res.message)
+            bar.pushMessage("FairSample", res.message,
+                            Qgis.MessageLevel.Warning, 0)
+
+    task = DesignTask(study_path, done)
+    dock._design_task = task
     QgsApplication.taskManager().addTask(task)
     return task
