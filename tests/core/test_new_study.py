@@ -230,6 +230,18 @@ def test_file_already_in_study_is_not_copied():
     assert new_study.bring_in(folder, p) == "mine.geojson"
 
 
+def test_saved_area_is_read_back_for_the_page():
+    d, folder, path = _study()
+    assert new_study.read_area(path) == (None, None)
+    r = _apply(path, new_study.Area(aoi=_file(d)))
+    assert r.ok, r.message
+    p, layer = new_study.read_area(path)
+    assert p == os.path.join(folder, "inputs", "aoi.geojson") and layer is None
+    # saving the shown file again keeps it where it is (no second copy)
+    r = _apply(path, new_study.Area(aoi=p))
+    assert r.ok and _load(path)["aoi"]["path"] == "inputs/aoi.geojson"
+
+
 def test_split_source():
     assert new_study.split_source("C:/x/a.gpkg|layername=aoi") == \
         ("C:/x/a.gpkg", "aoi")

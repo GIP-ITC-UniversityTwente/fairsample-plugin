@@ -226,6 +226,12 @@ def dock_walk(mode):
            "Area 'only ... inside' does not follow the mode")
     ensure(("place to check" in d.product_page.size_label.text()) == check,
            "Product size question does not follow the mode")
+    # every step scrolls, so the dock can be made short (no page sets a
+    # tall minimum height)
+    for i in range(d.pages.count()):
+        d.pages.setCurrentIndex(i)
+        h = d.widget().minimumSizeHint().height()
+        ensure(h < 500, f"step {i}: dock minimum height {h} px")
     # the study is remembered on the start screen, as a link
     ensure("<a href='0'>" in d.start.recent.text(),
            f"recent list not filled: {d.start.recent.text()!r}")
@@ -309,6 +315,9 @@ def area_page():
     from fairsample_qgis.gui.pages.area import AreaPage
     p = AreaPage(IFACE)
     p.set_study(fresh_study("area.yaml"))
+    # the saved area (aoi.path) is shown again on reopen
+    ensure(p.rb_file.isChecked() and p.file_edit.text().endswith(
+        "aoi.geojson"), f"saved area not shown: {p.file_edit.text()!r}")
     n0 = len(p._rows)
     row = p.add_row(reason="smoke")
     ensure(len(p._rows) == n0 + 1)

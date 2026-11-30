@@ -105,9 +105,43 @@ class AreaPage(QWidget):
     def set_study(self, path):
         self.study_path = path
         self.status.setText("")
+        self.show_saved_area(path)
         self.clear_rows()
         for m in (new_study.read_masks(path) if path else []):
             self.add_row(file=m.path, layer_name=m.layer, reason=m.reason)
+
+    def show_saved_area(self, path):
+        """Show the study's saved area: the project layer that is that file
+        when there is one, else the file itself (saving it again keeps it
+        where it is, it is not copied twice). Nothing saved: empty."""
+        saved, lname = new_study.read_area(path) if path else (None, None)
+        self.file_edit.setText("")
+        if not saved:
+            self.rb_layer.setChecked(True)
+            return
+        layer = self._project_layer_for(saved, lname)
+        if layer is not None:
+            self.layer_box.setLayer(layer)
+            self.rb_layer.setChecked(True)
+        else:
+            self.file_edit.setText(saved)
+            self.rb_file.setChecked(True)
+
+    def _project_layer_for(self, path, lname):
+        """The polygon layer of this project that reads ``path`` (and, for a
+        GeoPackage, the same layer), or None."""
+        want = os.path.normcase(os.path.abspath(path))
+        for i in range(self.layer_box.count()):
+            layer = self.layer_box.layer(i)
+            if layer is None or layer.providerType() != "ogr":
+                continue
+            src, name = new_study.split_source(layer.source())
+            if os.path.normcase(os.path.abspath(src)) != want:
+                continue
+            if lname and name and name != lname:
+                continue
+            return layer
+        return None
 
     def clear_rows(self):
         for row in list(self._rows):

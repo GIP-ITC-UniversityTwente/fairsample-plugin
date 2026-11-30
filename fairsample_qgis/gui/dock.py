@@ -10,7 +10,8 @@ from qgis.core import QgsSettings
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
                                  QHBoxLayout, QLabel, QPlainTextEdit, QPushButton,
-                                 QStackedWidget, QToolButton, QVBoxLayout, QWidget)
+                                 QScrollArea, QStackedWidget, QToolButton,
+                                 QVBoxLayout, QWidget)
 
 from ..bridge import design_layers, log
 from ..core import results as results_core
@@ -161,6 +162,16 @@ class FairSampleDock(QDockWidget):
         lay.addWidget(self.drawer)
         self.setWidget(root)
 
+    def _add_page(self, page):
+        """Each step page sits in its own scroll area, so the dock can be
+        made as short as the user likes (a long page scrolls instead of
+        setting the dock's minimum height)."""
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidget(page)
+        self.pages.addWidget(scroll)
+
     def _build_study_view(self):
         w = QWidget()
         lay = QVBoxLayout(w)
@@ -171,42 +182,42 @@ class FairSampleDock(QDockWidget):
         for i, name in enumerate(STEPS):
             if name == "Results":
                 self.results_page = ResultsPage(self.iface)
-                self.pages.addWidget(self.results_page)
+                self._add_page(self.results_page)
                 continue
             if name == "Label":
                 self.label_page = LabelPage(self.iface)
-                self.pages.addWidget(self.label_page)
+                self._add_page(self.label_page)
                 continue
             if name == "Area":
                 self.area_page = AreaPage(self.iface)
                 self.area_page.on_saved = self._area_saved
-                self.pages.addWidget(self.area_page)
+                self._add_page(self.area_page)
                 continue
             if name == "Product":
                 self.product_page = ProductPage(self.iface)
                 self.product_page.on_saved = self._area_saved
                 self.map_page = self.product_page.map_page
-                self.pages.addWidget(self.product_page)
+                self._add_page(self.product_page)
                 continue
             if name == "Groups":
                 self.groups_page = GroupsPage(self.iface)
                 self.groups_page.on_saved = self._area_saved
-                self.pages.addWidget(self.groups_page)
+                self._add_page(self.groups_page)
                 continue
             if name == "Size":
                 self.size_page = SizePage(self.iface)
                 self.size_page.on_saved = self._area_saved
-                self.pages.addWidget(self.size_page)
+                self._add_page(self.size_page)
                 continue
             if name == "Sample":
                 self.sample_page = SamplePage(self.iface)
                 self.sample_page.on_run = self.run_design
-                self.pages.addWidget(self.sample_page)
+                self._add_page(self.sample_page)
                 continue
             page = QLabel(tr("<b>Step {n}: {name}</b><br>Not built yet.").format(n=i + 1, name=tr(name)))
             page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
             page.setWordWrap(True)
-            self.pages.addWidget(page)
+            self._add_page(page)
         lay.addWidget(self.pages, 1)
         self.problems = ProblemsBar()
         lay.addWidget(self.problems)

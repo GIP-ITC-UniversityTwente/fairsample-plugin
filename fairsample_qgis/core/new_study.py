@@ -221,6 +221,25 @@ def join_reasons(masks) -> str:
     return "; ".join(seen)
 
 
+def read_area(study_path):
+    """``(absolute path, layer name or None)`` of the saved area
+    (``aoi.path`` / ``aoi.layer``), so the Area page can show it again;
+    ``(None, None)`` when no area is saved or the file cannot be read."""
+    import yaml
+    study_dir = os.path.dirname(os.path.abspath(os.fspath(study_path)))
+    try:
+        text, bad = study_file.read_text(study_path)
+        aoi = ((yaml.safe_load(text) or {}).get("aoi") or {}) if not bad \
+            else {}
+    except (OSError, yaml.YAMLError, AttributeError):
+        return None, None
+    p = str(aoi.get("path") or "").strip()
+    if not p:
+        return None, None
+    return (os.path.normpath(os.path.join(study_dir, p)),
+            str(aoi["layer"]) if aoi.get("layer") else None)
+
+
 def read_masks(study_path) -> list:
     """The saved rows (absolute paths) so the Area page can show them again:
     from ``inputs/mask_sources.json`` when present, else the single
