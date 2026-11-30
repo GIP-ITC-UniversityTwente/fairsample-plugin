@@ -554,9 +554,24 @@
         <translation>Pour les PC sans internet : choisissez le pack hors ligne FairSample (.zip). Rien n'est téléchargé.</translation>
     </message>
     <message>
+        <location filename="../gui/dialogs/health_install.py" line="46"/>
+        <source>rasterio</source>
+        <translation>rasterio</translation>
+    </message>
+    <message>
         <location filename="../gui/dialogs/health_install.py" line="47"/>
-        <source>This downloads rasterio and the FairSample library again into the plugin's own folder. Nothing else on your PC changes. Continue?</source>
-        <translation>Cela télécharge à nouveau rasterio et la bibliothèque FairSample dans le dossier propre au plugin. Rien d'autre sur votre PC ne change. Continuer ?</translation>
+        <source>the FairSample library</source>
+        <translation>la bibliothèque FairSample</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_install.py" line="51"/>
+        <source>This downloads again into the plugin's own folder: %1. Nothing else on your PC changes. Continue?</source>
+        <translation>Ceci télécharge à nouveau dans le dossier propre du plugin : %1. Rien d'autre ne change sur votre PC. Continuer ?</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_install.py" line="53"/>
+        <source> and </source>
+        <translation> et </translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="24"/>
@@ -994,37 +1009,37 @@
         <translation>dessinés %1, aucun bâtiment %2, impossible à dire %3, pas encore %4 sur %5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="65"/>
+        <location filename="../gui/pages/field_labels.py" line="66"/>
         <source>Save labels file...</source>
         <translation>Enregistrer le fichier d'étiquettes...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="95"/>
+        <location filename="../gui/pages/field_labels.py" line="96"/>
         <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
         <translation>Étiquetez chaque emplacement échantillonné. Regardez seulement l'image ; la réponse de la carte elle-même n'est pas affichée.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="225"/>
+        <location filename="../gui/pages/field_labels.py" line="226"/>
         <source>Save labels file</source>
         <translation>Enregistrer le fichier d'étiquettes</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="252"/>
+        <location filename="../gui/pages/field_labels.py" line="253"/>
         <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
         <translation>%1 emplacements étiquetés enregistrés dans %2. Les emplacements marqués « Impossible à dire » ne sont pas dans le fichier.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="256"/>
+        <location filename="../gui/pages/field_labels.py" line="257"/>
         <source>The map's class is NOT in the file: %1</source>
         <translation>La classe de la carte n'est PAS dans le fichier : %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="146"/>
+        <location filename="../gui/pages/field_labels.py" line="147"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Emplacement %1 sur %2 (unit_id %3)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="157"/>
+        <location filename="../gui/pages/field_labels.py" line="158"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>terminés %1, ignorés %2, restants %3 sur %4</translation>
     </message>

@@ -554,9 +554,24 @@
         <translation>Voor pc's zonder internet: kies het offline-pakket van FairSample (.zip). Er wordt niets gedownload.</translation>
     </message>
     <message>
+        <location filename="../gui/dialogs/health_install.py" line="46"/>
+        <source>rasterio</source>
+        <translation>rasterio</translation>
+    </message>
+    <message>
         <location filename="../gui/dialogs/health_install.py" line="47"/>
-        <source>This downloads rasterio and the FairSample library again into the plugin's own folder. Nothing else on your PC changes. Continue?</source>
-        <translation>Dit downloadt rasterio en de FairSample-bibliotheek opnieuw naar de eigen map van de plug-in. Verder verandert er niets op uw pc. Doorgaan?</translation>
+        <source>the FairSample library</source>
+        <translation>de FairSample-bibliotheek</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_install.py" line="51"/>
+        <source>This downloads again into the plugin's own folder: %1. Nothing else on your PC changes. Continue?</source>
+        <translation>Dit downloadt opnieuw naar de eigen map van de plugin: %1. Verder verandert er niets op uw pc. Doorgaan?</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/health_install.py" line="53"/>
+        <source> and </source>
+        <translation> en </translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="24"/>
@@ -994,37 +1009,37 @@
         <translation>getekend %1, geen gebouwen %2, kan ik niet zeggen %3, nog niet %4 van %5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="65"/>
+        <location filename="../gui/pages/field_labels.py" line="66"/>
         <source>Save labels file...</source>
         <translation>Labelbestand opslaan...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="95"/>
+        <location filename="../gui/pages/field_labels.py" line="96"/>
         <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
         <translation>Label elke bemonsterde plek. Kijk alleen naar het beeld; het eigen antwoord van de kaart wordt niet getoond.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="225"/>
+        <location filename="../gui/pages/field_labels.py" line="226"/>
         <source>Save labels file</source>
         <translation>Labelbestand opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="252"/>
+        <location filename="../gui/pages/field_labels.py" line="253"/>
         <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
         <translation>%1 gelabelde plekken opgeslagen in %2. Plekken gemarkeerd als 'Kan ik niet zeggen' staan niet in het bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="256"/>
+        <location filename="../gui/pages/field_labels.py" line="257"/>
         <source>The map's class is NOT in the file: %1</source>
         <translation>De klasse van de kaart staat NIET in het bestand: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="146"/>
+        <location filename="../gui/pages/field_labels.py" line="147"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Plek %1 van %2 (unit_id %3)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="157"/>
+        <location filename="../gui/pages/field_labels.py" line="158"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>klaar %1, overgeslagen %2, resterend %3 van %4</translation>
     </message>

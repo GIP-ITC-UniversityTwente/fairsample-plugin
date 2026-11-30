@@ -233,6 +233,64 @@ def test_wheel_fits_abi3_and_any():
     assert not di.wheel_fits("a-1-cp312-cp312-win32.whl", 12, PLAT)
 
 
+def test_pip_runs_through_the_launcher_not_dash_m():
+    cmd = di.pip_command("py.exe", "install", "--target", "T", "x")
+    assert cmd[:2] == ["py.exe", "-c"] and cmd[2] == di.PIP_LAUNCHER
+    assert cmd[3:] == ["install", "--target", "T", "x"]
+    import subprocess
+    r = subprocess.run(di.pip_command(sys.executable, "--version"),
+                       capture_output=True, text=True)
+    assert r.returncode == 0 and r.stdout.startswith("pip "), r.stderr
+
+
+def test_launcher_turns_owner_only_mkdir_into_default_mode():
+    seen = []
+    ns = {}
+    head = di.PIP_LAUNCHER.split("sys.argv")[0]
+    import os as real_os
+    fake = type(real_os)("os")
+    fake.mkdir = lambda path, mode=0o777, *a, **k: seen.append(mode)
+    exec(head.replace("import os, runpy, sys", "import runpy, sys"),
+         {"os": fake, **ns})
+    fake.mkdir("a", 0o700)
+    fake.mkdir("b", 0o755)
+    fake.mkdir("c")
+    assert seen == [0o777, 0o755, 0o777]
+
+
+def test_reinstall_takes_only_what_the_check_flags():
+    from fairsample_qgis.core import health as h
+    ok = h.Line("Package rasterio", h.OK, "1.5.2")
+    pin = h.Line("Library version (fairsample)", h.FAIL, "installed 29a2d92",
+                 h.REINSTALL)
+    ras = h.Line("Package rasterio", h.FAIL, "not installed", h.REINSTALL)
+    proj = h.Line("Map projection data (PROJ_LIB)", h.WARN, "x")
+    # a wrong pin reinstalls the library only, never rasterio (DLLs in use)
+    assert di.repair_plan([ok, pin, proj]) == [di.FAIRSAMPLE_URL]
+    assert di.repair_plan([ras, proj]) == di.RASTERIO_PACKAGES
+    assert di.repair_plan([ras, pin]) == (di.RASTERIO_PACKAGES
+                                          + [di.FAIRSAMPLE_URL])
+    assert di.repair_plan([]) == di.full_plan()
+
+
+def test_unreadable_folders_are_named_with_the_fix():
+    def lister(p):
+        if p.endswith("fairsample"):
+            raise PermissionError(13, "Access is denied")
+        return ["fairsample", "rasterio", "x.txt"] if p == "T" else []
+    isdir = os.path.isdir
+    os.path.isdir = lambda p: not p.endswith(".txt")
+    try:
+        assert di.unreadable("T", lister) == ["fairsample"]
+        lines = []
+        assert di._check_readable("T", lines.append, lister) == 1
+        assert "fairsample" in lines[0] and "icacls" in lines[0]
+        assert di._check_readable("T", lines.append,
+                                  lambda p: [] if p != "T" else []) == 0
+    finally:
+        os.path.isdir = isdir
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

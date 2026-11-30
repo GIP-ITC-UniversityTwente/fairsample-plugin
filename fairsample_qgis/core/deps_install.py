@@ -39,6 +39,68 @@ RASTERIO_PACKAGES = ["rasterio", "affine", "attrs", "certifi", "click",
                      "click-plugins", "cligj", "pyparsing"]
 INSTALLABLE = {"rasterio": RASTERIO_PACKAGES, "fairsample": [FAIRSAMPLE_URL]}
 
+# pip runs through this launcher, not ``-m pip``. Since Python 3.12.4, on
+# Windows ``tempfile.mkdtemp()`` (mode 0o700) makes a folder that only its
+# OWNER may open (SYSTEM, Administrators, OWNER RIGHTS). ``pip --target``
+# builds in such a folder and MOVES the result into the deps folder, so every
+# installed package keeps that permission. When QGIS ran elevated, the owner
+# is the Administrators group and a normal QGIS session can then not read
+# them: ``import fairsample`` finds an empty namespace package (seen
+# 2026-11-30: "No module named 'fairsample.strata'"). The launcher turns
+# os.mkdir's 0o700 into the default mode, so pip's folders inherit the
+# normal permissions of %TEMP%.
+PIP_LAUNCHER = "\n".join([
+    "import os, runpy, sys",
+    "_mkdir = os.mkdir",
+    "def _mk(path, mode=0o777, *a, **k):",
+    "    return _mkdir(path, 0o777 if mode == 0o700 else mode, *a, **k)",
+    "os.mkdir = _mk",
+    "sys.argv[0] = 'pip'",
+    "runpy.run_module('pip', run_name='__main__', alter_sys=True)",
+    ""])
+
+UNREADABLE = (
+    "Installed, but Windows does not let QGIS open these folders: {names}. "
+    "This happens when QGIS was started 'as administrator' for the install. "
+    "Fix: close QGIS, open PowerShell as administrator and run:  "
+    "icacls \"{target}\" /reset /T /C /Q  "
+    "then start QGIS normally (not as administrator).")
+
+
+def pip_command(python, *args):
+    """``[python, -c, PIP_LAUNCHER, *args]``: pip, without owner-only temp
+    folders (see PIP_LAUNCHER)."""
+    return [python, "-c", PIP_LAUNCHER, *args]
+
+
+def unreadable(target, lister=os.listdir):
+    """Top-level folders in ``target`` that this process cannot open."""
+    bad = []
+    try:
+        names = sorted(lister(target))
+    except OSError:
+        return [target]
+    for n in names:
+        p = os.path.join(target, n)
+        if os.path.isdir(p):
+            try:
+                lister(p)
+            except PermissionError:
+                bad.append(n)
+    return bad
+
+
+def _check_readable(target, log, lister=os.listdir):
+    """0 when every installed folder can be opened, else 1 with a plain
+    message in ``log``."""
+    bad = unreadable(target, lister)
+    if not bad:
+        return 0
+    log(UNREADABLE.format(names=", ".join(bad[:6]) + (" ..." if len(bad) > 6
+                                                      else ""),
+                          target=target))
+    return 1
+
 
 def install_plan(statuses=None):
     """pip arguments for what is missing, or raise if it isn't ours to install.
@@ -63,6 +125,33 @@ def full_plan():
     plan = []
     for packages in INSTALLABLE.values():
         plan.extend(packages)
+    return plan
+
+
+def repair_plan(lines):
+    """pip arguments for what the health report flags, not everything.
+
+    ``lines`` are ``health.Line``s. rasterio (and its small deps) only when a
+    'Package rasterio' line is not OK; the library when its package line or
+    the 'Library version' line asks for a Reinstall. A wrong pin therefore
+    reinstalls only fairsample (plain Python), never rasterio, whose DLLs
+    are in use while QGIS runs (Windows then refuses to replace them:
+    "Access is denied"). Nothing flagged: everything (``full_plan``)."""
+    want = []
+    for ln in lines:
+        if getattr(ln, "repair", "") != "Reinstall" or ln.status == "ok":
+            continue
+        if ln.label == "Package rasterio":
+            want.append("rasterio")
+        elif ln.label in ("Package fairsample",
+                          "Library version (fairsample)"):
+            want.append("fairsample")
+    if not want:
+        return full_plan()
+    plan = []
+    for key in ("rasterio", "fairsample"):
+        if key in want:
+            plan.extend(INSTALLABLE[key])
     return plan
 
 
@@ -123,10 +212,12 @@ def install(target, packages, log=print, python=None, runner=None):
         return 0
     env = _pip_env(packages, log)
     os.makedirs(target, exist_ok=True)
-    cmd = [python or python_executable(), "-m", "pip", "install",
-           "--upgrade", "--no-deps", "--disable-pip-version-check",
-           "--target", target, *packages]
+    cmd = pip_command(python or python_executable(), "install",
+                      "--upgrade", "--no-deps", "--disable-pip-version-check",
+                      "--target", target, *packages)
     code = (runner or _run_pip)(cmd, env, log)
+    if code == 0 and runner is None:
+        code = _check_readable(target, log)
     if code == 0:
         try:  # pip's own direct_url.json records the pin now
             os.remove(os.path.join(target, PIN_MARKER))
@@ -294,10 +385,13 @@ def install_from_pack(target, pack_path, log=print, python=None, runner=None,
         log(f"Pack OK: {len(fits)} wheel(s).")
         os.makedirs(target, exist_ok=True)
         names = sorted(required_dists())
-        cmd = [python or python_executable(), "-m", "pip", "install", "--upgrade",
-               "--no-index", "--find-links", folder, "--no-deps",
-               "--disable-pip-version-check", "--target", target, *names]
+        cmd = pip_command(python or python_executable(), "install", "--upgrade",
+                          "--no-index", "--find-links", folder, "--no-deps",
+                          "--disable-pip-version-check", "--target", target,
+                          *names)
         code = (runner or _run_pip)(cmd, os.environ.copy(), log)
+        if code == 0 and runner is None:
+            code = _check_readable(target, log)
         if code == 0:
             with open(os.path.join(target, PIN_MARKER), "w", encoding="utf-8") as f:
                 json.dump({"commit": FAIRSAMPLE_REQUIRED, "source": "offline pack"}, f)

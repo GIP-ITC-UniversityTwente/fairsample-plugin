@@ -42,13 +42,18 @@ class InstallMixin:
                                       and self.install_task is None)
 
     def _reinstall(self):
+        plan = deps_install.repair_plan(getattr(self, "lines", []))
+        names = [tr("rasterio") if "rasterio" in plan else "",
+                 tr("the FairSample library")
+                 if any("fairsample" in p for p in plan) else ""]
         ask = QMessageBox.question(
             self, tr("Reinstall"),
-            tr("This downloads rasterio and the FairSample library again into the "
-               "plugin's own folder. Nothing else on your PC changes. Continue?"))
+            tr("This downloads again into the plugin's own folder: %1. "
+               "Nothing else on your PC changes. Continue?").replace(
+                "%1", tr(" and ").join(n for n in names if n)))
         if ask != QMessageBox.StandardButton.Yes:
             return
-        self.install_task = InstallTask(self.target, deps_install.full_plan())
+        self.install_task = InstallTask(self.target, plan)
         self.install_task.line.connect(self._on_line)
         self.install_task.taskCompleted.connect(lambda: self._reinstalled(True))
         self.install_task.taskTerminated.connect(lambda: self._reinstalled(False))
