@@ -9,7 +9,7 @@ from qgis.core import QgsMapLayerProxyModel, QgsProject
 from qgis.gui import QgsFieldComboBox, QgsMapLayerComboBox
 from qgis.PyQt.QtWidgets import (QButtonGroup, QCheckBox, QComboBox,
                                  QFrame, QHBoxLayout, QLabel, QLineEdit,
-                                 QPushButton, QRadioButton, QScrollArea,
+                                 QPushButton, QRadioButton,
                                  QSpinBox, QToolButton, QVBoxLayout,
                                  QWidget)
 
@@ -276,7 +276,7 @@ class GroupsPage(QWidget):
         self.on_saved = None
         lay = QVBoxLayout(self)
         lay.addWidget(QLabel(
-            tr("<b>Step 3: Groups</b><br>Which communities do you want to "
+            tr("Which communities do you want to "
                "compare?<br>The sample will cover each group fairly, and "
                "results are reported per group.")))
         inner = QWidget()
@@ -319,10 +319,10 @@ class GroupsPage(QWidget):
         cl.addWidget(self.adv)
         cl.addWidget(self.adv_box)
         cl.addStretch(1)
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setWidget(inner)
-        lay.addWidget(scroll, 1)
+        # the dock scrolls the whole page; no inner scroll area (two
+        # scrollbars side by side in a narrow dock)
+        cl.setContentsMargins(0, 0, 0, 0)
+        lay.addWidget(inner, 1)
         self.save_btn = QPushButton(tr("Check and save"))
         self.save_btn.clicked.connect(self.save)
         lay.addWidget(self.save_btn)

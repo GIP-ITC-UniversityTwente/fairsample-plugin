@@ -22,7 +22,7 @@ class MapReferencePage(QWidget):
         self.study_path = None
         self.on_saved = None
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel(tr("<b>Step 2: Map and reference</b><br>Which map "
+        lay.addWidget(QLabel(tr("<b>Map and reference</b><br>Which map "
                              "are you checking, and what is it checked "
                                 "against?")))
         form = QFormLayout()

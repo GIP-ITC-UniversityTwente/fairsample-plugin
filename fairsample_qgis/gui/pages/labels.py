@@ -31,7 +31,7 @@ class LabelPage(QWidget):
         lay.addWidget(self.building_page)
         self.land_page = LandCoverLabelPage(iface)
         lay.addWidget(self.land_page)
-        lay.addWidget(QLabel(tr("<b>Step 6: Label</b><br>Load the labels you "
+        lay.addWidget(QLabel(tr("Load the labels you "
                              "interpreted for the sample tiles. Each row must "
                                 "keep the <i>unit_id</i> from the sample file.")))
         self.sample_edit = self._row(lay, "Sample file (…_design.csv)",

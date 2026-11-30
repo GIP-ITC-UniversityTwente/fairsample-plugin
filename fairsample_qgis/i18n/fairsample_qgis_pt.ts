@@ -699,159 +699,179 @@
         <translation>Abrir no navegador</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="28"/>
+        <location filename="../gui/dock.py" line="30"/>
         <source>Area</source>
         <translation>Área</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="28"/>
+        <location filename="../gui/dock.py" line="30"/>
         <source>Product</source>
         <translation>Produto</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="28"/>
+        <location filename="../gui/dock.py" line="30"/>
         <source>Groups</source>
         <translation>Grupos</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="28"/>
+        <location filename="../gui/dock.py" line="30"/>
         <source>Size</source>
         <translation>Tamanho</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="29"/>
+        <location filename="../gui/dock.py" line="31"/>
         <source>Sample</source>
         <translation>Amostra</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="29"/>
+        <location filename="../gui/dock.py" line="31"/>
         <source>Label</source>
         <translation>Etiquetas</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="29"/>
+        <location filename="../gui/dock.py" line="31"/>
         <source>Results</source>
         <translation>Resultados</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="71"/>
+        <location filename="../gui/dock.py" line="44"/>
         <source>Settings file</source>
         <translation>Ficheiro de definições</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="110"/>
+        <location filename="../gui/dock.py" line="83"/>
         <source>Show</source>
         <translation>Mostrar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="138"/>
-        <source>No study open</source>
-        <translation>Nenhum estudo aberto</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="142"/>
-        <source>Settings: check installation</source>
-        <translation>Definições: verificar a instalação</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="216"/>
+        <location filename="../gui/dock.py" line="192"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Validar verifica as definições; Orçamento mostra quantos locais há a etiquetar.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="220"/>
+        <location filename="../gui/dock.py" line="196"/>
         <source>Validate</source>
         <translation>Validar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="221"/>
+        <location filename="../gui/dock.py" line="197"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Verificar o ficheiro de definições. As recusas não podem ser contornadas.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="224"/>
+        <location filename="../gui/dock.py" line="200"/>
         <source>Budget</source>
         <translation>Orçamento</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="225"/>
+        <location filename="../gui/dock.py" line="201"/>
         <source>How many places you will need to label</source>
         <translation>Quantos locais terá de etiquetar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="232"/>
+        <location filename="../gui/dock.py" line="208"/>
         <source>‹ Back</source>
         <translation>‹ Anterior</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="233"/>
+        <location filename="../gui/dock.py" line="209"/>
         <source>Next ›</source>
         <translation>Seguinte ›</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="236"/>
+        <location filename="../gui/dock.py" line="212"/>
         <source>Run check</source>
         <translation>Executar a verificação</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="237"/>
+        <location filename="../gui/dock.py" line="213"/>
         <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
         <translation>Medir o mapa em relação à referência (executa em segundo plano; Cancelar na lista de tarefas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="241"/>
+        <location filename="../gui/dock.py" line="217"/>
         <source>Run design</source>
         <translation>Executar o desenho</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="242"/>
+        <location filename="../gui/dock.py" line="218"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>Sortear a amostra (executa em segundo plano; Cancelar na lista de tarefas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="304"/>
+        <location filename="../gui/dock.py" line="280"/>
         <source>Working...</source>
         <translation>A trabalhar...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="373"/>
-        <source>check</source>
-        <translation>verificação</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="373"/>
-        <source>plan</source>
-        <translation>planeamento</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="405"/>
+        <location filename="../gui/dock.py" line="383"/>
         <source>Open study</source>
         <translation>Abrir um estudo</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="301"/>
+        <location filename="../gui/dock.py" line="277"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="301"/>
+        <location filename="../gui/dock.py" line="277"/>
         <source>Open a study settings file first.</source>
         <translation>Abra primeiro um ficheiro de definições de estudo.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="374"/>
-        <source>Study: {name} ({mode})</source>
-        <translation>Estudo: {name} ({mode})</translation>
+        <location filename="../gui/dock.py" line="350"/>
+        <source>Check</source>
+        <translation>Verificar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="206"/>
+        <location filename="../gui/dock.py" line="350"/>
+        <source>Plan</source>
+        <translation>Planear</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="351"/>
+        <source>Check an existing map</source>
+        <translation>Verificar um mapa existente</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="352"/>
+        <source>Plan where to collect samples</source>
+        <translation>Planear onde recolher amostras</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="182"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Passo {n}: {name}&lt;/b&gt;&lt;br&gt;Ainda não está feito.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="95"/>
+        <location filename="../gui/dock.py" line="68"/>
         <source>Could not open the file: {error}</source>
         <translation>Não foi possível abrir o ficheiro: {error}</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="68"/>
+        <source>STUDY</source>
+        <translation>ESTUDO</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="71"/>
+        <source>No study open</source>
+        <translation>Nenhum estudo aberto</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="96"/>
+        <source>Settings: check installation</source>
+        <translation>Definições: verificar a instalação</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="171"/>
+        <source>Step {n} of {total}</source>
+        <translation>Passo {n} de {total}</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="179"/>
+        <source>{step}: create a sample first.</source>
+        <translation>{step}: crie primeiro uma amostra.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="25"/>
@@ -865,8 +885,8 @@
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="46"/>
-        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to check the map? Choose the area your team will cover.</source>
-        <translation>&lt;b&gt;Passo 1: Área&lt;/b&gt;&lt;br&gt;Onde quer verificar o mapa? Escolha a área que a sua equipa vai cobrir.</translation>
+        <source>Where do you want to check the map? Choose the area your team will cover.</source>
+        <translation>Onde quer verificar o mapa? Escolha a área que a sua equipa vai cobrir.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="51"/>
@@ -904,32 +924,32 @@
         <translation>Verificar e guardar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="128"/>
+        <location filename="../gui/pages/area.py" line="162"/>
         <source>Why only this area? (e.g. 'built-up area 2020', 'project districts')</source>
         <translation>Porque apenas esta área? (p. ex. «área edificada 2020», «distritos do projeto»)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="130"/>
+        <location filename="../gui/pages/area.py" line="164"/>
         <source>Remove</source>
         <translation>Remover</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="163"/>
+        <location filename="../gui/pages/area.py" line="197"/>
         <source>Choose the area</source>
         <translation>Escolher a área</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="101"/>
-        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to collect samples? Choose the area your team will cover.</source>
-        <translation>&lt;b&gt;Passo 1: Área&lt;/b&gt;&lt;br&gt;Onde quer recolher amostras? Escolha a área que a sua equipa vai cobrir.</translation>
+        <source>Where do you want to collect samples? Choose the area your team will cover.</source>
+        <translation>Onde quer recolher amostras? Escolha a área que a sua equipa vai cobrir.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="184"/>
+        <location filename="../gui/pages/area.py" line="218"/>
         <source>Create or open a study first.</source>
         <translation>Crie ou abra primeiro um estudo.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="197"/>
+        <location filename="../gui/pages/area.py" line="231"/>
         <source>Note: {note}</source>
         <translation>Nota: {note}</translation>
     </message>
@@ -1125,8 +1145,8 @@
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="279"/>
-        <source>&lt;b&gt;Step 3: Groups&lt;/b&gt;&lt;br&gt;Which communities do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
-        <translation>&lt;b&gt;Passo 3: Grupos&lt;/b&gt;&lt;br&gt;Que comunidades quer comparar?&lt;br&gt;A amostra cobrirá cada grupo de forma justa e os resultados são comunicados por grupo.</translation>
+        <source>Which communities do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
+        <translation>Que comunidades quer comparar?&lt;br&gt;A amostra cobrirá cada grupo de forma justa e os resultados são comunicados por grupo.</translation>
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="304"/>
@@ -1155,8 +1175,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="34"/>
-        <source>&lt;b&gt;Step 6: Label&lt;/b&gt;&lt;br&gt;Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
-        <translation>&lt;b&gt;Passo 6: Etiquetas&lt;/b&gt;&lt;br&gt;Carregue as etiquetas que interpretou para os locais da amostra. Cada linha deve manter o &lt;i&gt;unit_id&lt;/i&gt; do ficheiro da amostra.</translation>
+        <source>Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
+        <translation>Carregue as etiquetas que interpretou para os locais da amostra. Cada linha deve manter o &lt;i&gt;unit_id&lt;/i&gt; do ficheiro da amostra.</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="72"/>
@@ -1330,8 +1350,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="25"/>
-        <source>&lt;b&gt;Step 2: Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
-        <translation>&lt;b&gt;Passo 2: Mapa e referência&lt;/b&gt;&lt;br&gt;Que mapa está a verificar e em relação a quê?</translation>
+        <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
+        <translation>&lt;b&gt;Mapa e referência&lt;/b&gt;&lt;br&gt;Que mapa está a verificar e em relação a quê?</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="63"/>
@@ -1370,8 +1390,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="30"/>
-        <source>&lt;b&gt;Step 2: Product&lt;/b&gt;&lt;br&gt;What map are you checking?</source>
-        <translation>&lt;b&gt;Passo 2: Produto&lt;/b&gt;&lt;br&gt;Que mapa está a verificar?</translation>
+        <source>What map are you checking?</source>
+        <translation>Que mapa está a verificar?</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="51"/>
@@ -1425,8 +1445,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="168"/>
-        <source>&lt;b&gt;Step 2: Product&lt;/b&gt;&lt;br&gt;What kind of map are the samples for?</source>
-        <translation>&lt;b&gt;Passo 2: Produto&lt;/b&gt;&lt;br&gt;A que tipo de mapa se destinam as amostras?</translation>
+        <source>What kind of map are the samples for?</source>
+        <translation>A que tipo de mapa se destinam as amostras?</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="171"/>
@@ -1555,8 +1575,8 @@
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="23"/>
-        <source>&lt;b&gt;Step 5: Sample&lt;/b&gt;&lt;br&gt;Create the sample</source>
-        <translation>&lt;b&gt;Passo 5: Amostra&lt;/b&gt;&lt;br&gt;Criar a amostra</translation>
+        <source>Create the sample</source>
+        <translation>Criar a amostra</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="54"/>
@@ -1605,8 +1625,8 @@
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="22"/>
-        <source>&lt;b&gt;Step 4: Size&lt;/b&gt;&lt;br&gt;How many places can your team check?</source>
-        <translation>&lt;b&gt;Passo 4: Tamanho&lt;/b&gt;&lt;br&gt;Quantos locais pode a sua equipa verificar?</translation>
+        <source>How many places can your team check?</source>
+        <translation>Quantos locais pode a sua equipa verificar?</translation>
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="46"/>
@@ -1639,19 +1659,9 @@
         <translation>O seu próprio número: {n}</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="12"/>
-        <source>Check an existing map</source>
-        <translation>Verificar um mapa existente</translation>
-    </message>
-    <message>
         <location filename="../gui/pages/start.py" line="13"/>
         <source>Find out whether an AI map (e.g. building footprints) works equally well for different communities.</source>
         <translation>Descubra se um mapa feito com IA (p. ex. pegadas de edifícios) funciona igualmente bem para diferentes comunidades.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/start.py" line="15"/>
-        <source>Plan where to collect samples</source>
-        <translation>Planear onde recolher amostras</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="16"/>
@@ -1677,6 +1687,16 @@
         <location filename="../gui/pages/start.py" line="52"/>
         <source>Recent: none yet</source>
         <translation>Recente: nenhum ainda</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="69"/>
+        <source>check</source>
+        <translation>verificação</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="69"/>
+        <source>plan</source>
+        <translation>planeamento</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="72"/>

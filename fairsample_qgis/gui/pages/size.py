@@ -19,7 +19,7 @@ class SizePage(QWidget):
         self.study_path = None
         self.on_saved = None
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel(tr("<b>Step 4: Size</b><br>How many places can "
+        lay.addWidget(QLabel(tr("How many places can "
                              "your team check?")))
         self.auto_rb = QRadioButton(tr("Recommended (worked out from your "
                                     "settings)"))

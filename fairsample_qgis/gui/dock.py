@@ -8,7 +8,7 @@ import os
 
 from qgis.core import QgsSettings
 from qgis.PyQt.QtCore import Qt
-from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
+from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame,
                                  QHBoxLayout, QLabel, QPlainTextEdit, QPushButton,
                                  QScrollArea, QStackedWidget, QToolButton,
                                  QVBoxLayout, QWidget)
@@ -16,6 +16,7 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
 from ..bridge import design_layers, log
 from ..core import results as results_core
 from ..core import new_study, recent, study_file
+from .header import StudyBar, Stepper
 from .pages.area import AreaPage
 from .pages.labels import LabelPage
 from .pages.groups import GroupsPage
@@ -29,36 +30,8 @@ from .i18n import tr, tr_noop
 STEPS = [tr_noop("Area"), tr_noop("Product"), tr_noop("Groups"), tr_noop("Size"),
          tr_noop("Sample"), tr_noop("Label"), tr_noop("Results")]
 NEEDS_SAMPLE = {"Label", "Results"}  # locked until a sample exists
+NOTES_MAX = 110  # px, the notes box when Validate/Budget printed something
 SETTINGS_PREFIX = "fairsample/"
-
-
-class Stepper(QWidget):
-    """Seven numbered steps on two rows; any unlocked step is clickable."""
-
-    def __init__(self, on_select, parent=None):
-        super().__init__(parent)
-        grid = QGridLayout(self)
-        grid.setContentsMargins(0, 0, 0, 0)
-        self.buttons = []
-        for i, name in enumerate(STEPS):
-            b = QToolButton()
-            b.setText(f"{i + 1} {tr(name)}")
-            b.setCheckable(True)
-            b.setAutoRaise(True)
-            b.clicked.connect(lambda _=False, i=i: on_select(i))
-            grid.addWidget(b, i // 4, i % 4)
-            self.buttons.append(b)
-        self.set_sample_ready(False)
-
-    def set_current(self, index):
-        for i, b in enumerate(self.buttons):
-            b.setChecked(i == index)
-
-    def set_sample_ready(self, ready):
-        for name, b in zip(STEPS, self.buttons):
-            if name in NEEDS_SAMPLE:
-                b.setEnabled(ready)
-                b.setToolTip("" if ready else "Create a sample first.")
 
 
 class Drawer(QWidget):
@@ -134,18 +107,11 @@ class FairSampleDock(QDockWidget):
         root = QWidget()
         lay = QVBoxLayout(root)
 
-        # Header: study, save state, settings cog
-        head = QHBoxLayout()
-        self.study_label = QLabel(tr("No study open"))
-        self.save_state = QLabel("")
-        cog = QToolButton()
-        cog.setText("⚙")
-        cog.setToolTip(tr("Settings: check installation"))
-        cog.clicked.connect(self.open_health_dialog)
-        head.addWidget(self.study_label, 1)
-        head.addWidget(self.save_state)
-        head.addWidget(cog)
-        lay.addLayout(head)
+        # Header: study name, mode chip, settings cog (gui/header.py)
+        self.study_bar = StudyBar()
+        self.study_bar.settingsClicked.connect(self.open_health_dialog)
+        self.save_state = self.study_bar.save_state
+        lay.addWidget(self.study_bar)
 
         # Start screen vs. study workflow
         self.views = QStackedWidget()
@@ -162,10 +128,26 @@ class FairSampleDock(QDockWidget):
         lay.addWidget(self.drawer)
         self.setWidget(root)
 
+    def _fit_notes(self):
+        box = self.notes_box
+        line = box.fontMetrics().lineSpacing()
+        frame = 2 * box.frameWidth() + 2 * int(box.document().documentMargin()) + 2
+        if not box.toPlainText().strip():
+            box.setFixedHeight(2 * line + frame)
+            return
+        # a plain text document measures its height in lines (wraps too)
+        lines = max(2, int(box.document().size().height() + 0.5),
+                    box.document().blockCount())
+        box.setFixedHeight(min(NOTES_MAX, lines * line + frame))
+
     def _add_page(self, page):
         """Each step page sits in its own scroll area, so the dock can be
         made as short as the user likes (a long page scrolls instead of
         setting the dock's minimum height)."""
+        # labels wrap, so a long sentence never sets the page's width
+        # (no sideways scrolling in a narrow dock)
+        for label in page.findChildren(QLabel):
+            label.setWordWrap(True)
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -176,7 +158,7 @@ class FairSampleDock(QDockWidget):
         w = QWidget()
         lay = QVBoxLayout(w)
         lay.setContentsMargins(0, 0, 0, 0)
-        self.stepper = Stepper(self.go_to)
+        self.stepper = Stepper(STEPS, NEEDS_SAMPLE, self.go_to)
         lay.addWidget(self.stepper)
         self.pages = QStackedWidget()
         for i, name in enumerate(STEPS):
@@ -222,11 +204,14 @@ class FairSampleDock(QDockWidget):
         self.problems = ProblemsBar()
         lay.addWidget(self.problems)
         self.notes_box = QPlainTextEdit(readOnly=True)
-        self.notes_box.setMaximumHeight(110)
+        # two lines while empty, up to NOTES_MAX px once Validate or Budget
+        # print something (the page keeps the room otherwise)
+        self.notes_box.textChanged.connect(self._fit_notes)
         self.notes_box.setPlaceholderText(
             tr("Validate checks the settings; Budget shows how many places "
                "to label."))
         lay.addWidget(self.notes_box)
+        self._fit_notes()
         tools = QHBoxLayout()
         self.validate_btn = QPushButton(tr("Validate"))
         self.validate_btn.setToolTip(tr("Check the settings file. Refusals "
@@ -381,8 +366,10 @@ class FairSampleDock(QDockWidget):
         self.size_page.set_study(path)
         self.sample_page.set_study(path)
         self.label_page.set_study(path)
-        mode_text = tr("check") if mode == MODE_CHECK else tr("plan")
-        self.study_label.setText(tr("Study: {name} ({mode})").format(name=name, mode=mode_text))
+        self.study_bar.set_study(
+            name, tr("Check") if mode == MODE_CHECK else tr("Plan"),
+            tr("Check an existing map") if mode == MODE_CHECK
+            else tr("Plan where to collect samples"))
         self.drawer.show_file(path)
         check = mode == MODE_CHECK
         self.check_btn.setVisible(check)

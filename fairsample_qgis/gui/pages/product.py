@@ -27,7 +27,7 @@ class ProductPage(QWidget):
         self.check_mode = True
         self.on_saved = None
         lay = QVBoxLayout(self)
-        self.header = QLabel(tr("<b>Step 2: Product</b><br>What map are you "
+        self.header = QLabel(tr("What map are you "
                                 "checking?"))
         lay.addWidget(self.header)
         self.cards = QButtonGroup(self)
@@ -163,9 +163,9 @@ class ProductPage(QWidget):
     def set_mode(self, check):
         self.check_mode = check
         self.header.setText(
-            tr("<b>Step 2: Product</b><br>What map are you checking?")
+            tr("What map are you checking?")
             if check else
-            tr("<b>Step 2: Product</b><br>What kind of map are the samples "
+            tr("What kind of map are the samples "
                "for?"))
         self.size_label.setText(tr("How big is one place to check?") if check
                                 else tr("How big is one place to sample?"))

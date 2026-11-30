@@ -43,7 +43,7 @@ class AreaPage(QWidget):
         self.study_path = None
         self.on_saved = None
         lay = QVBoxLayout(self)
-        self.header = QLabel(tr("<b>Step 1: Area</b><br>Where do you want to "
+        self.header = QLabel(tr("Where do you want to "
                                 "check the map? Choose the area your team will "
                                 "cover."))
         lay.addWidget(self.header)
@@ -96,9 +96,9 @@ class AreaPage(QWidget):
 
     def set_mode(self, check):
         self.header.setText(
-            tr("<b>Step 1: Area</b><br>Where do you want to check the map? "
+            tr("Where do you want to check the map? "
                "Choose the area your team will cover.") if check else
-            tr("<b>Step 1: Area</b><br>Where do you want to collect samples? "
+            tr("Where do you want to collect samples? "
                "Choose the area your team will cover."))
         self.keep_title.setText(tr(KEEP_CHECK if check else KEEP_PLAN))
 

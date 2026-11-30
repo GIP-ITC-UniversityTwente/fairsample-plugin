@@ -20,7 +20,7 @@ class SamplePage(QWidget):
         self.on_run = None      # callable(): the dock starts the design run
         self.summary = sample_summary.Summary()
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel(tr("<b>Step 5: Sample</b><br>Create the sample")))
+        lay.addWidget(QLabel(tr("Create the sample")))
         self.head = QLabel("")
         self.head.setWordWrap(True)
         lay.addWidget(self.head)

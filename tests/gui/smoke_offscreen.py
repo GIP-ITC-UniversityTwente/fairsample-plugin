@@ -232,6 +232,15 @@ def dock_walk(mode):
         d.pages.setCurrentIndex(i)
         h = d.widget().minimumSizeHint().height()
         ensure(h < 500, f"step {i}: dock minimum height {h} px")
+    # the notes box is two lines while empty and grows (to a limit) with text
+    empty_h = d.notes_box.height()
+    d.notes_box.setPlainText("\n".join(f"line {k}" for k in range(6)))
+    full_h = d.notes_box.height()
+    d.notes_box.setPlainText("x\n" * 50)
+    ensure(empty_h < 70 and empty_h < full_h <= dock_mod.NOTES_MAX
+           and d.notes_box.height() == dock_mod.NOTES_MAX,
+           f"notes box heights {empty_h}, {full_h}, {d.notes_box.height()}")
+    d.notes_box.clear()
     # the study is remembered on the start screen, as a link
     ensure("<a href='0'>" in d.start.recent.text(),
            f"recent list not filled: {d.start.recent.text()!r}")

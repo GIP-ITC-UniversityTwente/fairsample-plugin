@@ -699,159 +699,179 @@
         <translation>Openen in de browser</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="28"/>
+        <location filename="../gui/dock.py" line="30"/>
         <source>Area</source>
         <translation>Gebied</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="28"/>
+        <location filename="../gui/dock.py" line="30"/>
         <source>Product</source>
         <translation>Product</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="28"/>
+        <location filename="../gui/dock.py" line="30"/>
         <source>Groups</source>
         <translation>Groepen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="28"/>
+        <location filename="../gui/dock.py" line="30"/>
         <source>Size</source>
         <translation>Omvang</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="29"/>
+        <location filename="../gui/dock.py" line="31"/>
         <source>Sample</source>
         <translation>Steekproef</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="29"/>
+        <location filename="../gui/dock.py" line="31"/>
         <source>Label</source>
         <translation>Labels</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="29"/>
+        <location filename="../gui/dock.py" line="31"/>
         <source>Results</source>
         <translation>Resultaten</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="71"/>
+        <location filename="../gui/dock.py" line="44"/>
         <source>Settings file</source>
         <translation>Instellingenbestand</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="110"/>
+        <location filename="../gui/dock.py" line="83"/>
         <source>Show</source>
         <translation>Tonen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="138"/>
-        <source>No study open</source>
-        <translation>Geen studie geopend</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="142"/>
-        <source>Settings: check installation</source>
-        <translation>Instellingen: installatie controleren</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="216"/>
+        <location filename="../gui/dock.py" line="192"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Valideren controleert de instellingen; Budget toont hoeveel plekken u moet labelen.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="220"/>
+        <location filename="../gui/dock.py" line="196"/>
         <source>Validate</source>
         <translation>Valideren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="221"/>
+        <location filename="../gui/dock.py" line="197"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Controleer het instellingenbestand. Weigeringen kunnen niet worden overschreven.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="224"/>
+        <location filename="../gui/dock.py" line="200"/>
         <source>Budget</source>
         <translation>Budget</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="225"/>
+        <location filename="../gui/dock.py" line="201"/>
         <source>How many places you will need to label</source>
         <translation>Hoeveel plekken u moet labelen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="232"/>
+        <location filename="../gui/dock.py" line="208"/>
         <source>‹ Back</source>
         <translation>‹ Terug</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="233"/>
+        <location filename="../gui/dock.py" line="209"/>
         <source>Next ›</source>
         <translation>Volgende ›</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="236"/>
+        <location filename="../gui/dock.py" line="212"/>
         <source>Run check</source>
         <translation>Controle uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="237"/>
+        <location filename="../gui/dock.py" line="213"/>
         <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
         <translation>De kaart meten tegen de referentie (draait op de achtergrond; Annuleren in de takenlijst)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="241"/>
+        <location filename="../gui/dock.py" line="217"/>
         <source>Run design</source>
         <translation>Ontwerp uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="242"/>
+        <location filename="../gui/dock.py" line="218"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>De steekproef trekken (draait op de achtergrond; Annuleren in de takenlijst)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="304"/>
+        <location filename="../gui/dock.py" line="280"/>
         <source>Working...</source>
         <translation>Bezig...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="373"/>
-        <source>check</source>
-        <translation>controle</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="373"/>
-        <source>plan</source>
-        <translation>planning</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="405"/>
+        <location filename="../gui/dock.py" line="383"/>
         <source>Open study</source>
         <translation>Studie openen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="301"/>
+        <location filename="../gui/dock.py" line="277"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="301"/>
+        <location filename="../gui/dock.py" line="277"/>
         <source>Open a study settings file first.</source>
         <translation>Open eerst een instellingenbestand van een studie.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="374"/>
-        <source>Study: {name} ({mode})</source>
-        <translation>Studie: {name} ({mode})</translation>
+        <location filename="../gui/dock.py" line="350"/>
+        <source>Check</source>
+        <translation>Controleren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="206"/>
+        <location filename="../gui/dock.py" line="350"/>
+        <source>Plan</source>
+        <translation>Plannen</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="351"/>
+        <source>Check an existing map</source>
+        <translation>Een bestaande kaart controleren</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="352"/>
+        <source>Plan where to collect samples</source>
+        <translation>Plannen waar steekproefgegevens worden verzameld</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="182"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Stap {n}: {name}&lt;/b&gt;&lt;br&gt;Nog niet gebouwd.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="95"/>
+        <location filename="../gui/dock.py" line="68"/>
         <source>Could not open the file: {error}</source>
         <translation>Het bestand kon niet worden geopend: {error}</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="68"/>
+        <source>STUDY</source>
+        <translation>STUDIE</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="71"/>
+        <source>No study open</source>
+        <translation>Geen studie geopend</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="96"/>
+        <source>Settings: check installation</source>
+        <translation>Instellingen: installatie controleren</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="171"/>
+        <source>Step {n} of {total}</source>
+        <translation>Stap {n} van {total}</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="179"/>
+        <source>{step}: create a sample first.</source>
+        <translation>{step}: maak eerst een steekproef.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="25"/>
@@ -865,8 +885,8 @@
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="46"/>
-        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to check the map? Choose the area your team will cover.</source>
-        <translation>&lt;b&gt;Stap 1: Gebied&lt;/b&gt;&lt;br&gt;Waar wilt u de kaart controleren? Kies het gebied dat uw team gaat bestrijken.</translation>
+        <source>Where do you want to check the map? Choose the area your team will cover.</source>
+        <translation>Waar wilt u de kaart controleren? Kies het gebied dat uw team gaat bestrijken.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="51"/>
@@ -904,32 +924,32 @@
         <translation>Controleren en opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="128"/>
+        <location filename="../gui/pages/area.py" line="162"/>
         <source>Why only this area? (e.g. 'built-up area 2020', 'project districts')</source>
         <translation>Waarom alleen dit gebied? (bijv. 'bebouwd gebied 2020', 'projectdistricten')</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="130"/>
+        <location filename="../gui/pages/area.py" line="164"/>
         <source>Remove</source>
         <translation>Verwijderen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="163"/>
+        <location filename="../gui/pages/area.py" line="197"/>
         <source>Choose the area</source>
         <translation>Gebied kiezen</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="101"/>
-        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to collect samples? Choose the area your team will cover.</source>
-        <translation>&lt;b&gt;Stap 1: Gebied&lt;/b&gt;&lt;br&gt;Waar wilt u steekproeven verzamelen? Kies het gebied dat uw team bestrijkt.</translation>
+        <source>Where do you want to collect samples? Choose the area your team will cover.</source>
+        <translation>Waar wilt u steekproeven verzamelen? Kies het gebied dat uw team bestrijkt.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="184"/>
+        <location filename="../gui/pages/area.py" line="218"/>
         <source>Create or open a study first.</source>
         <translation>Maak of open eerst een studie.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="197"/>
+        <location filename="../gui/pages/area.py" line="231"/>
         <source>Note: {note}</source>
         <translation>Opmerking: {note}</translation>
     </message>
@@ -1125,8 +1145,8 @@
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="279"/>
-        <source>&lt;b&gt;Step 3: Groups&lt;/b&gt;&lt;br&gt;Which communities do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
-        <translation>&lt;b&gt;Stap 3: Groepen&lt;/b&gt;&lt;br&gt;Welke gemeenschappen wilt u vergelijken?&lt;br&gt;De steekproef bestrijkt elke groep eerlijk en de resultaten worden per groep gerapporteerd.</translation>
+        <source>Which communities do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
+        <translation>Welke gemeenschappen wilt u vergelijken?&lt;br&gt;De steekproef bestrijkt elke groep eerlijk en de resultaten worden per groep gerapporteerd.</translation>
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="304"/>
@@ -1155,8 +1175,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="34"/>
-        <source>&lt;b&gt;Step 6: Label&lt;/b&gt;&lt;br&gt;Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
-        <translation>&lt;b&gt;Stap 6: Labels&lt;/b&gt;&lt;br&gt;Laad de labels die u voor de steekproefplekken hebt geïnterpreteerd. Elke rij moet de &lt;i&gt;unit_id&lt;/i&gt; uit het steekproefbestand behouden.</translation>
+        <source>Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
+        <translation>Laad de labels die u voor de steekproefplekken hebt geïnterpreteerd. Elke rij moet de &lt;i&gt;unit_id&lt;/i&gt; uit het steekproefbestand behouden.</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="72"/>
@@ -1330,8 +1350,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="25"/>
-        <source>&lt;b&gt;Step 2: Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
-        <translation>&lt;b&gt;Stap 2: Kaart en referentie&lt;/b&gt;&lt;br&gt;Welke kaart controleert u, en waartegen?</translation>
+        <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
+        <translation>&lt;b&gt;Kaart en referentie&lt;/b&gt;&lt;br&gt;Welke kaart controleert u, en waartegen?</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="63"/>
@@ -1370,8 +1390,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="30"/>
-        <source>&lt;b&gt;Step 2: Product&lt;/b&gt;&lt;br&gt;What map are you checking?</source>
-        <translation>&lt;b&gt;Stap 2: Product&lt;/b&gt;&lt;br&gt;Welke kaart controleert u?</translation>
+        <source>What map are you checking?</source>
+        <translation>Welke kaart controleert u?</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="51"/>
@@ -1425,8 +1445,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="168"/>
-        <source>&lt;b&gt;Step 2: Product&lt;/b&gt;&lt;br&gt;What kind of map are the samples for?</source>
-        <translation>&lt;b&gt;Stap 2: Product&lt;/b&gt;&lt;br&gt;Voor wat voor kaart zijn de steekproeven?</translation>
+        <source>What kind of map are the samples for?</source>
+        <translation>Voor wat voor kaart zijn de steekproeven?</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="171"/>
@@ -1555,8 +1575,8 @@
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="23"/>
-        <source>&lt;b&gt;Step 5: Sample&lt;/b&gt;&lt;br&gt;Create the sample</source>
-        <translation>&lt;b&gt;Stap 5: Steekproef&lt;/b&gt;&lt;br&gt;De steekproef maken</translation>
+        <source>Create the sample</source>
+        <translation>De steekproef maken</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="54"/>
@@ -1605,8 +1625,8 @@
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="22"/>
-        <source>&lt;b&gt;Step 4: Size&lt;/b&gt;&lt;br&gt;How many places can your team check?</source>
-        <translation>&lt;b&gt;Stap 4: Omvang&lt;/b&gt;&lt;br&gt;Hoeveel plekken kan uw team controleren?</translation>
+        <source>How many places can your team check?</source>
+        <translation>Hoeveel plekken kan uw team controleren?</translation>
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="46"/>
@@ -1639,19 +1659,9 @@
         <translation>Uw eigen aantal: {n}</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="12"/>
-        <source>Check an existing map</source>
-        <translation>Een bestaande kaart controleren</translation>
-    </message>
-    <message>
         <location filename="../gui/pages/start.py" line="13"/>
         <source>Find out whether an AI map (e.g. building footprints) works equally well for different communities.</source>
         <translation>Ontdek of een AI-kaart (bijv. gebouwcontouren) even goed werkt voor verschillende gemeenschappen.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/start.py" line="15"/>
-        <source>Plan where to collect samples</source>
-        <translation>Plannen waar steekproefgegevens worden verzameld</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="16"/>
@@ -1677,6 +1687,16 @@
         <location filename="../gui/pages/start.py" line="52"/>
         <source>Recent: none yet</source>
         <translation>Recent: nog geen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="69"/>
+        <source>check</source>
+        <translation>controle</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="69"/>
+        <source>plan</source>
+        <translation>planning</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="72"/>
