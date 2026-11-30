@@ -27,8 +27,9 @@ class ProductPage(QWidget):
         self.check_mode = True
         self.on_saved = None
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel(tr("<b>Step 2: Product</b><br>What map are you "
-                             "checking?")))
+        self.header = QLabel(tr("<b>Step 2: Product</b><br>What map are you "
+                                "checking?"))
+        lay.addWidget(self.header)
         self.cards = QButtonGroup(self)
         row = QHBoxLayout()
         for label, task in df.CARDS:
@@ -40,7 +41,8 @@ class ProductPage(QWidget):
         self.cards.buttons()[0].setChecked(True)
         lay.addLayout(row)
 
-        self.name_label = QLabel(tr("Name of the map / model being checked *"))
+        # Plan mode only (Check mode names the map under Map & reference).
+        self.name_label = QLabel(tr("Name of the map the samples are for *"))
         self.name = QLineEdit()
         self.name.setPlaceholderText(tr("e.g. SAM3 roofs Kigali 30 cm"))
         lay.addWidget(self.name_label)
@@ -65,7 +67,8 @@ class ProductPage(QWidget):
         lay.addWidget(self.purpose_box)
         lay.addWidget(self.training_note)
 
-        lay.addWidget(QLabel(tr("How big is one place to check?")))
+        self.size_label = QLabel(tr("How big is one place to check?"))
+        lay.addWidget(self.size_label)
         self.sizes = QButtonGroup(self)
         srow = QHBoxLayout()
         for label, m in df.TILE_SIZES:
@@ -159,6 +162,13 @@ class ProductPage(QWidget):
     # -- mode and study ------------------------------------------------
     def set_mode(self, check):
         self.check_mode = check
+        self.header.setText(
+            tr("<b>Step 2: Product</b><br>What map are you checking?")
+            if check else
+            tr("<b>Step 2: Product</b><br>What kind of map are the samples "
+               "for?"))
+        self.size_label.setText(tr("How big is one place to check?") if check
+                                else tr("How big is one place to sample?"))
         self.name_label.setVisible(not check)
         self.name.setVisible(not check)
         # Check mode audits an existing map: purpose is validation.

@@ -340,6 +340,7 @@ class FairSampleDock(QDockWidget):
         self.mode = mode
         self.study_path = path
         self.product_page.set_mode(mode == MODE_CHECK)
+        self.area_page.set_mode(mode == MODE_CHECK)
         self.product_page.set_study(path)
         self.area_page.set_study(path)
         self.groups_page.set_study(path)
@@ -366,7 +367,7 @@ class FairSampleDock(QDockWidget):
 
     def _new_study(self, mode):
         from .dialogs.new_study_dialog import NewStudyDialog
-        dlg = NewStudyDialog(self)
+        dlg = NewStudyDialog(self, plan=(mode != MODE_CHECK))
         if not dlg.exec():
             return
         path = dlg.result_study.path

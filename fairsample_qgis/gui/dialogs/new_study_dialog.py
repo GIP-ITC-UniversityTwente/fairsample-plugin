@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""New study: study name, folder and the name of the map being checked
-(required, invariant #7). Creates the folder via ``core.new_study``."""
+"""New study: study name, folder and the name of the map (being checked, or
+the samples are for; required, invariant #7). Labels follow the mode.
+Creates the folder via ``core.new_study``."""
 import os
 
 from qgis.PyQt.QtWidgets import (QDialog, QDialogButtonBox, QFileDialog,
@@ -19,9 +20,15 @@ def documents_dir():
 
 
 class NewStudyDialog(QDialog):
-    def __init__(self, parent=None):
+    """``plan`` = "Plan where to collect samples"; else "Check an existing
+    map". The labels name the mode so the two are never confused."""
+
+    def __init__(self, parent=None, plan=False):
         super().__init__(parent)
-        self.setWindowTitle(tr("New study"))
+        self.plan = plan
+        self.setWindowTitle(tr("New study: plan where to collect samples")
+                            if plan else
+                            tr("New study: check an existing map"))
         self.result_study = None   # core.new_study.Result on success
         self.study_name = ""
         self._folder_edited = False
@@ -41,8 +48,16 @@ class NewStudyDialog(QDialog):
         row.addWidget(pick)
         form.addRow(tr("Study name *"), self.name)
         form.addRow(tr("Folder *"), row)
-        form.addRow(tr("Name of the map being checked *"), self.target)
+        form.addRow(tr("Name of the map the samples are for *") if plan
+                    else tr("Name of the map being checked *"), self.target)
         lay.addLayout(form)
+        if plan:
+            hint = QLabel(tr("The samples will be used to check (or train) "
+                             "this map. FairSample uses its name to warn you "
+                             "when the map and the groups come from the "
+                             "same data."))
+            hint.setWordWrap(True)
+            lay.addWidget(hint)
         self.status = QLabel("")
         self.status.setWordWrap(True)
         lay.addWidget(self.status)

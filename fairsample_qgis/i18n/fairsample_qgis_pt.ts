@@ -574,39 +574,54 @@
         <translation> e </translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="24"/>
-        <source>New study</source>
-        <translation>Novo estudo</translation>
-    </message>
-    <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="31"/>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="38"/>
         <source>e.g. Kigali 2026</source>
         <translation>p. ex. Kigali 2026</translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="34"/>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="41"/>
         <source>e.g. SAM3 roofs Kigali 30 cm</source>
         <translation>p. ex. SAM3 telhados Kigali 30 cm</translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="42"/>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="49"/>
         <source>Study name *</source>
         <translation>Nome do estudo *</translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="43"/>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="50"/>
         <source>Folder *</source>
         <translation>Pasta *</translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="44"/>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="80"/>
+        <source>Study folder</source>
+        <translation>Pasta do estudo</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="29"/>
+        <source>New study: plan where to collect samples</source>
+        <translation>Novo estudo: planear onde recolher amostras</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="31"/>
+        <source>New study: check an existing map</source>
+        <translation>Novo estudo: verificar um mapa existente</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="51"/>
+        <source>Name of the map the samples are for *</source>
+        <translation>Nome do mapa a que se destinam as amostras *</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="52"/>
         <source>Name of the map being checked *</source>
         <translation>Nome do mapa verificado *</translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="65"/>
-        <source>Study folder</source>
-        <translation>Pasta do estudo</translation>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="55"/>
+        <source>The samples will be used to check (or train) this map. FairSample uses its name to warn you when the map and the groups come from the same data.</source>
+        <translation>As amostras vão servir para verificar (ou treinar) este mapa. O FairSample usa o seu nome para o avisar quando o mapa e os grupos vêm dos mesmos dados.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/notes_dialog.py" line="22"/>
@@ -799,17 +814,17 @@
         <translation>A trabalhar...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="349"/>
+        <location filename="../gui/dock.py" line="350"/>
         <source>check</source>
         <translation>verificação</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="349"/>
+        <location filename="../gui/dock.py" line="350"/>
         <source>plan</source>
         <translation>planeamento</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="381"/>
+        <location filename="../gui/dock.py" line="382"/>
         <source>Open study</source>
         <translation>Abrir um estudo</translation>
     </message>
@@ -824,7 +839,7 @@
         <translation>Abra primeiro um ficheiro de definições de estudo.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="350"/>
+        <location filename="../gui/dock.py" line="351"/>
         <source>Study: {name} ({mode})</source>
         <translation>Estudo: {name} ({mode})</translation>
     </message>
@@ -839,72 +854,82 @@
         <translation>Não foi possível abrir o ficheiro: {error}</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="41"/>
-        <source>A layer in this project</source>
-        <translation>Uma camada deste projeto</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="42"/>
-        <source>A file on my computer</source>
-        <translation>Um ficheiro no meu computador</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="48"/>
-        <source>Shapefile, GeoPackage or GeoJSON</source>
-        <translation>Shapefile, GeoPackage ou GeoJSON</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="58"/>
-        <source>Copy files into the study folder (recommended, keeps the study portable)</source>
-        <translation>Copiar os ficheiros para a pasta do estudo (recomendado, mantém o estudo portátil)</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="69"/>
-        <source>Add an area to keep...</source>
-        <translation>Adicionar uma área a manter...</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="72"/>
-        <source>Places outside every area you keep are left out. Marking areas to leave out (for example unsafe places) is not available yet. This is decided before the places are drawn. You cannot add places by hand afterwards.</source>
-        <translation>Os locais fora de todas as áreas mantidas são deixados de fora. Marcar áreas a excluir (por exemplo locais inseguros) ainda não é possível. Isto decide-se antes de os locais serem sorteados. Não é possível acrescentar locais à mão depois.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="79"/>
-        <source>Check and save</source>
-        <translation>Verificar e guardar</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="110"/>
-        <source>Why only this area? (e.g. 'built-up area 2020', 'project districts')</source>
-        <translation>Porque apenas esta área? (p. ex. «área edificada 2020», «distritos do projeto»)</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="112"/>
-        <source>Remove</source>
-        <translation>Remover</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="145"/>
-        <source>Choose the area</source>
-        <translation>Escolher a área</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="37"/>
-        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to check the map? Choose the area your team will cover.</source>
-        <translation>&lt;b&gt;Passo 1: Área&lt;/b&gt;&lt;br&gt;Onde quer verificar o mapa? Escolha a área que a sua equipa vai cobrir.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="63"/>
+        <location filename="../gui/pages/area.py" line="25"/>
         <source>&lt;b&gt;Only check inside these areas (optional)&lt;/b&gt;. Add one row per area, with the reason. With several rows, places inside any of them are kept.</source>
         <translation>&lt;b&gt;Verificar apenas dentro destas áreas (opcional)&lt;/b&gt;. Adicione uma linha por área, com o motivo. Com várias linhas, os locais dentro de qualquer uma delas são mantidos.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="166"/>
+        <location filename="../gui/pages/area.py" line="28"/>
+        <source>&lt;b&gt;Only sample inside these areas (optional)&lt;/b&gt;. Add one row per area, with the reason. With several rows, places inside any of them are kept.</source>
+        <translation>&lt;b&gt;Amostrar só dentro destas áreas (opcional)&lt;/b&gt;. Adicione uma linha por área, com o motivo. Com várias linhas, os locais dentro de qualquer uma delas são mantidos.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="46"/>
+        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to check the map? Choose the area your team will cover.</source>
+        <translation>&lt;b&gt;Passo 1: Área&lt;/b&gt;&lt;br&gt;Onde quer verificar o mapa? Escolha a área que a sua equipa vai cobrir.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="51"/>
+        <source>A layer in this project</source>
+        <translation>Uma camada deste projeto</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="52"/>
+        <source>A file on my computer</source>
+        <translation>Um ficheiro no meu computador</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="58"/>
+        <source>Shapefile, GeoPackage or GeoJSON</source>
+        <translation>Shapefile, GeoPackage ou GeoJSON</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="68"/>
+        <source>Copy files into the study folder (recommended, keeps the study portable)</source>
+        <translation>Copiar os ficheiros para a pasta do estudo (recomendado, mantém o estudo portátil)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="79"/>
+        <source>Add an area to keep...</source>
+        <translation>Adicionar uma área a manter...</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="82"/>
+        <source>Places outside every area you keep are left out. Marking areas to leave out (for example unsafe places) is not available yet. This is decided before the places are drawn. You cannot add places by hand afterwards.</source>
+        <translation>Os locais fora de todas as áreas mantidas são deixados de fora. Marcar áreas a excluir (por exemplo locais inseguros) ainda não é possível. Isto decide-se antes de os locais serem sorteados. Não é possível acrescentar locais à mão depois.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="89"/>
+        <source>Check and save</source>
+        <translation>Verificar e guardar</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="128"/>
+        <source>Why only this area? (e.g. 'built-up area 2020', 'project districts')</source>
+        <translation>Porque apenas esta área? (p. ex. «área edificada 2020», «distritos do projeto»)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="130"/>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="163"/>
+        <source>Choose the area</source>
+        <translation>Escolher a área</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="101"/>
+        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to collect samples? Choose the area your team will cover.</source>
+        <translation>&lt;b&gt;Passo 1: Área&lt;/b&gt;&lt;br&gt;Onde quer recolher amostras? Escolha a área que a sua equipa vai cobrir.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="184"/>
         <source>Create or open a study first.</source>
         <translation>Crie ou abra primeiro um estudo.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="179"/>
+        <location filename="../gui/pages/area.py" line="197"/>
         <source>Note: {note}</source>
         <translation>Nota: {note}</translation>
     </message>
@@ -1344,64 +1369,69 @@
         <translation>níveis de danos por edifício</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="43"/>
-        <source>Name of the map / model being checked *</source>
-        <translation>Nome do mapa / modelo verificado *</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="49"/>
-        <source>Why are you sampling?</source>
-        <translation>Porque está a amostrar?</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="76"/>
-        <source>Custom</source>
-        <translation>Personalizado</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="91"/>
-        <source>Advanced: random seed, map sources, cores</source>
-        <translation>Avançado: semente aleatória, fontes do mapa, núcleos</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="102"/>
-        <source>New random seed</source>
-        <translation>Nova semente aleatória</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="113"/>
-        <source>e.g. vhr_imagery, another_model</source>
-        <translation>p. ex. vhr_imagery, outro_modelo</translation>
-    </message>
-    <message>
         <location filename="../gui/pages/product.py" line="30"/>
         <source>&lt;b&gt;Step 2: Product&lt;/b&gt;&lt;br&gt;What map are you checking?</source>
         <translation>&lt;b&gt;Passo 2: Produto&lt;/b&gt;&lt;br&gt;Que mapa está a verificar?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="68"/>
+        <location filename="../gui/pages/product.py" line="51"/>
+        <source>Why are you sampling?</source>
+        <translation>Porque está a amostrar?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="70"/>
         <source>How big is one place to check?</source>
         <translation>Qual é o tamanho de um local a verificar?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="104"/>
+        <location filename="../gui/pages/product.py" line="79"/>
+        <source>Custom</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="94"/>
+        <source>Advanced: random seed, map sources, cores</source>
+        <translation>Avançado: semente aleatória, fontes do mapa, núcleos</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="105"/>
+        <source>New random seed</source>
+        <translation>Nova semente aleatória</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="116"/>
+        <source>e.g. vhr_imagery, another_model</source>
+        <translation>p. ex. vhr_imagery, outro_modelo</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="107"/>
         <source>Seed</source>
         <translation>Semente</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="110"/>
+        <location filename="../gui/pages/product.py" line="113"/>
         <source>What was this map made from? (only if not in the list)</source>
         <translation>A partir de que foi feito este mapa? (apenas se não estiver na lista)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="127"/>
+        <location filename="../gui/pages/product.py" line="130"/>
         <source>Use up to</source>
         <translation>Usar até</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="129"/>
+        <location filename="../gui/pages/product.py" line="132"/>
         <source>cores</source>
         <translation>núcleos</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="168"/>
+        <source>&lt;b&gt;Step 2: Product&lt;/b&gt;&lt;br&gt;What kind of map are the samples for?</source>
+        <translation>&lt;b&gt;Passo 2: Produto&lt;/b&gt;&lt;br&gt;A que tipo de mapa se destinam as amostras?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="171"/>
+        <source>How big is one place to sample?</source>
+        <translation>Qual é o tamanho de um local a amostrar?</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="49"/>

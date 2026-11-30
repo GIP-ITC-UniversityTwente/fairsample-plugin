@@ -574,39 +574,54 @@
         <translation> en </translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="24"/>
-        <source>New study</source>
-        <translation>Nieuwe studie</translation>
-    </message>
-    <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="31"/>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="38"/>
         <source>e.g. Kigali 2026</source>
         <translation>bijv. Kigali 2026</translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="34"/>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="41"/>
         <source>e.g. SAM3 roofs Kigali 30 cm</source>
         <translation>bijv. SAM3 daken Kigali 30 cm</translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="42"/>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="49"/>
         <source>Study name *</source>
         <translation>Naam van de studie *</translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="43"/>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="50"/>
         <source>Folder *</source>
         <translation>Map *</translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="44"/>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="80"/>
+        <source>Study folder</source>
+        <translation>Studiemap</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="29"/>
+        <source>New study: plan where to collect samples</source>
+        <translation>Nieuwe studie: plannen waar steekproeven worden verzameld</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="31"/>
+        <source>New study: check an existing map</source>
+        <translation>Nieuwe studie: een bestaande kaart controleren</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="51"/>
+        <source>Name of the map the samples are for *</source>
+        <translation>Naam van de kaart waarvoor de steekproeven zijn *</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="52"/>
         <source>Name of the map being checked *</source>
         <translation>Naam van de gecontroleerde kaart *</translation>
     </message>
     <message>
-        <location filename="../gui/dialogs/new_study_dialog.py" line="65"/>
-        <source>Study folder</source>
-        <translation>Studiemap</translation>
+        <location filename="../gui/dialogs/new_study_dialog.py" line="55"/>
+        <source>The samples will be used to check (or train) this map. FairSample uses its name to warn you when the map and the groups come from the same data.</source>
+        <translation>De steekproeven worden gebruikt om deze kaart te controleren (of te trainen). FairSample gebruikt de naam om u te waarschuwen als de kaart en de groepen uit dezelfde gegevens komen.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/notes_dialog.py" line="22"/>
@@ -799,17 +814,17 @@
         <translation>Bezig...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="349"/>
+        <location filename="../gui/dock.py" line="350"/>
         <source>check</source>
         <translation>controle</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="349"/>
+        <location filename="../gui/dock.py" line="350"/>
         <source>plan</source>
         <translation>planning</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="381"/>
+        <location filename="../gui/dock.py" line="382"/>
         <source>Open study</source>
         <translation>Studie openen</translation>
     </message>
@@ -824,7 +839,7 @@
         <translation>Open eerst een instellingenbestand van een studie.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="350"/>
+        <location filename="../gui/dock.py" line="351"/>
         <source>Study: {name} ({mode})</source>
         <translation>Studie: {name} ({mode})</translation>
     </message>
@@ -839,72 +854,82 @@
         <translation>Het bestand kon niet worden geopend: {error}</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="41"/>
-        <source>A layer in this project</source>
-        <translation>Een laag in dit project</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="42"/>
-        <source>A file on my computer</source>
-        <translation>Een bestand op mijn computer</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="48"/>
-        <source>Shapefile, GeoPackage or GeoJSON</source>
-        <translation>Shapefile, GeoPackage of GeoJSON</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="58"/>
-        <source>Copy files into the study folder (recommended, keeps the study portable)</source>
-        <translation>Bestanden naar de studiemap kopiëren (aanbevolen, houdt de studie draagbaar)</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="69"/>
-        <source>Add an area to keep...</source>
-        <translation>Een te behouden gebied toevoegen...</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="72"/>
-        <source>Places outside every area you keep are left out. Marking areas to leave out (for example unsafe places) is not available yet. This is decided before the places are drawn. You cannot add places by hand afterwards.</source>
-        <translation>Plekken buiten alle gebieden die u behoudt, worden weggelaten. Gebieden aanwijzen die worden uitgesloten (bijvoorbeeld onveilige plekken) kan nog niet. Dit wordt beslist voordat de plekken worden getrokken. Achteraf kunt u geen plekken met de hand toevoegen.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="79"/>
-        <source>Check and save</source>
-        <translation>Controleren en opslaan</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="110"/>
-        <source>Why only this area? (e.g. 'built-up area 2020', 'project districts')</source>
-        <translation>Waarom alleen dit gebied? (bijv. 'bebouwd gebied 2020', 'projectdistricten')</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="112"/>
-        <source>Remove</source>
-        <translation>Verwijderen</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="145"/>
-        <source>Choose the area</source>
-        <translation>Gebied kiezen</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="37"/>
-        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to check the map? Choose the area your team will cover.</source>
-        <translation>&lt;b&gt;Stap 1: Gebied&lt;/b&gt;&lt;br&gt;Waar wilt u de kaart controleren? Kies het gebied dat uw team gaat bestrijken.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/area.py" line="63"/>
+        <location filename="../gui/pages/area.py" line="25"/>
         <source>&lt;b&gt;Only check inside these areas (optional)&lt;/b&gt;. Add one row per area, with the reason. With several rows, places inside any of them are kept.</source>
         <translation>&lt;b&gt;Alleen binnen deze gebieden controleren (optioneel)&lt;/b&gt;. Voeg één rij per gebied toe, met de reden. Bij meerdere rijen blijven plekken binnen één van die gebieden behouden.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="166"/>
+        <location filename="../gui/pages/area.py" line="28"/>
+        <source>&lt;b&gt;Only sample inside these areas (optional)&lt;/b&gt;. Add one row per area, with the reason. With several rows, places inside any of them are kept.</source>
+        <translation>&lt;b&gt;Alleen binnen deze gebieden bemonsteren (optioneel)&lt;/b&gt;. Voeg per gebied een rij toe, met de reden. Met meerdere rijen worden plekken binnen een van die gebieden gehouden.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="46"/>
+        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to check the map? Choose the area your team will cover.</source>
+        <translation>&lt;b&gt;Stap 1: Gebied&lt;/b&gt;&lt;br&gt;Waar wilt u de kaart controleren? Kies het gebied dat uw team gaat bestrijken.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="51"/>
+        <source>A layer in this project</source>
+        <translation>Een laag in dit project</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="52"/>
+        <source>A file on my computer</source>
+        <translation>Een bestand op mijn computer</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="58"/>
+        <source>Shapefile, GeoPackage or GeoJSON</source>
+        <translation>Shapefile, GeoPackage of GeoJSON</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="68"/>
+        <source>Copy files into the study folder (recommended, keeps the study portable)</source>
+        <translation>Bestanden naar de studiemap kopiëren (aanbevolen, houdt de studie draagbaar)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="79"/>
+        <source>Add an area to keep...</source>
+        <translation>Een te behouden gebied toevoegen...</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="82"/>
+        <source>Places outside every area you keep are left out. Marking areas to leave out (for example unsafe places) is not available yet. This is decided before the places are drawn. You cannot add places by hand afterwards.</source>
+        <translation>Plekken buiten alle gebieden die u behoudt, worden weggelaten. Gebieden aanwijzen die worden uitgesloten (bijvoorbeeld onveilige plekken) kan nog niet. Dit wordt beslist voordat de plekken worden getrokken. Achteraf kunt u geen plekken met de hand toevoegen.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="89"/>
+        <source>Check and save</source>
+        <translation>Controleren en opslaan</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="128"/>
+        <source>Why only this area? (e.g. 'built-up area 2020', 'project districts')</source>
+        <translation>Waarom alleen dit gebied? (bijv. 'bebouwd gebied 2020', 'projectdistricten')</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="130"/>
+        <source>Remove</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="163"/>
+        <source>Choose the area</source>
+        <translation>Gebied kiezen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="101"/>
+        <source>&lt;b&gt;Step 1: Area&lt;/b&gt;&lt;br&gt;Where do you want to collect samples? Choose the area your team will cover.</source>
+        <translation>&lt;b&gt;Stap 1: Gebied&lt;/b&gt;&lt;br&gt;Waar wilt u steekproeven verzamelen? Kies het gebied dat uw team bestrijkt.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/area.py" line="184"/>
         <source>Create or open a study first.</source>
         <translation>Maak of open eerst een studie.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/area.py" line="179"/>
+        <location filename="../gui/pages/area.py" line="197"/>
         <source>Note: {note}</source>
         <translation>Opmerking: {note}</translation>
     </message>
@@ -1344,64 +1369,69 @@
         <translation>schadeniveaus per gebouw</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="43"/>
-        <source>Name of the map / model being checked *</source>
-        <translation>Naam van de gecontroleerde kaart / het model *</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="49"/>
-        <source>Why are you sampling?</source>
-        <translation>Waarom neemt u een steekproef?</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="76"/>
-        <source>Custom</source>
-        <translation>Aangepast</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="91"/>
-        <source>Advanced: random seed, map sources, cores</source>
-        <translation>Geavanceerd: willekeurige seed, kaartbronnen, kernen</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="102"/>
-        <source>New random seed</source>
-        <translation>Nieuwe willekeurige seed</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="113"/>
-        <source>e.g. vhr_imagery, another_model</source>
-        <translation>bijv. vhr_imagery, een_ander_model</translation>
-    </message>
-    <message>
         <location filename="../gui/pages/product.py" line="30"/>
         <source>&lt;b&gt;Step 2: Product&lt;/b&gt;&lt;br&gt;What map are you checking?</source>
         <translation>&lt;b&gt;Stap 2: Product&lt;/b&gt;&lt;br&gt;Welke kaart controleert u?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="68"/>
+        <location filename="../gui/pages/product.py" line="51"/>
+        <source>Why are you sampling?</source>
+        <translation>Waarom neemt u een steekproef?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="70"/>
         <source>How big is one place to check?</source>
         <translation>Hoe groot is één te controleren plek?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="104"/>
+        <location filename="../gui/pages/product.py" line="79"/>
+        <source>Custom</source>
+        <translation>Aangepast</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="94"/>
+        <source>Advanced: random seed, map sources, cores</source>
+        <translation>Geavanceerd: willekeurige seed, kaartbronnen, kernen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="105"/>
+        <source>New random seed</source>
+        <translation>Nieuwe willekeurige seed</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="116"/>
+        <source>e.g. vhr_imagery, another_model</source>
+        <translation>bijv. vhr_imagery, een_ander_model</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="107"/>
         <source>Seed</source>
         <translation>Seed</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="110"/>
+        <location filename="../gui/pages/product.py" line="113"/>
         <source>What was this map made from? (only if not in the list)</source>
         <translation>Waarvan is deze kaart gemaakt? (alleen als ze niet in de lijst staat)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="127"/>
+        <location filename="../gui/pages/product.py" line="130"/>
         <source>Use up to</source>
         <translation>Gebruik maximaal</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="129"/>
+        <location filename="../gui/pages/product.py" line="132"/>
         <source>cores</source>
         <translation>kernen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="168"/>
+        <source>&lt;b&gt;Step 2: Product&lt;/b&gt;&lt;br&gt;What kind of map are the samples for?</source>
+        <translation>&lt;b&gt;Stap 2: Product&lt;/b&gt;&lt;br&gt;Voor wat voor kaart zijn de steekproeven?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="171"/>
+        <source>How big is one place to sample?</source>
+        <translation>Hoe groot is één plek om te bemonsteren?</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="49"/>

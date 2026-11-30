@@ -16,9 +16,18 @@ from qgis.PyQt.QtWidgets import (QButtonGroup, QCheckBox, QFileDialog,
 
 from ...bridge import layer_export
 from ...core import new_study
-from ..i18n import tr
+from ..i18n import tr, tr_noop
 
 _FLT = "Areas (*.gpkg *.geojson *.json *.shp)"
+
+# The labels name the mode (Check an existing map / Plan where to collect
+# samples) so the two are never confused.
+KEEP_CHECK = tr_noop(
+    "<b>Only check inside these areas (optional)</b>. Add one row per area, "
+    "with the reason. With several rows, places inside any of them are kept.")
+KEEP_PLAN = tr_noop(
+    "<b>Only sample inside these areas (optional)</b>. Add one row per area, "
+    "with the reason. With several rows, places inside any of them are kept.")
 
 
 def _combo():
@@ -34,9 +43,10 @@ class AreaPage(QWidget):
         self.study_path = None
         self.on_saved = None
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel(tr("<b>Step 1: Area</b><br>Where do you want to "
-                             "check the map? Choose the area your team will "
-                                "cover.")))
+        self.header = QLabel(tr("<b>Step 1: Area</b><br>Where do you want to "
+                                "check the map? Choose the area your team will "
+                                "cover."))
+        lay.addWidget(self.header)
         self.group = QButtonGroup(self)
         self.rb_layer = QRadioButton(tr("A layer in this project"))
         self.rb_file = QRadioButton(tr("A file on my computer"))
@@ -60,9 +70,9 @@ class AreaPage(QWidget):
         self.copy_cb.setChecked(True)
         lay.addWidget(self.copy_cb)
 
-        lay.addWidget(QLabel(tr("<b>Only check inside these areas (optional)</b>. Add one row "
-                             "per area, with the reason. With several rows, places inside "
-                                "any of them are kept.")))
+        self.keep_title = QLabel(tr(KEEP_CHECK))
+        self.keep_title.setWordWrap(True)
+        lay.addWidget(self.keep_title)
         self.mask_rows = QVBoxLayout()
         self._rows = []
         lay.addLayout(self.mask_rows)
@@ -83,6 +93,14 @@ class AreaPage(QWidget):
         self.status.setWordWrap(True)
         lay.addWidget(self.status)
         lay.addStretch(1)
+
+    def set_mode(self, check):
+        self.header.setText(
+            tr("<b>Step 1: Area</b><br>Where do you want to check the map? "
+               "Choose the area your team will cover.") if check else
+            tr("<b>Step 1: Area</b><br>Where do you want to collect samples? "
+               "Choose the area your team will cover."))
+        self.keep_title.setText(tr(KEEP_CHECK if check else KEEP_PLAN))
 
     def set_study(self, path):
         self.study_path = path
