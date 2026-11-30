@@ -141,6 +141,25 @@ def create_study(name, folder, audit_target, rng=None, defaults=None) -> Result:
     return Result(ok=True, path=path, message=f"Study created in {folder}.")
 
 
+def study_name(study_path) -> str:
+    """The name shown for a study: ``aoi.name`` (the name given in New
+    study), else the folder's name for a ``study.yaml``, else the file's
+    name. Never fails: an unreadable file gives the fallback."""
+    try:
+        import yaml
+        text, _bad = study_file.read_text(study_path)
+        name = str(((yaml.safe_load(text) or {}).get("aoi") or {})
+                   .get("name") or "").strip()
+    except Exception:  # noqa: BLE001 - a name is never worth an error
+        name = ""
+    if name:
+        return name
+    p = os.path.abspath(str(study_path))
+    if os.path.basename(p).lower() == STUDY_FILE:
+        return os.path.basename(os.path.dirname(p))
+    return os.path.splitext(os.path.basename(p))[0]
+
+
 def split_source(source: str):
     """``'file.gpkg|layername=x'`` (a QGIS layer source) -> (file, layer)."""
     path, _, rest = (source or "").partition("|")

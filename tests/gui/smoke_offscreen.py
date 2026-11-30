@@ -218,6 +218,17 @@ def dock_walk(mode):
     d = dock_mod.FairSampleDock(IFACE, DEPS)
     d._enter_study(mode, STUDY, "study")
     ensure(d.mode == mode)
+    # labels name the mode (check the map / collect samples), never mixed
+    check = mode == MODE_CHECK
+    ensure(("check the map" in d.area_page.header.text()) == check,
+           "Area header does not follow the mode")
+    ensure(("check inside" in d.area_page.keep_title.text()) == check,
+           "Area 'only ... inside' does not follow the mode")
+    ensure(("place to check" in d.product_page.size_label.text()) == check,
+           "Product size question does not follow the mode")
+    # the study is remembered on the start screen, as a link
+    ensure("<a href='0'>" in d.start.recent.text(),
+           f"recent list not filled: {d.start.recent.text()!r}")
     n = len(dock_mod.STEPS)
     ensure(d.pages.count() == n, "page count != steps")
     locked = {dock_mod.STEPS[i] for i, b in enumerate(d.stepper.buttons)

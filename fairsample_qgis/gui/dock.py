@@ -14,7 +14,7 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QGridLayout,
 
 from ..bridge import design_layers, log
 from ..core import results as results_core
-from ..core import study_file
+from ..core import new_study, recent, study_file
 from .pages.area import AreaPage
 from .pages.labels import LabelPage
 from .pages.groups import GroupsPage
@@ -151,6 +151,8 @@ class FairSampleDock(QDockWidget):
         self.start = StartPage()
         self.start.newStudy.connect(self._new_study)
         self.start.openStudy.connect(self._open_study)
+        self.start.openRecent.connect(self._open_recent)
+        self.start.set_recent(self._recent())
         self.views.addWidget(self.start)
         self.views.addWidget(self._build_study_view())
         lay.addWidget(self.views, 1)
@@ -336,9 +338,30 @@ class FairSampleDock(QDockWidget):
         from ..bridge.run_task import start_check
         start_check(self, self.study_path)
 
+    def _recent(self):
+        """The recent studies whose file still exists (core.recent)."""
+        text = QgsSettings().value(SETTINGS_PREFIX + "recent", "")
+        return recent.existing(recent.parse(text))
+
+    def _remember(self, path, mode, name):
+        items = recent.add(recent.parse(
+            QgsSettings().value(SETTINGS_PREFIX + "recent", "")),
+            path, mode, name)
+        QgsSettings().setValue(SETTINGS_PREFIX + "recent", recent.dump(items))
+        self.start.set_recent(recent.existing(items))
+
+    def _open_recent(self, path, mode):
+        if not os.path.exists(path):
+            self.start.set_recent(self._recent())
+            return
+        log.info(f"Open recent study {path}, mode={mode}")
+        self._enter_study(mode, path, new_study.study_name(path))
+
     def _enter_study(self, mode, path, name):
         self.mode = mode
         self.study_path = path
+        if path:
+            self._remember(path, mode, name)
         self.product_page.set_mode(mode == MODE_CHECK)
         self.area_page.set_mode(mode == MODE_CHECK)
         self.product_page.set_study(path)
@@ -385,7 +408,7 @@ class FairSampleDock(QDockWidget):
             return
         s.setValue(SETTINGS_PREFIX + "last_dir", os.path.dirname(path))
         log.info(f"Open study {path}, mode={mode}")
-        self._enter_study(mode, path, os.path.splitext(os.path.basename(path))[0])
+        self._enter_study(mode, path, new_study.study_name(path))
 
     def open_health_dialog(self):
         from .dialogs.health_dialog import HealthDialog

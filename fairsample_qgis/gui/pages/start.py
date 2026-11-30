@@ -20,6 +20,7 @@ MODES = [
 class StartPage(QWidget):
     newStudy = pyqtSignal(str)   # mode
     openStudy = pyqtSignal(str)  # mode
+    openRecent = pyqtSignal(str, str)  # study path, mode
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -50,9 +51,39 @@ class StartPage(QWidget):
         lay.addLayout(row)
         self.recent = QLabel(tr("Recent: none yet"))
         self.recent.setWordWrap(True)
+        self.recent.linkActivated.connect(self._recent_clicked)
         lay.addWidget(self.recent)
         lay.addStretch(1)
+        self._recent_items = []
+
+    def set_recent(self, items):
+        """``items``: [{path, mode, name}], newest first (core.recent). Each
+        is a link that reopens the study in the mode it was used in."""
+        self._recent_items = list(items)
+        if not items:
+            self.recent.setText(tr("Recent: none yet"))
+            self.recent.setToolTip("")
+            return
+        links = []
+        for i, it in enumerate(items):
+            mode = tr("check") if it["mode"] == MODE_CHECK else tr("plan")
+            links.append(f"<a href='{i}'>{_esc(it['name'] or it['path'])}"
+                         f"</a> ({mode})")
+        self.recent.setText(tr("Recent:") + " " + " · ".join(links))
+        self.recent.setToolTip("\n".join(it["path"] for it in items))
+
+    def _recent_clicked(self, href):
+        try:
+            it = self._recent_items[int(href)]
+        except (ValueError, IndexError):
+            return
+        self.openRecent.emit(it["path"], it["mode"])
 
     def mode(self):
         btn = self.group.checkedButton()
         return btn.property("mode") if btn else MODE_CHECK
+
+
+def _esc(t):
+    return (str(t).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;"))

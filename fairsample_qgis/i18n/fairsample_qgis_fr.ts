@@ -754,97 +754,97 @@
         <translation>Paramètres : vérifier l'installation</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="214"/>
+        <location filename="../gui/dock.py" line="216"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Valider vérifie les paramètres ; Budget indique combien d'emplacements étiqueter.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="218"/>
+        <location filename="../gui/dock.py" line="220"/>
         <source>Validate</source>
         <translation>Valider</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="219"/>
+        <location filename="../gui/dock.py" line="221"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Vérifier le fichier de paramètres. Les refus ne peuvent pas être contournés.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="222"/>
+        <location filename="../gui/dock.py" line="224"/>
         <source>Budget</source>
         <translation>Budget</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="223"/>
+        <location filename="../gui/dock.py" line="225"/>
         <source>How many places you will need to label</source>
         <translation>Combien d'emplacements vous devrez étiqueter</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="230"/>
+        <location filename="../gui/dock.py" line="232"/>
         <source>‹ Back</source>
         <translation>‹ Précédent</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="231"/>
+        <location filename="../gui/dock.py" line="233"/>
         <source>Next ›</source>
         <translation>Suivant ›</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="234"/>
+        <location filename="../gui/dock.py" line="236"/>
         <source>Run check</source>
         <translation>Lancer le contrôle</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="235"/>
+        <location filename="../gui/dock.py" line="237"/>
         <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
         <translation>Mesurer la carte par rapport à la référence (s'exécute en arrière-plan ; Annuler dans la liste des tâches)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="239"/>
+        <location filename="../gui/dock.py" line="241"/>
         <source>Run design</source>
         <translation>Lancer le plan d'échantillonnage</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="240"/>
+        <location filename="../gui/dock.py" line="242"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>Tirer l'échantillon (s'exécute en arrière-plan ; Annuler dans la liste des tâches)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="302"/>
+        <location filename="../gui/dock.py" line="304"/>
         <source>Working...</source>
         <translation>En cours...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="350"/>
+        <location filename="../gui/dock.py" line="373"/>
         <source>check</source>
         <translation>contrôle</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="350"/>
+        <location filename="../gui/dock.py" line="373"/>
         <source>plan</source>
         <translation>planification</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="382"/>
+        <location filename="../gui/dock.py" line="405"/>
         <source>Open study</source>
         <translation>Ouvrir une étude</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="299"/>
+        <location filename="../gui/dock.py" line="301"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="299"/>
+        <location filename="../gui/dock.py" line="301"/>
         <source>Open a study settings file first.</source>
         <translation>Ouvrez d'abord un fichier de paramètres d'étude.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="351"/>
+        <location filename="../gui/dock.py" line="374"/>
         <source>Study: {name} ({mode})</source>
         <translation>Étude : {name} ({mode})</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="204"/>
+        <location filename="../gui/dock.py" line="206"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Étape {n} : {name}&lt;/b&gt;&lt;br&gt;Pas encore construite.</translation>
     </message>
@@ -1659,27 +1659,32 @@
         <translation>Obtenez une liste d'emplacements à étiqueter pour que chaque communauté soit couverte équitablement.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="27"/>
+        <location filename="../gui/pages/start.py" line="28"/>
         <source>&lt;h3&gt;Welcome to FairSample&lt;/h3&gt;What do you want to do?</source>
         <translation>&lt;h3&gt;Bienvenue dans FairSample&lt;/h3&gt;Que voulez-vous faire ?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="44"/>
+        <location filename="../gui/pages/start.py" line="45"/>
         <source>+ New study</source>
         <translation>+ Nouvelle étude</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="45"/>
+        <location filename="../gui/pages/start.py" line="46"/>
         <source>Open study…</source>
         <translation>Ouvrir une étude…</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="51"/>
+        <location filename="../gui/pages/start.py" line="52"/>
         <source>Recent: none yet</source>
         <translation>Récent : aucun pour l'instant</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="34"/>
+        <location filename="../gui/pages/start.py" line="72"/>
+        <source>Recent:</source>
+        <translation>Récent :</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/start.py" line="35"/>
         <source>(default)</source>
         <translation>(par défaut)</translation>
     </message>
