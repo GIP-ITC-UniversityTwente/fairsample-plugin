@@ -2,4 +2,4 @@
 """The library pin (ADR-04). Keep in sync with plugin/requirements.txt."""
 PLUGIN_VERSION = "0.1.0"
 FAIRSAMPLE_REPO = "robertohuru/fairsample"
-FAIRSAMPLE_REQUIRED = "29a2d920a29667c1a6ed3cbb17c7192981197a84"
+FAIRSAMPLE_REQUIRED = "357a9ba8c327783ee99e1b33021d32bbcb1d4204"

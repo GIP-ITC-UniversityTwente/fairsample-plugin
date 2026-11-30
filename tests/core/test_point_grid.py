@@ -194,10 +194,10 @@ def test_export_has_ref_columns_that_sum_to_one_and_skips_the_rest():
                                  os.path.join(os.path.dirname(q), "x.csv"))
 
 
-def test_check_refused_until_every_place_is_complete_then_by_the_library():
+def test_check_refused_until_every_place_is_complete():
     p = _study()
     why = pg.check_ready(p)                      # no points file yet
-    assert "not finished yet" in why and "library update (p)" in why
+    assert "not finished yet" in why and "library update" not in why
     s = _session(p)
     for u in s.order[:-1]:
         _classify(s, u, _all("trees"))
@@ -213,16 +213,14 @@ def test_check_refused_until_every_place_is_complete_then_by_the_library():
     _classify(s, last, _all("water"))
     s.sync(last)
     s.save()
-    why = pg.check_ready(p)
-    assert why == ("Checking land cover maps needs a library update (p); "
-                   "your point labels are saved and will be used once it "
-                   "lands."), why
-    # once the library can run it, a complete grid passes
-    pg.LIBRARY_RUNS_SEMANTIC = True
+    # the pinned library runs Land cover (PR (p)): a complete grid passes
+    assert pg.LIBRARY_RUNS_SEMANTIC and pg.check_ready(p) == ""
+    # the switch still refuses in plain words when turned off
+    pg.LIBRARY_RUNS_SEMANTIC = False
     try:
-        assert pg.check_ready(p) == ""
+        assert pg.check_ready(p) == pg.NEEDS_LIBRARY
     finally:
-        pg.LIBRARY_RUNS_SEMANTIC = False
+        pg.LIBRARY_RUNS_SEMANTIC = True
 
 
 def test_other_tasks_are_not_judged_and_classes_are_needed():
@@ -239,12 +237,12 @@ def test_other_tasks_are_not_judged_and_classes_are_needed():
     del p
 
 
-def test_run_job_refuses_land_cover_before_the_library_runs():
+def test_run_job_refuses_an_unfinished_land_cover_grid():
     p = _study()
     called = []
     r = run_job.execute(p, load=lambda path: called.append("load"),
                         run=lambda *a, **k: called.append("run"))
-    assert not r.ok and "library update (p)" in r.message and not called
+    assert not r.ok and "not finished yet" in r.message and not called
     # the design stage is never held back
     r = run_job.execute(p, load=lambda path: called.append("load") or (
         type("C", (), {"output": {}})(), []),

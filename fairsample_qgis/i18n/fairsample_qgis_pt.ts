@@ -364,47 +364,92 @@
         <translation>Dados insuficientes: locais a menos para concluir. Não é o mesmo que uma exatidão baixa.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="100"/>
-        <source>This place has no points.</source>
-        <translation>Este local não tem pontos.</translation>
+        <location filename="../core/map_values.py" line="76"/>
+        <source>Choose how the map's class of a place is read.</source>
+        <translation>Escolha como é lida a classe do mapa num local.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="102"/>
-        <source>Every point needs one of the study's classes first.</source>
-        <translation>Cada ponto precisa primeiro de uma das classes do estudo.</translation>
+        <location filename="../core/map_values.py" line="136"/>
+        <source>Choose the map you want to check first (under 'Map and reference').</source>
+        <translation>Escolha primeiro o mapa que quer verificar (em «Mapa e referência»).</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="252"/>
-        <source>The point grid is for the Land cover check only.</source>
-        <translation>A grelha de pontos serve apenas para a verificação de Ocupação do solo.</translation>
-    </message>
-    <message>
-        <location filename="../core/point_grid.py" line="256"/>
+        <location filename="../core/map_values.py" line="159"/>
         <source>Run the design first to get the places to label.</source>
         <translation>Execute primeiro o desenho para obter os locais a etiquetar.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="297"/>
+        <location filename="../core/map_values.py" line="175"/>
+        <source>The map's classes could not be read: %1</source>
+        <translation>Não foi possível ler as classes do mapa: %1</translation>
+    </message>
+    <message>
+        <location filename="../core/map_values.py" line="84"/>
+        <source>The settings file is open in another program. Close it and try again.</source>
+        <translation>O ficheiro de definições está aberto noutro programa. Feche-o e tente de novo.</translation>
+    </message>
+    <message>
+        <location filename="../core/map_values.py" line="145"/>
+        <source>The map is a raster: give the pixel value of each class (class values) in the study settings first.</source>
+        <translation>O mapa é um raster: indique primeiro o valor de píxel de cada classe (valores das classes) nas definições do estudo.</translation>
+    </message>
+    <message>
+        <location filename="../core/map_values.py" line="150"/>
+        <source>Choose the field of the map that holds its class.</source>
+        <translation>Escolha o campo do mapa que contém a sua classe.</translation>
+    </message>
+    <message>
+        <location filename="../core/map_values.py" line="139"/>
+        <source>The map file could not be found: %1</source>
+        <translation>O ficheiro do mapa não foi encontrado: %1</translation>
+    </message>
+    <message>
+        <location filename="../core/map_values.py" line="153"/>
+        <source>The map has no field '%1'. Choose the field that holds its class.</source>
+        <translation>O mapa não tem o campo «%1». Escolha o campo que contém a sua classe.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="115"/>
+        <source>This place has no points.</source>
+        <translation>Este local não tem pontos.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="117"/>
+        <source>Every point needs one of the study's classes first.</source>
+        <translation>Cada ponto precisa primeiro de uma das classes do estudo.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="261"/>
+        <source>The point grid is for the Land cover check only.</source>
+        <translation>A grelha de pontos serve apenas para a verificação de Ocupação do solo.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="310"/>
         <source>No place is complete yet.</source>
         <translation>Ainda não há nenhum local completo.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="133"/>
+        <location filename="../core/point_grid.py" line="142"/>
         <source>The points file is open in another program. Close it and try again.</source>
         <translation>O ficheiro de pontos está aberto noutro programa. Feche-o e tente novamente.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="145"/>
+        <location filename="../core/point_grid.py" line="154"/>
         <source>The points file could not be read.</source>
         <translation>Não foi possível ler o ficheiro de pontos.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="332"/>
+        <location filename="../core/point_grid.py" line="316"/>
+        <source>%1 finished places have no map shares.</source>
+        <translation>%1 locais terminados não têm proporções do mapa.</translation>
+    </message>
+    <message>
+        <location filename="../core/point_grid.py" line="374"/>
         <source>%1 places are not finished yet. Give every point of every place a class.</source>
         <translation>%1 locais ainda não estão concluídos. Dê uma classe a cada ponto de cada local.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="336"/>
+        <location filename="../core/point_grid.py" line="378"/>
         <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
         <translation>%1 locais estão marcados como «Não é possível dizer». A forma de os tratar depende da decisão de método (D5), pelo que a verificação ainda não pode ser executada. Etiquete os seus pontos se já puder.</translation>
     </message>
@@ -949,32 +994,37 @@
         <translation>desenhados %1, sem edifícios %2, não é possível dizer %3, ainda não %4 de %5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="60"/>
+        <location filename="../gui/pages/field_labels.py" line="65"/>
         <source>Save labels file...</source>
         <translation>Guardar o ficheiro de etiquetas...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="89"/>
+        <location filename="../gui/pages/field_labels.py" line="95"/>
         <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
         <translation>Etiquete cada local amostrado. Olhe apenas para a imagem; a resposta do próprio mapa não é mostrada.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="219"/>
+        <location filename="../gui/pages/field_labels.py" line="225"/>
         <source>Save labels file</source>
         <translation>Guardar o ficheiro de etiquetas</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="229"/>
+        <location filename="../gui/pages/field_labels.py" line="252"/>
         <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
         <translation>%1 locais etiquetados guardados em %2. Os locais marcados como «Não é possível dizer» não estão no ficheiro.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="140"/>
+        <location filename="../gui/pages/field_labels.py" line="256"/>
+        <source>The map's class is NOT in the file: %1</source>
+        <translation>A classe do mapa NÃO está no ficheiro: %1</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="146"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Local %1 de %2 (unit_id %3)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="151"/>
+        <location filename="../gui/pages/field_labels.py" line="157"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>concluídos %1, ignorados %2, restantes %3 de %4</translation>
     </message>
@@ -1069,59 +1119,124 @@
         <translation>&lt;b&gt;Passo 6: Etiquetas&lt;/b&gt;&lt;br&gt;Carregue as etiquetas que interpretou para os locais da amostra. Cada linha deve manter o &lt;i&gt;unit_id&lt;/i&gt; do ficheiro da amostra.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="70"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="72"/>
         <source>Click a point on the map</source>
         <translation>Clique num ponto do mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="297"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="302"/>
         <source>in progress</source>
         <translation>em curso</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="343"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="348"/>
         <source>The class could not be saved. Is the points file open in another program?</source>
         <translation>Não foi possível guardar a classe. O ficheiro de pontos está aberto noutro programa?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="107"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="112"/>
         <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the map's own answer.</source>
         <translation>Olhe para cada ponto na imagem e dê-lhe uma classe: clique no ponto e depois num botão de classe ou na tecla numérica da classe. Um local está concluído quando todos os seus pontos têm uma classe; se não conseguir decidir, prima «Não é possível dizer» para todo o local. Só é mostrada a imagem, não a resposta do próprio mapa.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="152"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="157"/>
         <source>The points file could not be opened.</source>
         <translation>Não foi possível abrir o ficheiro de pontos.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="172"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="177"/>
         <source>not set</source>
         <translation>não definido</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="307"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="467"/>
+        <source>The check will use this file.</source>
+        <translation>A verificação vai usar este ficheiro.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="458"/>
+        <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" or not finished are not in the file.</source>
+        <translation>As proporções de classe de %1 locais terminados foram guardadas em %2. Os locais marcados como «Não é possível dizer» ou não terminados não estão no ficheiro.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="463"/>
+        <source>The map's shares are NOT in the file, so the check cannot use it yet: %1</source>
+        <translation>As proporções do mapa NÃO estão no ficheiro, por isso a verificação ainda não o pode usar: %1</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="312"/>
         <source>no class yet</source>
         <translation>ainda sem classe</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="437"/>
-        <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" or not finished are not in the file. The map's own shares are not in it: the library has to read them from the map (planned).</source>
-        <translation>As proporções de classe de %1 locais concluídos foram guardadas em %2. Os locais marcados como «Não é possível dizer» ou não concluídos não estão no ficheiro. As proporções do próprio mapa não estão nele: a biblioteca tem de as ler do mapa (previsto).</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="124"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="129"/>
         <source>The point grid is not available: %1</source>
         <translation>A grelha de pontos não está disponível: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="303"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="308"/>
         <source>Point %1 of %2: %3 (points with a class: %4)</source>
         <translation>Ponto %1 de %2: %3 (pontos com classe: %4)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="316"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="321"/>
         <source>done %1, can't tell %2, remaining %3 of %4</source>
         <translation>concluídos %1, não é possível dizer %2, restantes %3 de %4</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="20"/>
+        <source>The map's class (read when you save the labels file)</source>
+        <translation>A classe do mapa (lida ao guardar o ficheiro de etiquetas)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="30"/>
+        <source>Field with the map's class</source>
+        <translation>Campo com a classe do mapa</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="33"/>
+        <source>At the centre of the place</source>
+        <translation>No centro do local</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="34"/>
+        <source>Covering most of the place</source>
+        <translation>A que cobre a maior parte do local</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="35"/>
+        <source>The map's class of a place is</source>
+        <translation>A classe do mapa de um local é</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="40"/>
+        <source>Ground the map leaves empty counts as</source>
+        <translation>O terreno que o mapa deixa vazio conta como</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="68"/>
+        <source>(not counted: refuse)</source>
+        <translation>(não contado: recusar)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="69"/>
+        <source>(no class)</source>
+        <translation>(sem classe)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="76"/>
+        <source>Choose the map under 'Map and reference' first.</source>
+        <translation>Escolha primeiro o mapa em «Mapa e referência».</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="79"/>
+        <source>The map is a raster: its pixel value of each class comes from the class values in the study settings.</source>
+        <translation>O mapa é um raster: o valor de píxel de cada classe vem dos valores das classes nas definições do estudo.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="83"/>
+        <source>Only used when the labels file is saved, so the map's answer is never shown while you label.</source>
+        <translation>Só é usado ao guardar o ficheiro de etiquetas, por isso a resposta do mapa nunca é mostrada enquanto etiqueta.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="32"/>

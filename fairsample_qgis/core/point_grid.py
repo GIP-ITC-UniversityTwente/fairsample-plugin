@@ -4,10 +4,10 @@ No Qt.
 
 What the library reads for Land cover (checked 2026-11-25, see UI_Design
 'Field labelling'): per-place class SHARES, one column per class, rows
-summing to 1 (``multiclass.estimate_multiclass(map_cols=, ref_cols=)``), or an
-(n, C, C) array of confusion cells. ``config.run`` passes neither (library PR
-(p)), so the check itself cannot run yet: :func:`check_ready` says so in
-plain words, after the completeness rule.
+summing to 1 (``multiclass.estimate_multiclass(map_cols=, ref_cols=)``).
+Since library PR (p) ``config.run`` reads them from the table in
+``audit.labels`` (``ref_<class>`` and ``map_<class>`` columns by default);
+:func:`use_labels` points the study at the exported file.
 
 The labelling built here:
 
@@ -25,10 +25,10 @@ The labelling built here:
 * A place is COMPLETE only when every one of its points has a class.
   :func:`check_ready` refuses the check until every place is complete, in the
   words of ``digitise.check_ready``. Places cannot be added (#18).
-* The grid gives the REFERENCE share only. The map's share at the same
-  points is not computed here (library helper, like PR (o) for Damage), so
-  the export holds only the ``ref_<class>`` columns.
-* The map's own classes are never read or shown (blind labelling).
+* The grid gives the REFERENCE share. The map's share of each place comes
+  from the library (``map_labels.map_shares``, PR (o)) through
+  :mod:`map_values` at export time and is written as ``map_<class>``.
+* The map's own classes are never shown while labelling (blind labelling).
 
 Per-place progress is ``inputs/labelling.json`` through
 :class:`field_labels.FieldLabels` (same fixed order by unit_id, counter,
@@ -51,9 +51,9 @@ LAYER = "points"
 GRID_N = 5
 DONE = "points"            # the stored value of a complete place
 DECIMALS = 6
-#: Set True when library PR (p) (config.run passes the semantic columns) has
-#: landed in the pinned commit; until then the check is refused.
-LIBRARY_RUNS_SEMANTIC = False
+#: True since the pin includes library PR (p) (config.run passes the
+#: semantic columns); False would refuse the check with NEEDS_LIBRARY.
+LIBRARY_RUNS_SEMANTIC = True
 
 NEEDS_LIBRARY = ("Checking land cover maps needs a library update (p); your "
                  "point labels are saved and will be used once it lands.")
@@ -86,6 +86,21 @@ def _uid_value(uid):
 
 
 # ---- the share rule ---------------------------------------------------------
+def fixed_row(values, classes) -> dict:
+    """{class: share text} with ``DECIMALS`` decimals for a row of shares
+    that sums to 1. Rounding can leave the row off 1 by a few units of the
+    last decimal; the difference goes to the largest share (first on a tie),
+    never to a class with no share, so the row sums to exactly 1."""
+    q = Decimal(1).scaleb(-DECIMALS)
+    raw = {c: Decimal(str(values[c])) for c in classes}
+    out = {c: v.quantize(q, rounding=ROUND_HALF_EVEN) for c, v in raw.items()}
+    gap = Decimal(1) - sum(out.values())
+    if gap:
+        big = max(classes, key=lambda c: (raw[c], -classes.index(c)))
+        out[big] += gap
+    return {c: format(v, "f") for c, v in out.items()}
+
+
 def shares(point_classes, classes) -> dict:
     """{class: share as a decimal text} for one place. ``point_classes`` is
     the class of every point of the place (all set, all in ``classes``).
@@ -101,15 +116,9 @@ def shares(point_classes, classes) -> dict:
     if any(c not in classes for c in pts):
         raise FieldLabelError(tr("Every point needs one of the study's "
                                  "classes first."))
-    q = Decimal(1).scaleb(-DECIMALS)
-    total = len(pts)
-    out = {c: (Decimal(pts.count(c)) / Decimal(total)).quantize(
-        q, rounding=ROUND_HALF_EVEN) for c in classes}
-    gap = Decimal(1) - sum(out.values())
-    if gap:
-        big = max(classes, key=lambda c: (pts.count(c), -classes.index(c)))
-        out[big] += gap
-    return {c: format(v, "f") for c, v in out.items()}
+    total = Decimal(len(pts))
+    return fixed_row({c: Decimal(pts.count(c)) / total for c in classes},
+                     classes)
 
 
 # ---- geometry I/O adapter -----------------------------------------------------
@@ -283,23 +292,38 @@ def ensure_points(session) -> str:
 
 
 # ---- export ---------------------------------------------------------------------
-def export_csv(session, out_path) -> int:
+def export_csv(session, out_path, map_shares=None) -> int:
     """Write ``labels.csv``: ``unit_id`` and one ``ref_<class>`` column per
     class with the share, one row per COMPLETE place (places marked "Can't
-    tell" or not finished are left out), UTF-8. Returns the rows written."""
+    tell" or not finished are left out), UTF-8. ``map_shares``
+    ({unit_id: {class: share}}, from :func:`map_values.shares_for`) adds the
+    ``map_<class>`` columns; the map is never read here. Returns the rows
+    written."""
     table = session.read()
+    classes = session.point_classes
     rows = []
     for u in session.order:
         if session.kind(u, table) == "complete":
             sh = session.shares_of(u, table)
-            rows.append([u] + [sh[c] for c in session.point_classes])
+            rows.append([u] + [sh[c] for c in classes])
     if not rows:
         raise FieldLabelError(tr("No place is complete yet."))
+    header = ["unit_id"] + ["ref_" + c for c in classes]
+    if map_shares is not None:
+        norm = {str(k): v for k, v in map_shares.items()}
+        miss = [r[0] for r in rows if r[0] not in norm]
+        if miss:
+            raise FieldLabelError(tr(
+                "%1 finished places have no map shares.")
+                .replace("%1", str(len(miss))))
+        header += ["map_" + c for c in classes]
+        for r in rows:
+            m = fixed_row(norm[r[0]], classes)
+            r.extend(m[c] for c in classes)
     try:
         with open(out_path, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
-            w.writerow(["unit_id"] + ["ref_" + c
-                                      for c in session.point_classes])
+            w.writerow(header)
             w.writerows(rows)
     except PermissionError:
         raise FieldLabelError(tr(
@@ -308,14 +332,32 @@ def export_csv(session, out_path) -> int:
     return len(rows)
 
 
+def use_labels(study_path, labels_path):
+    """Point the study at the exported table: ``audit.labels`` (relative to
+    the study file when possible; the default ``ref_<class>``/``map_<class>``
+    columns need no keys). Validate, then save; the file is unchanged on any
+    refusal. Returns the new_study.Result."""
+    from . import new_study
+    data = digitise._data(study_path)
+    audit = dict(data.get("audit") or {})
+    d = os.path.dirname(os.path.abspath(study_path))
+    try:
+        rel = os.path.relpath(os.path.abspath(labels_path), d)
+    except ValueError:      # other drive
+        rel = os.path.abspath(labels_path)
+    audit["labels"] = rel.replace("\\", "/")
+    data["audit"] = audit
+    return new_study._write_validated(str(study_path), data)
+
+
 # ---- the completeness rule for Run check -----------------------------------------
 def check_ready(study_path, reader=None) -> str:
     """'' when the check may run, else the plain reason it may not.
 
     Applies only to a Land cover study. First the completeness rule (every
     place has every point classed; a "Can't tell" place also blocks, its
-    treatment waits on D5 / PR-9), then the library refusal while
-    ``config.run`` cannot take the share columns (PR (p))."""
+    treatment waits on D5 / PR-9). While ``LIBRARY_RUNS_SEMANTIC`` is False
+    the check is also refused with NEEDS_LIBRARY."""
     if digitise._task(study_path) != TASK:
         return ""
     msgs = []

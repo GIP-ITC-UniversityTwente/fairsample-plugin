@@ -61,8 +61,7 @@ def execute(path, progress=None, log=None, is_canceled=None,
     ``stage`` is the library stage: "run" (check) or "design" (plan).
     ``precheck(path)`` returns a plain reason to refuse before the check
     (default: every place of a drawn Buildings reference, or every point of the
-    Land cover grid, must be finished; Land cover is also refused until library
-    PR (p) lands)."""
+    Land cover grid, must be finished)."""
     what = "design" if stage == "design" else "check"
     load = load or library.load_and_validate
     run = run or library.run

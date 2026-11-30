@@ -4,7 +4,9 @@
 One place at a time in the fixed order (by unit_id), zoomed on the canvas,
 one button per class of the study, "Can't tell", a counter and the export in
 the schema the library reads. The map's own prediction is never shown, so the
-label is made blind. Omission and commission are not mentioned here and there
+label is made blind; the map's class per place (``map_label``) is read by the
+library only when the file is saved (``core.map_values``). Omission and
+commission are not mentioned here and there
 is no score. All logic is in ``core.field_labels``.
 """
 import os
@@ -14,6 +16,8 @@ from qgis.PyQt.QtWidgets import (QFileDialog, QHBoxLayout, QLabel,
                                  QPushButton, QVBoxLayout, QWidget)
 
 from ...core import field_labels as fl
+from ...core import map_values as mv
+from .map_class_box import MapClassBox
 
 
 def tr(text):
@@ -57,6 +61,8 @@ class FieldLabelPage(QWidget):
         self.skip_btn.clicked.connect(self.skip)
         self.counter = QLabel("")
         lay.addWidget(self.counter)
+        self.map_box = MapClassBox(damage=True)
+        lay.addWidget(self.map_box)
         self.save_btn = QPushButton(tr("Save labels file..."))
         self.save_btn.clicked.connect(self.save_file)
         lay.addWidget(self.save_btn)
@@ -68,6 +74,7 @@ class FieldLabelPage(QWidget):
     # -- wiring from the dock
     def set_study(self, path):
         self.study_path = path
+        self.map_box.set_study(path)
         self._open()
 
     def set_sample(self, folder, name):
@@ -221,13 +228,36 @@ class FieldLabelPage(QWidget):
             self.export_to(path)
 
     def export_to(self, path):
+        """Save the labels; the map's class is added when the library can
+        read it. If it cannot, the labels are still saved and the reason is
+        shown, so no labelling work is lost."""
+        why, notes = "", []
         try:
-            n = fl.export_csv(self.session, self.study_path, path)
+            maps, notes = mv.labels_for(self.study_path,
+                                        self.map_box.source(),
+                                        self.session.classes)
+        except mv.FieldLabelError as exc:
+            maps, why = None, str(exc)
+        try:
+            if maps is not None:
+                try:
+                    n = fl.export_csv(self.session, self.study_path, path,
+                                      map_labels=maps)
+                except fl.FieldLabelError as exc:
+                    maps, why = None, str(exc)
+            if maps is None:
+                n = fl.export_csv(self.session, self.study_path, path)
         except fl.FieldLabelError as exc:
             self.status.setText(str(exc))
             return False
-        self.status.setText(tr("Saved %1 labelled places to %2. Places "
-                               "marked 'Can't tell' are not in the file.")
-                            .replace("%1", str(n)).replace("%2", path))
+        text = tr("Saved %1 labelled places to %2. Places marked 'Can't "
+                  "tell' are not in the file.").replace(
+            "%1", str(n)).replace("%2", path)
+        if maps is None:
+            text += " " + tr("The map's class is NOT in the file: %1").replace(
+                "%1", why)
+        elif notes:
+            text += " " + " ".join(notes)
+        self.status.setText(text)
         self.exported_path = path
         return True

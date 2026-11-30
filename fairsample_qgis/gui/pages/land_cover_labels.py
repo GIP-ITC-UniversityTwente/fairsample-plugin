@@ -14,7 +14,9 @@ from qgis.PyQt.QtWidgets import (QFileDialog, QHBoxLayout, QLabel,
                                  QPushButton, QVBoxLayout, QWidget)
 
 from ...core import field_labels
+from ...core import map_values as mv
 from ...core import point_grid as pg
+from .map_class_box import MapClassBox
 from ...core.field_labels import FieldLabelError
 
 LAYER_TITLE = "Land cover points"
@@ -72,6 +74,8 @@ class LandCoverLabelPage(QWidget):
         lay.addWidget(self.pick_btn)
         self.counter = QLabel("")
         lay.addWidget(self.counter)
+        self.map_box = MapClassBox(damage=False)
+        lay.addWidget(self.map_box)
         self.save_btn = QPushButton(tr("Save labels file..."))
         lay.addWidget(self.save_btn)
         self.status = QLabel("")
@@ -89,6 +93,7 @@ class LandCoverLabelPage(QWidget):
     # -- wiring from the dock
     def set_study(self, path):
         self.study_path = path
+        self.map_box.set_study(path)
         self._open()
 
     def set_sample(self, folder, name):
@@ -429,15 +434,37 @@ class LandCoverLabelPage(QWidget):
             self.export_to(path)
 
     def export_to(self, path):
+        """Save the shares; the map's shares are added when the library can
+        read them, and then the study is pointed at the file (Run check can
+        use it). If the map cannot be read, the labels are still saved and
+        the reason is shown, so no labelling work is lost."""
+        why = ""
         try:
-            n = pg.export_csv(self.session, path)
+            maps = mv.shares_for(self.study_path, self.map_box.source(),
+                                 self.session.point_classes)
+        except FieldLabelError as exc:
+            maps, why = None, str(exc)
+        try:
+            if maps is not None:
+                try:
+                    n = pg.export_csv(self.session, path, map_shares=maps)
+                except FieldLabelError as exc:
+                    maps, why = None, str(exc)
+            if maps is None:
+                n = pg.export_csv(self.session, path)
         except FieldLabelError as exc:
             self.status.setText(str(exc))
             return False
-        self.status.setText(tr(
+        text = tr(
             "Saved the class shares of %1 finished places to %2. Places "
-            "marked \"Can't tell\" or not finished are not in the file. "
-            "The map's own shares are not in it: the library has to read "
-            "them from the map (planned).")
-            .replace("%1", str(n)).replace("%2", path))
+            "marked \"Can't tell\" or not finished are not in the file."
+        ).replace("%1", str(n)).replace("%2", path)
+        if maps is None:
+            text += " " + tr("The map's shares are NOT in the file, so the "
+                             "check cannot use it yet: %1").replace("%1", why)
+        else:
+            r = pg.use_labels(self.study_path, path)
+            text += " " + (tr("The check will use this file.") if r.ok
+                           else r.message)
+        self.status.setText(text)
         return True
