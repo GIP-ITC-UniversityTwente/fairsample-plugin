@@ -249,24 +249,34 @@ class FairSampleDock(QDockWidget):
         lay.addLayout(nav)
         return w
 
+    def _shown(self):
+        return [i for i, b in enumerate(self.stepper.buttons)
+                if not b.isHidden()]
+
     def go_to(self, index):
-        last = len(STEPS) - 1
+        shown = self._shown()
         direction = 1 if index >= self.step else -1
-        index = max(0, min(index, last))
-        while 0 < index < last and self.stepper.buttons[index].isHidden():
-            index += direction  # skip steps hidden in this mode
+        index = max(0, min(index, len(STEPS) - 1))
+        if index not in shown:      # a step this mode does not have
+            ahead = [i for i in shown
+                     if (i > index if direction > 0 else i < index)]
+            index = (ahead[0] if direction > 0 else ahead[-1]) if ahead \
+                else self.step
         if not self.stepper.buttons[index].isEnabled():
             index = self.step
         self.step = index
         if STEPS[index] == "Sample":
             self._refresh_sample()
+        elif STEPS[index] == "Label":
+            # settings saved on other steps (e.g. the purpose) change what
+            # the Label step offers
+            self.label_page.building_page._refresh()
         self.pages.setCurrentIndex(index)
         self.stepper.set_current(index)
-        self.back_btn.setEnabled(index > 0)
-        nxt = index + 1
-        while nxt < last and self.stepper.buttons[nxt].isHidden():
-            nxt += 1
-        self.next_btn.setEnabled(nxt <= last and self.stepper.buttons[nxt].isEnabled())
+        self.back_btn.setEnabled(index > shown[0])
+        later = [i for i in shown if i > index]
+        self.next_btn.setEnabled(
+            bool(later) and self.stepper.buttons[later[0]].isEnabled())
 
     def show_results(self, folder, name=None):
         """Open a finished run on the Results step."""
@@ -288,7 +298,12 @@ class FairSampleDock(QDockWidget):
         self.iface.setActiveLayer(frame)
         self.iface.zoomToActiveLayer()
         self._refresh_sample()
-        if res.has_report:
+        if self.mode != MODE_CHECK:
+            if self.sample_page.show_design(folder, name):
+                self.label_page.set_sample(folder, name)
+                self.stepper.set_sample_ready(True)
+                self.go_to(STEPS.index("Sample"))
+        elif res.has_report:
             self.show_results(folder, name)
         elif self.results_page.show_design_only(folder, name):
             self.label_page.set_sample(folder, name)
@@ -367,6 +382,10 @@ class FairSampleDock(QDockWidget):
         self.product_page.set_mode(mode == MODE_CHECK)
         self.area_page.set_mode(mode == MODE_CHECK)
         self.label_page.set_mode(mode == MODE_CHECK)
+        # Plan mode ends at Label; the drawn sample is shown on Sample.
+        self.stepper.set_step_visible(STEPS.index("Results"),
+                                      mode == MODE_CHECK)
+        self.sample_page.clear_design()
         self.product_page.set_study(path)
         self.area_page.set_study(path)
         self.groups_page.set_study(path)
@@ -424,9 +443,13 @@ class FairSampleDock(QDockWidget):
             res = results_core.locate(ex.folder, ex.name)
         except results_core.ResultsError:
             return
-        ok = (self.results_page.show_folder(ex.folder, ex.name)
-              if res.has_report
-              else self.results_page.show_design_only(ex.folder, ex.name))
+        if self.mode != MODE_CHECK:
+            ok = self.sample_page.show_design(ex.folder, ex.name)
+        else:
+            ok = (self.results_page.show_folder(ex.folder, ex.name)
+                  if res.has_report
+                  else self.results_page.show_design_only(ex.folder,
+                                                          ex.name))
         if ok:
             self.label_page.set_sample(ex.folder, ex.name)
             self.stepper.set_sample_ready(True)

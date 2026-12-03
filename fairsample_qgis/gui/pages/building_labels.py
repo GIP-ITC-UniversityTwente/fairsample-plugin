@@ -61,7 +61,16 @@ class BuildingLabelPage(QWidget):
         self.counter = QLabel("")
         lay.addWidget(self.counter)
         self.use_btn = QPushButton(tr("Use my outlines as the reference"))
-        lay.addWidget(self.use_btn)
+        # what to do with the outlines: see them, and (plan mode) check a
+        # map against them; side by side below the labelling tools
+        self.show_btn = QPushButton(tr("Show my outlines on the map"))
+        self.show_btn.setToolTip(tr(
+            "Adds the layer 'Buildings you draw' again if it was removed, "
+            "turns it on and zooms to your outlines"))
+        outl = QHBoxLayout()
+        outl.addWidget(self.show_btn)
+        outl.addWidget(self.use_btn)
+        lay.addLayout(outl)
         self.status = QLabel("")
         self.status.setWordWrap(True)
         lay.addWidget(self.status)
@@ -69,10 +78,18 @@ class BuildingLabelPage(QWidget):
         self.next_btn.clicked.connect(lambda: self.move(1))
         self.zoom_btn.clicked.connect(self.zoom)
         self.edit_btn.clicked.connect(self.toggle_edit)
+        self.show_btn.clicked.connect(self.show_outlines)
         self.done_btn.clicked.connect(self.mark_done)
         self.none_btn.clicked.connect(self.mark_none)
         self.skip_btn.clicked.connect(self.cant_tell)
         self.use_btn.clicked.connect(self.use_reference)
+        self.training_note = QLabel(tr(
+            "These outlines are training data: they are saved in the study "
+            "folder (inputs/reference_buildings.gpkg). Never use them to "
+            "check a map trained on them."))
+        self.training_note.setWordWrap(True)
+        self.training_note.setVisible(False)
+        lay.addWidget(self.training_note)
         self.check_mode = True
         self.on_check_map = None   # plan mode: dock reopens in Check mode
         self.setVisible(False)
@@ -189,6 +206,30 @@ class BuildingLabelPage(QWidget):
             self.layer = None
         return self.layer
 
+    def show_outlines(self):
+        """Bring the drawn outlines back into view: the layer (re)added if
+        needed, ticked on in the layer list, and the map zoomed to them."""
+        lyr = self._live_layer()
+        if not lyr:
+            return
+        from qgis.core import QgsProject
+        node = QgsProject.instance().layerTreeRoot().findLayer(lyr.id())
+        if node is not None:
+            node.setItemVisibilityChecked(True)
+        n = lyr.featureCount()
+        try:
+            if self.iface:
+                self.iface.setActiveLayer(lyr)
+                if n:
+                    self.iface.zoomToActiveLayer()
+        except Exception:  # noqa: BLE001 - zoom is a convenience only
+            pass
+        self.status.setText(
+            tr("Your outlines are on the map in the layer 'Buildings you "
+               "draw': %1 drawn.").replace("%1", str(n)) if n
+            else tr("No outlines drawn yet. The layer 'Buildings you draw' "
+                    "is on the map, ready for drawing."))
+
     def toggle_edit(self):
         lyr = self._live_layer()
         if not lyr:
@@ -238,10 +279,14 @@ class BuildingLabelPage(QWidget):
         s = self.session
         on = s is not None
         for b in (self.back_btn, self.zoom_btn, self.next_btn, self.edit_btn,
+                  self.show_btn,
                   self.done_btn, self.none_btn, self.skip_btn):
             b.setEnabled(on)
-        self.use_btn.setVisible(on and dg.reference_state(
+        training = (not self.check_mode and bool(self.study_path)
+                    and dg.is_training(self.study_path))
+        self.use_btn.setVisible(on and not training and dg.reference_state(
             self.study_path) != "this")
+        self.training_note.setVisible(on and training)
         if not on:
             self.place.setText("")
             self.counter.setText("")

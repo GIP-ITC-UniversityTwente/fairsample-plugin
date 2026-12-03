@@ -27,6 +27,13 @@ class LabelPage(QWidget):
         self.result = None
         self.study_path = None
         lay = QVBoxLayout(self)
+        self.check_note = QLabel(tr(
+            "Only needed if you have no reference for the sampled places. "
+            "With a reference layer chosen under 'Map and reference', go "
+            "straight to Run check."))
+        self.check_note.setWordWrap(True)
+        self.check_note.setVisible(False)
+        lay.addWidget(self.check_note)
         self.field_page = FieldLabelPage(iface)
         lay.addWidget(self.field_page)
         self.building_page = BuildingLabelPage(iface)
@@ -90,6 +97,7 @@ class LabelPage(QWidget):
         self.land_page.set_sample(folder, name)
 
     def set_mode(self, check):
+        self.check_note.setVisible(bool(check))
         self.building_page.set_mode(check)
 
     def set_study(self, path):

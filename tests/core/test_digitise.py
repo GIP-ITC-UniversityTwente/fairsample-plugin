@@ -54,6 +54,18 @@ class Fake:
         return list(self.cents)
 
 
+def test_is_training_reads_design_purpose():
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, "study.yaml")
+    with open(p, "w", encoding="utf-8") as fh:
+        fh.write("design: {task: instance, purpose: training}\n")
+    assert dg.is_training(p)
+    with open(p, "w", encoding="utf-8") as fh:
+        fh.write("design: {task: instance, purpose: validation}\n")
+    assert not dg.is_training(p)
+    assert not dg.is_training(os.path.join(d, "missing.yaml"))
+
+
 def test_map_chosen_reads_audit_predicted():
     d = tempfile.mkdtemp()
     p = os.path.join(d, "study.yaml")

@@ -42,8 +42,24 @@ class SamplePage(QWidget):
                               "cannot be added afterwards."))
         self.note.setWordWrap(True)
         lay.addWidget(self.note)
+        # Plan mode: the drawn sample (groups, places, chance of selection,
+        # map, copies) is shown here, right after the run; plan mode has no
+        # Results step.
+        from .results import ResultsPage
+        self.design_view = ResultsPage(iface)
+        self.design_view.setVisible(False)
+        lay.addWidget(self.design_view)
         lay.addStretch(1)
         self.refresh()
+
+    def show_design(self, folder, name):
+        """Show a drawn sample below the run button; False if unreadable."""
+        ok = self.design_view.show_design_only(folder, name)
+        self.design_view.setVisible(ok)
+        return ok
+
+    def clear_design(self):
+        self.design_view.setVisible(False)
 
     def _build_exports(self, lay):
         """Advanced drawer (closed): output.exports, the extra files."""

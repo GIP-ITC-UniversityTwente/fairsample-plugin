@@ -226,6 +226,13 @@ def dock_walk(mode):
            "Area 'only ... inside' does not follow the mode")
     ensure(("place to check" in d.product_page.size_label.text()) == check,
            "Product size question does not follow the mode")
+    # plan mode ends at Label: no Results step; check mode has 7 steps
+    res_btn = d.stepper.buttons[dock_mod.STEPS.index("Results")]
+    ensure(res_btn.isHidden() != check, "Results step visibility by mode")
+    ensure(("of 7" if check else "of 6") in d.stepper.title.text(),
+           "step count: " + d.stepper.title.text())
+    ensure(d.label_page.check_note.isHidden() != check,
+           "Check-mode Label line by mode")
     # every step scrolls, so the dock can be made short (no page sets a
     # tall minimum height)
     for i in range(d.pages.count()):
@@ -250,7 +257,8 @@ def dock_walk(mode):
     # and Results, with the sample loaded
     ensure(all(b.isEnabled() for b in d.stepper.buttons),
            "Label/Results locked although the study has a sample")
-    ensure(d.results_page.res is not None, "existing sample not loaded")
+    loaded = d.results_page if check else d.sample_page.design_view
+    ensure(loaded.res is not None, "existing sample not loaded")
     d.stepper.set_sample_ready(False)   # as for a study without a sample
     locked = {dock_mod.STEPS[i] for i, b in enumerate(d.stepper.buttons)
               if not b.isEnabled()}
@@ -317,7 +325,31 @@ def dock_design_run_loads_label():
     d.show_design(out, "testburg")
     ensure(bp.session is not None and bp.session.order,
            "Label has no places after the design run: " + bp.intro.text())
-    ensure(d.step == dock_mod.STEPS.index("Results"), "Results not opened")
+    ensure(d.step == dock_mod.STEPS.index("Sample"), "Sample not shown")
+    ensure(not d.sample_page.design_view.isHidden(),
+           "design table not shown on Sample")
+    # purpose training: no bridge to a check; switching back is seen as
+    # soon as the Label step is opened again
+    sp = os.path.join(work, "study.yaml")
+    with open(sp, encoding="utf-8") as fh:
+        orig = fh.read()
+    with open(sp, "w", encoding="utf-8") as fh:
+        fh.write(orig.replace("  task: instance\n",
+                              "  task: instance\n  purpose: training\n"))
+    d.go_to(dock_mod.STEPS.index("Label"))
+    ensure(bp.use_btn.isHidden() and not bp.training_note.isHidden(),
+           "training study offers a check")
+    with open(sp, "w", encoding="utf-8") as fh:
+        fh.write(orig)
+    d.go_to(dock_mod.STEPS.index("Sample"))
+    d.go_to(dock_mod.STEPS.index("Label"))
+    ensure(not bp.use_btn.isHidden() and bp.training_note.isHidden(),
+           "training note kept after switching back")
+    # Next from Label goes nowhere in plan mode (no Results step)
+    d.go_to(dock_mod.STEPS.index("Label"))
+    ensure(not d.next_btn.isEnabled(), "Next enabled on the last plan step")
+    d.go_to(dock_mod.STEPS.index("Results"))
+    ensure(d.step == dock_mod.STEPS.index("Label"), "hidden Results entered")
     # 'labels made elsewhere' is a closed drawer
     ensure(d.label_page.elsewhere.isHidden(), "labels-elsewhere not closed")
     # plan mode: the outlines lead to a check of a map, in Check mode
@@ -668,6 +700,13 @@ def building_labels_page():
     ensure(b.layer.featureCount() >= 1, "reopened layer lost the outline")
     b.edit_btn.click()
     ensure(not b.layer.isEditable(), "stop drawing after reopen")
+    # 'Show my outlines on the map' brings a removed layer back, ticked on
+    QgsProject.instance().removeMapLayer(b.layer.id())
+    app.processEvents()
+    b.show_btn.click()
+    node = QgsProject.instance().layerTreeRoot().findLayer(b.layer.id())
+    ensure(node is not None and node.isVisible(), "outlines layer not shown")
+    ensure("1 drawn" in b.status.text(), "show status: " + b.status.text())
     # Damage study: the buildings section stays hidden
     dmg = fresh_study("bld_dmg.yaml", COMPLETE_STUDY.replace(
         "task: instance", "task: classification") +

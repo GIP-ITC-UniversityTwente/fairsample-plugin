@@ -270,6 +270,16 @@ def ensure_layer(study_path, crs) -> str:
     return p
 
 
+def is_training(study_path) -> bool:
+    """``design.purpose: training``: the labels are training data and must
+    never become the reference a map is checked against."""
+    try:
+        design = _data(study_path).get("design") or {}
+    except Exception:  # noqa: BLE001 - unreadable file: say no
+        return False
+    return design.get("purpose") == "training"
+
+
 def map_chosen(study_path) -> bool:
     """Is the map being checked (``audit.predicted``) set? The library
     accepts a reference only together with it."""
