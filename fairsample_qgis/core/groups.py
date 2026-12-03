@@ -5,8 +5,9 @@ The layer catalogue is DATA (``catalogue()``, a list of entries). Which layers
 exist is read from the library: ``fairsample.strata.fetch.GHSL_PRODUCTS`` (the
 ones the library downloads itself) and ``fairsample.strata.layers.CATALOGUE``
 (class tables, axis column, source, resolution, caveat). The plugin adds only
-plain-language titles and a default class table. LandScan, Meta RWI and extra
-socio-economic layers wait on 510 and are not offered.
+plain-language text (titles, group names, descriptions, detail names) and a
+default class table. LandScan, Meta RWI and extra socio-economic layers wait
+on 510 and are not offered.
 
 A ticked card writes ``strata.layers.<id>`` with the ``ghsl`` backend; "Results
 only" writes ``role: report`` and adds the layer's axis column to
@@ -46,12 +47,57 @@ OWN_BINS = (2, 3, 4)
 _UNSET = object()
 
 # Plain-language text and plugin defaults per library layer id. Only text lives
-# here; ids, tables and sources come from the library.
+# here; ids, tables and sources come from the library. ``about`` is what a
+# field team must know (incl. the limits); the library's own note stays in
+# ``Entry.info()`` for the (i) tip. A layer missing here falls back to the
+# library's wording, so a new catalogue entry still works without code.
 _TEXT = {
-    "ghs_smod": ("Settlement type", "city, town or rural", "l1"),
-    "ghs_built_c": ("Building type",
-                    "residential low / high-rise, non-residential", None),
+    "ghs_smod": {
+        "title": "Settlement type",
+        "hint": "city, town or rural",
+        "table": "l1",
+        "tables": {"l1": "Simple: city, town, rural",
+                   "l2": "Detailed (8 types)"},
+        "about": "Global map of cities, towns and rural areas in 1 km "
+                 "squares. Small dense informal settlements inside a city "
+                 "count as city; scattered hamlets count as rural.",
+    },
+    "ghs_built_c": {
+        "title": "Building type",
+        "hint": "residential low / high-rise, non-residential",
+        "table": None,
+        "tables": {"morphology": "Detailed (6 groups)",
+                   "coarse": "Simple (4 groups)"},
+        "about": "Global map of building height and use, 10 m, 2018. There "
+                 "is no class for informal settlements, and low-rise homes "
+                 "are the least reliable class.",
+    },
 }
+
+# Plain words for the library's class labels (any layer). A label missing
+# here is shown with spaces for underscores.
+CLASS_TEXT = {
+    # GHS-BUILT-C
+    "outside_msz": "outside built-up areas",
+    "open_space": "open space",
+    "res_lowrise": "homes, low-rise",
+    "res_midrise": "homes, mid-rise",
+    "res_highrise": "homes, high-rise",
+    "residential": "homes",
+    "nonresidential": "non-residential",
+    # GHS-SMOD
+    "town_semidense": "town",
+    "very_low_density_rural": "scattered rural",
+    "low_density_rural": "sparse rural",
+    "rural_cluster": "village",
+    "semi_dense_town": "small town",
+    "dense_town": "town",
+    "urban_centre": "city centre",
+}
+
+
+def plain_class(label) -> str:
+    return CLASS_TEXT.get(str(label), str(label).replace("_", " "))
 
 
 @dataclass
@@ -72,6 +118,18 @@ class Entry:
     version: str = ""
     resolution_m: float = 0.0
     caveat: str = ""
+    about: str = ""        # plain description incl. limits ('' = none)
+    table_names: dict = field(default_factory=dict)    # table -> plain
+    table_classes: dict = field(default_factory=dict)  # table -> labels
+
+    def table_title(self, table) -> str:
+        return self.table_names.get(table, str(table))
+
+    def plain_categories(self, table=None) -> list:
+        """Plain group names for ``table`` (None = the default table)."""
+        cats = (self.table_classes.get(table) if table is not None
+                else None) or self.categories
+        return [plain_class(c) for c in cats]
 
     def info(self) -> str:
         """The (i) tip: source, resolution, year, known limits (UR-16)."""
@@ -92,16 +150,17 @@ def catalogue() -> list:
     out = []
     for lid in sorted(products):
         spec = lib.get(lid)
-        title, hint, default_table = _TEXT.get(
-            lid, (lid.replace("_", " ").capitalize(), "", None))
+        text = _TEXT.get(lid, {})
+        title = text.get("title", lid.replace("_", " ").capitalize())
+        hint = text.get("hint", "")
+        default_table = text.get("table")
         tables = list(getattr(spec, "class_tables", {}) or {})
         classes = dict(getattr(spec, "classes", None) or {})
         if default_table in tables:
             classes = dict(spec.class_tables[default_table])
-        cats = []
-        for v in classes.values():
-            if v not in cats:
-                cats.append(v)
+        cats = _unique(classes.values())
+        per_table = {t: _unique(dict(spec.class_tables[t]).values())
+                     for t in tables}
         out.append(Entry(
             id=lid, title=title, hint=hint, class_tables=tables,
             default_class_table=default_table if default_table in tables
@@ -109,7 +168,18 @@ def catalogue() -> list:
             axis=getattr(spec, "axis", ""), source=getattr(spec, "source", ""),
             version=getattr(spec, "version", ""),
             resolution_m=float(getattr(spec, "native_res_m", 0) or 0),
-            caveat=getattr(spec, "note", "")))
+            caveat=getattr(spec, "note", ""),
+            about=text.get("about", ""),
+            table_names=dict(text.get("tables", {})),
+            table_classes=per_table))
+    return out
+
+
+def _unique(values) -> list:
+    out = []
+    for v in values:
+        if v not in out:
+            out.append(v)
     return out
 
 

@@ -51,6 +51,28 @@ def test_catalogue_is_library_ghsl_only():
     assert "l2" in smod.class_tables and smod.axis and smod.info()
 
 
+def test_plain_text_for_every_offered_layer():
+    """Every group name, detail and description on the cards is in plain
+    words: no library code (with an underscore) and no developer note."""
+    for e in g.catalogue():
+        assert e.about and "circularity" not in e.about, e.id
+        for t in e.class_tables:
+            assert t in e.table_names, (e.id, t)
+            cats = e.plain_categories(t)
+            assert cats and not any("_" in c for c in cats), (e.id, t, cats)
+            assert all(c in g.CLASS_TEXT or "_" not in c
+                       for c in e.table_classes[t]), (e.id, t)
+        assert not any("_" in c for c in e.plain_categories()), e.id
+    smod = g.entry("ghs_smod")
+    assert smod.plain_categories() == ["water", "rural", "town", "city"]
+    assert "city centre" in smod.plain_categories("l2")
+    assert smod.table_title("l1").startswith("Simple")
+    built = g.entry("ghs_built_c")
+    assert "homes, low-rise" in built.plain_categories("morphology")
+    assert "informal" in built.about
+    assert g.plain_class("not_known") == "not known"
+
+
 def test_checks():
     assert g.check_choices({}) == g.NEEDS_ONE
     assert g.check_choices({"ghs_smod": g.Choice("ghs_smod", g.REPORT)}) \

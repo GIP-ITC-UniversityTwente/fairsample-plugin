@@ -17,6 +17,7 @@ from ...bridge import layer_export
 from ...core import design_fields as _df
 from ...core import groups as gr
 from ..i18n import tr
+from ..widgets import make_drawer
 
 gr_ids = _df.parse_ids
 
@@ -39,15 +40,17 @@ class _Card(QFrame):
         top.addWidget(QLabel("downloads itself" if entry.downloads_itself
                              else "needs a file"))
         lay.addLayout(top)
-        if entry.categories:
-            lay.addWidget(QLabel(" · ".join(
-                c.replace("_", " ") for c in entry.categories)))
-        elif entry.hint:
-            lay.addWidget(QLabel(entry.hint))
-        info = QLabel(_esc(entry.info()))
+        self.groups_label = QLabel(entry.hint)
+        self.groups_label.setWordWrap(True)
+        lay.addWidget(self.groups_label)
+        # Plain description (with the limits); the library's own note on
+        # source, resolution and caveats is the tip.
+        info = QLabel(_esc(entry.about or entry.info()))
         info.setWordWrap(True)
         info.setStyleSheet("color: gray")
-        info.setToolTip(tr("How is this group made, and what are its limits?"))
+        info.setToolTip(
+            "<b>" + _esc(tr("How is this group made, and what are its "
+                            "limits?")) + "</b><br>" + _esc(entry.info()))
         lay.addWidget(info)
 
         self.body = QWidget()
@@ -68,7 +71,7 @@ class _Card(QFrame):
             trow = QHBoxLayout()
             trow.addWidget(QLabel(tr("Detail:")))
             for t in entry.class_tables:
-                self.table.addItem(t, t)
+                self.table.addItem(entry.table_title(t), t)
             trow.addWidget(self.table)
             trow.addStretch(1)
             b.addLayout(trow)
@@ -77,10 +80,19 @@ class _Card(QFrame):
                                  entry.default_class_table))
         self.tick.toggled.connect(self._ticked)
         self.roles.buttonToggled.connect(lambda *_: on_change(self))
+        self.table.currentIndexChanged.connect(self._show_groups)
         self._ticked(self.tick.isChecked())
+        self._show_groups()
 
     def _ticked(self, on):
         self.body.setEnabled(on)
+
+    def _show_groups(self, *_):
+        """The group names of the chosen detail, in plain words."""
+        table = self.table.currentData() if self.table.count() else None
+        cats = self.entry.plain_categories(table)
+        self.groups_label.setText(" · ".join(cats) if cats
+                                  else self.entry.hint)
 
     def set_value(self, c):
         for b in self.roles.buttons():
@@ -158,6 +170,7 @@ class _OwnCard(QFrame):
         self.adv.setText(tr("Advanced"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
+        make_drawer(self.adv)
         self.adv_box = QWidget()
         av = QVBoxLayout(self.adv_box)
         av.setContentsMargins(0, 0, 0, 0)
@@ -297,6 +310,7 @@ class GroupsPage(QWidget):
         self.adv.setText(tr("Advanced: smallest group size"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
+        make_drawer(self.adv)
         self.adv_box = QWidget()
         av = QVBoxLayout(self.adv_box)
         av.setContentsMargins(0, 0, 0, 0)
