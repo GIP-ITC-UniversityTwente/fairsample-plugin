@@ -39,8 +39,21 @@ def test_empty_and_cells():
     s = design_view.summarise({})
     assert s.rows == [] and s.n_total is None
     assert design_view.cell(None, 1) == "–"
-    assert design_view.cell(0.5556, 3) == "0.556"
+    assert design_view.cell(0.5556, 3) == "1 in 2 (0.56)"
+    assert design_view.cell(0.000295, 3) == "1 in 3,390 (0.0003)"
     assert design_view.cell(18, 1) == "18"
+    assert design_view.cell(6785, 1) == "6,785"
+
+
+def test_small_group_note_in_plain_words():
+    lib = SIDECAR["notes"][0]
+    assert lib.startswith("Smallest stratum has n_h=10")
+    s = design_view.summarise(SIDECAR)
+    note = s.notes[0]
+    assert note.startswith("The smallest group has only 10 sampled places")
+    assert "±16 points" in note and "85%" in note
+    assert "n_h" not in note and "stratum" not in note and "CI" not in note
+    assert design_view.plain_note("other note") == "other note"
 
 
 if __name__ == "__main__":

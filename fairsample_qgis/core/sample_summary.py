@@ -142,7 +142,19 @@ def summarise(study_path) -> Summary:
 # --- an existing sample for this study ------------------------------------
 # Files the library writes for a design (config.run: gpkg, csv, sidecar json,
 # and the GeoJSON when output.exports has it).
-DESIGN_SUFFIXES = ("gpkg", "csv", "json", "geojson")
+DESIGN_SUFFIXES = ("gpkg", "csv", "json", "geojson", "settings.json")
+# The plugin's own record (``<name>_design.settings.json``, written after a
+# run) of the study settings that decide which places are drawn. Settings
+# that do not change the draw (aoi.name, design.audit_target and
+# design.purpose, audit, output) are left out, so editing them is no reason
+# to warn that the sample would change.
+SETTINGS_TAIL = "design.settings.json"
+_NOT_DRAW = {"aoi": ("name",), "design": ("audit_target", "purpose")}
+# Fallback for a sample drawn before that record existed: the design keys the
+# library writes to the sidecar's ``context``.
+_CONTEXT_KEYS = ("tile_size_m", "task", "seed", "edge_rule",
+                 "min_units_per_stratum", "assumed_accuracy",
+                 "target_halfwidth")
 # Files the library writes for the report of that design (report builder:
 # <name>_report.json|html, plus the exports <name>_report_groups.csv and
 # <name>_report_tiles.geojson). The user's own label files are not listed.
@@ -204,11 +216,88 @@ def existing_design(study_path) -> Existing:
         return Existing(name=name, folder=folder, files=files,
                         report_files=reports)
     try:
-        changed = (os.path.getmtime(study_path)
-                   > min(os.path.getmtime(f) for f in files))
+        newer = (os.path.getmtime(study_path)
+                 > min(os.path.getmtime(f) for f in core))
     except OSError:
-        changed = True
+        newer = True
+    changed = newer and _draw_changed(study_path, folder, name)
     return Existing(True, changed, name, folder, files, reports)
+
+
+def draw_settings(study_path):
+    """The study settings that decide which places are drawn (aoi, design,
+    strata, budget, without the keys in ``_NOT_DRAW``), or None when the
+    file cannot be read."""
+    try:
+        text, bad = study_file.read_text(study_path)
+        data = None if bad else (yaml.safe_load(text) or {})
+    except (OSError, yaml.YAMLError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    out = {}
+    for key in ("aoi", "design", "strata", "budget"):
+        part = data.get(key)
+        if isinstance(part, dict):
+            part = {k: v for k, v in part.items()
+                    if k not in _NOT_DRAW.get(key, ())}
+        out[key] = part
+    return out
+
+
+def save_draw_settings(study_path, folder, name) -> bool:
+    """After a run: record ``draw_settings`` next to the design as
+    ``<name>_design.settings.json``. False (nothing written) on failure."""
+    settings = draw_settings(study_path)
+    if settings is None or not (folder and name):
+        return False
+    try:
+        with open(os.path.join(folder, f"{name}_{SETTINGS_TAIL}"), "w",
+                  encoding="utf-8") as fh:
+            json.dump(settings, fh, indent=1, sort_keys=True, default=str)
+    except OSError:
+        return False
+    return True
+
+
+def _draw_changed(study_path, folder, name) -> bool:
+    """Would drawing again give other places? Compares with the record saved
+    after the run; without one, with what the library wrote to the sidecar.
+    True when neither can be read (the safe answer: ask first)."""
+    now = draw_settings(study_path)
+    if now is None:
+        return True
+    try:
+        with open(os.path.join(folder, f"{name}_{SETTINGS_TAIL}"),
+                  encoding="utf-8") as fh:
+            saved = json.load(fh)
+        return json.loads(json.dumps(now, sort_keys=True, default=str)) \
+            != saved
+    except (OSError, ValueError):
+        pass
+    try:
+        with open(os.path.join(folder, f"{name}_design.json"),
+                  encoding="utf-8") as fh:
+            side = json.load(fh)
+        ctx = side["context"]
+        design = now.get("design") or {}
+        budget = now.get("budget") or {}
+        layers = ((now.get("strata") or {}).get("layers") or {})
+        if any(k in design and design[k] != ctx.get(k)
+               for k in _CONTEXT_KEYS):
+            return True
+        n = budget.get("n_total")
+        if isinstance(n, int) and n != side.get("n_total"):
+            return True
+        if budget.get("select") and budget["select"] != side.get("method"):
+            return True
+        versions = side.get("layer_versions") or {}
+        if isinstance(layers, dict) and versions and \
+                set(layers) != set(versions):
+            return True
+        return False
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return True
 
 
 def existing_text(study_path) -> str:

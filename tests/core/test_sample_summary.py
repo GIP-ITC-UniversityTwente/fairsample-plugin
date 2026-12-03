@@ -3,6 +3,7 @@
 
 Run: python tests/core/test_sample_summary.py (or pytest).
 """
+import json
 import os
 import sys
 import tempfile
@@ -96,6 +97,46 @@ def test_existing_none_and_unchanged_and_changed():
     assert len(ex.files) == 4
     _touch_study(sp, 200)
     assert ss.existing_design(sp).needs_warning
+
+
+def _sidecar(out, **side):
+    side = {"n_total": 1176, "method": "lpm", "strata": [{"n_h": 20}],
+            "layer_versions": {"ghs_smod": {}, "ghs_built_c": {}},
+            "context": {"task": "instance", "seed": 1}, **side}
+    with open(os.path.join(out, "kg_design.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(side, fh)
+
+
+def test_saved_draw_settings_ignore_other_edits():
+    sp, out = _study_with_design()
+    assert ss.save_draw_settings(sp, out, "kg")
+    assert os.path.isfile(os.path.join(out, "kg_design.settings.json"))
+    _touch_study(sp, 200)
+    assert not ss.existing_design(sp).changed        # same settings
+    with open(sp, "a", encoding="utf-8") as fh:
+        fh.write("audit: {map: x.gpkg}\n")
+    _touch_study(sp, 200)
+    assert not ss.existing_design(sp).changed        # audit does not draw
+    data = ss.draw_settings(sp)
+    data["budget"] = {**(data.get("budget") or {}), "n_total": 999}
+    with open(os.path.join(out, "kg_design.settings.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(data, fh)
+    assert ss.existing_design(sp).changed            # the draw differs
+
+
+def test_no_record_compares_with_sidecar():
+    sp, out = _study_with_design()
+    _sidecar(out)
+    _touch_study(sp, 200)
+    assert not ss.existing_design(sp).changed        # newer, same draw
+    _sidecar(out, n_total=20)
+    assert ss.existing_design(sp).changed
+    _sidecar(out, layer_versions={"ghs_smod": {}})
+    assert ss.existing_design(sp).changed
+    _sidecar(out, context={"task": "semantic"})
+    assert ss.existing_design(sp).changed
 
 
 def test_existing_text():

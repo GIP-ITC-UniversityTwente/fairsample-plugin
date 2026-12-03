@@ -104,6 +104,10 @@ def execute(path, progress=None, log=None, is_canceled=None,
         return JobResult(message=plain_error(exc, what), notes=list(notes))
     out = cfg.output or {}
     folder = out.get("dir")
+    if folder and out.get("name"):
+        from . import sample_summary
+        sample_summary.save_draw_settings(path, os.fspath(folder),
+                                          out.get("name"))
     return JobResult(ok=True, message=("Design finished." if what == "design"
                                        else "Check finished."),
                      folder=os.fspath(folder) if folder else None,
