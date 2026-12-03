@@ -15,7 +15,7 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame,
 
 from ..bridge import design_layers, log
 from ..core import results as results_core
-from ..core import new_study, recent, study_file
+from ..core import new_study, recent, sample_summary, study_file
 from .header import StudyBar, Stepper
 from .pages.area import AreaPage
 from .pages.labels import LabelPage
@@ -284,6 +284,7 @@ class FairSampleDock(QDockWidget):
             return
         self.iface.setActiveLayer(frame)
         self.iface.zoomToActiveLayer()
+        self._refresh_sample()
         if res.has_report:
             self.show_results(folder, name)
         elif self.results_page.show_design_only(folder, name):
@@ -304,6 +305,7 @@ class FairSampleDock(QDockWidget):
     def _refresh_sample(self):
         """Re-read the study; Run design stays off while something is missing."""
         summary = self.sample_page.refresh()
+        self._mark_done(summary)
         self.design_btn.setEnabled(self.study_path is not None
                                    and summary.ready)
         self.design_btn.setToolTip(
@@ -385,6 +387,15 @@ class FairSampleDock(QDockWidget):
 
     def _area_saved(self, _res):
         self.drawer.show_file(self.study_path)
+        self._refresh_sample()
+
+    def _mark_done(self, summary):
+        """Tick the steps whose settings are complete, and Sample once a
+        sample exists for this study."""
+        done = {STEPS.index(i.label) for i in summary.items if i.ok}
+        if sample_summary.existing_design(self.study_path).exists:
+            done.add(STEPS.index("Sample"))
+        self.stepper.set_done(done)
 
     def _new_study(self, mode):
         from .dialogs.new_study_dialog import NewStudyDialog

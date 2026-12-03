@@ -262,6 +262,13 @@ def dock_walk(mode):
     for i in range(n):
         d.go_to(i)
         ensure(d.step == i or d.stepper.buttons[i].isHidden(), f"step {i}")
+    # finished steps get a tick; the current step keeps its number
+    d.stepper.set_done({0, 1})
+    d.go_to(0)
+    b0, b1 = d.stepper.buttons[0], d.stepper.buttons[1]
+    ensure(b0.text() == "1" and b1.text() == "✓"
+           and b1.property("done") and not b0.property("done"),
+           f"done marks {b0.text()!r} {b1.text()!r}")
     d.go_to(0)
     ensure(not d.back_btn.isEnabled(), "Back enabled on first step")
     d.deleteLater()

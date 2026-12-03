@@ -22,6 +22,10 @@ QToolButton#fsStep {
     font-weight: 600;
 }
 QToolButton#fsStep:hover { border-color: palette(highlight); }
+QToolButton#fsStep[done="true"] {
+    border-color: palette(highlight);
+    color: palette(highlight);
+}
 QToolButton#fsStep:checked {
     background: palette(highlight);
     border-color: palette(highlight);
@@ -154,6 +158,7 @@ class Stepper(QWidget):
         line.setFrameShadow(QFrame.Shadow.Sunken)
         outer.addWidget(line)
         self.current = 0
+        self.done = set()
         self.set_sample_ready(False)
         self.set_current(0)
 
@@ -161,6 +166,7 @@ class Stepper(QWidget):
         self.current = index
         for i, b in enumerate(self.buttons):
             b.setChecked(i == index)
+        self.set_done(self.done)
         shown = [i for i, b in enumerate(self.buttons) if not b.isHidden()]
         n = shown.index(index) + 1 if index in shown else index + 1
         size = self.title.font().pointSizeF() * 1.35
@@ -170,6 +176,18 @@ class Stepper(QWidget):
             f"&nbsp;&nbsp;<span style='color:{_muted(self)}'>"
             + _esc(tr("Step {n} of {total}").format(n=n, total=len(shown)))
             + "</span>")
+
+    def set_done(self, done):
+        """Mark finished steps (a set of indices): a tick in a highlight
+        ring. The current step keeps its number."""
+        for i, b in enumerate(self.buttons):
+            on = i in done and i != self.current
+            b.setText("✓" if on else str(i + 1))
+            if bool(b.property("done")) != on:
+                b.setProperty("done", on)
+                b.style().unpolish(b)
+                b.style().polish(b)
+        self.done = set(done)
 
     def set_sample_ready(self, ready):
         for name, b in zip(self.steps, self.buttons):

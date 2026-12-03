@@ -5,6 +5,7 @@ one place is, and the random seed (Advanced, dice button). All logic is in
 the name stays on the Map & reference page below. There is no control for a
 non-probability selector (#19) whatever the purpose is.
 """
+from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
                                  QLabel, QLineEdit, QPushButton,
                                  QRadioButton, QSpinBox, QToolButton,
@@ -19,6 +20,22 @@ _CARD_HINT = {"instance": tr_noop("outlines of buildings"),
               "semantic": tr_noop("a map of classes"),
               "classification": tr_noop("damage levels per building")}
 
+# The chosen card must stand out in light and dark themes alike.
+CARD_CSS = """
+QPushButton#fsCard {
+    border: 1px solid palette(mid);
+    border-radius: 4px;
+    padding: 6px;
+}
+QPushButton#fsCard:hover { border-color: palette(highlight); }
+QPushButton#fsCard:checked {
+    border: 2px solid palette(highlight);
+    background: palette(highlight);
+    color: palette(highlighted-text);
+    font-weight: 600;
+}
+"""
+
 
 class ProductPage(QWidget):
     def __init__(self, iface=None, parent=None):
@@ -32,14 +49,19 @@ class ProductPage(QWidget):
         lay.addWidget(self.header)
         self.cards = QButtonGroup(self)
         row = QHBoxLayout()
+        cards_box = QWidget()
+        cards_box.setLayout(row)
+        row.setContentsMargins(0, 0, 0, 0)
+        cards_box.setStyleSheet(CARD_CSS)
         for label, task in df.CARDS:
             b = QPushButton(f"{tr(label)}\n{tr(_CARD_HINT[task])}")
             b.setCheckable(True)
+            b.setObjectName("fsCard")
             b.setProperty("task", task)
             self.cards.addButton(b)
             row.addWidget(b)
         self.cards.buttons()[0].setChecked(True)
-        lay.addLayout(row)
+        lay.addWidget(cards_box)
 
         # Plan mode only (Check mode names the map under Map & reference).
         self.name_label = QLabel(tr("Name of the map the samples are for *"))
@@ -94,6 +116,12 @@ class ProductPage(QWidget):
         self.adv.setText(tr("Advanced: random seed, map sources, cores"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
+        self.adv.setArrowType(Qt.ArrowType.RightArrow)
+        self.adv.setToolButtonStyle(
+            Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.adv.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.adv.toggled.connect(lambda on: self.adv.setArrowType(
+            Qt.ArrowType.DownArrow if on else Qt.ArrowType.RightArrow))
         self.adv_box = QWidget()
         avl = QVBoxLayout(self.adv_box)
         avl.setContentsMargins(0, 0, 0, 0)
