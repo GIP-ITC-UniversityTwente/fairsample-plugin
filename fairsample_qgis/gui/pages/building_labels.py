@@ -98,8 +98,10 @@ class BuildingLabelPage(QWidget):
             self.intro.setText(tr(
                 "Draw the outline of every building you see in each "
                 "place, then press 'Mark place done'. If there are none, "
-                "press 'No buildings here'. Only the image is shown, not "
-                "the map's own answer. ") + tr(dg.EDGE_HINT))
+                "press 'No buildings here'. Add an imagery layer below "
+                "'Buildings you draw' to see the buildings, and keep the "
+                "map's own buildings hidden while you draw. ")
+                + tr(dg.EDGE_HINT))
             try:
                 self.session = dg.open_session(self.study_path)
                 dg.ensure_layer(self.study_path, self.session.crs)
@@ -154,15 +156,32 @@ class BuildingLabelPage(QWidget):
         except Exception:  # noqa: BLE001
             pass
 
+    def _live_layer(self):
+        """The outlines layer. QGIS deletes a layer removed from the project
+        (by the user or a new project); the old reference is then dead, so
+        the file is opened again (nothing drawn is lost: it is on disk)."""
+        if _alive(self.layer):
+            return self.layer
+        self.layer = None
+        if self.session is None:
+            return None
+        try:
+            self._load_layer()
+        except FieldLabelError as exc:
+            self.status.setText(str(exc))
+            self.layer = None
+        return self.layer
+
     def toggle_edit(self):
-        if not self.layer:
+        lyr = self._live_layer()
+        if not lyr:
             self.edit_btn.setChecked(False)
             return
         if self.edit_btn.isChecked():
-            self.layer.startEditing()
+            lyr.startEditing()
             try:
                 if self.iface:
-                    self.iface.setActiveLayer(self.layer)
+                    self.iface.setActiveLayer(lyr)
                     self.iface.actionAddFeature().trigger()
             except Exception:  # noqa: BLE001
                 pass
@@ -173,7 +192,7 @@ class BuildingLabelPage(QWidget):
     def _stop_edit(self, commit=True):
         """Save the drawing and leave editing. False when it could not be
         saved (the layer is then left in editing)."""
-        lyr = self.layer
+        lyr = self.layer if _alive(self.layer) else None
         ok = True
         if lyr is not None and lyr.isEditable():
             ok = lyr.commitChanges() if commit else lyr.rollBack()
@@ -310,3 +329,14 @@ class BuildingLabelPage(QWidget):
             canvas.refresh()
         except Exception:  # noqa: BLE001
             pass
+
+
+def _alive(layer) -> bool:
+    """A layer object still backed by QGIS and still in the project."""
+    if layer is None:
+        return False
+    from qgis.PyQt import sip
+    from qgis.core import QgsProject
+    if sip.isdeleted(layer):
+        return False
+    return QgsProject.instance().mapLayer(layer.id()) is not None

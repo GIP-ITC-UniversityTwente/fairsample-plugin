@@ -1030,8 +1030,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="98"/>
-        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Only the image is shown, not the map's own answer. </source>
-        <translation>Dessinez le contour de chaque bâtiment que vous voyez dans chaque emplacement, puis appuyez sur « Marquer l'emplacement comme terminé ». S'il n'y en a aucun, appuyez sur « Aucun bâtiment ici ». Seule l'image est affichée, pas la réponse de la carte elle-même. </translation>
+        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the map's own buildings hidden while you draw. </source>
+        <translation>Dessinez le contour de chaque bâtiment que vous voyez dans chaque emplacement, puis appuyez sur « Marquer l'emplacement comme terminé ». S'il n'y en a aucun, appuyez sur « Aucun bâtiment ici ». Ajoutez une couche d'imagerie sous « Buildings you draw » pour voir les bâtiments, et gardez masqués les bâtiments de la carte elle-même pendant que vous dessinez. </translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="181"/>

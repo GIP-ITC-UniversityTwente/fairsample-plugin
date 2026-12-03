@@ -1030,8 +1030,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="98"/>
-        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Only the image is shown, not the map's own answer. </source>
-        <translation>Teken de omtrek van elk gebouw dat u in elke plek ziet en druk dan op 'Plek als klaar markeren'. Zijn er geen, druk dan op 'Hier geen gebouwen'. Alleen het beeld wordt getoond, niet het eigen antwoord van de kaart. </translation>
+        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the map's own buildings hidden while you draw. </source>
+        <translation>Teken de omtrek van elk gebouw dat u in elke plek ziet en druk dan op 'Plek als klaar markeren'. Zijn er geen, druk dan op 'Hier geen gebouwen'. Voeg een beeldlaag toe onder 'Buildings you draw' om de gebouwen te zien, en houd de gebouwen van de kaart zelf verborgen terwijl u tekent. </translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="181"/>

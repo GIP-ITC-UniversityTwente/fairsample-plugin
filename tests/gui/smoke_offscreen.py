@@ -608,6 +608,17 @@ def building_labels_page():
     here = first      # revisited: was 'no buildings', now has an outline
     ensure(b.session.kind(here) == "outlines", "place not marked done")
     ensure(b.session.tally().counts[here] == 1, "outline not saved")
+    # the layer removed from the project (QGIS deletes it): Start drawing
+    # opens the file again instead of failing on the dead layer
+    from qgis.core import QgsProject
+    QgsProject.instance().removeMapLayer(b.layer.id())
+    app.processEvents()
+    b.edit_btn.click()
+    ensure(b.layer is not None and b.layer.isEditable(),
+           "start drawing after the layer was removed")
+    ensure(b.layer.featureCount() >= 1, "reopened layer lost the outline")
+    b.edit_btn.click()
+    ensure(not b.layer.isEditable(), "stop drawing after reopen")
     # Damage study: the buildings section stays hidden
     dmg = fresh_study("bld_dmg.yaml", COMPLETE_STUDY.replace(
         "task: instance", "task: classification") +
