@@ -8,8 +8,9 @@ from qgis.PyQt.QtWidgets import (QComboBox, QFileDialog, QFormLayout,
                                  QToolButton, QVBoxLayout, QWidget)
 
 from ...bridge import map_reference_task
-from ...core import audit_fields
+from ...core import audit_fields, map_download
 from ...core.map_reference import MapReference, check_inputs, read_saved
+from ..dialogs.map_download_dialog import MapDownloadDialog
 from ..i18n import tr
 from ..widgets import make_drawer
 
@@ -34,6 +35,13 @@ class MapReferencePage(QWidget):
                                 "against?")))
         form = QFormLayout()
         self.pred = self._file_row(form, "Map being checked *")
+        # Only for map types FairSample can download (set_task).
+        self.download_btn = QPushButton(
+            tr("I don't have this map: download it for my area"))
+        self.download_btn.clicked.connect(self._download)
+        self.download_btn.setVisible(False)
+        self._products = []
+        form.addRow("", self.download_btn)
         self.name = QLineEdit()
         self.name.setPlaceholderText(tr("e.g. SAM3 roofs Kigali 30 cm"))
         form.addRow(tr("Name for the report *"), self.name)
@@ -200,6 +208,29 @@ class MapReferencePage(QWidget):
         if path:
             edit.setText(path)
             self._fill_columns()
+
+    def set_task(self, task):
+        """Show the download button only when a product of this map type
+        (``task``) can be downloaded; hidden otherwise."""
+        self._products = map_download.products_for(task)
+        self.download_btn.setVisible(bool(self._products))
+
+    def _download(self):
+        if not self.study_path:
+            self._show(tr("Open or create a study first."), False)
+            return
+        dlg = MapDownloadDialog(self.study_path, self._products, self)
+        if not dlg.exec() or not dlg.result:
+            return
+        res = dlg.result
+        self.pred.setText(res.path)
+        # the product id is the report name: the circularity check runs (#7)
+        self.name.setText(res.product)
+        self._fill_columns()
+        self._show(res.message, True)
+        for n in res.notes:
+            self.status.setText(self.status.text() + "<br>"
+                                + tr("Note: {note}").format(note=_esc(n)))
 
     def set_study(self, path):
         """Show what the study already holds (map, reference, name)."""

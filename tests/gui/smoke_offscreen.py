@@ -904,6 +904,40 @@ def notes_dialog():
     d.deleteLater()
 
 
+def map_download_button():
+    from fairsample_qgis.bridge import map_download_task as mdt
+    from fairsample_qgis.core import map_download as md
+    from fairsample_qgis.gui.dialogs import map_download_dialog as mdd
+    from fairsample_qgis.gui.pages.product import ProductPage
+    if not md.products_for("instance"):
+        raise Skip("library in QGIS is older than PR (s)")
+    p = ProductPage(IFACE)
+    p.set_study(fresh_study("map_download.yaml"))
+    for b in p.cards.buttons():
+        b.setChecked(True)
+        want = bool(md.products_for(b.property("task")))
+        ensure(p.map_page.download_btn.isHidden() != want,
+               f"download button for {b.property('task')}")
+    p._set_task("instance")
+    ensure(not p.map_page.download_btn.isHidden(), "hidden for buildings")
+    # the dialog: size and warnings first, Download only after the plan
+    old = mdt.start_plan
+    mdt.start_plan = lambda *a, **kw: None   # no network in the smoke test
+    try:
+        d = mdd.MapDownloadDialog(p.study_path, md.products_for("instance"))
+    finally:
+        mdt.start_plan = old
+    ensure(not d.go.isEnabled(), "Download before the size is known")
+    d._planned(md.PlanResult(ok=True, product=d._pid(), release="r1",
+                             n_tiles=2, size="117 MB",
+                             warnings=["This download is large"]))
+    ensure(d.go.isEnabled() and "117 MB" in d.info.text()
+           and "large" in d.warn.text(), "plan not shown")
+    d.reject()
+    d.deleteLater()
+    p.deleteLater()
+
+
 def health_dialog():
     from fairsample_qgis.gui.dialogs.health_dialog import HealthDialog
     d = HealthDialog(DEPS)
@@ -1010,6 +1044,7 @@ def main():
     check("sample page: incomplete vs complete", sample_page)
     check("results page: headline and design-only", results_page)
     check("notes dialog: save/remove", notes_dialog)
+    check("map download: button and plan dialog", map_download_button)
     check("health dialog: construct, report text", health_dialog)
     check("health dialog: official build has no install buttons", health_dialog_official)
     app.processEvents()

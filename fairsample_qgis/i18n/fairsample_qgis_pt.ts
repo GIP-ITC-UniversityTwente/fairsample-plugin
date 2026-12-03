@@ -579,6 +579,56 @@
         <translation> e </translation>
     </message>
     <message>
+        <location filename="../gui/dialogs/map_download_dialog.py" line="26"/>
+        <source>FairSample: download the map</source>
+        <translation>FairSample: baixar o mapa</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/map_download_dialog.py" line="29"/>
+        <source>FairSample downloads only the tiles over your area and keeps the buildings in it. Check the size before you start.</source>
+        <translation>O FairSample baixa apenas os blocos sobre a sua área e mantém os edifícios dentro dela. Verifique o tamanho antes de começar.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/map_download_dialog.py" line="39"/>
+        <source>Map</source>
+        <translation>Mapa</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/map_download_dialog.py" line="57"/>
+        <source>Download</source>
+        <translation>Baixar</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/map_download_dialog.py" line="60"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/map_download_dialog.py" line="74"/>
+        <source>Checking the size of the download...</source>
+        <translation>Verificando o tamanho do download...</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/map_download_dialog.py" line="108"/>
+        <source>Downloading...</source>
+        <translation>Baixando...</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/map_download_dialog.py" line="131"/>
+        <source>Cancelling...</source>
+        <translation>Cancelando...</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/map_download_dialog.py" line="92"/>
+        <source>Release: {release}&lt;br&gt;Size: {size} in {n} tile(s)&lt;br&gt;Licence: {licence}&lt;br&gt;Credit: {attr}</source>
+        <translation>Versão: {release}&lt;br&gt;Tamanho: {size} em {n} bloco(s)&lt;br&gt;Licença: {licence}&lt;br&gt;Crédito: {attr}</translation>
+    </message>
+    <message>
+        <location filename="../gui/dialogs/map_download_dialog.py" line="97"/>
+        <source>Warning: {w}</source>
+        <translation>Aviso: {w}</translation>
+    </message>
+    <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="38"/>
         <source>e.g. Kigali 2026</source>
         <translation>p. ex. Kigali 2026</translation>
@@ -809,17 +859,12 @@
         <translation>Executar mesmo assim</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="414"/>
-        <source>Cancel</source>
-        <translation>Cancelar</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="486"/>
+        <location filename="../gui/dock.py" line="487"/>
         <source>Your drawn outlines are filled in as the reference. Choose the map you are checking, then save.</source>
         <translation>Os seus contornos desenhados foram indicados como referência. Escolha o mapa que está a verificar e depois guarde.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="561"/>
+        <location filename="../gui/dock.py" line="562"/>
         <source>Open study</source>
         <translation>Abrir um estudo</translation>
     </message>
@@ -834,22 +879,22 @@
         <translation>Abra primeiro um ficheiro de definições de estudo.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="461"/>
+        <location filename="../gui/dock.py" line="462"/>
         <source>Check</source>
         <translation>Verificar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="461"/>
+        <location filename="../gui/dock.py" line="462"/>
         <source>Plan</source>
         <translation>Planear</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="462"/>
+        <location filename="../gui/dock.py" line="463"/>
         <source>Check an existing map</source>
         <translation>Verificar um mapa existente</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="463"/>
+        <location filename="../gui/dock.py" line="464"/>
         <source>Plan where to collect samples</source>
         <translation>Planear onde recolher amostras</translation>
     </message>
@@ -1374,82 +1419,87 @@
         <translation>Só é usado ao guardar o ficheiro de etiquetas, por isso a resposta do mapa nunca é mostrada enquanto etiqueta.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="39"/>
+        <location filename="../gui/pages/map_reference.py" line="40"/>
+        <source>I don't have this map: download it for my area</source>
+        <translation>Não tenho este mapa: baixá-lo para a minha área</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="47"/>
         <source>Name for the report *</source>
         <translation>Nome para o relatório *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="42"/>
+        <location filename="../gui/pages/map_reference.py" line="50"/>
         <source>column name (optional)</source>
         <translation>nome da coluna (opcional)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="44"/>
+        <location filename="../gui/pages/map_reference.py" line="52"/>
         <source>e.g. 0.5</source>
         <translation>p. ex. 0.5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="45"/>
+        <location filename="../gui/pages/map_reference.py" line="53"/>
         <source>Confidence column</source>
         <translation>Coluna de confiança</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="46"/>
+        <location filename="../gui/pages/map_reference.py" line="54"/>
         <source>Minimum confidence</source>
         <translation>Confiança mínima</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="61"/>
+        <location filename="../gui/pages/map_reference.py" line="69"/>
         <source>Advanced settings</source>
         <translation>Definições avançadas</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="94"/>
+        <location filename="../gui/pages/map_reference.py" line="102"/>
         <source>Column with the map's class</source>
         <translation>Coluna com a classe do mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="95"/>
+        <location filename="../gui/pages/map_reference.py" line="103"/>
         <source>Column with the checked class</source>
         <translation>Coluna com a classe verificada</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="113"/>
+        <location filename="../gui/pages/map_reference.py" line="121"/>
         <source>Check and save below saves these too.</source>
         <translation>«Verificar e guardar» abaixo também os guarda.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="242"/>
+        <location filename="../gui/pages/map_reference.py" line="273"/>
         <source>Product settings saved.</source>
         <translation>Definições do produto guardadas.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="247"/>
+        <location filename="../gui/pages/map_reference.py" line="278"/>
         <source>The confidence limit must be a number, for example 0.5.</source>
         <translation>O limite de confiança tem de ser um número, por exemplo 0.5.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="255"/>
+        <location filename="../gui/pages/map_reference.py" line="286"/>
         <source>Checking...</source>
         <translation>A verificar...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="32"/>
+        <location filename="../gui/pages/map_reference.py" line="33"/>
         <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
         <translation>&lt;b&gt;Mapa e referência&lt;/b&gt;&lt;br&gt;Que mapa está a verificar e em relação a quê?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="77"/>
+        <location filename="../gui/pages/map_reference.py" line="85"/>
         <source>How much overlap counts as a match</source>
         <translation>Que sobreposição conta como correspondência</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="101"/>
+        <location filename="../gui/pages/map_reference.py" line="109"/>
         <source>Where to read the map and the reference</source>
         <translation>Onde ler o mapa e a referência</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="232"/>
+        <location filename="../gui/pages/map_reference.py" line="220"/>
         <source>Open or create a study first.</source>
         <translation>Abra ou crie primeiro um estudo.</translation>
     </message>
@@ -1474,67 +1524,67 @@
         <translation>Que mapa está a verificar?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="73"/>
+        <location filename="../gui/pages/product.py" line="74"/>
         <source>Why are you sampling?</source>
         <translation>Porque está a amostrar?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="92"/>
+        <location filename="../gui/pages/product.py" line="93"/>
         <source>How big is one place to check?</source>
         <translation>Qual é o tamanho de um local a verificar?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="101"/>
+        <location filename="../gui/pages/product.py" line="102"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="116"/>
+        <location filename="../gui/pages/product.py" line="117"/>
         <source>Advanced: random seed, map sources, cores</source>
         <translation>Avançado: semente aleatória, fontes do mapa, núcleos</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="129"/>
+        <location filename="../gui/pages/product.py" line="130"/>
         <source>New random seed</source>
         <translation>Nova semente aleatória</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="131"/>
+        <location filename="../gui/pages/product.py" line="132"/>
         <source>Seed</source>
         <translation>Semente</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="141"/>
+        <location filename="../gui/pages/product.py" line="142"/>
         <source>e.g. vhr_imagery, another_model</source>
         <translation>p. ex. vhr_imagery, outro_modelo</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="250"/>
+        <location filename="../gui/pages/product.py" line="252"/>
         <source>Advanced: random seed, map sources</source>
         <translation>Avançado: semente aleatória, fontes do mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="138"/>
+        <location filename="../gui/pages/product.py" line="139"/>
         <source>What was this map made from? (only if not in the list)</source>
         <translation>A partir de que foi feito este mapa? (apenas se não estiver na lista)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="155"/>
+        <location filename="../gui/pages/product.py" line="156"/>
         <source>Use up to</source>
         <translation>Usar até</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="157"/>
+        <location filename="../gui/pages/product.py" line="158"/>
         <source>cores</source>
         <translation>núcleos</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="205"/>
+        <location filename="../gui/pages/product.py" line="207"/>
         <source>What kind of map are the samples for?</source>
         <translation>A que tipo de mapa se destinam as amostras?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="208"/>
+        <location filename="../gui/pages/product.py" line="210"/>
         <source>How big is one place to sample?</source>
         <translation>Qual é o tamanho de um local a amostrar?</translation>
     </message>

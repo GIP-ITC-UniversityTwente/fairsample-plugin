@@ -61,6 +61,7 @@ class ProductPage(QWidget):
             self.cards.addButton(b)
             row.addWidget(b)
         self.cards.buttons()[0].setChecked(True)
+        self.cards.buttonToggled.connect(self._task_changed)
         lay.addWidget(cards_box)
 
         # Plan mode only (Check mode names the map under Map & reference).
@@ -195,6 +196,7 @@ class ProductPage(QWidget):
         lay.addWidget(self.map_page)
         lay.addStretch(1)
         self.set_mode(True)
+        self._task_changed()
 
     # -- mode and study ------------------------------------------------
     def set_mode(self, check):
@@ -275,6 +277,10 @@ class ProductPage(QWidget):
     def _set_task(self, task):
         for b in self.cards.buttons():
             b.setChecked(b.property("task") == task)
+
+    def _task_changed(self, *_):
+        # the map download offers only products of the chosen map type
+        self.map_page.set_task(self._task())
 
     def _set_purpose(self, purpose):
         for b in self.purposes.buttons():

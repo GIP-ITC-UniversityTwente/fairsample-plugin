@@ -1,5 +1,6 @@
-# fairsample from Robert's fork (robertohuru/fairsample), pinned to the merge of PR #6 (display names in report.html; after #5 min places for a powered group, #4 map_labels,
-# #3 semantic config, on top of `batch-2`)
+# fairsample from Robert's fork (robertohuru/fairsample), pinned to the merge of PR #7 (map download: Microsoft buildings,
+# Google Open Buildings v3; after #6 display names, #5 min places for a powered group, #4 map_labels, #3 semantic config,
+# on top of `batch-2`)
 # into the fork's main (config API, progress/cancel, provenance, verdicts, exports, vector layers, diagnostics, performance) (ADR-04).
 # Switch to CGevaert/fairsample@<tag> once the batch is merged upstream.
-fairsample[geo,report,cli,dev] @ git+https://github.com/robertohuru/fairsample.git@db20943044c2dffef64d9f43848f7273e88b40cc
+fairsample[geo,report,cli,dev] @ git+https://github.com/robertohuru/fairsample.git@70415a78c58f97348860b96ff75850a4b473f533
