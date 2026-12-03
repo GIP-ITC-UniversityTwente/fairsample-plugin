@@ -1480,8 +1480,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="101"/>
-        <source>Adds all places coloured by stratum and the sampled places outlined</source>
-        <translation>Voegt alle plekken toe, gekleurd per stratum, en de bemonsterde plekken omlijnd</translation>
+        <source>Adds all places coloured by group and the sampled places outlined</source>
+        <translation>Voegt alle plekken toe, gekleurd per groep, en de bemonsterde plekken omlijnd</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="104"/>
@@ -1560,8 +1560,8 @@
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="134"/>
-        <source>Replace the existing sample?</source>
-        <translation>De bestaande steekproef vervangen?</translation>
+        <source>A sample already exists</source>
+        <translation>Er bestaat al een steekproef</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="139"/>
@@ -1572,11 +1572,6 @@
         <location filename="../gui/pages/sample.py" line="140"/>
         <source>Cancel</source>
         <translation>Annuleren</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/sample.py" line="23"/>
-        <source>Create the sample</source>
-        <translation>De steekproef maken</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="54"/>

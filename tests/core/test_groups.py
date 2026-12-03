@@ -71,6 +71,8 @@ def test_plain_text_for_every_offered_layer():
     assert "homes, low-rise" in built.plain_categories("morphology")
     assert "informal" in built.about
     assert g.plain_class("not_known") == "not known"
+    assert g.plain_stratum("open_space|town_semidense") == "open space · town"
+    assert g.plain_stratum("other") == "other" and g.plain_stratum(None) == ""
 
 
 def test_checks():

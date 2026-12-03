@@ -98,6 +98,22 @@ def test_existing_none_and_unchanged_and_changed():
     assert ss.existing_design(sp).needs_warning
 
 
+def test_existing_text():
+    assert ss.existing_text(None) == ""
+    sp, out = _study_with_design()
+    with open(os.path.join(out, "kg_design.json"), "w",
+              encoding="utf-8") as fh:
+        fh.write('{"n_total": 441, "strata": [{"n_h": 1}, {"n_h": 2}]}')
+    _touch_study(sp, -100)
+    t = ss.existing_text(sp)
+    assert "(kg: 2 groups, 441 places)" in t and "replaces it" in t, t
+    _touch_study(sp, 200)
+    assert "will ask before replacing" in ss.existing_text(sp)
+    with open(os.path.join(out, "kg_design.json"), "w") as fh:
+        fh.write("not json")
+    assert "(kg)." in ss.existing_text(sp)
+
+
 def test_archive_renames_all_and_picks_next_free():
     sp, out = _study_with_design()
     assert ss.archive_existing(sp) == "kg_v1"

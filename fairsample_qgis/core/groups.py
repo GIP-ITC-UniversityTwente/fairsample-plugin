@@ -100,6 +100,15 @@ def plain_class(label) -> str:
     return CLASS_TEXT.get(str(label), str(label).replace("_", " "))
 
 
+def plain_stratum(value) -> str:
+    """A library stratum value in plain words: the classes of a crossed
+    stratum ('open_space|city') joined with ' · '. Display only; the value
+    itself is what the files and the map style use."""
+    if value is None:
+        return ""
+    return " · ".join(plain_class(p) for p in str(value).split("|"))
+
+
 @dataclass
 class Entry:
     id: str

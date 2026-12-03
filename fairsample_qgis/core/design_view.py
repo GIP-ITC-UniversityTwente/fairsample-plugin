@@ -3,15 +3,18 @@
 
 Read from ``<name>_design.json`` (via ``core.results.read_design``); nothing
 is recomputed (ADR-15). The sidecar does not carry a design effect, so none
-is shown; ``DesignSummary.design_effect`` stays ``None`` and ``notes`` says so.
-If a future library version writes one (``design_effect`` at the top level),
-it is passed through as written.
+is shown (``DesignSummary.design_effect`` stays ``None``, without a note: it
+is nothing the user can act on). If a future library version writes one
+(``design_effect`` at the top level), it is passed through as written.
+Group names are shown in plain words (``groups.plain_stratum``).
 """
 from __future__ import annotations
 
 import dataclasses
 
-COLUMNS = ("Stratum", "Places (N)", "Sampled (n)", "Chance of selection (π)")
+from . import groups
+
+COLUMNS = ("Group", "Places (N)", "Sampled (n)", "Chance of selection (π)")
 DEFF_NOTE = ("The design effect is not stored with the design, so it is "
              "not shown here.")
 
@@ -30,12 +33,11 @@ def _num(v):
 
 
 def summarise(sidecar: dict) -> DesignSummary:
-    rows = [(s.get("stratum"), s.get("N_h"), s.get("n_h"), s.get("pi_h"))
+    rows = [(groups.plain_stratum(s.get("stratum")), s.get("N_h"),
+             s.get("n_h"), s.get("pi_h"))
             for s in sidecar.get("strata") or []]
     deff = _num(sidecar.get("design_effect"))
     notes = [str(n) for n in sidecar.get("notes") or []]
-    if deff is None:
-        notes.append(DEFF_NOTE)
     return DesignSummary(rows, sidecar.get("n_total"), sidecar.get("method"),
                          deff, notes)
 

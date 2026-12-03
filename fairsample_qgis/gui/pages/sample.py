@@ -21,13 +21,15 @@ class SamplePage(QWidget):
         self.on_run = None      # callable(): the dock starts the design run
         self.summary = sample_summary.Summary()
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel(tr("Create the sample")))
         self.head = QLabel("")
         self.head.setWordWrap(True)
         lay.addWidget(self.head)
         self.lines = QLabel("")
         self.lines.setWordWrap(True)
         lay.addWidget(self.lines)
+        self.existing = QLabel("")
+        self.existing.setWordWrap(True)
+        lay.addWidget(self.existing)
         self._build_exports(lay)
         self.run_btn = QPushButton(tr("Run design"))
         self.run_btn.clicked.connect(self._run)
@@ -119,6 +121,9 @@ class SamplePage(QWidget):
             self.lines.setText("<br>".join(
                 ("&#10003; " if i.ok else "&#9888; ")
                 + f"<b>{i.label}:</b> {_esc(i.text)}" for i in s.items))
+        self.existing.setText(_esc(sample_summary.existing_text(
+            self.study_path)) if not s.problem else "")
+        self.existing.setVisible(bool(self.existing.text()))
         self.run_btn.setEnabled(s.ready)
         self.run_btn.setToolTip(s.reason)
         self.reason.setText(_esc(s.reason))
@@ -133,7 +138,7 @@ class SamplePage(QWidget):
             return True
         box = QMessageBox(self)
         box.setIcon(QMessageBox.Icon.Warning)
-        box.setWindowTitle(tr("Replace the existing sample?"))
+        box.setWindowTitle(tr("A sample already exists"))
         box.setText(sample_summary.REPLACE_WARNING)
         box.setInformativeText("Create new keeps the old sample and report "
                                "files with a version number (for example "

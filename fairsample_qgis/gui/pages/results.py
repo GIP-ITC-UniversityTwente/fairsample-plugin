@@ -59,7 +59,8 @@ class ResultsPage(QWidget):
         lay.addWidget(self.message)
 
         axis_row = QHBoxLayout()
-        axis_row.addWidget(QLabel(tr("Groups by")))
+        self.axis_label = QLabel(tr("Groups by"))
+        axis_row.addWidget(self.axis_label)
         self.axis = QComboBox()
         self.axis.currentTextChanged.connect(self._show_axis)
         axis_row.addWidget(self.axis, 1)
@@ -98,7 +99,7 @@ class ResultsPage(QWidget):
 
         buttons = QHBoxLayout()
         self.map_btn = QPushButton(tr("Show the design on the map"))
-        self.map_btn.setToolTip(tr("Adds all places coloured by stratum and "
+        self.map_btn.setToolTip(tr("Adds all places coloured by group and "
                                 "the sampled places outlined"))
         self.map_btn.clicked.connect(self._show_on_map)
         self.html_btn = QPushButton(tr("Full technical report (HTML)"))
@@ -190,15 +191,16 @@ class ResultsPage(QWidget):
             act.triggered.connect(lambda _=False, e=exp: self._export(e))
         self.export_btn.setEnabled(not self.export_menu.isEmpty())
         self._set_visible(True)
-        for w in (self.axis, self.legend_btn, self.legend, self.words,
-                  self.html_btn):
+        for w in (self.axis, self.axis_label, self.legend_btn, self.legend,
+                  self.words, self.html_btn):
             w.setVisible(False)
         self.design_note.setVisible(True)
         return True
 
     def _set_visible(self, on):
         self.design_note.setVisible(False)
-        for w in (self.axis, self.headline, self.table, self.legend_btn,
+        for w in (self.axis, self.axis_label, self.headline, self.table,
+                  self.legend_btn,
                   self.words, self.map_btn, self.html_btn,
                   self.notes_btn, self.export_btn):
             w.setVisible(on)

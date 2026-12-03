@@ -6,6 +6,7 @@ by the run itself; nothing here overrides a refusal (#19).
 """
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass, field
 
@@ -147,8 +148,9 @@ DESIGN_SUFFIXES = ("gpkg", "csv", "json", "geojson")
 # <name>_report_tiles.geojson). The user's own label files are not listed.
 REPORT_TAILS = ("report.json", "report.html", "report_groups.csv",
                 "report_tiles.geojson")
-REPLACE_WARNING = ("This will replace the existing sample and its report. "
-                   "Places already labelled will no longer match.")
+REPLACE_WARNING = ("The settings changed since this sample was drawn. "
+                   "Drawing again makes a new sample; places already "
+                   "labelled will not match it.")
 
 
 class ArchiveError(Exception):
@@ -207,6 +209,34 @@ def existing_design(study_path) -> Existing:
     except OSError:
         changed = True
     return Existing(True, changed, name, folder, files, reports)
+
+
+def existing_text(study_path) -> str:
+    """One plain line about a sample already drawn for this study ('' when
+    there is none): its name, groups and places (from the sidecar), and what
+    Run design will do. Reads files only."""
+    ex = existing_design(study_path)
+    if not ex.exists:
+        return ""
+    sizes = ""
+    try:
+        with open(os.path.join(ex.folder, f"{ex.name}_design.json"),
+                  encoding="utf-8") as fh:
+            side = json.load(fh)
+        strata = side.get("strata") or []
+        n = side.get("n_total")
+        if not isinstance(n, int) or isinstance(n, bool):
+            n = sum(int(s.get("n_h", 0)) for s in strata)
+        if strata and n:
+            sizes = (f": {len(strata)} group{'s' if len(strata) != 1 else ''}"
+                     f", {n:,} places")
+    except (OSError, ValueError, AttributeError, TypeError):
+        pass
+    text = f"A sample already exists ({ex.name}{sizes})."
+    if ex.changed:
+        return text + (" The settings changed since; Run design will ask "
+                       "before replacing it.")
+    return text + " Run design replaces it."
 
 
 def archive_existing(study_path) -> str:

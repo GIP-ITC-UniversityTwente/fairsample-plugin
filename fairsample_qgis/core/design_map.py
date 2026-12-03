@@ -14,6 +14,7 @@ from __future__ import annotations
 import dataclasses
 import sqlite3
 
+from . import groups
 from .results import GPKG_LAYERS, Results, ResultsError, gpkg_layers, \
     read_design
 
@@ -106,9 +107,10 @@ def categories(res: Results) -> list[Category]:
     for i, v in enumerate(values):
         s = side.get(v, {})
         if "N_h" in s and "n_h" in s:
-            label = f"{v} ({s['n_h']} of {s['N_h']} places sampled)"
+            label = (f"{groups.plain_stratum(v)} ({s['n_h']} of "
+                     f"{s['N_h']} places sampled)")
         else:
-            label = v
+            label = groups.plain_stratum(v)
         colour = PALETTE[i] if i < len(PALETTE) else OTHER_COLOUR
         out.append(Category(v, label, colour))
     return out
@@ -132,7 +134,7 @@ def design_map(res: Results) -> DesignMap:
     frame_t, sample_t = GPKG_LAYERS
     return DesignMap(
         group=f"FairSample — {res.name}",
-        frame=_spec(res, layers[frame_t], "All places (by stratum)"),
+        frame=_spec(res, layers[frame_t], "All places (by group)"),
         sample=_spec(res, layers[sample_t], "Sampled places"),
         field="stratum",
         categories=categories(res))

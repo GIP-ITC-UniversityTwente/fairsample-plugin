@@ -26,7 +26,7 @@ def test_rows_come_from_sidecar():
 def test_no_design_effect_is_noted_not_computed():
     s = design_view.summarise(SIDECAR)
     assert s.design_effect is None
-    assert design_view.DEFF_NOTE in s.notes
+    assert design_view.DEFF_NOTE not in s.notes   # nothing to act on
 
 
 def test_design_effect_passed_through_if_present():

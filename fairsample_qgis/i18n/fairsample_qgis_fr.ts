@@ -1480,8 +1480,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="101"/>
-        <source>Adds all places coloured by stratum and the sampled places outlined</source>
-        <translation>Ajoute tous les emplacements colorés par strate et les emplacements échantillonnés en contour</translation>
+        <source>Adds all places coloured by group and the sampled places outlined</source>
+        <translation>Ajoute tous les emplacements colorés par groupe et les emplacements échantillonnés en contour</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="104"/>
@@ -1560,8 +1560,8 @@
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="134"/>
-        <source>Replace the existing sample?</source>
-        <translation>Remplacer l'échantillon existant ?</translation>
+        <source>A sample already exists</source>
+        <translation>Un échantillon existe déjà</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="139"/>
@@ -1572,11 +1572,6 @@
         <location filename="../gui/pages/sample.py" line="140"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/sample.py" line="23"/>
-        <source>Create the sample</source>
-        <translation>Créer l'échantillon</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="54"/>
