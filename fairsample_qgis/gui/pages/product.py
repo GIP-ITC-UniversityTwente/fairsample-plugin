@@ -177,7 +177,11 @@ class ProductPage(QWidget):
         lay.addWidget(self.status)
 
         # Check mode: the map name and reference live here, as before.
+        # One button for the whole step: in Check mode the map page's
+        # "Check and save" saves the product settings first.
         self.map_page = MapReferencePage(iface)
+        self.map_page.before_save = self._save_product
+        self.map_page.after_map = self._save_cores
         lay.addWidget(self.map_page)
         lay.addStretch(1)
         self.set_mode(True)
@@ -199,6 +203,8 @@ class ProductPage(QWidget):
         self.purpose_box.setVisible(not check)
         self.training_note.setVisible(False)
         self.map_page.setVisible(check)
+        self.save_btn.setVisible(not check)
+        self.status.setVisible(not check)
         self._cores_visible()
 
     def _cores_visible(self, *_):
@@ -267,19 +273,26 @@ class ProductPage(QWidget):
             audit_target=None if self.check_mode else self.name.text(),
             target_inputs=df.parse_ids(self.inputs.text()))
 
+    def _save_product(self):
+        """Write the product settings; the library's result. No widgets
+        are changed here. In Check mode the cores (audit.n_jobs) are saved
+        by the map page after the map: the library refuses an audit
+        section without a map."""
+        res = df.apply_fields(self.study_path, self.fields())
+        if res.ok and self.check_mode and self.on_saved:
+            self.on_saved(res)
+        return res
+
+    def _save_cores(self):
+        return perf.apply_cores(self.study_path, self.cores.value())
+
     def save(self):
         if not self.study_path:
             self._show(tr("Create or open a study first."), False)
             return
-        res = df.apply_fields(self.study_path, self.fields())
-        if res.ok and self.check_mode:
-            msg = res.message
-            res = perf.apply_cores(self.study_path, self.cores.value())
-            if res.ok:
-                res.message = msg
-                self.map_page.refresh_advanced()   # the task may have changed
+        res = self._save_product()
         self._show(res.message, res.ok)
-        if res.ok:
+        if res.ok and not self.check_mode:
             for n in res.notes:
                 self.status.setText(self.status.text()
                                     + "<br>" + tr("Note: {note}").format(note=_esc(n)))

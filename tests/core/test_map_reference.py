@@ -97,6 +97,23 @@ def test_real_filter_missing_column():
     assert not r.ok and "no column called" in r.message
 
 
+def test_read_saved_fills_the_page():
+    d = tempfile.mkdtemp()
+    sp = os.path.join(d, "study.yaml")
+    with open(sp, "w", encoding="utf-8") as fh:
+        fh.write("design: {audit_target: SAM3}\n"
+                 "audit: {predicted: inputs/map.gpkg, reference: ref.gpkg}\n")
+    r = m.read_saved(sp)
+    assert r.audit_target == "SAM3"
+    assert r.predicted == os.path.normpath(os.path.join(d, "inputs/map.gpkg"))
+    assert r.reference == os.path.normpath(os.path.join(d, "ref.gpkg"))
+    with open(sp, "w", encoding="utf-8") as fh:
+        fh.write("design: {audit_target: SAM3}\n")
+    r = m.read_saved(sp)
+    assert (r.predicted, r.reference, r.audit_target) == ("", "", "SAM3")
+    assert m.read_saved(os.path.join(d, "missing.yaml")) == m.MapReference()
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

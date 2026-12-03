@@ -522,6 +522,22 @@ def advanced_size_sample():
     s.deleteLater()
 
 
+def check_one_save_button():
+    from fairsample_qgis.gui.pages.product import ProductPage
+    p = ProductPage(IFACE)
+    p.set_study(fresh_study("one_btn.yaml", COMPLETE_STUDY))
+    p.set_mode(True)
+    ensure(p.save_btn.isHidden() and not p.map_page.save_btn.isHidden(),
+           "check mode must show one Check and save")
+    p.map_page.pred.setText("")
+    p.map_page.save()
+    t = p.map_page.status.text()
+    ensure("Product settings saved" in t and "Choose the map" in t, t)
+    p.set_mode(False)
+    ensure(not p.save_btn.isHidden(), "plan mode lost its button")
+    p.deleteLater()
+
+
 def advanced_check():
     from fairsample_qgis.core import audit_fields as af
     from fairsample_qgis.gui.pages.map_reference import MapReferencePage
@@ -542,8 +558,8 @@ def advanced_check():
     ensure("25" in m.iou_hint.text() and "75" in m.iou_hint.text(), "hint")
     m.iou.setCurrentIndex(m.iou.findData(0.25))
     m.extent.setCurrentIndex(m.extent.findData("sample"))
-    m.save_advanced()
-    ensure("saved" in m.adv_status.text(), m.adv_status.text())
+    r = m.save_advanced()
+    ensure(r.ok and "saved" in r.message, r.message)
     f = af.read_fields(m.study_path)
     ensure((f.iou, f.read_extent) == (0.25, "sample"), "not read back")
     m.set_study(m.study_path)
@@ -556,8 +572,8 @@ def advanced_check():
     ensure(m.map_col.currentText() == "map_label", "column default")
     m.map_col.setEditText("dmg_map")
     m.ref_col.setEditText("dmg_map")
-    m.save_advanced()
-    ensure("different" in m.adv_status.text(), m.adv_status.text())
+    r = m.save_advanced()
+    ensure(not r.ok and "different" in r.message, r.message)
     m.ref_col.setEditText("dmg_ref")
     m.save_advanced()
     ensure(af.read_fields(dmg).map_col == "dmg_map", "columns not saved")
@@ -922,6 +938,7 @@ def main():
     check("advanced drawers: product and groups", advanced_drawers)
     check("advanced drawers: size and sample", advanced_size_sample)
     check("advanced drawer: check mode", advanced_check)
+    check("check mode: one Check and save for step 2", check_one_save_button)
     check("label page: place-by-place labelling", field_labels_page)
     check("label page: buildings by digitising", building_labels_page)
     check("label page: land cover point grid", land_cover_labels_page)

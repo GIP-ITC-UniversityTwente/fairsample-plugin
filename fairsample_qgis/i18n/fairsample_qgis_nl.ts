@@ -1364,79 +1364,84 @@
         <translation>Alleen gebruikt bij het opslaan van het labelbestand, dus het antwoord van de kaart wordt nooit getoond tijdens het labelen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="33"/>
+        <location filename="../gui/pages/map_reference.py" line="39"/>
         <source>Name for the report *</source>
         <translation>Naam voor het rapport *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="36"/>
+        <location filename="../gui/pages/map_reference.py" line="42"/>
         <source>column name (optional)</source>
         <translation>kolomnaam (optioneel)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="38"/>
+        <location filename="../gui/pages/map_reference.py" line="44"/>
         <source>e.g. 0.5</source>
         <translation>bijv. 0.5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="39"/>
+        <location filename="../gui/pages/map_reference.py" line="45"/>
         <source>Confidence column</source>
         <translation>Betrouwbaarheidskolom</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="40"/>
+        <location filename="../gui/pages/map_reference.py" line="46"/>
         <source>Only keep confidence &gt;=</source>
         <translation>Alleen betrouwbaarheid &gt;= behouden</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="54"/>
+        <location filename="../gui/pages/map_reference.py" line="60"/>
         <source>Advanced: overlap, label columns, memory</source>
         <translation>Geavanceerd: overlap, labelkolommen, geheugen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="82"/>
+        <location filename="../gui/pages/map_reference.py" line="88"/>
         <source>Column with the map's class</source>
         <translation>Kolom met de klasse van de kaart</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="83"/>
+        <location filename="../gui/pages/map_reference.py" line="89"/>
         <source>Column with the checked class</source>
         <translation>Kolom met de gecontroleerde klasse</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="101"/>
-        <source>Save these settings</source>
-        <translation>Deze instellingen opslaan</translation>
+        <location filename="../gui/pages/map_reference.py" line="107"/>
+        <source>Check and save below saves these too.</source>
+        <translation>‘Controleren en opslaan’ hieronder slaat deze ook op.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="229"/>
+        <source>Product settings saved.</source>
+        <translation>Productinstellingen opgeslagen.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="234"/>
+        <source>The confidence limit must be a number, for example 0.5.</source>
+        <translation>De betrouwbaarheidsgrens moet een getal zijn, bijvoorbeeld 0.5.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="242"/>
         <source>Checking...</source>
         <translation>Bezig met controleren...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="26"/>
+        <location filename="../gui/pages/map_reference.py" line="32"/>
         <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
         <translation>&lt;b&gt;Kaart en referentie&lt;/b&gt;&lt;br&gt;Welke kaart controleert u, en waartegen?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="65"/>
+        <location filename="../gui/pages/map_reference.py" line="71"/>
         <source>How much overlap counts as a match</source>
         <translation>Hoeveel overlap als overeenkomst telt</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="89"/>
+        <location filename="../gui/pages/map_reference.py" line="95"/>
         <source>Where to read the map and the reference</source>
         <translation>Waar de kaart en de referentie worden gelezen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="171"/>
+        <location filename="../gui/pages/map_reference.py" line="221"/>
         <source>Open or create a study first.</source>
         <translation>Open of maak eerst een studie.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/map_reference.py" line="221"/>
-        <source>The confidence limit must be a number, for example 0.5.</source>
-        <translation>De betrouwbaarheidsgrens moet een getal zijn, bijvoorbeeld 0.5.</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="19"/>
@@ -1509,12 +1514,12 @@
         <translation>kernen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="191"/>
+        <location filename="../gui/pages/product.py" line="195"/>
         <source>What kind of map are the samples for?</source>
         <translation>Voor wat voor kaart zijn de steekproeven?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="194"/>
+        <location filename="../gui/pages/product.py" line="198"/>
         <source>How big is one place to sample?</source>
         <translation>Hoe groot is één plek om te bemonsteren?</translation>
     </message>

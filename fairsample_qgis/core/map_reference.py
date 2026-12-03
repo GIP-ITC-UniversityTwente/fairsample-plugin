@@ -78,6 +78,35 @@ def build_fields(data: dict, mr: MapReference, predicted_path=None,
     return out
 
 
+def read_saved(study_path) -> MapReference:
+    """What the study file already holds: ``audit.predicted`` and
+    ``audit.reference`` (as full paths, resolved against the study folder)
+    and ``design.audit_target``. Empty fields when the file cannot be read.
+    The confidence filter is not stored (its result is the saved map)."""
+    import yaml
+    try:
+        text, bad = study_file.read_text(study_path)
+        data = None if bad else (yaml.safe_load(text) or {})
+    except (OSError, yaml.YAMLError):
+        data = None
+    if not isinstance(data, dict):
+        return MapReference()
+    design = data.get("design") if isinstance(data.get("design"), dict) \
+        else {}
+    audit = data.get("audit") if isinstance(data.get("audit"), dict) else {}
+    base = os.path.dirname(os.path.abspath(os.fspath(study_path)))
+
+    def full(p):
+        if not isinstance(p, str) or not p.strip():
+            return ""
+        return os.path.normpath(os.path.join(base, p.strip()))
+
+    target = design.get("audit_target")
+    return MapReference(full(audit.get("predicted")),
+                        full(audit.get("reference")),
+                        target if isinstance(target, str) else "")
+
+
 def plain_problems(exc: BaseException) -> str:
     probs = getattr(exc, "problems", None)
     if probs:

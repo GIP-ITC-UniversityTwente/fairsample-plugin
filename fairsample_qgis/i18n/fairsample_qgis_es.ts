@@ -1364,79 +1364,84 @@
         <translation>Solo se usa al guardar el archivo de etiquetas, así que la respuesta del mapa nunca se muestra mientras etiqueta.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="33"/>
+        <location filename="../gui/pages/map_reference.py" line="39"/>
         <source>Name for the report *</source>
         <translation>Nombre para el informe *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="36"/>
+        <location filename="../gui/pages/map_reference.py" line="42"/>
         <source>column name (optional)</source>
         <translation>nombre de columna (opcional)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="38"/>
+        <location filename="../gui/pages/map_reference.py" line="44"/>
         <source>e.g. 0.5</source>
         <translation>p. ej. 0.5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="39"/>
+        <location filename="../gui/pages/map_reference.py" line="45"/>
         <source>Confidence column</source>
         <translation>Columna de confianza</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="40"/>
+        <location filename="../gui/pages/map_reference.py" line="46"/>
         <source>Only keep confidence &gt;=</source>
         <translation>Conservar solo confianza &gt;=</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="54"/>
+        <location filename="../gui/pages/map_reference.py" line="60"/>
         <source>Advanced: overlap, label columns, memory</source>
         <translation>Avanzado: solape, columnas de etiquetas, memoria</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="82"/>
+        <location filename="../gui/pages/map_reference.py" line="88"/>
         <source>Column with the map's class</source>
         <translation>Columna con la clase del mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="83"/>
+        <location filename="../gui/pages/map_reference.py" line="89"/>
         <source>Column with the checked class</source>
         <translation>Columna con la clase comprobada</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="101"/>
-        <source>Save these settings</source>
-        <translation>Guardar esta configuración</translation>
+        <location filename="../gui/pages/map_reference.py" line="107"/>
+        <source>Check and save below saves these too.</source>
+        <translation>«Comprobar y guardar» abajo también los guarda.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="229"/>
+        <source>Product settings saved.</source>
+        <translation>Ajustes del producto guardados.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="234"/>
+        <source>The confidence limit must be a number, for example 0.5.</source>
+        <translation>El límite de confianza debe ser un número, por ejemplo 0.5.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="242"/>
         <source>Checking...</source>
         <translation>Comprobando...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="26"/>
+        <location filename="../gui/pages/map_reference.py" line="32"/>
         <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
         <translation>&lt;b&gt;Mapa y referencia&lt;/b&gt;&lt;br&gt;¿Qué mapa está comprobando y frente a qué?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="65"/>
+        <location filename="../gui/pages/map_reference.py" line="71"/>
         <source>How much overlap counts as a match</source>
         <translation>Cuánto solape cuenta como coincidencia</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="89"/>
+        <location filename="../gui/pages/map_reference.py" line="95"/>
         <source>Where to read the map and the reference</source>
         <translation>Dónde leer el mapa y la referencia</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="171"/>
+        <location filename="../gui/pages/map_reference.py" line="221"/>
         <source>Open or create a study first.</source>
         <translation>Abra o cree primero un estudio.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/map_reference.py" line="221"/>
-        <source>The confidence limit must be a number, for example 0.5.</source>
-        <translation>El límite de confianza debe ser un número, por ejemplo 0.5.</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="19"/>
@@ -1509,12 +1514,12 @@
         <translation>núcleos</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="191"/>
+        <location filename="../gui/pages/product.py" line="195"/>
         <source>What kind of map are the samples for?</source>
         <translation>¿Para qué tipo de mapa son las muestras?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="194"/>
+        <location filename="../gui/pages/product.py" line="198"/>
         <source>How big is one place to sample?</source>
         <translation>¿Qué tamaño tiene un lugar a muestrear?</translation>
     </message>

@@ -9,7 +9,7 @@ from qgis.PyQt.QtWidgets import (QComboBox, QFileDialog, QFormLayout,
 
 from ...bridge import map_reference_task
 from ...core import audit_fields
-from ...core.map_reference import MapReference, check_inputs
+from ...core.map_reference import MapReference, check_inputs, read_saved
 from ..i18n import tr
 from ..widgets import make_drawer
 
@@ -22,6 +22,12 @@ class MapReferencePage(QWidget):
         self.iface = iface
         self.study_path = None
         self.on_saved = None
+        # Set by the Product page: saves the product settings first and
+        # returns its result (ok, message, notes). One button for the step.
+        self.before_save = None
+        # Set by the Product page: settings kept in the audit section
+        # (cores), saved once the map is in the study.
+        self.after_map = None
         lay = QVBoxLayout(self)
         lay.addWidget(QLabel(tr("<b>Map and reference</b><br>Which map "
                              "are you checking, and what is it checked "
@@ -98,12 +104,9 @@ class MapReferencePage(QWidget):
         hint = QLabel(tr(audit_fields.EXTENT_HINT))
         hint.setWordWrap(True)
         ab.addWidget(hint)
-        self.adv_btn = QPushButton(tr("Save these settings"))
-        self.adv_btn.clicked.connect(self.save_advanced)
-        ab.addWidget(self.adv_btn)
-        self.adv_status = QLabel("")
-        self.adv_status.setWordWrap(True)
-        ab.addWidget(self.adv_status)
+        hint2 = QLabel(tr("Check and save below saves these too."))
+        hint2.setWordWrap(True)
+        ab.addWidget(hint2)
         self.adv_box.setVisible(False)
         self.adv.toggled.connect(self.adv_box.setVisible)
         lay.addWidget(self.adv)
@@ -121,7 +124,6 @@ class MapReferencePage(QWidget):
         task = self._task()
         self.iou_wrap.setVisible(audit_fields.shows_iou(task))
         self.cols_wrap.setVisible(audit_fields.shows_label_cols(task))
-        self.adv_status.setText("")
         try:
             f = (audit_fields.read_fields(self.study_path)
                  if self.study_path else audit_fields.defaults())
@@ -167,19 +169,9 @@ class MapReferencePage(QWidget):
             if self.extent.currentIndex() >= 0 else d.read_extent)
 
     def save_advanced(self):
-        if not self.study_path:
-            self._adv_show(tr("Open or create a study first."), False)
-            return
-        res = audit_fields.apply_fields(self.study_path,
-                                        self.advanced_fields())
-        self._adv_show(res.message, res.ok)
-
-    def _adv_show(self, msg, ok):
-        if ok:
-            self.adv_status.setText(f"<b>{_esc(tr(msg))}</b>")
-        else:
-            self.adv_status.setText(
-                f"<span style='color:#c62828'>{_esc(tr(msg))}</span>")
+        """Write the Advanced settings; the library's result."""
+        return audit_fields.apply_fields(self.study_path,
+                                         self.advanced_fields())
 
     def _file_row(self, form, caption):
         row = QHBoxLayout()
@@ -199,7 +191,15 @@ class MapReferencePage(QWidget):
             self._fill_columns()
 
     def set_study(self, path):
+        """Show what the study already holds (map, reference, name)."""
         self.study_path = path
+        saved = read_saved(path) if path else MapReference()
+        self.pred.setText(saved.predicted)
+        self.ref.setText(saved.reference)
+        self.name.setText(saved.audit_target)
+        self.conf_field.clear()
+        self.conf_min.clear()
+        self.status.setText("")
         self.refresh_advanced()
 
     def inputs(self):
@@ -213,17 +213,30 @@ class MapReferencePage(QWidget):
                             self.conf_field.text().strip(), cmin)
 
     def save(self):
+        """The step's one Check and save: the product settings (Product
+        page), then the map and reference, then the Advanced settings (the
+        library checks those against the map). Stops at the first refusal
+        and says what was saved."""
         if not self.study_path:
             self._show(tr("Open or create a study first."), False)
             return
+        saved = ""
+        if self.before_save:
+            res = self.before_save()
+            if not res.ok:
+                self._show(res.message, False)
+                return
+            saved = tr("Product settings saved.")
+            self.refresh_advanced()   # the task may have changed
         mr = self.inputs()
-        if self.conf_min.text().strip() and mr.confidence_min is None:
-            self._show(tr("The confidence limit must be a number, "
-                       "for example 0.5."), False)
-            return
         problem = check_inputs(mr)
+        if self.conf_min.text().strip() and mr.confidence_min is None:
+            problem = tr("The confidence limit must be a number, "
+                         "for example 0.5.")
         if problem:
-            self._show(problem, False)
+            self.status.setText(
+                (f"<b>{_esc(saved)}</b> " if saved else "")
+                + f"<span style='color:#c62828'>{_esc(tr(problem))}</span>")
             return
         self.save_btn.setEnabled(False)
         self.status.setText(tr("Checking..."))
@@ -231,11 +244,21 @@ class MapReferencePage(QWidget):
 
     def _done(self, res):
         self.save_btn.setEnabled(True)
+        if res.ok:
+            adv = self.save_advanced()
+            if adv.ok and self.after_map:
+                adv = self.after_map()
+            if not adv.ok:
+                self.status.setText(
+                    f"<b>{_esc(tr(res.message))}</b> <span style='color:"
+                    f"#c62828'>{_esc(tr(adv.message))}</span>")
+                return
         self._show(res.message, res.ok)
         if res.ok:
             for n in res.notes:
-                self.status.setText(self.status.text() +
-                                    "<br>" + tr("Note: {note}").format(note=_esc(n)))
+                self.status.setText(
+                    self.status.text() + "<br>"
+                    + tr("Note: {note}").format(note=_esc(n)))
             if self.on_saved:
                 self.on_saved(res)
 
