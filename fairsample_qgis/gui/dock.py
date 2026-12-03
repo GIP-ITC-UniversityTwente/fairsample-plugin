@@ -15,7 +15,8 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame,
 
 from ..bridge import design_layers, log
 from ..core import results as results_core
-from ..core import new_study, recent, sample_summary, study_file
+from ..core import (digitise, new_study, recent, sample_summary,
+                    study_file)
 from .header import StudyBar, Stepper
 from .pages.area import AreaPage
 from .pages.labels import LabelPage
@@ -267,6 +268,10 @@ class FairSampleDock(QDockWidget):
         if not self.stepper.buttons[index].isEnabled():
             index = self.step
         self.step = index
+        if (STEPS[index] != "Sample"
+                and getattr(self.sample_page, "summary", None) is not None):
+            # e.g. leaving Label with every place finished ticks step 6
+            self._mark_done(self.sample_page.summary)
         if STEPS[index] == "Sample":
             self._refresh_sample()
         elif STEPS[index] == "Label":
@@ -466,6 +471,11 @@ class FairSampleDock(QDockWidget):
         done = {STEPS.index(i.label) for i in summary.items if i.ok}
         if sample_summary.existing_design(self.study_path).exists:
             done.add(STEPS.index("Sample"))
+            # Check mode: Label is done once the outlines drawn there are
+            # the reference and every place is finished.
+            if self.mode == MODE_CHECK and digitise.outlines_finished(
+                    self.study_path):
+                done.add(STEPS.index("Label"))
         self.stepper.set_done(done)
 
     def _new_study(self, mode):

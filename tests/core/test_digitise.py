@@ -140,6 +140,7 @@ def test_reference_state_and_writer():
     p = _study()
     assert dg.reference_state(p) == "other"
     assert dg.check_ready(p) == ""        # their own file is not judged
+    assert not dg.outlines_finished(p)    # ... and is not a drawn label
     crs, _ = dg.read_context(dg.design_paths(p)[1])
     dg.ensure_layer(p, crs)
     res = dg.apply_reference(p)
@@ -165,10 +166,12 @@ def test_check_refused_until_every_place_is_finished():
     s.save()
     msg = dg.check_ready(p)
     assert "Can't tell" in msg and "D5" in msg and "not finished" not in msg
-    # everything finished: allowed
+    assert not dg.outlines_finished(p)
+    # everything finished: allowed, and step 6 is done
     s.mark_none(s.order[-1], 0)
     s.save()
     assert dg.check_ready(p) == ""
+    assert dg.outlines_finished(p)
 
 
 def test_marks_that_no_longer_match_the_file_block():

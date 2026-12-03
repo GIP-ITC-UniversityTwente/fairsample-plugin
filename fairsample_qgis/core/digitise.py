@@ -343,3 +343,16 @@ def check_ready(study_path, reader=None) -> str:
             "yet. Draw them, or mark 'No buildings here' if you can now.")
             .replace("%1", str(len(cant))))
     return " ".join(msgs)
+
+
+def outlines_finished(study_path, reader=None) -> bool:
+    """Step 6 is done in Check mode: the reference is the outlines drawn
+    here and every sampled place is finished (``check_ready`` says yes)."""
+    try:
+        if (_task(study_path) != TASK
+                or reference_state(study_path) != "this"
+                or not os.path.isfile(reference_path(study_path))):
+            return False
+        return check_ready(study_path, reader) == ""
+    except Exception:  # noqa: BLE001 - unreadable: not done
+        return False

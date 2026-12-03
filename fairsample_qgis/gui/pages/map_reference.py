@@ -120,11 +120,15 @@ class MapReferencePage(QWidget):
             return audit_fields.TASK_INSTANCE
         return audit_fields.read_task(self.study_path)
 
-    def refresh_advanced(self):
-        """Show what applies to the study's task and load the saved values."""
+    def refresh_advanced(self, load=True):
+        """Show what applies to the study's task and (``load``) the saved
+        values. During Check and save only the visibility is refreshed: the
+        choices on screen are what is being saved."""
         task = self._task()
         self.iou_wrap.setVisible(audit_fields.shows_iou(task))
         self.cols_wrap.setVisible(audit_fields.shows_label_cols(task))
+        if not load:
+            return
         try:
             f = (audit_fields.read_fields(self.study_path)
                  if self.study_path else audit_fields.defaults())
@@ -169,10 +173,11 @@ class MapReferencePage(QWidget):
             read_extent=self.extent.currentData()
             if self.extent.currentIndex() >= 0 else d.read_extent)
 
-    def save_advanced(self):
-        """Write the Advanced settings; the library's result."""
-        return audit_fields.apply_fields(self.study_path,
-                                         self.advanced_fields())
+    def save_advanced(self, fields=None):
+        """Write the Advanced settings (``fields``, default: on screen);
+        the library's result."""
+        return audit_fields.apply_fields(
+            self.study_path, fields or self.advanced_fields())
 
     def _file_row(self, form, caption):
         row = QHBoxLayout()
@@ -222,13 +227,15 @@ class MapReferencePage(QWidget):
             self._show(tr("Open or create a study first."), False)
             return
         saved = ""
+        # The Advanced choices as clicked; saved after the map (below).
+        self._pending_adv = self.advanced_fields()
         if self.before_save:
             res = self.before_save()
             if not res.ok:
                 self._show(res.message, False)
                 return
             saved = tr("Product settings saved.")
-            self.refresh_advanced()   # the task may have changed
+            self.refresh_advanced(load=False)   # the task may have changed
         mr = self.inputs()
         problem = check_inputs(mr)
         if self.conf_min.text().strip() and mr.confidence_min is None:
@@ -246,7 +253,7 @@ class MapReferencePage(QWidget):
     def _done(self, res):
         self.save_btn.setEnabled(True)
         if res.ok:
-            adv = self.save_advanced()
+            adv = self.save_advanced(getattr(self, "_pending_adv", None))
             if adv.ok and self.after_map:
                 adv = self.after_map()
             if not adv.ok:

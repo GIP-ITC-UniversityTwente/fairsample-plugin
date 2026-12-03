@@ -530,7 +530,15 @@ def check_one_save_button():
     ensure(p.save_btn.isHidden() and not p.map_page.save_btn.isHidden(),
            "check mode must show one Check and save")
     p.map_page.pred.setText("")
-    p.map_page.save()
+    m = p.map_page
+    if m.extent.findData("sample") >= 0:
+        m.extent.setCurrentIndex(m.extent.findData("sample"))
+    m.save()
+    ensure(m.extent.findData("sample") < 0
+           or m.extent.currentData() == "sample",
+           "Check and save reset the Advanced choice")
+    ensure(m._pending_adv.read_extent == m.extent.currentData(),
+           "the choice on screen is not what is saved")
     t = p.map_page.status.text()
     ensure("Product settings saved" in t and "Choose the map" in t, t)
     p.set_mode(False)
