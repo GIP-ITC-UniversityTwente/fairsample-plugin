@@ -295,6 +295,33 @@ def dock_start_screen():
     d.deleteLater()
 
 
+def dock_design_run_loads_label():
+    """A study opened before its first design run: when the (design-only)
+    run is shown, the Label step gets the places to draw in, and the
+    Damage section stays hidden for a Buildings study."""
+    work = os.path.join(TMP, "design_only")
+    shutil.copytree(FIXTURES, work)
+    out = os.path.join(work, "out")
+    for f in os.listdir(out):
+        if "_report" in f:
+            os.remove(os.path.join(out, f))
+    hold = out + "_hold"
+    os.rename(out, hold)
+    d = dock_mod.FairSampleDock(IFACE, DEPS)
+    d._enter_study(MODE_PLAN, os.path.join(work, "study.yaml"), "study")
+    bp = d.label_page.building_page
+    ensure(bp.session is None, "places before any design run")
+    ensure(d.label_page.field_page.isHidden(),
+           "Damage section shown for a Buildings study")
+    os.rename(hold, out)
+    d.show_design(out, "testburg")
+    ensure(bp.session is not None and bp.session.order,
+           "Label has no places after the design run: " + bp.intro.text())
+    ensure(d.step == dock_mod.STEPS.index("Results"), "Results not opened")
+    bp._stop_edit(commit=False)
+    d.deleteLater()
+
+
 def dock_show_results():
     d = dock_mod.FairSampleDock(IFACE, DEPS)
     d._enter_study(MODE_CHECK, STUDY, "study")
@@ -830,6 +857,8 @@ def main():
     check("dock: start screen", dock_start_screen)
     check("dock: plan mode, every step", lambda: dock_walk(MODE_PLAN))
     check("dock: check mode, every step", lambda: dock_walk(MODE_CHECK))
+    check("dock: design run loads the Label step",
+          dock_design_run_loads_label)
     check("dock: show_results opens Results", dock_show_results)
     check_discovered()
     check("real DesignTask on the local fixture", real_design_task)

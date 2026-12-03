@@ -93,6 +93,11 @@ class FieldLabelPage(QWidget):
         self.session = None
         self.index = 0
         self.status.setText("")
+        # One class per place is the Damage way of labelling; Buildings and
+        # Land cover have their own sections on this step.
+        from ...core import digitise
+        self.setVisible(bool(self.study_path) and digitise._task(
+            self.study_path) == fl.SUPPORTED_TASK)
         self.intro.setText(tr("Label each sampled place. Look only at the "
                               "image; the map's own answer is not shown."))
         if self.study_path and self.design_csv:

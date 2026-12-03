@@ -289,6 +289,7 @@ class FairSampleDock(QDockWidget):
         if res.has_report:
             self.show_results(folder, name)
         elif self.results_page.show_design_only(folder, name):
+            self.label_page.set_sample(folder, name)
             self.stepper.set_sample_ready(True)
             self.go_to(STEPS.index("Results"))
 
