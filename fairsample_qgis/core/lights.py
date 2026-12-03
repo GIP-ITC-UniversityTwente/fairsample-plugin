@@ -143,6 +143,34 @@ def _noun(report: dict) -> str:
     return _NOUN.get(report.get("headline", {}).get("task"), "objects")
 
 
+# "Overall" line: the level, before the lights compare the groups.
+_OVERALL = {
+    "omission": "the map misses about {v} % of the {noun}",
+    "commission": "about {v} % of the {noun} on the map are extra",
+}
+# "too few places to tell ..." per metric.
+_TELL = {"omission": "how many {noun} the map misses",
+         "commission": "how many {noun} on the map are extra"}
+
+
+def overall(report: dict) -> str:
+    """One line with the overall level of every metric, as the report
+    states it (headline ``overall``); '' when it has none. The lights then
+    compare the groups with the best group: green is no gap, not good."""
+    noun = _noun(report)
+    parts = []
+    for m in metrics(report):
+        v = m.get("overall")
+        if not isinstance(v, (int, float)):
+            continue
+        tpl = _OVERALL.get(m["id"], "{label} is {v} %")
+        parts.append(tpl.format(v=_pct(v), noun=noun,
+                                label=m.get("label", m["id"])))
+    if not parts:
+        return ""
+    return "Overall, " + " and ".join(parts) + "."
+
+
 _WHAT = {
     "omission": "the map misses about {v} % of the {noun} (±{hw})",
     "commission": "about {v} % of the {noun} on the map are extra (±{hw})",
@@ -171,7 +199,8 @@ def _best(light: Light) -> str:
 
 
 def headline(report: dict, axis: str) -> str:
-    """Answer to "Is the map good enough everywhere?", per metric."""
+    """Answer to "Does the map work equally well for every group?", per
+    metric."""
     parts = []
     noun = _noun(report)
     for m in metrics(report):
@@ -205,7 +234,9 @@ def sentences(report: dict, axis: str, noun: str | None = None) -> list[str]:
                        "be "
                        f"more than {_best(light)}; more samples would tell.")
         elif light.state == UNINFORMATIVE:
-            thin.setdefault(light.group, []).append(light.label)
+            thin.setdefault(light.group, []).append(
+                _TELL.get(light.metric, "{label}").format(
+                    noun=noun, label=light.label))
         elif light.state == UNKNOWN:
             out.append(f"For {_g(light.group)} ({light.label}) see the "
                        "technical report.")

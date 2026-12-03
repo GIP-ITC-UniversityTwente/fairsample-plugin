@@ -80,9 +80,9 @@ CLASS_TEXT = {
     # GHS-BUILT-C
     "outside_msz": "outside built-up areas",
     "open_space": "open space",
-    "res_lowrise": "homes, low-rise",
-    "res_midrise": "homes, mid-rise",
-    "res_highrise": "homes, high-rise",
+    "res_lowrise": "low-rise homes",
+    "res_midrise": "mid-rise homes",
+    "res_highrise": "high-rise homes",
     "residential": "homes",
     "nonresidential": "non-residential",
     # GHS-SMOD

@@ -68,7 +68,7 @@ def test_plain_text_for_every_offered_layer():
     assert "city centre" in smod.plain_categories("l2")
     assert smod.table_title("l1").startswith("Simple")
     built = g.entry("ghs_built_c")
-    assert "homes, low-rise" in built.plain_categories("morphology")
+    assert "low-rise homes" in built.plain_categories("morphology")
     assert "informal" in built.about
     assert g.plain_class("not_known") == "not known"
     assert g.plain_stratum("open_space|town_semidense") == "open space · town"

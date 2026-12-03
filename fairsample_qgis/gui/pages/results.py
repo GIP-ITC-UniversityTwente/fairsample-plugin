@@ -231,8 +231,11 @@ class ResultsPage(QWidget):
         rep = self.report
         mets = lights.metrics(rep)
         rows = lights.table(rep, axis)
+        level = lights.overall(rep)
         self.headline.setText(
-            "<b>Is the map good enough everywhere?</b> "
+            (_esc(level) + "<br>" if level else "")
+            + "<b>" + _esc(tr("Does the map work equally well for every "
+                              "group?")) + "</b> "
             + _esc(lights.headline(rep, axis)))
         self.table.clear()
         self.table.setColumnCount(1 + len(mets))

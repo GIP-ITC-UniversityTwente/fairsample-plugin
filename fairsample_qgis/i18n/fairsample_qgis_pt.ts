@@ -1524,94 +1524,99 @@
         <translation>Qual é o tamanho de um local a amostrar?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="49"/>
+        <location filename="../gui/pages/results.py" line="55"/>
         <source>&lt;b&gt;Results&lt;/b&gt;</source>
         <translation>&lt;b&gt;Resultados&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="50"/>
+        <location filename="../gui/pages/results.py" line="56"/>
         <source>Open results folder…</source>
         <translation>Abrir a pasta de resultados…</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="56"/>
+        <location filename="../gui/pages/results.py" line="62"/>
         <source>No results yet. Run the check first, or open a results folder.</source>
         <translation>Ainda não há resultados. Execute primeiro a verificação ou abra uma pasta de resultados.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="62"/>
+        <location filename="../gui/pages/results.py" line="68"/>
         <source>Groups by</source>
         <translation>Grupos por</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="83"/>
+        <location filename="../gui/pages/results.py" line="89"/>
         <source>ⓘ What do the colours mean?</source>
         <translation>ⓘ O que significam as cores?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="102"/>
+        <location filename="../gui/pages/results.py" line="108"/>
         <source>Show the design on the map</source>
         <translation>Mostrar o desenho no mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="103"/>
+        <location filename="../gui/pages/results.py" line="109"/>
         <source>Adds all places coloured by group and the sampled places outlined</source>
         <translation>Adiciona todos os locais coloridos por grupo e os locais amostrados com contorno</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="106"/>
+        <location filename="../gui/pages/results.py" line="112"/>
         <source>Full technical report (HTML)</source>
         <translation>Relatório técnico completo (HTML)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="108"/>
+        <location filename="../gui/pages/results.py" line="114"/>
         <source>Notes…</source>
         <translation>Notas…</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="109"/>
+        <location filename="../gui/pages/results.py" line="115"/>
         <source>Write notes on a group or a place. Notes never change a number.</source>
         <translation>Escreva notas sobre um grupo ou um local. As notas nunca alteram um número.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="112"/>
+        <location filename="../gui/pages/results.py" line="118"/>
         <source>Save a copy…</source>
         <translation>Guardar uma cópia…</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="113"/>
+        <location filename="../gui/pages/results.py" line="119"/>
         <source>Save the results or the design as CSV or GeoJSON. PDF comes later.</source>
         <translation>Guarde os resultados ou o desenho como CSV ou GeoJSON. O PDF virá mais tarde.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="251"/>
+        <location filename="../gui/pages/results.py" line="272"/>
         <source>Open results folder</source>
         <translation>Abrir a pasta de resultados</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="138"/>
+        <location filename="../gui/pages/results.py" line="144"/>
         <source>&lt;b&gt;Results — {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Resultados — {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="170"/>
+        <location filename="../gui/pages/results.py" line="176"/>
         <source>&lt;b&gt;Design — {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Desenho — {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="287"/>
+        <location filename="../gui/pages/results.py" line="308"/>
         <source>Could not save</source>
         <translation>Não foi possível guardar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="289"/>
+        <location filename="../gui/pages/results.py" line="310"/>
         <source>Saved {path}</source>
         <translation>{path} guardado</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="245"/>
+        <location filename="../gui/pages/results.py" line="266"/>
         <source>{n} places</source>
         <translation>{n} locais</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="237"/>
+        <source>Does the map work equally well for every group?</source>
+        <translation>O mapa funciona igualmente bem para cada grupo?</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="40"/>

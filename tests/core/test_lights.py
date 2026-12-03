@@ -95,10 +95,27 @@ def test_plain_group_and_axis_names():
     text = " ".join(lights.sentences(rep, "stratum")
                     + lights.next_steps(rep, "stratum")
                     + [lights.headline(rep, "stratum")])
-    assert "homes, high-rise · city" in text and "res_highrise" not in text
-    assert "too many missed buildings in homes, high-rise · city" in text
+    assert "high-rise homes · city" in text and "res_highrise" not in text
+    assert "too many missed buildings in high-rise homes · city" in text
     assert groups.axis_title("stratum") == "Sampling group"
     assert groups.axis_title("wealth_class") == "Wealth"
+
+
+def test_overall_line_and_thin_wording():
+    assert lights.overall(REPORT) == (
+        "Overall, the map misses about 30 % of the buildings and about 0 % "
+        "of the buildings on the map are extra.")
+    rep = copy.deepcopy(REPORT)
+    for m in rep["headline"]["metrics"]:
+        m.pop("overall", None)
+    assert lights.overall(rep) == ""
+    rep = copy.deepcopy(REPORT)
+    for r in rep["headline"]["by_axis"]["stratum"]["commission"]:
+        if r["group"] == "empty":
+            r["verdict"] = "no_gap"
+    s = lights.sentences(rep, "stratum")
+    assert ("For empty there were too few places to tell how many buildings "
+            "the map misses.") in s, s
 
 
 def test_unknown_verdict_and_missing_axis():

@@ -1524,94 +1524,99 @@
         <translation>Hoe groot is één plek om te bemonsteren?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="49"/>
+        <location filename="../gui/pages/results.py" line="55"/>
         <source>&lt;b&gt;Results&lt;/b&gt;</source>
         <translation>&lt;b&gt;Resultaten&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="50"/>
+        <location filename="../gui/pages/results.py" line="56"/>
         <source>Open results folder…</source>
         <translation>Resultatenmap openen…</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="56"/>
+        <location filename="../gui/pages/results.py" line="62"/>
         <source>No results yet. Run the check first, or open a results folder.</source>
         <translation>Nog geen resultaten. Voer eerst de controle uit, of open een resultatenmap.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="62"/>
+        <location filename="../gui/pages/results.py" line="68"/>
         <source>Groups by</source>
         <translation>Groepen naar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="83"/>
+        <location filename="../gui/pages/results.py" line="89"/>
         <source>ⓘ What do the colours mean?</source>
         <translation>ⓘ Wat betekenen de kleuren?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="102"/>
+        <location filename="../gui/pages/results.py" line="108"/>
         <source>Show the design on the map</source>
         <translation>Het ontwerp op de kaart tonen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="103"/>
+        <location filename="../gui/pages/results.py" line="109"/>
         <source>Adds all places coloured by group and the sampled places outlined</source>
         <translation>Voegt alle plekken toe, gekleurd per groep, en de bemonsterde plekken omlijnd</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="106"/>
+        <location filename="../gui/pages/results.py" line="112"/>
         <source>Full technical report (HTML)</source>
         <translation>Volledig technisch rapport (HTML)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="108"/>
+        <location filename="../gui/pages/results.py" line="114"/>
         <source>Notes…</source>
         <translation>Notities…</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="109"/>
+        <location filename="../gui/pages/results.py" line="115"/>
         <source>Write notes on a group or a place. Notes never change a number.</source>
         <translation>Schrijf notities bij een groep of een plek. Notities veranderen nooit een getal.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="112"/>
+        <location filename="../gui/pages/results.py" line="118"/>
         <source>Save a copy…</source>
         <translation>Een kopie opslaan…</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="113"/>
+        <location filename="../gui/pages/results.py" line="119"/>
         <source>Save the results or the design as CSV or GeoJSON. PDF comes later.</source>
         <translation>Sla de resultaten of het ontwerp op als CSV of GeoJSON. PDF komt later.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="251"/>
+        <location filename="../gui/pages/results.py" line="272"/>
         <source>Open results folder</source>
         <translation>Resultatenmap openen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="138"/>
+        <location filename="../gui/pages/results.py" line="144"/>
         <source>&lt;b&gt;Results — {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Resultaten — {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="170"/>
+        <location filename="../gui/pages/results.py" line="176"/>
         <source>&lt;b&gt;Design — {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Ontwerp — {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="287"/>
+        <location filename="../gui/pages/results.py" line="308"/>
         <source>Could not save</source>
         <translation>Kon niet opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="289"/>
+        <location filename="../gui/pages/results.py" line="310"/>
         <source>Saved {path}</source>
         <translation>{path} opgeslagen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="245"/>
+        <location filename="../gui/pages/results.py" line="266"/>
         <source>{n} places</source>
         <translation>{n} plekken</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="237"/>
+        <source>Does the map work equally well for every group?</source>
+        <translation>Werkt de kaart even goed voor elke groep?</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="40"/>
