@@ -52,7 +52,7 @@ class _Finder:
         return None
 
 
-def install(modules=None):
+def add_hook(modules=None):
     """Add the hook once per QGIS session; do nothing when fairsample is
     already imported (then the loaded version is unknown)."""
     modules = sys.modules if modules is None else modules

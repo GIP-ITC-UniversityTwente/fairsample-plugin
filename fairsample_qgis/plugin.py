@@ -25,7 +25,7 @@ class FairSamplePlugin:
         # Must happen before anything imports fairsample or rasterio.
         deps.add_to_path(self.deps_folder)
         # Notes which fairsample QGIS loads, for the restart warning.
-        freshness.install()
+        freshness.add_hook()
 
     def _install_translator(self):
         """Load i18n/fairsample_qgis_<lang>.qm for the QGIS interface language

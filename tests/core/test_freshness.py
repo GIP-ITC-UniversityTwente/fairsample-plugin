@@ -71,13 +71,13 @@ def test_finder_notes_first_import_only():
     _with_loaded(None, run)
 
 
-def test_install_skips_when_already_imported():
+def test_add_hook_skips_when_already_imported():
     n = len(sys.meta_path)
     had = getattr(sys, f.FINDER, None)
     if had:
         delattr(sys, f.FINDER)
     try:
-        f.install(modules={"fairsample": object()})
+        f.add_hook(modules={"fairsample": object()})
         assert len(sys.meta_path) == n
     finally:
         if had:
