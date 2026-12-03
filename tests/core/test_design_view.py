@@ -38,7 +38,7 @@ def test_design_effect_passed_through_if_present():
 def test_empty_and_cells():
     s = design_view.summarise({})
     assert s.rows == [] and s.n_total is None
-    assert design_view.cell(None, 1) == "–"
+    assert design_view.cell(None, 1) == "-"
     assert design_view.cell(0.5556, 3) == "1 in 2 (0.56)"
     assert design_view.cell(0.000295, 3) == "1 in 3,390 (0.0003)"
     assert design_view.cell(18, 1) == "18"

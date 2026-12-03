@@ -19,7 +19,7 @@ class NotesDialog(QDialog):
         super().__init__(parent)
         self.res = res
         self.path = notes.notes_path(res.folder)
-        self.setWindowTitle(tr("FairSample — notes"))
+        self.setWindowTitle(tr("FairSample: notes"))
         self.resize(520, 520)
         lay = QVBoxLayout(self)
         lay.addWidget(QLabel(

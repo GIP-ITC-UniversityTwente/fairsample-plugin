@@ -68,7 +68,7 @@ def cell(value, col: int) -> str:
     """Plain text for one table cell; col 3 is π, shown as "1 in N" with
     the value itself (two significant digits, never rounded to 0)."""
     if value is None:
-        return "–"
+        return "-"
     if col == 3:
         if not isinstance(value, (int, float)) or value <= 0:
             return str(value)

@@ -20,7 +20,7 @@ OUT = pathlib.Path(__file__).resolve().parents[1] / "fixtures" / "out"
 def test_design_map():
     res = results.locate(OUT)
     dm = design_map.design_map(res)
-    assert dm.group == "FairSample — testburg"
+    assert dm.group == "FairSample: testburg"
     assert dm.frame.name == "frame_tiles" and dm.sample.name == "sample_tiles"
     assert dm.frame.uri.endswith("testburg_design.gpkg|layername=frame_tiles")
     assert dm.frame.feature_count == 156 and dm.sample.feature_count == 30

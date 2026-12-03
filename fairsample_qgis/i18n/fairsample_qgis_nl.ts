@@ -460,8 +460,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="46"/>
-        <source>FairSample — installation</source>
-        <translation>FairSample — installatie</translation>
+        <source>FairSample: installation</source>
+        <translation>FairSample: installatie</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="55"/>
@@ -495,8 +495,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/health_dialog.py" line="52"/>
-        <source>FairSample — check installation</source>
-        <translation>FairSample — installatie controleren</translation>
+        <source>FairSample: check installation</source>
+        <translation>FairSample: installatie controleren</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/health_dialog.py" line="58"/>
@@ -625,8 +625,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/notes_dialog.py" line="22"/>
-        <source>FairSample — notes</source>
-        <translation>FairSample — notities</translation>
+        <source>FairSample: notes</source>
+        <translation>FairSample: notities</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/notes_dialog.py" line="31"/>
@@ -1225,8 +1225,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="121"/>
-        <source>Loading…</source>
-        <translation>Laden…</translation>
+        <source>Loading...</source>
+        <translation>Laden...</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="54"/>
@@ -1396,7 +1396,7 @@
     <message>
         <location filename="../gui/pages/map_reference.py" line="108"/>
         <source>Check and save below saves these too.</source>
-        <translation>‘Controleren en opslaan’ hieronder slaat deze ook op.</translation>
+        <translation>'Controleren en opslaan' hieronder slaat deze ook op.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="237"/>
@@ -1520,8 +1520,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="56"/>
-        <source>Open results folder…</source>
-        <translation>Resultatenmap openen…</translation>
+        <source>Open results folder...</source>
+        <translation>Resultatenmap openen...</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="62"/>
@@ -1555,8 +1555,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="114"/>
-        <source>Notes…</source>
-        <translation>Notities…</translation>
+        <source>Notes...</source>
+        <translation>Notities...</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="115"/>
@@ -1565,8 +1565,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="118"/>
-        <source>Save a copy…</source>
-        <translation>Een kopie opslaan…</translation>
+        <source>Save a copy...</source>
+        <translation>Een kopie opslaan...</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="119"/>
@@ -1580,13 +1580,13 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="144"/>
-        <source>&lt;b&gt;Results — {name}&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Resultaten — {name}&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Results: {name}&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Resultaten: {name}&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="176"/>
-        <source>&lt;b&gt;Design — {name}&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Ontwerp — {name}&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Design: {name}&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Ontwerp: {name}&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="307"/>
@@ -1740,8 +1740,8 @@
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="46"/>
-        <source>Open study…</source>
-        <translation>Studie openen…</translation>
+        <source>Open study...</source>
+        <translation>Studie openen...</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="52"/>

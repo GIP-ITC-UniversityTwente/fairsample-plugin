@@ -43,7 +43,7 @@ def choose_pack(parent):
 class DepsDialog(QDialog):
     def __init__(self, target, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(tr("FairSample — installation"))
+        self.setWindowTitle(tr("FairSample: installation"))
         self.target = target
         self.task = None
         lay = QVBoxLayout(self)

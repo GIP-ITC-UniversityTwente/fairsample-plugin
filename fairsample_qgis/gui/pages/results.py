@@ -53,7 +53,7 @@ class ResultsPage(QWidget):
 
         top = QHBoxLayout()
         self.title = QLabel(tr("<b>Results</b>"))
-        open_btn = QPushButton(tr("Open results folder…"))
+        open_btn = QPushButton(tr("Open results folder..."))
         open_btn.clicked.connect(self._choose_folder)
         top.addWidget(self.title, 1)
         top.addWidget(open_btn)
@@ -111,11 +111,11 @@ class ResultsPage(QWidget):
         self.map_btn.clicked.connect(self._show_on_map)
         self.html_btn = QPushButton(tr("Full technical report (HTML)"))
         self.html_btn.clicked.connect(self._open_html)
-        self.notes_btn = QPushButton(tr("Notes…"))
+        self.notes_btn = QPushButton(tr("Notes..."))
         self.notes_btn.setToolTip(tr("Write notes on a group or a place. Notes "
                                   "never change a number."))
         self.notes_btn.clicked.connect(self._open_notes)
-        self.export_btn = QPushButton(tr("Save a copy…"))
+        self.export_btn = QPushButton(tr("Save a copy..."))
         self.export_btn.setToolTip(tr("Save the results or the design as CSV "
                                    "or GeoJSON. PDF comes later."))
         self.export_menu = QMenu(self.export_btn)
@@ -141,7 +141,7 @@ class ResultsPage(QWidget):
             return False
         self.res, self.report = res, report
         aoi = report.get("context", {}).get("aoi_name") or res.name
-        self.title.setText(tr("<b>Results — {name}</b>").format(name=_esc(aoi)))
+        self.title.setText(tr("<b>Results: {name}</b>").format(name=_esc(aoi)))
         self.message.setText("")
         self.axis.blockSignals(True)
         self.axis.clear()
@@ -173,7 +173,7 @@ class ResultsPage(QWidget):
             self._set_visible(False)
             return False
         self.res, self.report = res, None
-        self.title.setText(tr("<b>Design — {name}</b>").format(name=_esc(res.name)))
+        self.title.setText(tr("<b>Design: {name}</b>").format(name=_esc(res.name)))
         self.message.setText("")
         self.table.clear()
         self.table.setColumnCount(len(design_view.COLUMNS))

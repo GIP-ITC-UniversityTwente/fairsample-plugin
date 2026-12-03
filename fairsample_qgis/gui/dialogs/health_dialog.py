@@ -49,7 +49,7 @@ class HealthTask(QgsTask):
 class HealthDialog(InstallMixin, QDialog):
     def __init__(self, target, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(tr("FairSample \u2014 check installation"))
+        self.setWindowTitle(tr("FairSample: check installation"))
         self.resize(720, 520)
         self.target = target
         self.lines = []

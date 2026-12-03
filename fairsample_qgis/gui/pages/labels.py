@@ -54,10 +54,10 @@ class LabelPage(QWidget):
         el.addWidget(QLabel(tr("Load the labels you "
                             "interpreted for the sample tiles. Each row must "
                                "keep the <i>unit_id</i> from the sample file.")))
-        self.sample_edit = self._row(el, "Sample file (…_design.csv)",
-                                     "Choose sample…", "*.csv")
+        self.sample_edit = self._row(el, "Sample file (*_design.csv)",
+                                     "Choose sample...", "*.csv")
         self.labels_edit = self._row(el, "Labels file (CSV or GIS layer)",
-                                     "Choose labels…",
+                                     "Choose labels...",
                                      "Labels (*.csv *.gpkg *.geojson *.shp)")
         self.load_btn = QPushButton(tr("Load labels"))
         self.load_btn.clicked.connect(self.load)
@@ -118,7 +118,7 @@ class LabelPage(QWidget):
 
     def load(self):
         self.load_btn.setEnabled(False)
-        self.status.setText(tr("Loading…"))
+        self.status.setText(tr("Loading..."))
         label_task.start_load(self, self.labels_edit.text().strip(),
                               self.sample_edit.text().strip(), self._done,
                               label_cols=self.label_cols())

@@ -140,7 +140,7 @@ def design_map(res: Results) -> DesignMap:
     layers = gpkg_layers(res)
     frame_t, sample_t = GPKG_LAYERS
     return DesignMap(
-        group=f"FairSample — {res.name}",
+        group=f"FairSample: {res.name}",
         frame=_spec(res, layers[frame_t], "All places (by group)"),
         sample=_spec(res, layers[sample_t], "Sampled places"),
         field="stratum",

@@ -43,7 +43,7 @@ class StartPage(QWidget):
             lay.addWidget(card)
         row = QHBoxLayout()
         new_btn = QPushButton(tr("+ New study"))
-        open_btn = QPushButton(tr("Open study…"))
+        open_btn = QPushButton(tr("Open study..."))
         new_btn.clicked.connect(lambda: self.newStudy.emit(self.mode()))
         open_btn.clicked.connect(lambda: self.openStudy.emit(self.mode()))
         row.addWidget(new_btn)
