@@ -15,7 +15,7 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QFileDialog,
                                  QWidget)
 
 from ...bridge import design_layers
-from ...core import design_view, exports, lights, results
+from ...core import design_view, exports, groups, lights, results
 from ..dialogs import notes_dialog, report_dialog
 from ..i18n import tr
 
@@ -30,6 +30,12 @@ COLOURS = {
 
 def _bullets(lines):
     return "<ul>" + "".join(f"<li>{_esc(t)}</li>" for t in lines) + "</ul>"
+
+
+def _cap(text) -> str:
+    """First letter upper case (a column header)."""
+    text = str(text)
+    return text[:1].upper() + text[1:]
 
 
 def _esc(text):
@@ -62,7 +68,8 @@ class ResultsPage(QWidget):
         self.axis_label = QLabel(tr("Groups by"))
         axis_row.addWidget(self.axis_label)
         self.axis = QComboBox()
-        self.axis.currentTextChanged.connect(self._show_axis)
+        self.axis.currentIndexChanged.connect(
+            lambda _i: self._show_axis(self.axis.currentData()))
         axis_row.addWidget(self.axis, 1)
         lay.addLayout(axis_row)
 
@@ -138,7 +145,8 @@ class ResultsPage(QWidget):
         self.message.setText("")
         self.axis.blockSignals(True)
         self.axis.clear()
-        self.axis.addItems(lights.axes(report))
+        for ax in lights.axes(report):
+            self.axis.addItem(tr(groups.axis_title(ax)), ax)
         self.axis.blockSignals(False)
         self.legend.setText(_bullets(
             f"{tr(lights.SHORT[s])}: {t}"
@@ -151,7 +159,7 @@ class ResultsPage(QWidget):
             act.triggered.connect(lambda _=False, e=exp: self._export(e))
         self.export_btn.setEnabled(not self.export_menu.isEmpty())
         self._set_visible(True)
-        self._show_axis(self.axis.currentText())
+        self._show_axis(self.axis.currentData())
         return True
 
     def show_design_only(self, folder, name=None):
@@ -177,6 +185,7 @@ class ResultsPage(QWidget):
                     r, c, QTableWidgetItem(design_view.cell(v, c)))
         self.table.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch)
+        self._fit_table()
         head = ""
         if summary.n_total is not None:
             head = f"<b>{summary.n_total} places sampled</b>"
@@ -196,6 +205,16 @@ class ResultsPage(QWidget):
             w.setVisible(False)
         self.design_note.setVisible(True)
         return True
+
+    def _fit_table(self):
+        """As tall as its rows (no empty band, no inner scroll bar); the
+        page itself scrolls."""
+        t = self.table
+        t.resizeRowsToContents()
+        h = t.horizontalHeader().height() + 2 * t.frameWidth()
+        h += sum(t.rowHeight(r) for r in range(t.rowCount()))
+        t.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        t.setFixedHeight(h + 2)
 
     def _set_visible(self, on):
         self.design_note.setVisible(False)
@@ -219,15 +238,17 @@ class ResultsPage(QWidget):
         self.table.setColumnCount(1 + len(mets))
         self.table.setRowCount(len(rows))
         self.table.setHorizontalHeaderLabels(
-            ["Group"] + [m.get("label", m["id"]) for m in mets])
+            ["Group"] + [_cap(m.get("label", m["id"])) for m in mets])
         for r, (group, cells) in enumerate(rows):
-            self.table.setItem(r, 0, QTableWidgetItem(group))
+            self.table.setItem(r, 0, QTableWidgetItem(
+                groups.plain_stratum(group)))
             for c, m in enumerate(mets, start=1):
                 light = cells.get(m["id"])
                 if light is not None:
                     self.table.setItem(r, c, self._cell(light))
         hdr = self.table.horizontalHeader()
         hdr.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self._fit_table()
         self.words.setText(
             "<b>In plain words</b>" + _bullets(lights.sentences(rep, axis))
             + "<b>What to do next</b>" + _bullets(lights.next_steps(rep, axis)))

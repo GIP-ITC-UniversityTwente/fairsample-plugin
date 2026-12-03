@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
-from fairsample_qgis.core import lights, results  # noqa: E402
+from fairsample_qgis.core import groups, lights, results  # noqa: E402
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "fixtures" / "out"
 REPORT = results.read_report(results.locate(OUT))
@@ -53,7 +53,7 @@ def test_uninformative_is_never_amber():
 
 def test_sentences_from_templates():
     s = lights.sentences(REPORT, "stratum")
-    assert s[0] == ("In high the map misses about 34 % of the objects (±9). "
+    assert s[0] == ("In high the map misses about 34 % of the buildings (±9). "
                     "That may be more than in low (22 %); more samples "
                     "would tell.")
     assert s[-1] == "For empty there were too few places to tell."
@@ -72,12 +72,33 @@ def test_clear_gap_is_red():
     assert states(rep)[("high", "commission")] == lights.RED
     assert states(rep)[("high", "omission")] == lights.AMBER  # unchanged
     s = lights.sentences(rep, "stratum")
-    assert ("In high about 20 % of the objects on the map are extra (±5). "
+    assert ("In high about 20 % of the buildings on the map are extra (±5). "
             "That is clearly more than in low (0 %).") in s
     assert lights.headline(rep, "stratum") == \
-        "Not everywhere. extra (commission): not in high."
+        "Not everywhere: too many extra buildings in high."
     assert lights.next_steps(rep, "stratum")[0].startswith(
         "Before relying on this map in high")
+
+
+def test_plain_group_and_axis_names():
+    rep = copy.deepcopy(REPORT)
+    for rows in rep["headline"]["by_axis"]["stratum"].values():
+        for r in rows:
+            if r["group"] == "high":
+                r["group"] = "res_highrise|city"
+            if r.get("best_group") == "high":
+                r["best_group"] = "res_highrise|city"
+    row = rep["headline"]["by_axis"]["stratum"]["omission"]
+    for r in row:
+        if r["group"] == "res_highrise|city":
+            r.update(verdict="clear_gap")
+    text = " ".join(lights.sentences(rep, "stratum")
+                    + lights.next_steps(rep, "stratum")
+                    + [lights.headline(rep, "stratum")])
+    assert "homes, high-rise · city" in text and "res_highrise" not in text
+    assert "too many missed buildings in homes, high-rise · city" in text
+    assert groups.axis_title("stratum") == "Sampling group"
+    assert groups.axis_title("wealth_class") == "Wealth"
 
 
 def test_unknown_verdict_and_missing_axis():

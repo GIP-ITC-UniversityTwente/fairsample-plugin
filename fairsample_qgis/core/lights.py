@@ -14,6 +14,7 @@ library's numbers. Nothing is recomputed.
 from __future__ import annotations
 
 import dataclasses
+from . import groups
 from .i18n import tr, tr_noop
 
 GREEN = "green"
@@ -127,7 +128,20 @@ def table(report: dict, axis: str) -> list[tuple[str, dict[str, Light]]]:
 # ---------------------------------------------------------------- sentences
 # Fixed templates only; every number comes from the report (ADR-15).
 
-_NOUN = {"instance": "objects"}
+_NOUN = {"instance": "buildings"}
+# The headline per metric: what is too high in a red group.
+_TOO_MANY = {"omission": "too many missed {noun}",
+             "commission": "too many extra {noun}"}
+
+
+def _g(group) -> str:
+    """A group as the user reads it (``groups.plain_stratum``)."""
+    return groups.plain_stratum(group)
+
+
+def _noun(report: dict) -> str:
+    return _NOUN.get(report.get("headline", {}).get("task"), "objects")
+
 
 _WHAT = {
     "omission": "the map misses about {v} % of the {noun} (±{hw})",
@@ -152,21 +166,24 @@ def _what(light: Light, noun: str) -> str:
 
 def _best(light: Light) -> str:
     if light.best_value is None:
-        return f"in {light.best_group}"
-    return f"in {light.best_group} ({_pct(light.best_value)} %)"
+        return f"in {_g(light.best_group)}"
+    return f"in {_g(light.best_group)} ({_pct(light.best_value)} %)"
 
 
 def headline(report: dict, axis: str) -> str:
     """Answer to "Is the map good enough everywhere?", per metric."""
     parts = []
+    noun = _noun(report)
     for m in metrics(report):
-        reds = [g.group for g in lights(report, axis)
+        reds = [_g(g.group) for g in lights(report, axis)
                 if g.metric == m["id"] and g.state == RED]
         if reds:
-            parts.append(f"{m.get('label', m['id'])}: not in "
-                         f"{', '.join(reds)}")
+            what = _TOO_MANY.get(m["id"], "{label} worse").format(
+                noun=noun, label=m.get("label", m["id"]))
+            parts.append(f"{what} in {', '.join(reds)}")
     if parts:
-        return "Not everywhere. " + "; ".join(parts) + "."
+        text = "; ".join(parts)
+        return f"Not everywhere: {text}."
     if any(g.state in (AMBER, UNINFORMATIVE, UNKNOWN)
            for g in lights(report, axis)):
         return ("No clear gap found, but some groups need more data "
@@ -177,27 +194,28 @@ def headline(report: dict, axis: str) -> str:
 def sentences(report: dict, axis: str, noun: str | None = None) -> list[str]:
     """ "In plain words": one sentence per amber or red light, and one per
     group that has too little data."""
-    noun = noun or _NOUN.get(report.get("headline", {}).get("task"),
-                             "objects")
+    noun = noun or _noun(report)
     out, thin = [], {}
     for light in lights(report, axis):
         if light.state == RED and light.value is not None:
-            out.append(f"In {light.group} {_what(light, noun)}. That is "
+            out.append(f"In {_g(light.group)} {_what(light, noun)}. That is "
                        f"clearly more than {_best(light)}.")
         elif light.state == AMBER and light.value is not None:
-            out.append(f"In {light.group} {_what(light, noun)}. That may be "
+            out.append(f"In {_g(light.group)} {_what(light, noun)}. That may "
+                       "be "
                        f"more than {_best(light)}; more samples would tell.")
         elif light.state == UNINFORMATIVE:
             thin.setdefault(light.group, []).append(light.label)
         elif light.state == UNKNOWN:
-            out.append(f"For {light.group} ({light.label}) see the "
+            out.append(f"For {_g(light.group)} ({light.label}) see the "
                        "technical report.")
     n_metrics = len(metrics(report))
     for group, labels in thin.items():
         if len(labels) == n_metrics:
-            out.append(f"For {group} there were too few places to tell.")
+            out.append(f"For {_g(group)} there were too few places to "
+                       "tell.")
         else:
-            out.append(f"For {group} there were too few places to tell "
+            out.append(f"For {_g(group)} there were too few places to tell "
                        f"{' or '.join(labels)}.")
     if not out:
         out.append("No group differs clearly from the best group.")
@@ -214,13 +232,13 @@ def next_steps(report: dict, axis: str) -> list[str]:
     out = []
     for group, state in worst.items():
         if state == RED:
-            out.append(f"Before relying on this map in {group}, check it "
+            out.append(f"Before relying on this map in {_g(group)}, check it "
                        "there by hand or add reference data.")
         elif state == AMBER:
-            out.append(f"To find out whether the gap in {group} is real, "
+            out.append(f"To find out whether the gap in {_g(group)} is real, "
                        "add more sample places there.")
         elif state == UNINFORMATIVE:
-            out.append(f"To learn about {group}, add more sample places "
+            out.append(f"To learn about {_g(group)}, add more sample places "
                        "there.")
     if not out:
         out.append("No action needed for these groups. Read the notes for "

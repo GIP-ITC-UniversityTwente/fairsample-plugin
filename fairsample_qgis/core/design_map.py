@@ -73,6 +73,13 @@ class DesignMap:
             SAMPLE_OPACITY, SAMPLE_OUTLINE, SAMPLE_OUTLINE_WIDTH))
 
 
+def _count(n) -> str:
+    """A count with thousands separators (2,537); anything else as is."""
+    if isinstance(n, int) and not isinstance(n, bool):
+        return f"{n:,}"
+    return str(n)
+
+
 def _strata_from_gpkg(res: Results) -> list[str]:
     con = sqlite3.connect(f"file:{res.design_gpkg.as_posix()}?mode=ro",
                           uri=True)
@@ -107,8 +114,8 @@ def categories(res: Results) -> list[Category]:
     for i, v in enumerate(values):
         s = side.get(v, {})
         if "N_h" in s and "n_h" in s:
-            label = (f"{groups.plain_stratum(v)} ({s['n_h']} of "
-                     f"{s['N_h']} places sampled)")
+            label = (f"{groups.plain_stratum(v)} ({_count(s['n_h'])} of "
+                     f"{_count(s['N_h'])} places sampled)")
         else:
             label = groups.plain_stratum(v)
         colour = PALETTE[i] if i < len(PALETTE) else OTHER_COLOUR

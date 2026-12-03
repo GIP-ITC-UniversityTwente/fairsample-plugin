@@ -23,9 +23,10 @@ def plain_notes(notes):
         m = _UNKNOWN_TARGET.search(n)
         if m:
             n = (f"FairSample does not know what '{m['name']}' was made "
-                 "from. Fill in 'What was this map made from?' under "
-                 "Advanced on the Product step, so FairSample can warn you "
-                 "if a group layer was made from the same source.")
+                 "from. On step 2 (Product), open 'Advanced: random seed, "
+                 "map sources, cores' and fill in 'What was this map made "
+                 "from?', so FairSample can warn you if a group layer was "
+                 "made from the same source.")
         out.append(n)
     return out
 

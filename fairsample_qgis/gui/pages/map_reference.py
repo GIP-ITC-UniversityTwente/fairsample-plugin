@@ -43,15 +43,16 @@ class MapReferencePage(QWidget):
         self.conf_min = QLineEdit()
         self.conf_min.setPlaceholderText(tr("e.g. 0.5"))
         form.addRow(tr("Confidence column"), self.conf_field)
-        form.addRow(tr("Only keep confidence >="), self.conf_min)
+        form.addRow(tr("Minimum confidence"), self.conf_min)
         lay.addLayout(form)
+        self._build_advanced(lay)
+        # The step's one button, last on the page (below Advanced).
         self.save_btn = QPushButton(tr("Check and save"))
         self.save_btn.clicked.connect(self.save)
         lay.addWidget(self.save_btn)
         self.status = QLabel("")
         self.status.setWordWrap(True)
         lay.addWidget(self.status)
-        self._build_advanced(lay)
         lay.addStretch(1)
 
     def _build_advanced(self, lay):

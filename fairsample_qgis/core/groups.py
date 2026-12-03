@@ -147,6 +147,28 @@ class Entry:
         return f"{text}. {self.caveat}" if self.caveat else text
 
 
+def axis_title(axis) -> str:
+    """The "Groups by" choice in plain words: the layer title of a library
+    axis ('morphology_class' -> 'Building type'), 'Sampling group' for the
+    crossed strata, else the axis with spaces and without '_class'."""
+    axis = str(axis or "")
+    if axis == "stratum":
+        return "Sampling group"
+    for lid, text in _TEXT.items():
+        try:
+            if _axis_of(lid) == axis:
+                return text["title"]
+        except Exception:  # noqa: BLE001 - library missing: fall back
+            break
+    base = axis[:-len("_class")] if axis.endswith("_class") else axis
+    return base.replace("_", " ").capitalize()
+
+
+def _axis_of(lid) -> str:
+    _products, lib = _library()
+    return getattr(lib.get(lid), "axis", "") or ""
+
+
 def _library():
     from fairsample.strata.fetch import GHSL_PRODUCTS
     from fairsample.strata.layers import CATALOGUE

@@ -40,6 +40,7 @@ def test_categories_from_sidecar():
     cats = design_map.categories(results.locate(OUT))
     assert [c.value for c in cats] == ["empty", "high", "low"]
     assert cats[1].label == "high (10 of 64 places sampled)"
+    assert design_map._count(2537) == "2,537"
     assert len({c.colour for c in cats}) == 3
     # never a traffic-light colour
     assert not {c.colour for c in cats} & {"#4caf50", "#ffb300", "#e53935",
