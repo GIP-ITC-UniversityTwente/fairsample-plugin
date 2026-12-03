@@ -243,10 +243,22 @@ class Stepper(QWidget):
                                  step=tr(name)))
 
     def set_step_visible(self, index, visible):
-        """Hide a step (and the line before it) in a mode that has none."""
+        """Hide a step in a mode (or state) that has none. A line is shown
+        only between two shown steps, so hiding the first step leaves no
+        loose line; the "Step n of m" title counts shown steps only."""
         self.buttons[index].setVisible(visible)
-        if index:
-            self.links[index - 1].setVisible(visible)
+        seen = False
+        for i, b in enumerate(self.buttons):
+            if i and i - 1 < len(self.links):
+                self.links[i - 1].setVisible(seen and not b.isHidden())
+            seen = seen or not b.isHidden()
+        # the shown steps are numbered 1..m, as in "Step n of m"
+        n = 0
+        for b in self.buttons:
+            if not b.isHidden():
+                n += 1
+                b.setText(str(n))
+        self.set_current(self.current)
 
 
 def _esc(t):

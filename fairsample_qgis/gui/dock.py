@@ -26,12 +26,15 @@ from .pages.sample import SamplePage
 from .pages.size import SizePage
 from .widgets import radio_css
 from .pages.results import ResultsPage
-from .pages.start import MODE_CHECK, StartPage
+from .pages.start import MODE_CHECK, MODE_PLAN, StartPage
 from .i18n import tr, tr_noop
 
 STEPS = [tr_noop("Area"), tr_noop("Product"), tr_noop("Groups"), tr_noop("Size"),
          tr_noop("Sample"), tr_noop("Label"), tr_noop("Results")]
 NEEDS_SAMPLE = {"Label", "Results"}  # locked until a sample exists
+# Check mode with a sample: steps that hold only the settings that decide
+# which places are drawn are hidden (the sample is fixed).
+FIXED_STEPS = ("Area", "Groups", "Size")
 NOTES_MAX = 110  # px, the notes box when Validate/Budget printed something
 SETTINGS_PREFIX = "fairsample/"
 
@@ -158,6 +161,30 @@ class FairSampleDock(QDockWidget):
         scroll.setWidget(page)
         self.pages.addWidget(scroll)
 
+    def _fixed(self):
+        """Check mode with a sample: the settings that decide which places
+        are drawn are fixed, so the steps that hold only them are hidden."""
+        return (self.mode == MODE_CHECK and self.study_path is not None
+                and sample_summary.existing_design(self.study_path).exists)
+
+    def _apply_fixed(self):
+        """Hide Area, Groups and Size (and step 2's map type, place size
+        and seed, and step 5's Run design) while the sample is fixed. To
+        change them the study is opened in Plan mode."""
+        on = self._fixed()
+        for name in FIXED_STEPS:
+            self.stepper.set_step_visible(STEPS.index(name), not on)
+        self.product_page.set_fixed(on)
+        self.sample_page.set_fixed(on)
+        if on and STEPS[self.step] in FIXED_STEPS:
+            self.go_to(STEPS.index("Product"))
+
+    def _open_in_plan(self):
+        """Sample step, Check mode: change the sample in Plan mode."""
+        if self.study_path:
+            self._enter_study(MODE_PLAN, self.study_path,
+                              self.study_bar.name.text())
+
     def _build_study_view(self):
         w = QWidget()
         lay = QVBoxLayout(w)
@@ -200,6 +227,7 @@ class FairSampleDock(QDockWidget):
             if name == "Sample":
                 self.sample_page = SamplePage(self.iface)
                 self.sample_page.on_run = self.run_design
+                self.sample_page.on_plan = self._open_in_plan
                 self._add_page(self.sample_page)
                 continue
             page = QLabel(tr("<b>Step {n}: {name}</b><br>Not built yet.").format(n=i + 1, name=tr(name)))
@@ -261,10 +289,12 @@ class FairSampleDock(QDockWidget):
         direction = 1 if index >= self.step else -1
         index = max(0, min(index, len(STEPS) - 1))
         if index not in shown:      # a step this mode does not have
-            ahead = [i for i in shown
-                     if (i > index if direction > 0 else i < index)]
-            index = (ahead[0] if direction > 0 else ahead[-1]) if ahead \
-                else self.step
+            ahead = [k for k in shown
+                     if (k > index if direction > 0 else k < index)]
+            if ahead:
+                index = ahead[0] if direction > 0 else ahead[-1]
+            else:   # nothing that way: the nearest shown step
+                index = min(shown, key=lambda k: abs(k - index))
         if not self.stepper.buttons[index].isEnabled():
             index = self.step
         self.step = index
@@ -343,6 +373,8 @@ class FairSampleDock(QDockWidget):
         if not self.study_path:
             self.iface.messageBar().pushMessage(
                 tr("FairSample"), tr("Open a study settings file first."), 1)
+            return
+        if self._fixed():   # the button is hidden; never redraw here
             return
         summary = self.sample_page.refresh()
         if not summary.ready:
@@ -453,6 +485,8 @@ class FairSampleDock(QDockWidget):
         if self.mode != MODE_CHECK:
             ok = self.sample_page.show_design(ex.folder, ex.name)
         else:
+            # the sample is fixed in Check mode: its table on Sample too
+            self.sample_page.show_design(ex.folder, ex.name)
             ok = (self.results_page.show_folder(ex.folder, ex.name)
                   if res.has_report
                   else self.results_page.show_design_only(ex.folder,
@@ -482,6 +516,7 @@ class FairSampleDock(QDockWidget):
                     self.study_path):
                 done.add(STEPS.index("Label"))
         self.stepper.set_done(done)
+        self._apply_fixed()
 
     def _new_study(self, mode):
         from .dialogs.new_study_dialog import NewStudyDialog

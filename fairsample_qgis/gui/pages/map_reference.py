@@ -58,13 +58,18 @@ class MapReferencePage(QWidget):
     def _build_advanced(self, lay):
         """Advanced drawer (closed): overlap, label columns, read extent."""
         self.adv = QToolButton()
-        self.adv.setText(tr("Advanced: overlap, label columns, memory"))
+        self.adv.setText(tr("Advanced settings"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
         make_drawer(self.adv)
         self.adv_box = QWidget()
         ab = QVBoxLayout(self.adv_box)
         ab.setContentsMargins(0, 0, 0, 0)
+        # the Product step's advanced items go first (ProductPage places
+        # them here in Check mode)
+        self.adv_extra = QVBoxLayout()
+        self.adv_extra.setContentsMargins(0, 0, 0, 0)
+        ab.addLayout(self.adv_extra)
         # buildings: how much overlap counts as a match
         self.iou_wrap = QWidget()
         iw = QVBoxLayout(self.iou_wrap)

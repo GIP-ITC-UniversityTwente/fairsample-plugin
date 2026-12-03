@@ -10,8 +10,14 @@ from qgis.PyQt.QtWidgets import (QCheckBox, QLabel, QMessageBox,
                                  QWidget)
 
 from ...core import export_fields, sample_summary
-from ..i18n import tr
+from ..i18n import tr, tr_noop
 from ..widgets import make_drawer
+
+
+PLAN_NOTE = tr_noop(
+    "To change the area, the groups or the number of places, open this "
+    "study in Plan mode and draw a new sample. Places already labelled will "
+    "not match it.")
 
 
 class SamplePage(QWidget):
@@ -19,6 +25,8 @@ class SamplePage(QWidget):
         super().__init__(parent)
         self.study_path = None
         self.on_run = None      # callable(): the dock starts the design run
+        self.on_plan = None     # callable(): open the study in Plan mode
+        self.fixed = False      # Check mode with a sample: no redraw here
         self.summary = sample_summary.Summary()
         lay = QVBoxLayout(self)
         self.head = QLabel("")
@@ -42,6 +50,14 @@ class SamplePage(QWidget):
                               "cannot be added afterwards."))
         self.note.setWordWrap(True)
         lay.addWidget(self.note)
+        # Check mode with a sample: how to change it (in Plan mode).
+        self.plan_note = QLabel(tr(PLAN_NOTE))
+        self.plan_note.setWordWrap(True)
+        self.plan_btn = QPushButton(tr("Open in Plan mode"))
+        self.plan_btn.clicked.connect(
+            lambda: self.on_plan() if self.on_plan else None)
+        lay.addWidget(self.plan_note)
+        lay.addWidget(self.plan_btn)
         # Plan mode: the drawn sample (groups, places, chance of selection,
         # map, copies) is shown here, right after the run; plan mode has no
         # Results step.
@@ -50,13 +66,26 @@ class SamplePage(QWidget):
         self.design_view.setVisible(False)
         lay.addWidget(self.design_view)
         lay.addStretch(1)
-        self.refresh()
+        self.set_fixed(False)
 
     def show_design(self, folder, name):
         """Show a drawn sample below the run button; False if unreadable."""
         ok = self.design_view.show_design_only(folder, name)
         self.design_view.setVisible(ok)
         return ok
+
+    def set_fixed(self, fixed):
+        """Check mode with a sample: show what the sample used, hide Run
+        design and what only matters before a draw."""
+        self.fixed = fixed
+        for w in (self.existing, self.adv, self.run_btn, self.reason,
+                  self.note):
+            w.setVisible(not fixed)
+        if fixed:
+            self.adv_box.setVisible(False)
+        self.plan_note.setVisible(fixed)
+        self.plan_btn.setVisible(fixed)
+        self.refresh()
 
     def clear_design(self):
         self.design_view.setVisible(False)
@@ -132,14 +161,18 @@ class SamplePage(QWidget):
             self.head.setText("")
             self.lines.setText("")
         else:
-            self.head.setText("<b>Ready to create the sample</b>" if s.ready
-                              else "<b>Not ready yet</b>")
+            self.head.setText(
+                "<b>" + tr("The sample was drawn with") + "</b>"
+                if self.fixed else
+                "<b>Ready to create the sample</b>" if s.ready
+                else "<b>Not ready yet</b>")
             self.lines.setText("<br>".join(
                 ("&#10003; " if i.ok else "&#9888; ")
                 + f"<b>{i.label}:</b> {_esc(i.text)}" for i in s.items))
         self.existing.setText(_esc(sample_summary.existing_text(
             self.study_path)) if not s.problem else "")
-        self.existing.setVisible(bool(self.existing.text()))
+        self.existing.setVisible(bool(self.existing.text())
+                                 and not self.fixed)
         self.run_btn.setEnabled(s.ready)
         self.run_btn.setToolTip(s.reason)
         self.reason.setText(_esc(s.reason))

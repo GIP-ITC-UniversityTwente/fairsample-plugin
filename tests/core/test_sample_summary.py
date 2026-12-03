@@ -126,6 +126,23 @@ def test_saved_draw_settings_ignore_other_edits():
     assert ss.existing_design(sp).changed            # the draw differs
 
 
+def test_draw_guard_refuses_after_a_change():
+    sp, out = _study_with_design()
+    assert ss.save_draw_settings(sp, out, "kg")
+    _touch_study(sp, 200)
+    assert ss.draw_guard(sp) == ""
+    with open(sp, encoding="utf-8") as fh:
+        text = fh.read()
+    with open(sp, "w", encoding="utf-8") as fh:
+        fh.write(text.replace("n_total: 1176", "n_total: 50"))
+    _touch_study(sp, 200)
+    assert ss.draw_guard(sp) == ss.DRAW_CHANGED
+    assert ss.draw_guard(None) == ""
+    # without the plugin's record the guard does not refuse (only warns)
+    os.remove(os.path.join(out, "kg_design.settings.json"))
+    assert ss.draw_guard(sp) == ""
+
+
 def test_no_record_compares_with_sidecar():
     sp, out = _study_with_design()
     _sidecar(out)

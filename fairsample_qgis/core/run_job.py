@@ -75,10 +75,12 @@ def execute(path, progress=None, log=None, is_canceled=None,
 
     if stage != "design":
         if precheck is None:
-            from . import digitise, point_grid
+            from . import digitise, point_grid, sample_summary
 
             def precheck(study):
-                return digitise.check_ready(study)                     or point_grid.check_ready(study)
+                return (sample_summary.draw_guard(study)
+                        or digitise.check_ready(study)
+                        or point_grid.check_ready(study))
         try:
             why = precheck(path)
         except Exception as exc:  # noqa: BLE001 - never block on a bug here
@@ -105,9 +107,8 @@ def execute(path, progress=None, log=None, is_canceled=None,
     out = cfg.output or {}
     folder = out.get("dir")
     if folder and out.get("name"):
-        from . import sample_summary
-        sample_summary.save_draw_settings(path, os.fspath(folder),
-                                          out.get("name"))
+        from . import sample_summary as _ss
+        _ss.save_draw_settings(path, os.fspath(folder), out.get("name"))
     return JobResult(ok=True, message=("Design finished." if what == "design"
                                        else "Check finished."),
                      folder=os.fspath(folder) if folder else None,

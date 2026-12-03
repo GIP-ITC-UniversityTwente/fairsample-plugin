@@ -224,6 +224,29 @@ def existing_design(study_path) -> Existing:
     return Existing(True, changed, name, folder, files, reports)
 
 
+DRAW_CHANGED = ("The settings that decide which places are drawn changed "
+                "since the sample was drawn, so the check would use other "
+                "places than the ones labelled. Change them back, or open "
+                "the study in Plan mode, draw the new sample (Run design) "
+                "and label it.")
+
+
+def draw_guard(study_path) -> str:
+    """Before Run check: '' when the check may run, else why not. The
+    library draws the sample again from the settings; when they changed
+    since the sample was drawn, it would draw other places than the ones
+    labelled. Refuses only with the plugin's own record of the draw
+    settings (exact); the sidecar fallback is a guess and only warns.
+    Reads files only."""
+    if not study_path:
+        return ""
+    ex = existing_design(study_path)
+    record = os.path.join(ex.folder, f"{ex.name}_{SETTINGS_TAIL}")
+    if not (ex.exists and os.path.isfile(record)):
+        return ""
+    return DRAW_CHANGED if ex.changed else ""
+
+
 def draw_settings(study_path):
     """The study settings that decide which places are drawn (aoi, design,
     strata, budget, without the keys in ``_NOT_DRAW``), or None when the

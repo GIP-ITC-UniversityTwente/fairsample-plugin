@@ -160,6 +160,7 @@ IFACE = _Iface()
 
 from fairsample_qgis.gui import dock as dock_mod  # noqa: E402
 from fairsample_qgis.gui.pages.start import MODE_CHECK, MODE_PLAN  # noqa: E402
+from fairsample_qgis.core import sample_summary  # noqa: E402
 from fairsample_qgis.core import results as results_core  # noqa: E402
 import fairsample_qgis.gui.dialogs as dialogs_pkg  # noqa: E402
 import fairsample_qgis.gui.pages as pages_pkg  # noqa: E402
@@ -226,10 +227,14 @@ def dock_walk(mode):
            "Area 'only ... inside' does not follow the mode")
     ensure(("place to check" in d.product_page.size_label.text()) == check,
            "Product size question does not follow the mode")
-    # plan mode ends at Label: no Results step; check mode has 7 steps
+    # plan mode ends at Label: no Results step; check mode has 7 steps, or
+    # 4 once a sample exists (Area, Groups, Size hidden: the sample is
+    # fixed). The fixture study has a sample.
     res_btn = d.stepper.buttons[dock_mod.STEPS.index("Results")]
     ensure(res_btn.isHidden() != check, "Results step visibility by mode")
-    ensure(("of 7" if check else "of 6") in d.stepper.title.text(),
+    total = ("of 4" if sample_summary.existing_design(STUDY).exists
+             else "of 7") if check else "of 6"
+    ensure(total in d.stepper.title.text(),
            "step count: " + d.stepper.title.text())
     ensure(d.label_page.check_note.isHidden() != check,
            "Check-mode Label line by mode")
@@ -268,21 +273,24 @@ def dock_walk(mode):
     for i in range(n):
         d.go_to(i)
         name = dock_mod.STEPS[i]
-        if name in dock_mod.NEEDS_SAMPLE:
-            ensure(d.step != i, f"locked step {name} was entered")
+        hidden = d.stepper.buttons[i].isHidden()
+        if name in dock_mod.NEEDS_SAMPLE or hidden:
+            ensure(d.step != i, f"locked or hidden step {name} was entered")
         else:
             ensure(d.step == i, f"step {name} not reachable")
     d.stepper.set_sample_ready(True)
     for i in range(n):
         d.go_to(i)
         ensure(d.step == i or d.stepper.buttons[i].isHidden(), f"step {i}")
-    # finished steps get a tick badge and keep their number
-    d.stepper.set_done({0, 1})
-    d.go_to(0)
-    b0, b1 = d.stepper.buttons[0], d.stepper.buttons[1]
-    ensure(b0.text() == "1" and b1.text() == "2"
-           and b1.property("done") and not b0.property("done"),
-           f"done marks {b0.text()!r} {b1.text()!r}")
+    # finished steps get a tick badge and keep their number (with steps 1
+    # and 2 shown: not in Check mode with a sample, where Area is hidden)
+    if not d._fixed():
+        d.stepper.set_done({0, 1})
+        d.go_to(0)
+        b0, b1 = d.stepper.buttons[0], d.stepper.buttons[1]
+        ensure(b0.text() == "1" and b1.text() == "2"
+               and b1.property("done") and not b0.property("done"),
+               f"done marks {b0.text()!r} {b1.text()!r}")
     d.go_to(0)
     ensure(not d.back_btn.isEnabled(), "Back enabled on first step")
     d.deleteLater()
@@ -300,6 +308,48 @@ def dock_start_screen():
     ensure(d.views.currentIndex() == 0, "Studies did not go back to start")
     ensure(d.study_bar.chip.isHidden(), "mode chip left on the start screen")
     ensure("<a href='0'>" in d.start.recent.text(), "study not in Recent")
+    d.deleteLater()
+
+
+def dock_check_mode_locks_sample_settings():
+    """Check mode with a sample: Area, Groups and Size are hidden, step 2
+    shows only the map, reference and what is used, step 5 has no Run
+    design but a way to Plan mode; plan mode shows every step."""
+    work = os.path.join(TMP, "locked")
+    shutil.copytree(FIXTURES, work)
+    d = dock_mod.FairSampleDock(IFACE, DEPS)
+    sp = os.path.join(work, "study.yaml")
+    d._enter_study(MODE_CHECK, sp, "study")
+    if not sample_summary.existing_design(sp).exists:
+        d.deleteLater()
+        return   # the fixture has no sample in its output folder
+    btn = d.stepper.buttons
+    S = dock_mod.STEPS
+    for name in ("Area", "Groups", "Size"):
+        ensure(btn[S.index(name)].isHidden(), name + " shown")
+    ensure(d.step == S.index("Product"), "did not start on Product")
+    ensure("Step 1 of 4" in d.stepper.title.text(), d.stepper.title.text())
+    shown = [b.text() for b in btn if not b.isHidden()]
+    ensure(shown == ["1", "2", "3", "4"], f"step numbers {shown}")
+    ensure(d.product_page.adv.isHidden()
+           and d.map_page.adv_box.isAncestorOf(d.product_page.cores_box)
+           and d.product_page.seed.isHidden(),
+           "one Advanced drawer under Map and reference, without the seed")
+    p = d.product_page
+    ensure(p.cards_box.isHidden() and p.seed.isHidden()
+           and not d.map_page.isHidden(), "step 2 fields")
+    sp_page = d.sample_page
+    ensure(sp_page.run_btn.isHidden() and not sp_page.plan_btn.isHidden(),
+           "Run design must be hidden, Plan mode offered")
+    sp_page.plan_btn.click()
+    ensure(d.mode == MODE_PLAN and not btn[S.index("Area")].isHidden()
+           and not sp_page.run_btn.isHidden()
+           and not p.cards_box.isHidden(), "plan mode hides steps")
+    ensure(not p.adv.isHidden()
+           and not d.map_page.adv_box.isAncestorOf(p.adv_box),
+           "plan mode keeps its own drawer")
+    ensure([b.text() for b in btn if not b.isHidden()]
+           == [str(k) for k in range(1, 7)], "plan mode step numbers")
     d.deleteLater()
 
 
@@ -450,6 +500,11 @@ def advanced_drawers():
     # Product: closed by default, inputs round trip, never-list absent
     p = ProductPage(IFACE)
     p.set_study(fresh_study("adv_prod.yaml"))
+    # Check mode: no Product drawer; its items sit in the one Advanced
+    # drawer under Map and reference (closed by default)
+    ensure(p.adv.isHidden() and not p.map_page.adv.isChecked()
+           and p.map_page.adv_box.isAncestorOf(p.adv_box), "check drawer")
+    p.set_mode(False)
     ensure(not p.adv.isChecked() and p.adv_box.isHidden(), "product open")
     p.adv.setChecked(True)
     ensure(not p.adv_box.isHidden(), "product drawer did not open")
@@ -935,6 +990,8 @@ def main():
     check("dock: check mode, every step", lambda: dock_walk(MODE_CHECK))
     check("dock: design run loads the Label step",
           dock_design_run_loads_label)
+    check("dock: check mode locks the sample settings",
+          dock_check_mode_locks_sample_settings)
     check("dock: show_results opens Results", dock_show_results)
     check_discovered()
     check("real DesignTask on the local fixture", real_design_task)

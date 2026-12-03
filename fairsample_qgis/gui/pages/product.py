@@ -49,7 +49,7 @@ class ProductPage(QWidget):
         lay.addWidget(self.header)
         self.cards = QButtonGroup(self)
         row = QHBoxLayout()
-        cards_box = QWidget()
+        cards_box = self.cards_box = QWidget()
         cards_box.setLayout(row)
         row.setContentsMargins(0, 0, 0, 0)
         cards_box.setStyleSheet(CARD_CSS)
@@ -125,9 +125,11 @@ class ProductPage(QWidget):
         self.seed = QSpinBox()
         self.seed.setRange(0, 2147483647)
         dice = QPushButton("\U0001F3B2")
+        self.dice = dice
         dice.setToolTip(tr("New random seed"))
         dice.clicked.connect(lambda: self.seed.setValue(df.new_seed()))
-        arow.addWidget(QLabel(tr("Seed")))
+        self.seed_label = QLabel(tr("Seed"))
+        arow.addWidget(self.seed_label)
         arow.addWidget(self.seed)
         arow.addWidget(dice)
         arow.addStretch(1)
@@ -165,9 +167,17 @@ class ProductPage(QWidget):
         self.cores_wrap.setVisible(False)
         self.adv.toggled.connect(self.adv_box.setVisible)
         self.adv.toggled.connect(self._cores_visible)
+        # The drawer's content (seed, map sources, cores). In Check mode it
+        # moves into the one Advanced drawer under Map and reference.
+        self.prod_adv = QWidget()
+        pl = QVBoxLayout(self.prod_adv)
+        pl.setContentsMargins(0, 0, 0, 0)
+        pl.addWidget(self.adv_box)
+        pl.addWidget(self.cores_wrap)
         lay.addWidget(self.adv)
-        lay.addWidget(self.adv_box)
-        lay.addWidget(self.cores_wrap)
+        self._prod_adv_at = lay.count()
+        lay.addWidget(self.prod_adv)
+        self._lay = lay
 
         self.save_btn = QPushButton(tr("Check and save"))
         self.save_btn.clicked.connect(self.save)
@@ -203,13 +213,46 @@ class ProductPage(QWidget):
         self.purpose_box.setVisible(not check)
         self.training_note.setVisible(False)
         self.map_page.setVisible(check)
+        self._place_advanced(check)
+        self._adv_label()
         self.save_btn.setVisible(not check)
         self.status.setVisible(not check)
         self._cores_visible()
 
+    def set_fixed(self, fixed):
+        """Check mode with a sample: the settings that decide which places
+        are drawn (map type, place size, seed) are hidden; the map,
+        reference, map sources and cores stay."""
+        for w in ([self.header, self.cards_box, self.size_label,
+                   self.custom, self.seed_label, self.seed, self.dice]
+                  + self.sizes.buttons()):
+            w.setVisible(not fixed)
+        self.fixed = fixed
+        self._adv_label()
+
+    def _place_advanced(self, check):
+        """Check mode: one Advanced drawer for the whole step, under Map and
+        reference (seed, map sources, cores, then overlap, columns,
+        memory). Plan mode: the Product drawer, here."""
+        if check:
+            self.map_page.adv_extra.addWidget(self.prod_adv)
+            self.adv.setVisible(False)
+            self.adv_box.setVisible(True)
+        else:
+            self._lay.insertWidget(self._prod_adv_at, self.prod_adv)
+            self.adv.setVisible(True)
+            self.adv_box.setVisible(self.adv.isChecked())
+        self.prod_adv.setVisible(True)
+
+    def _adv_label(self):
+        """Plan mode's drawer (Check mode uses the one under Map and
+        reference)."""
+        self.adv.setText(tr("Advanced: random seed, map sources"))
+
     def _cores_visible(self, *_):
-        # audit.n_jobs only affects the measure stage, so Check mode only.
-        self.cores_wrap.setVisible(self.check_mode and self.adv.isChecked())
+        # audit.n_jobs only affects the measure stage, so Check mode only
+        # (there it sits in the Advanced drawer under Map and reference).
+        self.cores_wrap.setVisible(self.check_mode)
 
     def set_study(self, path):
         self.study_path = path

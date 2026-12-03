@@ -724,122 +724,122 @@
         <translation>Résultats</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="47"/>
+        <location filename="../gui/dock.py" line="50"/>
         <source>Settings file</source>
         <translation>Fichier de paramètres</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="86"/>
+        <location filename="../gui/dock.py" line="89"/>
         <source>Show</source>
         <translation>Afficher</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="217"/>
+        <location filename="../gui/dock.py" line="245"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Valider vérifie les paramètres ; Budget indique combien d'emplacements étiqueter.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="222"/>
+        <location filename="../gui/dock.py" line="250"/>
         <source>Validate</source>
         <translation>Valider</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="223"/>
+        <location filename="../gui/dock.py" line="251"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Vérifier le fichier de paramètres. Les refus ne peuvent pas être contournés.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="226"/>
+        <location filename="../gui/dock.py" line="254"/>
         <source>Budget</source>
         <translation>Budget</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="227"/>
+        <location filename="../gui/dock.py" line="255"/>
         <source>How many places you will need to label</source>
         <translation>Combien d'emplacements vous devrez étiqueter</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="234"/>
+        <location filename="../gui/dock.py" line="262"/>
         <source>‹ Back</source>
         <translation>‹ Précédent</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="235"/>
+        <location filename="../gui/dock.py" line="263"/>
         <source>Next ›</source>
         <translation>Suivant ›</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="238"/>
+        <location filename="../gui/dock.py" line="266"/>
         <source>Run check</source>
         <translation>Lancer le contrôle</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="239"/>
+        <location filename="../gui/dock.py" line="267"/>
         <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
         <translation>Mesurer la carte par rapport à la référence (s'exécute en arrière-plan ; Annuler dans la liste des tâches)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="243"/>
+        <location filename="../gui/dock.py" line="271"/>
         <source>Run design</source>
         <translation>Lancer le plan d'échantillonnage</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="244"/>
+        <location filename="../gui/dock.py" line="272"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>Tirer l'échantillon (s'exécute en arrière-plan ; Annuler dans la liste des tâches)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="327"/>
+        <location filename="../gui/dock.py" line="357"/>
         <source>Working...</source>
         <translation>En cours...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="428"/>
+        <location filename="../gui/dock.py" line="460"/>
         <source>Your drawn outlines are filled in as the reference. Choose the map you are checking, then save.</source>
         <translation>Vos contours dessinés sont indiqués comme référence. Choisissez la carte que vous contrôlez, puis enregistrez.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="500"/>
+        <location filename="../gui/dock.py" line="535"/>
         <source>Open study</source>
         <translation>Ouvrir une étude</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="324"/>
+        <location filename="../gui/dock.py" line="354"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="324"/>
+        <location filename="../gui/dock.py" line="354"/>
         <source>Open a study settings file first.</source>
         <translation>Ouvrez d'abord un fichier de paramètres d'étude.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="403"/>
+        <location filename="../gui/dock.py" line="435"/>
         <source>Check</source>
         <translation>Vérifier</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="403"/>
+        <location filename="../gui/dock.py" line="435"/>
         <source>Plan</source>
         <translation>Planifier</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="404"/>
+        <location filename="../gui/dock.py" line="436"/>
         <source>Check an existing map</source>
         <translation>Contrôler une carte existante</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="405"/>
+        <location filename="../gui/dock.py" line="437"/>
         <source>Plan where to collect samples</source>
         <translation>Planifier où collecter des échantillons</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="205"/>
+        <location filename="../gui/dock.py" line="233"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Étape {n} : {name}&lt;/b&gt;&lt;br&gt;Pas encore construite.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="71"/>
+        <location filename="../gui/dock.py" line="74"/>
         <source>Could not open the file: {error}</source>
         <translation>Impossible d'ouvrir le fichier : {error}</translation>
     </message>
@@ -1380,36 +1380,36 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="61"/>
-        <source>Advanced: overlap, label columns, memory</source>
-        <translation>Avancé : chevauchement, colonnes d'étiquettes, mémoire</translation>
+        <source>Advanced settings</source>
+        <translation>Paramètres avancés</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="89"/>
+        <location filename="../gui/pages/map_reference.py" line="94"/>
         <source>Column with the map's class</source>
         <translation>Colonne de la classe de la carte</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="90"/>
+        <location filename="../gui/pages/map_reference.py" line="95"/>
         <source>Column with the checked class</source>
         <translation>Colonne de la classe contrôlée</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="108"/>
+        <location filename="../gui/pages/map_reference.py" line="113"/>
         <source>Check and save below saves these too.</source>
         <translation>« Vérifier et enregistrer » ci-dessous les enregistre aussi.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="237"/>
+        <location filename="../gui/pages/map_reference.py" line="242"/>
         <source>Product settings saved.</source>
         <translation>Paramètres du produit enregistrés.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="242"/>
+        <location filename="../gui/pages/map_reference.py" line="247"/>
         <source>The confidence limit must be a number, for example 0.5.</source>
         <translation>La limite de confiance doit être un nombre, par exemple 0.5.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="250"/>
+        <location filename="../gui/pages/map_reference.py" line="255"/>
         <source>Checking...</source>
         <translation>Vérification...</translation>
     </message>
@@ -1419,17 +1419,17 @@
         <translation>&lt;b&gt;Carte et référence&lt;/b&gt;&lt;br&gt;Quelle carte contrôlez-vous, et par rapport à quoi ?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="72"/>
+        <location filename="../gui/pages/map_reference.py" line="77"/>
         <source>How much overlap counts as a match</source>
         <translation>Quel chevauchement compte comme une correspondance</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="96"/>
+        <location filename="../gui/pages/map_reference.py" line="101"/>
         <source>Where to read the map and the reference</source>
         <translation>Où lire la carte et la référence</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="227"/>
+        <location filename="../gui/pages/map_reference.py" line="232"/>
         <source>Open or create a study first.</source>
         <translation>Ouvrez ou créez d'abord une étude.</translation>
     </message>
@@ -1474,42 +1474,47 @@
         <translation>Avancé : graine aléatoire, sources de la carte, cœurs</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="128"/>
+        <location filename="../gui/pages/product.py" line="129"/>
         <source>New random seed</source>
         <translation>Nouvelle graine aléatoire</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="139"/>
-        <source>e.g. vhr_imagery, another_model</source>
-        <translation>p. ex. vhr_imagery, un_autre_modele</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/product.py" line="130"/>
+        <location filename="../gui/pages/product.py" line="131"/>
         <source>Seed</source>
         <translation>Graine</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="136"/>
+        <location filename="../gui/pages/product.py" line="141"/>
+        <source>e.g. vhr_imagery, another_model</source>
+        <translation>p. ex. vhr_imagery, un_autre_modele</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="250"/>
+        <source>Advanced: random seed, map sources</source>
+        <translation>Avancé : graine aléatoire, sources de la carte</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/product.py" line="138"/>
         <source>What was this map made from? (only if not in the list)</source>
         <translation>De quoi cette carte a-t-elle été produite ? (seulement si elle n'est pas dans la liste)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="153"/>
+        <location filename="../gui/pages/product.py" line="155"/>
         <source>Use up to</source>
         <translation>Utiliser jusqu'à</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="155"/>
+        <location filename="../gui/pages/product.py" line="157"/>
         <source>cores</source>
         <translation>cœurs</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="195"/>
+        <location filename="../gui/pages/product.py" line="205"/>
         <source>What kind of map are the samples for?</source>
         <translation>À quel type de carte servent les échantillons ?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="198"/>
+        <location filename="../gui/pages/product.py" line="208"/>
         <source>How big is one place to sample?</source>
         <translation>Quelle est la taille d'un lieu à échantillonner ?</translation>
     </message>
@@ -1609,39 +1614,54 @@
         <translation>La carte fonctionne-t-elle aussi bien pour chaque groupe ?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="40"/>
+        <location filename="../gui/pages/sample.py" line="17"/>
+        <source>To change the area, the groups or the number of places, open this study in Plan mode and draw a new sample. Places already labelled will not match it.</source>
+        <translation>Pour modifier la zone, les groupes ou le nombre de lieux, ouvrez cette étude en mode Planifier et tirez un nouvel échantillon. Les lieux déjà étiquetés ne correspondront plus.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="48"/>
         <source>To include an area, add it as a group (or keep only some areas) before the draw. Places cannot be added afterwards.</source>
         <translation>Pour inclure une zone, ajoutez-la comme groupe (ou ne gardez que certaines zones) avant le tirage. On ne peut pas ajouter d'emplacements ensuite.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="67"/>
+        <location filename="../gui/pages/sample.py" line="56"/>
+        <source>Open in Plan mode</source>
+        <translation>Ouvrir en mode Planifier</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="96"/>
         <source>Advanced: extra files to save</source>
         <translation>Avancé : fichiers supplémentaires à enregistrer</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="90"/>
+        <location filename="../gui/pages/sample.py" line="119"/>
         <source>Save this choice</source>
         <translation>Enregistrer ce choix</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="157"/>
+        <location filename="../gui/pages/sample.py" line="190"/>
         <source>A sample already exists</source>
         <translation>Un échantillon existe déjà</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="162"/>
+        <location filename="../gui/pages/sample.py" line="195"/>
         <source>Create new</source>
         <translation>Créer une nouvelle</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="163"/>
+        <location filename="../gui/pages/sample.py" line="196"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="74"/>
+        <location filename="../gui/pages/sample.py" line="103"/>
         <source>Also save:</source>
         <translation>Enregistrer aussi :</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/sample.py" line="165"/>
+        <source>The sample was drawn with</source>
+        <translation>L'échantillon a été tiré avec</translation>
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="25"/>
