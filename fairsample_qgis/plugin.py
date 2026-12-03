@@ -7,7 +7,7 @@ from qgis.PyQt.QtCore import QCoreApplication, QTranslator, Qt
 from qgis.PyQt.QtGui import QAction
 
 from .bridge import log
-from .core import deps
+from .core import deps, freshness
 from .core import i18n
 from .core.version import PLUGIN_VERSION
 
@@ -24,6 +24,8 @@ class FairSamplePlugin:
         self.deps_folder = deps.deps_dir(QgsApplication.qgisSettingsDirPath())
         # Must happen before anything imports fairsample or rasterio.
         deps.add_to_path(self.deps_folder)
+        # Notes which fairsample QGIS loads, for the restart warning.
+        freshness.install()
 
     def _install_translator(self):
         """Load i18n/fairsample_qgis_<lang>.qm for the QGIS interface language

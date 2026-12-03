@@ -284,6 +284,11 @@
         <translation>%1 lugares etiquetados no tienen clase de mapa.</translation>
     </message>
     <message>
+        <location filename="../core/freshness.py" line="23"/>
+        <source>FairSample was updated after QGIS loaded it (loaded {loaded}, installed {disk}). This run would use the old version. Restart QGIS to use the new one.</source>
+        <translation>FairSample se actualizó después de que QGIS lo cargara (cargado {loaded}, instalado {disk}). Esta ejecución usaría la versión antigua. Reinicie QGIS para usar la nueva.</translation>
+    </message>
+    <message>
         <location filename="../core/groups.py" line="41"/>
         <source>The sample needs at least one way to split the area. Keep at least one group set to 'Sampling and results'.</source>
         <translation>La muestra necesita al menos una forma de dividir el área. Mantenga al menos un grupo en «Muestreo y resultados».</translation>
@@ -689,157 +694,172 @@
         <translation>No se pudieron leer los grupos: {error}</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="32"/>
+        <location filename="../gui/dock.py" line="33"/>
         <source>Area</source>
         <translation>Área</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="32"/>
+        <location filename="../gui/dock.py" line="33"/>
         <source>Product</source>
         <translation>Producto</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="32"/>
+        <location filename="../gui/dock.py" line="33"/>
         <source>Groups</source>
         <translation>Grupos</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="32"/>
+        <location filename="../gui/dock.py" line="33"/>
         <source>Size</source>
         <translation>Tamaño</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Sample</source>
         <translation>Muestra</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Label</source>
         <translation>Etiquetas</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Results</source>
         <translation>Resultados</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="50"/>
+        <location filename="../gui/dock.py" line="51"/>
         <source>Settings file</source>
         <translation>Archivo de configuración</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="89"/>
+        <location filename="../gui/dock.py" line="90"/>
         <source>Show</source>
         <translation>Mostrar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="245"/>
+        <location filename="../gui/dock.py" line="246"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Validar comprueba la configuración; Presupuesto muestra cuántos lugares hay que etiquetar.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="250"/>
+        <location filename="../gui/dock.py" line="251"/>
         <source>Validate</source>
         <translation>Validar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="251"/>
+        <location filename="../gui/dock.py" line="252"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Comprobar el archivo de configuración. Los rechazos no se pueden anular.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="254"/>
+        <location filename="../gui/dock.py" line="255"/>
         <source>Budget</source>
         <translation>Presupuesto</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="255"/>
+        <location filename="../gui/dock.py" line="256"/>
         <source>How many places you will need to label</source>
         <translation>Cuántos lugares tendrá que etiquetar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="262"/>
+        <location filename="../gui/dock.py" line="263"/>
         <source>‹ Back</source>
         <translation>‹ Atrás</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="263"/>
+        <location filename="../gui/dock.py" line="264"/>
         <source>Next ›</source>
         <translation>Siguiente ›</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="266"/>
+        <location filename="../gui/dock.py" line="267"/>
         <source>Run check</source>
         <translation>Ejecutar la comprobación</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="267"/>
+        <location filename="../gui/dock.py" line="268"/>
         <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
         <translation>Medir el mapa frente a la referencia (se ejecuta en segundo plano; Cancelar en la lista de tareas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="271"/>
+        <location filename="../gui/dock.py" line="272"/>
         <source>Run design</source>
         <translation>Ejecutar el diseño</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="272"/>
+        <location filename="../gui/dock.py" line="273"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>Sortear la muestra (se ejecuta en segundo plano; Cancelar en la lista de tareas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="357"/>
+        <location filename="../gui/dock.py" line="358"/>
         <source>Working...</source>
         <translation>Trabajando...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="460"/>
+        <location filename="../gui/dock.py" line="411"/>
+        <source>Restart QGIS</source>
+        <translation>Reiniciar QGIS</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="413"/>
+        <source>Run anyway</source>
+        <translation>Ejecutar de todos modos</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="414"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="486"/>
         <source>Your drawn outlines are filled in as the reference. Choose the map you are checking, then save.</source>
         <translation>Sus contornos dibujados se han indicado como referencia. Elija el mapa que está comprobando y luego guarde.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="535"/>
+        <location filename="../gui/dock.py" line="561"/>
         <source>Open study</source>
         <translation>Abrir un estudio</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="354"/>
+        <location filename="../gui/dock.py" line="355"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="354"/>
+        <location filename="../gui/dock.py" line="355"/>
         <source>Open a study settings file first.</source>
         <translation>Abra primero un archivo de configuración de estudio.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="435"/>
+        <location filename="../gui/dock.py" line="461"/>
         <source>Check</source>
         <translation>Comprobar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="435"/>
+        <location filename="../gui/dock.py" line="461"/>
         <source>Plan</source>
         <translation>Planificar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="436"/>
+        <location filename="../gui/dock.py" line="462"/>
         <source>Check an existing map</source>
         <translation>Comprobar un mapa existente</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="437"/>
+        <location filename="../gui/dock.py" line="463"/>
         <source>Plan where to collect samples</source>
         <translation>Planificar dónde recoger muestras</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="233"/>
+        <location filename="../gui/dock.py" line="234"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Paso {n}: {name}&lt;/b&gt;&lt;br&gt;Aún no está hecho.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="74"/>
+        <location filename="../gui/dock.py" line="75"/>
         <source>Could not open the file: {error}</source>
         <translation>No se pudo abrir el archivo: {error}</translation>
     </message>
@@ -1647,11 +1667,6 @@
         <location filename="../gui/pages/sample.py" line="195"/>
         <source>Create new</source>
         <translation>Crear nueva</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/sample.py" line="196"/>
-        <source>Cancel</source>
-        <translation>Cancelar</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="103"/>

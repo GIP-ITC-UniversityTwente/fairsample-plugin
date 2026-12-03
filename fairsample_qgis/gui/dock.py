@@ -9,14 +9,15 @@ import os
 from qgis.core import QgsSettings
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame,
-                                 QHBoxLayout, QLabel, QPlainTextEdit, QPushButton,
+                                 QHBoxLayout, QLabel, QMessageBox,
+                                 QPlainTextEdit, QPushButton,
                                  QScrollArea, QStackedWidget, QToolButton,
                                  QVBoxLayout, QWidget)
 
 from ..bridge import design_layers, log
 from ..core import results as results_core
-from ..core import (digitise, new_study, recent, sample_summary,
-                    study_file)
+from ..core import (digitise, freshness, new_study, recent,
+                    sample_summary, study_file)
 from .header import StudyBar, Stepper
 from .pages.area import AreaPage
 from .pages.labels import LabelPage
@@ -382,6 +383,8 @@ class FairSampleDock(QDockWidget):
             return
         if not self.sample_page.confirm_replace():
             return
+        if not self.confirm_old_library():
+            return
         from ..bridge.run_task import start_design
         start_design(self, self.study_path)
 
@@ -391,8 +394,32 @@ class FairSampleDock(QDockWidget):
             self.iface.messageBar().pushMessage(
                 tr("FairSample"), tr("Open a study settings file first."), 1)
             return
+        if not self.confirm_old_library():
+            return
         from ..bridge.run_task import start_check
         start_check(self, self.study_path)
+
+    def confirm_old_library(self):
+        """True when the run may start. When the fairsample in memory is
+        older than the one installed (Reinstall without a QGIS restart), ask:
+        Cancel (default) or Run anyway."""
+        why = freshness.stale(text=tr(freshness.OLD_LIBRARY))
+        if not why:
+            return True
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setWindowTitle(tr("Restart QGIS"))
+        box.setText(why)
+        run = box.addButton(tr("Run anyway"),
+                            QMessageBox.ButtonRole.AcceptRole)
+        cancel = box.addButton(tr("Cancel"), QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(cancel)
+        self.old_library_box = box
+        self._ask(box)
+        return box.clickedButton() is run
+
+    def _ask(self, box):
+        box.exec()
 
     def _recent(self):
         """The recent studies whose file still exists (core.recent)."""
