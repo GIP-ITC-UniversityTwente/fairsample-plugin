@@ -73,10 +73,27 @@ class BuildingLabelPage(QWidget):
         self.none_btn.clicked.connect(self.mark_none)
         self.skip_btn.clicked.connect(self.cant_tell)
         self.use_btn.clicked.connect(self.use_reference)
+        self.check_mode = True
+        self.on_check_map = None   # plan mode: dock reopens in Check mode
         self.setVisible(False)
         self._refresh()
 
     # -- wiring from the dock
+    def set_mode(self, check):
+        """Check mode: the button sets the outlines as the reference. Plan
+        mode has no map to check, so the button reopens the study in Check
+        mode with the outlines as the reference."""
+        self.check_mode = bool(check)
+        if self.check_mode:
+            self.use_btn.setText(tr("Use my outlines as the reference"))
+            self.use_btn.setToolTip("")
+        else:
+            self.use_btn.setText(tr("Check a map against these outlines"))
+            self.use_btn.setToolTip(tr(
+                "Your outlines are saved in the study folder. This opens "
+                "the study in Check mode with them as the reference; you "
+                "then choose the map you are checking."))
+
     def set_study(self, path):
         self.study_path = path
         self._open()
@@ -291,6 +308,17 @@ class BuildingLabelPage(QWidget):
         self._act(lambda n: self.session.cant_tell(self.current()))
 
     def use_reference(self):
+        if not self.check_mode:
+            if not self._stop_edit(commit=True):
+                return
+            if self.on_check_map:
+                self.on_check_map(dg.reference_path(self.study_path))
+            return
+        if not dg.map_chosen(self.study_path):
+            self.status.setText(tr(
+                "Choose the map you are checking under 'Map and reference' "
+                "(step 2) first, then use your outlines as the reference."))
+            return
         res = dg.apply_reference(self.study_path)
         self.status.setText(tr("Saved: the check now uses your outlines "
                                "as the reference.") if res.ok

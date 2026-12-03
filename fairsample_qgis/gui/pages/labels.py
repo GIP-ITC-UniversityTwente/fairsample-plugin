@@ -8,7 +8,8 @@ guessed or repaired here. All logic is in ``core.labels``.
 import os
 
 from qgis.PyQt.QtWidgets import (QFileDialog, QHBoxLayout, QLabel,
-                                 QLineEdit, QPushButton, QVBoxLayout, QWidget)
+                                 QLineEdit, QPushButton, QToolButton,
+                                 QVBoxLayout, QWidget)
 
 from ...bridge import label_task
 from ...core import audit_fields
@@ -16,6 +17,7 @@ from .building_labels import BuildingLabelPage
 from .field_labels import FieldLabelPage
 from .land_cover_labels import LandCoverLabelPage
 from ..i18n import tr
+from ..widgets import make_drawer
 
 
 class LabelPage(QWidget):
@@ -31,20 +33,34 @@ class LabelPage(QWidget):
         lay.addWidget(self.building_page)
         self.land_page = LandCoverLabelPage(iface)
         lay.addWidget(self.land_page)
-        lay.addWidget(QLabel(tr("Load the labels you "
-                             "interpreted for the sample tiles. Each row must "
-                                "keep the <i>unit_id</i> from the sample file.")))
-        self.sample_edit = self._row(lay, "Sample file (…_design.csv)",
+        # Labels made outside QGIS (e.g. a field team's CSV): a drawer,
+        # closed, so it does not sit between the labelling tools.
+        self.elsewhere_btn = QToolButton()
+        self.elsewhere_btn.setText(tr("Labels made elsewhere"))
+        self.elsewhere_btn.setCheckable(True)
+        self.elsewhere_btn.setAutoRaise(True)
+        make_drawer(self.elsewhere_btn)
+        lay.addWidget(self.elsewhere_btn)
+        self.elsewhere = QWidget()
+        el = QVBoxLayout(self.elsewhere)
+        el.setContentsMargins(0, 0, 0, 0)
+        el.addWidget(QLabel(tr("Load the labels you "
+                            "interpreted for the sample tiles. Each row must "
+                               "keep the <i>unit_id</i> from the sample file.")))
+        self.sample_edit = self._row(el, "Sample file (…_design.csv)",
                                      "Choose sample…", "*.csv")
-        self.labels_edit = self._row(lay, "Labels file (CSV or GIS layer)",
+        self.labels_edit = self._row(el, "Labels file (CSV or GIS layer)",
                                      "Choose labels…",
                                      "Labels (*.csv *.gpkg *.geojson *.shp)")
         self.load_btn = QPushButton(tr("Load labels"))
         self.load_btn.clicked.connect(self.load)
-        lay.addWidget(self.load_btn)
+        el.addWidget(self.load_btn)
         self.status = QLabel("")
         self.status.setWordWrap(True)
-        lay.addWidget(self.status)
+        el.addWidget(self.status)
+        lay.addWidget(self.elsewhere)
+        self.elsewhere.setVisible(False)
+        self.elsewhere_btn.toggled.connect(self.elsewhere.setVisible)
         lay.addStretch(1)
 
     def _row(self, lay, caption, button, flt):
@@ -72,6 +88,9 @@ class LabelPage(QWidget):
         self.field_page.set_sample(folder, name)
         self.building_page.set_sample(folder, name)
         self.land_page.set_sample(folder, name)
+
+    def set_mode(self, check):
+        self.building_page.set_mode(check)
 
     def set_study(self, path):
         self.study_path = path

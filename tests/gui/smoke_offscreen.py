@@ -318,6 +318,19 @@ def dock_design_run_loads_label():
     ensure(bp.session is not None and bp.session.order,
            "Label has no places after the design run: " + bp.intro.text())
     ensure(d.step == dock_mod.STEPS.index("Results"), "Results not opened")
+    # 'labels made elsewhere' is a closed drawer
+    ensure(d.label_page.elsewhere.isHidden(), "labels-elsewhere not closed")
+    # plan mode: the outlines lead to a check of a map, in Check mode
+    from fairsample_qgis.core import digitise as dg
+    ensure(bp.use_btn.text() == "Check a map against these outlines",
+           "plan-mode button: " + bp.use_btn.text())
+    bp.use_reference()
+    ensure(d.mode == MODE_CHECK, "study not reopened in Check mode")
+    ensure(d.map_page.ref.text() == dg.reference_path(
+        os.path.join(work, "study.yaml")), "outlines not filled in")
+    ensure(d.step == dock_mod.STEPS.index("Product"), "not on step 2")
+    ensure(bp.use_btn.text() == "Use my outlines as the reference",
+           "check-mode button: " + bp.use_btn.text())
     bp._stop_edit(commit=False)
     d.deleteLater()
 

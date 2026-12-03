@@ -270,6 +270,16 @@ def ensure_layer(study_path, crs) -> str:
     return p
 
 
+def map_chosen(study_path) -> bool:
+    """Is the map being checked (``audit.predicted``) set? The library
+    accepts a reference only together with it."""
+    try:
+        audit = _data(study_path).get("audit") or {}
+    except Exception:  # noqa: BLE001 - unreadable file: say no
+        return False
+    return bool(str(audit.get("predicted") or "").strip())
+
+
 def apply_reference(study_path):
     """Write ``audit.reference`` (validate, then save; unchanged on any
     refusal). Returns the new_study.Result."""

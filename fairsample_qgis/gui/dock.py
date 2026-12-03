@@ -169,6 +169,8 @@ class FairSampleDock(QDockWidget):
                 continue
             if name == "Label":
                 self.label_page = LabelPage(self.iface)
+                self.label_page.building_page.on_check_map = \
+                    self._check_against_outlines
                 self._add_page(self.label_page)
                 continue
             if name == "Area":
@@ -364,6 +366,7 @@ class FairSampleDock(QDockWidget):
             self._remember(path, mode, name)
         self.product_page.set_mode(mode == MODE_CHECK)
         self.area_page.set_mode(mode == MODE_CHECK)
+        self.label_page.set_mode(mode == MODE_CHECK)
         self.product_page.set_study(path)
         self.area_page.set_study(path)
         self.groups_page.set_study(path)
@@ -387,6 +390,18 @@ class FairSampleDock(QDockWidget):
         # Step 2 is Product in both modes; Check mode adds Map & reference.
         self.views.setCurrentIndex(1)
         self.go_to(0)
+
+    def _check_against_outlines(self, ref_path):
+        """A plan study with drawn outlines: reopen it in Check mode with the
+        outlines filled in as the reference; the map is chosen on step 2.
+        Same study file, sample and labels."""
+        path, name = self.study_path, self.study_bar.name.text()
+        self._enter_study(MODE_CHECK, path, name)
+        self.map_page.ref.setText(ref_path)
+        self.go_to(STEPS.index("Product"))
+        self.map_page.status.setText(tr(
+            "Your drawn outlines are filled in as the reference. Choose the "
+            "map you are checking, then save."))
 
     def leave_study(self):
         """Back to the start screen. Outlines being drawn are saved first

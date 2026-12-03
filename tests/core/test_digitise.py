@@ -54,6 +54,18 @@ class Fake:
         return list(self.cents)
 
 
+def test_map_chosen_reads_audit_predicted():
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, "study.yaml")
+    with open(p, "w", encoding="utf-8") as fh:
+        fh.write("design: {task: instance}\n")
+    assert not dg.map_chosen(p)
+    with open(p, "w", encoding="utf-8") as fh:
+        fh.write("design: {task: instance}\naudit: {predicted: m.gpkg}\n")
+    assert dg.map_chosen(p)
+    assert not dg.map_chosen(os.path.join(d, "missing.yaml"))
+
+
 def test_counts_follow_the_librarys_tile_rule():
     p = _study()
     crs, size = dg.read_context(dg.design_paths(p)[1])

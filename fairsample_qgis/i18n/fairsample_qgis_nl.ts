@@ -174,12 +174,12 @@
         <translation>Er ligt nog geen omtrek in deze plek. Teken de gebouwen, of druk op 'Hier geen gebouwen'.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="316"/>
+        <location filename="../core/digitise.py" line="326"/>
         <source>%1 places are not finished yet. Finish them, or mark them 'No buildings here'.</source>
         <translation>%1 plekken zijn nog niet klaar. Rond ze af, of markeer ze als 'Hier geen gebouwen'.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="320"/>
+        <location filename="../core/digitise.py" line="330"/>
         <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
         <translation>%1 plekken zijn gemarkeerd als 'Kan ik niet zeggen'. Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Teken ze, of markeer 'Hier geen gebouwen' als u dat nu kunt.</translation>
     </message>
@@ -744,102 +744,107 @@
         <translation>Tonen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="212"/>
+        <location filename="../gui/dock.py" line="214"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Valideren controleert de instellingen; Budget toont hoeveel plekken u moet labelen.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="217"/>
+        <location filename="../gui/dock.py" line="219"/>
         <source>Validate</source>
         <translation>Valideren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="218"/>
+        <location filename="../gui/dock.py" line="220"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Controleer het instellingenbestand. Weigeringen kunnen niet worden overschreven.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="221"/>
+        <location filename="../gui/dock.py" line="223"/>
         <source>Budget</source>
         <translation>Budget</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="222"/>
+        <location filename="../gui/dock.py" line="224"/>
         <source>How many places you will need to label</source>
         <translation>Hoeveel plekken u moet labelen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="229"/>
+        <location filename="../gui/dock.py" line="231"/>
         <source>‹ Back</source>
         <translation>‹ Terug</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="230"/>
+        <location filename="../gui/dock.py" line="232"/>
         <source>Next ›</source>
         <translation>Volgende ›</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="233"/>
+        <location filename="../gui/dock.py" line="235"/>
         <source>Run check</source>
         <translation>Controle uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="234"/>
+        <location filename="../gui/dock.py" line="236"/>
         <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
         <translation>De kaart meten tegen de referentie (draait op de achtergrond; Annuleren in de takenlijst)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="238"/>
+        <location filename="../gui/dock.py" line="240"/>
         <source>Run design</source>
         <translation>Ontwerp uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="239"/>
+        <location filename="../gui/dock.py" line="241"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>De steekproef trekken (draait op de achtergrond; Annuleren in de takenlijst)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="302"/>
+        <location filename="../gui/dock.py" line="305"/>
         <source>Working...</source>
         <translation>Bezig...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="444"/>
+        <location filename="../gui/dock.py" line="402"/>
+        <source>Your drawn outlines are filled in as the reference. Choose the map you are checking, then save.</source>
+        <translation>Uw getekende omtrekken zijn ingevuld als referentie. Kies de kaart die u controleert en sla daarna op.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="460"/>
         <source>Open study</source>
         <translation>Studie openen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="299"/>
+        <location filename="../gui/dock.py" line="302"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="299"/>
+        <location filename="../gui/dock.py" line="302"/>
         <source>Open a study settings file first.</source>
         <translation>Open eerst een instellingenbestand van een studie.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="373"/>
+        <location filename="../gui/dock.py" line="377"/>
         <source>Check</source>
         <translation>Controleren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="373"/>
+        <location filename="../gui/dock.py" line="377"/>
         <source>Plan</source>
         <translation>Plannen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="374"/>
+        <location filename="../gui/dock.py" line="378"/>
         <source>Check an existing map</source>
         <translation>Een bestaande kaart controleren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="375"/>
+        <location filename="../gui/dock.py" line="379"/>
         <source>Plan where to collect samples</source>
         <translation>Plannen waar steekproefgegevens worden verzameld</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="200"/>
+        <location filename="../gui/dock.py" line="202"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Stap {n}: {name}&lt;/b&gt;&lt;br&gt;Nog niet gebouwd.</translation>
     </message>
@@ -1004,62 +1009,77 @@
         <translation>Mijn omtrekken als referentie gebruiken</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="234"/>
+        <location filename="../gui/pages/building_labels.py" line="251"/>
         <source>done</source>
         <translation>klaar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="234"/>
+        <location filename="../gui/pages/building_labels.py" line="251"/>
         <source>no buildings here</source>
         <translation>hier geen gebouwen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="235"/>
+        <location filename="../gui/pages/building_labels.py" line="252"/>
         <source>can't tell</source>
         <translation>kan ik niet zeggen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="235"/>
+        <location filename="../gui/pages/building_labels.py" line="252"/>
         <source>not yet</source>
         <translation>nog niet</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="139"/>
+        <location filename="../gui/pages/building_labels.py" line="91"/>
+        <source>Check a map against these outlines</source>
+        <translation>Een kaart controleren met deze omtrekken</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="92"/>
+        <source>Your outlines are saved in the study folder. This opens the study in Check mode with them as the reference; you then choose the map you are checking.</source>
+        <translation>Uw omtrekken zijn opgeslagen in de studiemap. Dit opent de studie in de modus Controleren met deze als referentie; daarna kiest u de kaart die u controleert.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="156"/>
         <source>The outlines file could not be opened.</source>
         <translation>Het omtrekkenbestand kon niet worden geopend.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="188"/>
+        <location filename="../gui/pages/building_labels.py" line="205"/>
         <source>Stop drawing</source>
         <translation>Stoppen met tekenen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="295"/>
+        <location filename="../gui/pages/building_labels.py" line="318"/>
+        <source>Choose the map you are checking under 'Map and reference' (step 2) first, then use your outlines as the reference.</source>
+        <translation>Kies eerst de kaart die u controleert onder &apos;Kaart en referentie&apos; (stap 2) en gebruik daarna uw omtrekken als referentie.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="323"/>
         <source>Saved: the check now uses your outlines as the reference.</source>
         <translation>Opgeslagen: de controle gebruikt nu uw omtrekken als referentie.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="98"/>
+        <location filename="../gui/pages/building_labels.py" line="115"/>
         <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the map's own buildings hidden while you draw. </source>
         <translation>Teken de omtrek van elk gebouw dat u in elke plek ziet en druk dan op 'Plek als klaar markeren'. Zijn er geen, druk dan op 'Hier geen gebouwen'. Voeg een beeldlaag toe onder 'Buildings you draw' om de gebouwen te zien, en houd de gebouwen van de kaart zelf verborgen terwijl u tekent. </translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="200"/>
+        <location filename="../gui/pages/building_labels.py" line="217"/>
         <source>The outlines could not be saved. Is the file open in another program?</source>
         <translation>De omtrekken konden niet worden opgeslagen. Is het bestand geopend in een ander programma?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="114"/>
+        <location filename="../gui/pages/building_labels.py" line="131"/>
         <source>Drawing outlines is not available: %1</source>
         <translation>Omtrekken tekenen is niet beschikbaar: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="236"/>
+        <location filename="../gui/pages/building_labels.py" line="253"/>
         <source>Place %1 of %2 (unit_id %3): %4</source>
         <translation>Plek %1 van %2 (unit_id %3): %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="243"/>
+        <location filename="../gui/pages/building_labels.py" line="260"/>
         <source>drawn %1, no buildings %2, can't tell %3, not yet %4 of %5</source>
         <translation>getekend %1, geen gebouwen %2, kan ik niet zeggen %3, nog niet %4 van %5</translation>
     </message>
@@ -1069,32 +1089,32 @@
         <translation>Labelbestand opslaan...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="96"/>
+        <location filename="../gui/pages/field_labels.py" line="101"/>
         <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
         <translation>Label elke bemonsterde plek. Kijk alleen naar het beeld; het eigen antwoord van de kaart wordt niet getoond.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="226"/>
+        <location filename="../gui/pages/field_labels.py" line="231"/>
         <source>Save labels file</source>
         <translation>Labelbestand opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="253"/>
+        <location filename="../gui/pages/field_labels.py" line="258"/>
         <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
         <translation>%1 gelabelde plekken opgeslagen in %2. Plekken gemarkeerd als 'Kan ik niet zeggen' staan niet in het bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="257"/>
+        <location filename="../gui/pages/field_labels.py" line="262"/>
         <source>The map's class is NOT in the file: %1</source>
         <translation>De klasse van de kaart staat NIET in het bestand: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="147"/>
+        <location filename="../gui/pages/field_labels.py" line="152"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Plek %1 van %2 (unit_id %3)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="158"/>
+        <location filename="../gui/pages/field_labels.py" line="163"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>klaar %1, overgeslagen %2, resterend %3 van %4</translation>
     </message>
@@ -1169,22 +1189,27 @@
         <translation>Hoe is deze groep gemaakt en wat zijn de beperkingen?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="42"/>
+        <location filename="../gui/pages/labels.py" line="39"/>
+        <source>Labels made elsewhere</source>
+        <translation>Elders gemaakte labels</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="55"/>
         <source>Load labels</source>
         <translation>Labels laden</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="62"/>
+        <location filename="../gui/pages/labels.py" line="78"/>
         <source>Choose file</source>
         <translation>Bestand kiezen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="94"/>
+        <location filename="../gui/pages/labels.py" line="113"/>
         <source>Loading…</source>
         <translation>Laden…</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="34"/>
+        <location filename="../gui/pages/labels.py" line="47"/>
         <source>Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
         <translation>Laad de labels die u voor de steekproefplekken hebt geïnterpreteerd. Elke rij moet de &lt;i&gt;unit_id&lt;/i&gt; uit het steekproefbestand behouden.</translation>
     </message>

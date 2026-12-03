@@ -174,12 +174,12 @@
         <translation>Aucun contour n'est encore dans cet emplacement. Dessinez les bâtiments, ou appuyez sur « Aucun bâtiment ici ».</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="316"/>
+        <location filename="../core/digitise.py" line="326"/>
         <source>%1 places are not finished yet. Finish them, or mark them 'No buildings here'.</source>
         <translation>%1 emplacements ne sont pas encore terminés. Terminez-les, ou marquez-les « Aucun bâtiment ici ».</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="320"/>
+        <location filename="../core/digitise.py" line="330"/>
         <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
         <translation>%1 emplacements sont marqués « Impossible à dire ». La façon de les traiter dépend de la décision de méthode (D5), donc le contrôle ne peut pas encore être lancé. Dessinez-les, ou marquez « Aucun bâtiment ici » si vous le pouvez maintenant.</translation>
     </message>
@@ -744,102 +744,107 @@
         <translation>Afficher</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="212"/>
+        <location filename="../gui/dock.py" line="214"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Valider vérifie les paramètres ; Budget indique combien d'emplacements étiqueter.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="217"/>
+        <location filename="../gui/dock.py" line="219"/>
         <source>Validate</source>
         <translation>Valider</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="218"/>
+        <location filename="../gui/dock.py" line="220"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Vérifier le fichier de paramètres. Les refus ne peuvent pas être contournés.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="221"/>
+        <location filename="../gui/dock.py" line="223"/>
         <source>Budget</source>
         <translation>Budget</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="222"/>
+        <location filename="../gui/dock.py" line="224"/>
         <source>How many places you will need to label</source>
         <translation>Combien d'emplacements vous devrez étiqueter</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="229"/>
+        <location filename="../gui/dock.py" line="231"/>
         <source>‹ Back</source>
         <translation>‹ Précédent</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="230"/>
+        <location filename="../gui/dock.py" line="232"/>
         <source>Next ›</source>
         <translation>Suivant ›</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="233"/>
+        <location filename="../gui/dock.py" line="235"/>
         <source>Run check</source>
         <translation>Lancer le contrôle</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="234"/>
+        <location filename="../gui/dock.py" line="236"/>
         <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
         <translation>Mesurer la carte par rapport à la référence (s'exécute en arrière-plan ; Annuler dans la liste des tâches)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="238"/>
+        <location filename="../gui/dock.py" line="240"/>
         <source>Run design</source>
         <translation>Lancer le plan d'échantillonnage</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="239"/>
+        <location filename="../gui/dock.py" line="241"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>Tirer l'échantillon (s'exécute en arrière-plan ; Annuler dans la liste des tâches)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="302"/>
+        <location filename="../gui/dock.py" line="305"/>
         <source>Working...</source>
         <translation>En cours...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="444"/>
+        <location filename="../gui/dock.py" line="402"/>
+        <source>Your drawn outlines are filled in as the reference. Choose the map you are checking, then save.</source>
+        <translation>Vos contours dessinés sont indiqués comme référence. Choisissez la carte que vous contrôlez, puis enregistrez.</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="460"/>
         <source>Open study</source>
         <translation>Ouvrir une étude</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="299"/>
+        <location filename="../gui/dock.py" line="302"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="299"/>
+        <location filename="../gui/dock.py" line="302"/>
         <source>Open a study settings file first.</source>
         <translation>Ouvrez d'abord un fichier de paramètres d'étude.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="373"/>
+        <location filename="../gui/dock.py" line="377"/>
         <source>Check</source>
         <translation>Vérifier</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="373"/>
+        <location filename="../gui/dock.py" line="377"/>
         <source>Plan</source>
         <translation>Planifier</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="374"/>
+        <location filename="../gui/dock.py" line="378"/>
         <source>Check an existing map</source>
         <translation>Contrôler une carte existante</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="375"/>
+        <location filename="../gui/dock.py" line="379"/>
         <source>Plan where to collect samples</source>
         <translation>Planifier où collecter des échantillons</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="200"/>
+        <location filename="../gui/dock.py" line="202"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Étape {n} : {name}&lt;/b&gt;&lt;br&gt;Pas encore construite.</translation>
     </message>
@@ -866,7 +871,7 @@
     <message>
         <location filename="../gui/header.py" line="95"/>
         <source>Back to the start screen: open or create another study</source>
-        <translation>Retour à l&apos;écran d&apos;accueil : ouvrir ou créer une autre étude</translation>
+        <translation>Retour à l'écran d'accueil : ouvrir ou créer une autre étude</translation>
     </message>
     <message>
         <location filename="../gui/header.py" line="113"/>
@@ -1004,62 +1009,77 @@
         <translation>Utiliser mes contours comme référence</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="234"/>
+        <location filename="../gui/pages/building_labels.py" line="251"/>
         <source>done</source>
         <translation>terminé</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="234"/>
+        <location filename="../gui/pages/building_labels.py" line="251"/>
         <source>no buildings here</source>
         <translation>aucun bâtiment ici</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="235"/>
+        <location filename="../gui/pages/building_labels.py" line="252"/>
         <source>can't tell</source>
         <translation>impossible à dire</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="235"/>
+        <location filename="../gui/pages/building_labels.py" line="252"/>
         <source>not yet</source>
         <translation>pas encore</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="139"/>
+        <location filename="../gui/pages/building_labels.py" line="91"/>
+        <source>Check a map against these outlines</source>
+        <translation>Contrôler une carte avec ces contours</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="92"/>
+        <source>Your outlines are saved in the study folder. This opens the study in Check mode with them as the reference; you then choose the map you are checking.</source>
+        <translation>Vos contours sont enregistrés dans le dossier de l&apos;étude. Ceci ouvre l&apos;étude en mode Contrôle avec eux comme référence ; vous choisissez ensuite la carte que vous contrôlez.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="156"/>
         <source>The outlines file could not be opened.</source>
         <translation>Le fichier de contours n'a pas pu être ouvert.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="188"/>
+        <location filename="../gui/pages/building_labels.py" line="205"/>
         <source>Stop drawing</source>
         <translation>Arrêter le dessin</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="295"/>
+        <location filename="../gui/pages/building_labels.py" line="318"/>
+        <source>Choose the map you are checking under 'Map and reference' (step 2) first, then use your outlines as the reference.</source>
+        <translation>Choisissez d&apos;abord la carte que vous contrôlez sous « Carte et référence » (étape 2), puis utilisez vos contours comme référence.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="323"/>
         <source>Saved: the check now uses your outlines as the reference.</source>
         <translation>Enregistré : le contrôle utilise désormais vos contours comme référence.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="98"/>
+        <location filename="../gui/pages/building_labels.py" line="115"/>
         <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the map's own buildings hidden while you draw. </source>
         <translation>Dessinez le contour de chaque bâtiment que vous voyez dans chaque emplacement, puis appuyez sur « Marquer l'emplacement comme terminé ». S'il n'y en a aucun, appuyez sur « Aucun bâtiment ici ». Ajoutez une couche d'imagerie sous « Buildings you draw » pour voir les bâtiments, et gardez masqués les bâtiments de la carte elle-même pendant que vous dessinez. </translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="200"/>
+        <location filename="../gui/pages/building_labels.py" line="217"/>
         <source>The outlines could not be saved. Is the file open in another program?</source>
         <translation>Les contours n'ont pas pu être enregistrés. Le fichier est-il ouvert dans un autre programme ?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="114"/>
+        <location filename="../gui/pages/building_labels.py" line="131"/>
         <source>Drawing outlines is not available: %1</source>
         <translation>Le dessin de contours n'est pas disponible : %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="236"/>
+        <location filename="../gui/pages/building_labels.py" line="253"/>
         <source>Place %1 of %2 (unit_id %3): %4</source>
         <translation>Emplacement %1 sur %2 (unit_id %3) : %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="243"/>
+        <location filename="../gui/pages/building_labels.py" line="260"/>
         <source>drawn %1, no buildings %2, can't tell %3, not yet %4 of %5</source>
         <translation>dessinés %1, aucun bâtiment %2, impossible à dire %3, pas encore %4 sur %5</translation>
     </message>
@@ -1069,32 +1089,32 @@
         <translation>Enregistrer le fichier d'étiquettes...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="96"/>
+        <location filename="../gui/pages/field_labels.py" line="101"/>
         <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
         <translation>Étiquetez chaque emplacement échantillonné. Regardez seulement l'image ; la réponse de la carte elle-même n'est pas affichée.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="226"/>
+        <location filename="../gui/pages/field_labels.py" line="231"/>
         <source>Save labels file</source>
         <translation>Enregistrer le fichier d'étiquettes</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="253"/>
+        <location filename="../gui/pages/field_labels.py" line="258"/>
         <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
         <translation>%1 emplacements étiquetés enregistrés dans %2. Les emplacements marqués « Impossible à dire » ne sont pas dans le fichier.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="257"/>
+        <location filename="../gui/pages/field_labels.py" line="262"/>
         <source>The map's class is NOT in the file: %1</source>
         <translation>La classe de la carte n'est PAS dans le fichier : %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="147"/>
+        <location filename="../gui/pages/field_labels.py" line="152"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Emplacement %1 sur %2 (unit_id %3)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="158"/>
+        <location filename="../gui/pages/field_labels.py" line="163"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>terminés %1, ignorés %2, restants %3 sur %4</translation>
     </message>
@@ -1169,22 +1189,27 @@
         <translation>Comment ce groupe est-il constitué, et quelles sont ses limites ?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="42"/>
+        <location filename="../gui/pages/labels.py" line="39"/>
+        <source>Labels made elsewhere</source>
+        <translation>Étiquettes faites ailleurs</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="55"/>
         <source>Load labels</source>
         <translation>Charger les étiquettes</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="62"/>
+        <location filename="../gui/pages/labels.py" line="78"/>
         <source>Choose file</source>
         <translation>Choisir un fichier</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="94"/>
+        <location filename="../gui/pages/labels.py" line="113"/>
         <source>Loading…</source>
         <translation>Chargement…</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="34"/>
+        <location filename="../gui/pages/labels.py" line="47"/>
         <source>Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
         <translation>Chargez les étiquettes que vous avez interprétées pour les emplacements de l'échantillon. Chaque ligne doit conserver le &lt;i&gt;unit_id&lt;/i&gt; du fichier de l'échantillon.</translation>
     </message>
