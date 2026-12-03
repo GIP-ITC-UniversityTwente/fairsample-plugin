@@ -1,4 +1,5 @@
-# fairsample from Robert's fork (robertohuru/fairsample), pinned to the merge of PR #4 (map_labels; after #3 semantic config, on top of `batch-2`)
+# fairsample from Robert's fork (robertohuru/fairsample), pinned to the merge of PR #5 (min places for a powered group; after #4 map_labels,
+# #3 semantic config, on top of `batch-2`)
 # into the fork's main (config API, progress/cancel, provenance, verdicts, exports, vector layers, diagnostics, performance) (ADR-04).
 # Switch to CGevaert/fairsample@<tag> once the batch is merged upstream.
-fairsample[geo,report,cli,dev] @ git+https://github.com/robertohuru/fairsample.git@357a9ba8c327783ee99e1b33021d32bbcb1d4204
+fairsample[geo,report,cli,dev] @ git+https://github.com/robertohuru/fairsample.git@a248f1d07085490328f467ab35c409fd097f80aa
