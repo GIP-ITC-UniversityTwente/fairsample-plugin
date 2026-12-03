@@ -4,6 +4,7 @@ with progress and Cancel). Logic is in ``core.map_download``."""
 from qgis.core import QgsApplication, QgsTask
 
 from ..core import map_download
+from . import fresh_thread
 from . import log as qlog
 
 
@@ -15,7 +16,8 @@ class PlanTask(QgsTask):
         self.result = None
 
     def run(self):
-        self.result = map_download.plan(*self.args, log=qlog.info)
+        self.result = fresh_thread.call(map_download.plan, *self.args,
+                                        log=qlog.info)
         return self.result.ok
 
     def finished(self, ok):
@@ -34,8 +36,9 @@ class FetchTask(QgsTask):
         self.result = None
 
     def run(self):
-        self.result = map_download.fetch(
-            *self.args, progress=lambda f: self.setProgress(f * 100.0),
+        self.result = fresh_thread.call(
+            map_download.fetch, *self.args,
+            progress=lambda f: self.setProgress(f * 100.0),
             is_canceled=self.isCanceled, log=qlog.info)
         return self.result.ok or self.result.cancelled
 

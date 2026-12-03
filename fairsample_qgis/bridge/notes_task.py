@@ -7,6 +7,7 @@ outcome to the dock's message area.
 from qgis.core import QgsApplication, QgsTask
 
 from ..core import budget_fields, checks
+from . import fresh_thread
 from . import log as qlog
 
 
@@ -17,7 +18,8 @@ class NotesTask(QgsTask):
         self.outcome = None
 
     def run(self):
-        self.outcome = self.func(self.study_path)  # worker thread: no widgets
+        # worker thread: no widgets
+        self.outcome = fresh_thread.call(self.func, self.study_path)
         return True
 
     def finished(self, ok):

@@ -3,6 +3,7 @@
 from qgis.core import QgsApplication, QgsTask
 
 from ..core import labels
+from . import fresh_thread
 
 
 class LabelTask(QgsTask):
@@ -15,7 +16,8 @@ class LabelTask(QgsTask):
 
     def run(self):
         # worker thread: no widgets
-        self.result = labels.load(*self.args, label_cols=self.label_cols)
+        self.result = fresh_thread.call(labels.load, *self.args,
+                                        label_cols=self.label_cols)
         return self.result.ok
 
     def finished(self, ok):

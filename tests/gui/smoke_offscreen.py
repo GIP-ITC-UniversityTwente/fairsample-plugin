@@ -938,6 +938,38 @@ def map_download_button():
     p.deleteLater()
 
 
+def tasks_reuse_threads():
+    """pyproj in QgsTasks on reused pool threads (crashed QGIS before
+    bridge/fresh_thread): several tasks in a row each make a CRS."""
+    import time
+    from qgis.core import QgsApplication, QgsTask
+    from fairsample_qgis.bridge import fresh_thread
+
+    def crs():
+        import pyproj
+        return pyproj.CRS.from_epsg(3035).name
+
+    class T(QgsTask):
+        def __init__(self):
+            super().__init__("smoke: pyproj in a task")
+            self.name = None
+
+        def run(self):
+            self.name = fresh_thread.call(crs)
+            return True
+
+    for i in range(4):
+        t = T()
+        QgsApplication.taskManager().addTask(t)
+        t0 = time.time()
+        while t.status() not in (QgsTask.TaskStatus.Complete,
+                                 QgsTask.TaskStatus.Terminated):
+            app.processEvents()
+            time.sleep(0.02)
+            ensure(time.time() - t0 < 60, "task did not finish")
+        ensure(t.name and "LAEA" in t.name, f"task {i}: {t.name}")
+
+
 def health_dialog():
     from fairsample_qgis.gui.dialogs.health_dialog import HealthDialog
     d = HealthDialog(DEPS)
@@ -1045,6 +1077,7 @@ def main():
     check("results page: headline and design-only", results_page)
     check("notes dialog: save/remove", notes_dialog)
     check("map download: button and plan dialog", map_download_button)
+    check("tasks: pyproj on reused pool threads", tasks_reuse_threads)
     check("health dialog: construct, report text", health_dialog)
     check("health dialog: official build has no install buttons", health_dialog_official)
     app.processEvents()

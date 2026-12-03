@@ -8,6 +8,7 @@ result, and opening the Results page on success.
 from qgis.core import Qgis, QgsApplication, QgsTask
 
 from ..core import groups, run_job
+from . import fresh_thread
 from . import log as qlog
 
 
@@ -23,8 +24,8 @@ class CheckTask(QgsTask):
 
     def run(self):
         # Worker thread: no widgets here.
-        self.result = run_job.execute(
-            self.study_path,
+        self.result = fresh_thread.call(
+            run_job.execute, self.study_path,
             progress=lambda f: self.setProgress(f * 100.0),
             log=qlog.info,
             is_canceled=self.isCanceled, stage=self.STAGE,

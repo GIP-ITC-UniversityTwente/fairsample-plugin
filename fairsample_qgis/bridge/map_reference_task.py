@@ -3,6 +3,7 @@
 from qgis.core import QgsApplication, QgsTask
 
 from ..core import map_reference
+from . import fresh_thread
 
 
 class MapReferenceTask(QgsTask):
@@ -13,7 +14,7 @@ class MapReferenceTask(QgsTask):
         self.result = None
 
     def run(self):
-        self.result = map_reference.apply(*self.args)
+        self.result = fresh_thread.call(map_reference.apply, *self.args)
         return self.result.ok
 
     def finished(self, ok):
