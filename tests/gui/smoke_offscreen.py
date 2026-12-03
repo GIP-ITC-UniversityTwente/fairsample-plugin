@@ -246,6 +246,12 @@ def dock_walk(mode):
            f"recent list not filled: {d.start.recent.text()!r}")
     n = len(dock_mod.STEPS)
     ensure(d.pages.count() == n, "page count != steps")
+    # the fixture study already has a sample: reopening it unlocks Label
+    # and Results, with the sample loaded
+    ensure(all(b.isEnabled() for b in d.stepper.buttons),
+           "Label/Results locked although the study has a sample")
+    ensure(d.results_page.res is not None, "existing sample not loaded")
+    d.stepper.set_sample_ready(False)   # as for a study without a sample
     locked = {dock_mod.STEPS[i] for i, b in enumerate(d.stepper.buttons)
               if not b.isEnabled()}
     ensure(locked == dock_mod.NEEDS_SAMPLE, f"locked steps {sorted(locked)}")

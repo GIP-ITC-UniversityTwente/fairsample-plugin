@@ -381,9 +381,28 @@ class FairSampleDock(QDockWidget):
         self.validate_btn.setEnabled(path is not None)
         self.budget_btn.setEnabled(path is not None)
         self.notes_box.clear()
+        self._load_existing_sample()
         # Step 2 is Product in both modes; Check mode adds Map & reference.
         self.views.setCurrentIndex(1)
         self.go_to(0)
+
+    def _load_existing_sample(self):
+        """A study reopened with a sample already drawn: load Label and
+        Results and unlock them (no layers added; the step stays)."""
+        self.stepper.set_sample_ready(False)
+        ex = sample_summary.existing_design(self.study_path)
+        if not ex.exists:
+            return
+        try:
+            res = results_core.locate(ex.folder, ex.name)
+        except results_core.ResultsError:
+            return
+        ok = (self.results_page.show_folder(ex.folder, ex.name)
+              if res.has_report
+              else self.results_page.show_design_only(ex.folder, ex.name))
+        if ok:
+            self.label_page.set_sample(ex.folder, ex.name)
+            self.stepper.set_sample_ready(True)
 
     def _area_saved(self, _res):
         self.drawer.show_file(self.study_path)
