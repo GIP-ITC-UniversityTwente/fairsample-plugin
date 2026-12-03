@@ -283,6 +283,15 @@ def dock_walk(mode):
 def dock_start_screen():
     d = dock_mod.FairSampleDock(IFACE, DEPS)
     ensure(d.views.currentIndex() == 0, "start screen first")
+    ensure(d.study_bar.home.isHidden(), "Studies button with no study")
+    # 'Studies' leads back to the start screen, study kept in Recent
+    d._enter_study(MODE_PLAN, STUDY, "study")
+    ensure(d.views.currentIndex() == 1 and not d.study_bar.home.isHidden(),
+           "Studies button missing in a study")
+    d.study_bar.home.click()
+    ensure(d.views.currentIndex() == 0, "Studies did not go back to start")
+    ensure(d.study_bar.chip.isHidden(), "mode chip left on the start screen")
+    ensure("<a href='0'>" in d.start.recent.text(), "study not in Recent")
     d.deleteLater()
 
 

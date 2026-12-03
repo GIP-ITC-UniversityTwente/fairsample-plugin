@@ -110,6 +110,7 @@ class FairSampleDock(QDockWidget):
         # Header: study name, mode chip, settings cog (gui/header.py)
         self.study_bar = StudyBar()
         self.study_bar.settingsClicked.connect(self.open_health_dialog)
+        self.study_bar.homeClicked.connect(self.leave_study)
         self.save_state = self.study_bar.save_state
         lay.addWidget(self.study_bar)
 
@@ -385,6 +386,16 @@ class FairSampleDock(QDockWidget):
         # Step 2 is Product in both modes; Check mode adds Map & reference.
         self.views.setCurrentIndex(1)
         self.go_to(0)
+
+    def leave_study(self):
+        """Back to the start screen. Outlines being drawn are saved first
+        (if they cannot be, the study stays open and the page says why).
+        The study stays in the Recent list."""
+        if not self.label_page.building_page._stop_edit(commit=True):
+            return
+        self.study_bar.set_study(None, "", "")
+        self.start.set_recent(self._recent())
+        self.views.setCurrentIndex(0)
 
     def _load_existing_sample(self):
         """A study reopened with a sample already drawn: load Label and

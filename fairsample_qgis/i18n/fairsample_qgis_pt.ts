@@ -284,37 +284,37 @@
         <translation>%1 locais etiquetados não têm classe do mapa.</translation>
     </message>
     <message>
-        <location filename="../core/groups.py" line="40"/>
+        <location filename="../core/groups.py" line="41"/>
         <source>The sample needs at least one way to split the area. Keep at least one group set to 'Sampling and results'.</source>
         <translation>A amostra precisa de pelo menos uma forma de dividir a área. Mantenha pelo menos um grupo em «Amostragem e resultados».</translation>
     </message>
     <message>
-        <location filename="../core/groups.py" line="199"/>
+        <location filename="../core/groups.py" line="278"/>
         <source>A place belongs to</source>
         <translation>Um local pertence a</translation>
     </message>
     <message>
-        <location filename="../core/groups.py" line="200"/>
+        <location filename="../core/groups.py" line="279"/>
         <source>Only if the layer was made from another map or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the map you check. This can only add warnings.</source>
         <translation>Apenas se a camada foi feita a partir de outro mapa ou modelo (por exemplo google_open_buildings_v3). O FairSample avisa então se estiver demasiado próxima do mapa que verifica. Só pode acrescentar avisos.</translation>
     </message>
     <message>
-        <location filename="../core/groups.py" line="204"/>
+        <location filename="../core/groups.py" line="283"/>
         <source>Your settings file sets strata.min_units to {n}. That number decides which groups are merged and overrides this one. Change or remove it in the settings file.</source>
         <translation>O seu ficheiro de definições fixa strata.min_units em {n}. Esse número decide que grupos são fundidos e substitui este. Altere-o ou remova-o no ficheiro de definições.</translation>
     </message>
     <message>
-        <location filename="../core/groups.py" line="207"/>
+        <location filename="../core/groups.py" line="286"/>
         <source>Give the smallest group size as a whole number, 1 or more.</source>
         <translation>Indique o tamanho mínimo de um grupo como um número inteiro, 1 ou mais.</translation>
     </message>
     <message>
-        <location filename="../core/groups.py" line="39"/>
+        <location filename="../core/groups.py" line="40"/>
         <source>Sampling and results</source>
         <translation>Amostragem e resultados</translation>
     </message>
     <message>
-        <location filename="../core/groups.py" line="39"/>
+        <location filename="../core/groups.py" line="40"/>
         <source>Results only</source>
         <translation>Apenas resultados</translation>
     </message>
@@ -734,142 +734,152 @@
         <translation>Resultados</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="44"/>
+        <location filename="../gui/dock.py" line="45"/>
         <source>Settings file</source>
         <translation>Ficheiro de definições</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="83"/>
+        <location filename="../gui/dock.py" line="84"/>
         <source>Show</source>
         <translation>Mostrar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="192"/>
+        <location filename="../gui/dock.py" line="212"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Validar verifica as definições; Orçamento mostra quantos locais há a etiquetar.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="196"/>
+        <location filename="../gui/dock.py" line="217"/>
         <source>Validate</source>
         <translation>Validar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="197"/>
+        <location filename="../gui/dock.py" line="218"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Verificar o ficheiro de definições. As recusas não podem ser contornadas.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="200"/>
+        <location filename="../gui/dock.py" line="221"/>
         <source>Budget</source>
         <translation>Orçamento</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="201"/>
+        <location filename="../gui/dock.py" line="222"/>
         <source>How many places you will need to label</source>
         <translation>Quantos locais terá de etiquetar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="208"/>
+        <location filename="../gui/dock.py" line="229"/>
         <source>‹ Back</source>
         <translation>‹ Anterior</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="209"/>
+        <location filename="../gui/dock.py" line="230"/>
         <source>Next ›</source>
         <translation>Seguinte ›</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="212"/>
+        <location filename="../gui/dock.py" line="233"/>
         <source>Run check</source>
         <translation>Executar a verificação</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="213"/>
+        <location filename="../gui/dock.py" line="234"/>
         <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
         <translation>Medir o mapa em relação à referência (executa em segundo plano; Cancelar na lista de tarefas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="217"/>
+        <location filename="../gui/dock.py" line="238"/>
         <source>Run design</source>
         <translation>Executar o desenho</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="218"/>
+        <location filename="../gui/dock.py" line="239"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>Sortear a amostra (executa em segundo plano; Cancelar na lista de tarefas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="280"/>
+        <location filename="../gui/dock.py" line="302"/>
         <source>Working...</source>
         <translation>A trabalhar...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="383"/>
+        <location filename="../gui/dock.py" line="444"/>
         <source>Open study</source>
         <translation>Abrir um estudo</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="277"/>
+        <location filename="../gui/dock.py" line="299"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="277"/>
+        <location filename="../gui/dock.py" line="299"/>
         <source>Open a study settings file first.</source>
         <translation>Abra primeiro um ficheiro de definições de estudo.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="350"/>
+        <location filename="../gui/dock.py" line="373"/>
         <source>Check</source>
         <translation>Verificar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="350"/>
+        <location filename="../gui/dock.py" line="373"/>
         <source>Plan</source>
         <translation>Planear</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="351"/>
+        <location filename="../gui/dock.py" line="374"/>
         <source>Check an existing map</source>
         <translation>Verificar um mapa existente</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="352"/>
+        <location filename="../gui/dock.py" line="375"/>
         <source>Plan where to collect samples</source>
         <translation>Planear onde recolher amostras</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="182"/>
+        <location filename="../gui/dock.py" line="200"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Passo {n}: {name}&lt;/b&gt;&lt;br&gt;Ainda não está feito.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="68"/>
+        <location filename="../gui/dock.py" line="69"/>
         <source>Could not open the file: {error}</source>
         <translation>Não foi possível abrir o ficheiro: {error}</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="68"/>
+        <location filename="../gui/header.py" line="73"/>
         <source>STUDY</source>
         <translation>ESTUDO</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="71"/>
+        <location filename="../gui/header.py" line="76"/>
         <source>No study open</source>
         <translation>Nenhum estudo aberto</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="96"/>
+        <location filename="../gui/header.py" line="89"/>
+        <source>Studies</source>
+        <translation>Estudos</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="95"/>
+        <source>Back to the start screen: open or create another study</source>
+        <translation>Voltar ao ecrã inicial: abrir ou criar outro estudo</translation>
+    </message>
+    <message>
+        <location filename="../gui/header.py" line="113"/>
         <source>Settings: check installation</source>
         <translation>Definições: verificar a instalação</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="171"/>
+        <location filename="../gui/header.py" line="222"/>
         <source>Step {n} of {total}</source>
         <translation>Passo {n} de {total}</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="179"/>
+        <location filename="../gui/header.py" line="242"/>
         <source>{step}: create a sample first.</source>
         <translation>{step}: crie primeiro uma amostra.</translation>
     </message>
@@ -994,37 +1004,37 @@
         <translation>Usar os meus contornos como referência</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="215"/>
+        <location filename="../gui/pages/building_labels.py" line="234"/>
         <source>done</source>
         <translation>concluído</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="215"/>
+        <location filename="../gui/pages/building_labels.py" line="234"/>
         <source>no buildings here</source>
         <translation>aqui não há edifícios</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="216"/>
+        <location filename="../gui/pages/building_labels.py" line="235"/>
         <source>can't tell</source>
         <translation>não é possível dizer</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="216"/>
+        <location filename="../gui/pages/building_labels.py" line="235"/>
         <source>not yet</source>
         <translation>ainda não</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="137"/>
+        <location filename="../gui/pages/building_labels.py" line="139"/>
         <source>The outlines file could not be opened.</source>
         <translation>Não foi possível abrir o ficheiro de contornos.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="169"/>
+        <location filename="../gui/pages/building_labels.py" line="188"/>
         <source>Stop drawing</source>
         <translation>Parar de desenhar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="276"/>
+        <location filename="../gui/pages/building_labels.py" line="295"/>
         <source>Saved: the check now uses your outlines as the reference.</source>
         <translation>Guardado: a verificação passa agora a usar os seus contornos como referência.</translation>
     </message>
@@ -1034,22 +1044,22 @@
         <translation>Desenhe o contorno de cada edifício que vir em cada local e depois prima «Marcar o local como concluído». Se não houver nenhum, prima «Aqui não há edifícios». Adicione uma camada de imagens por baixo de «Buildings you draw» para ver os edifícios e mantenha ocultos os edifícios do próprio mapa enquanto desenha. </translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="181"/>
+        <location filename="../gui/pages/building_labels.py" line="200"/>
         <source>The outlines could not be saved. Is the file open in another program?</source>
         <translation>Não foi possível guardar os contornos. O ficheiro está aberto noutro programa?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="112"/>
+        <location filename="../gui/pages/building_labels.py" line="114"/>
         <source>Drawing outlines is not available: %1</source>
         <translation>Desenhar contornos não está disponível: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="217"/>
+        <location filename="../gui/pages/building_labels.py" line="236"/>
         <source>Place %1 of %2 (unit_id %3): %4</source>
         <translation>Local %1 de %2 (unit_id %3): %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="224"/>
+        <location filename="../gui/pages/building_labels.py" line="243"/>
         <source>drawn %1, no buildings %2, can't tell %3, not yet %4 of %5</source>
         <translation>desenhados %1, sem edifícios %2, não é possível dizer %3, ainda não %4 de %5</translation>
     </message>
@@ -1089,74 +1099,74 @@
         <translation>concluídos %1, ignorados %2, restantes %3 de %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="50"/>
-        <source>How is this group made, and what are its limits?</source>
-        <translation>Como é feito este grupo e quais são os seus limites?</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/groups.py" line="111"/>
+        <location filename="../gui/pages/groups.py" line="123"/>
         <source>Your own layer</source>
         <translation>A sua própria camada</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="135"/>
+        <location filename="../gui/pages/groups.py" line="147"/>
         <source>Split the numbers into:</source>
         <translation>Dividir os números por:</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="158"/>
+        <location filename="../gui/pages/groups.py" line="170"/>
         <source>Advanced</source>
         <translation>Avançado</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="177"/>
+        <location filename="../gui/pages/groups.py" line="190"/>
         <source>only if it came from another map</source>
         <translation>apenas se provém de outro mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="297"/>
+        <location filename="../gui/pages/groups.py" line="310"/>
         <source>Advanced: smallest group size</source>
         <translation>Avançado: tamanho mínimo de um grupo</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="57"/>
+        <location filename="../gui/pages/groups.py" line="60"/>
         <source>Use for:</source>
         <translation>Usar para:</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="114"/>
+        <location filename="../gui/pages/groups.py" line="126"/>
         <source>Any polygon layer: districts, remoteness, damage, assistance received.</source>
         <translation>Qualquer camada de polígonos: distritos, afastamento, danos, assistência recebida.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="120"/>
+        <location filename="../gui/pages/groups.py" line="132"/>
         <source>Layer:</source>
         <translation>Camada:</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="126"/>
+        <location filename="../gui/pages/groups.py" line="138"/>
         <source>Field:</source>
         <translation>Campo:</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="175"/>
+        <location filename="../gui/pages/groups.py" line="188"/>
         <source>What was this layer made from?</source>
         <translation>A partir de que foi feita esta camada?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="279"/>
+        <location filename="../gui/pages/groups.py" line="292"/>
         <source>Which communities do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
         <translation>Que comunidades quer comparar?&lt;br&gt;A amostra cobrirá cada grupo de forma justa e os resultados são comunicados por grupo.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="304"/>
+        <location filename="../gui/pages/groups.py" line="318"/>
         <source>Smallest group size (places); smaller groups are merged</source>
         <translation>Tamanho mínimo de um grupo (locais); os grupos mais pequenos são fundidos</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="69"/>
+        <location filename="../gui/pages/groups.py" line="72"/>
         <source>Detail:</source>
         <translation>Detalhe:</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/groups.py" line="52"/>
+        <source>How is this group made, and what are its limits?</source>
+        <translation>Como é feito este grupo e quais são os seus limites?</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="42"/>
@@ -1299,157 +1309,157 @@
         <translation>Só é usado ao guardar o ficheiro de etiquetas, por isso a resposta do mapa nunca é mostrada enquanto etiqueta.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="32"/>
+        <location filename="../gui/pages/map_reference.py" line="33"/>
         <source>Name for the report *</source>
         <translation>Nome para o relatório *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="35"/>
+        <location filename="../gui/pages/map_reference.py" line="36"/>
         <source>column name (optional)</source>
         <translation>nome da coluna (opcional)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="37"/>
+        <location filename="../gui/pages/map_reference.py" line="38"/>
         <source>e.g. 0.5</source>
         <translation>p. ex. 0.5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="38"/>
+        <location filename="../gui/pages/map_reference.py" line="39"/>
         <source>Confidence column</source>
         <translation>Coluna de confiança</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="39"/>
+        <location filename="../gui/pages/map_reference.py" line="40"/>
         <source>Only keep confidence &gt;=</source>
         <translation>Manter apenas confiança &gt;=</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="53"/>
+        <location filename="../gui/pages/map_reference.py" line="54"/>
         <source>Advanced: overlap, label columns, memory</source>
         <translation>Avançado: sobreposição, colunas de etiquetas, memória</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="80"/>
+        <location filename="../gui/pages/map_reference.py" line="82"/>
         <source>Column with the map's class</source>
         <translation>Coluna com a classe do mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="81"/>
+        <location filename="../gui/pages/map_reference.py" line="83"/>
         <source>Column with the checked class</source>
         <translation>Coluna com a classe verificada</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="99"/>
+        <location filename="../gui/pages/map_reference.py" line="101"/>
         <source>Save these settings</source>
         <translation>Guardar estas definições</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="227"/>
+        <location filename="../gui/pages/map_reference.py" line="229"/>
         <source>Checking...</source>
         <translation>A verificar...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="25"/>
+        <location filename="../gui/pages/map_reference.py" line="26"/>
         <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
         <translation>&lt;b&gt;Mapa e referência&lt;/b&gt;&lt;br&gt;Que mapa está a verificar e em relação a quê?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="63"/>
+        <location filename="../gui/pages/map_reference.py" line="65"/>
         <source>How much overlap counts as a match</source>
         <translation>Que sobreposição conta como correspondência</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="87"/>
+        <location filename="../gui/pages/map_reference.py" line="89"/>
         <source>Where to read the map and the reference</source>
         <translation>Onde ler o mapa e a referência</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="169"/>
+        <location filename="../gui/pages/map_reference.py" line="171"/>
         <source>Open or create a study first.</source>
         <translation>Abra ou crie primeiro um estudo.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="219"/>
+        <location filename="../gui/pages/map_reference.py" line="221"/>
         <source>The confidence limit must be a number, for example 0.5.</source>
         <translation>O limite de confiança tem de ser um número, por exemplo 0.5.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="18"/>
+        <location filename="../gui/pages/product.py" line="19"/>
         <source>outlines of buildings</source>
         <translation>contornos de edifícios</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="19"/>
+        <location filename="../gui/pages/product.py" line="20"/>
         <source>a map of classes</source>
         <translation>um mapa de classes</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="20"/>
+        <location filename="../gui/pages/product.py" line="21"/>
         <source>damage levels per building</source>
         <translation>níveis de danos por edifício</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="30"/>
+        <location filename="../gui/pages/product.py" line="47"/>
         <source>What map are you checking?</source>
         <translation>Que mapa está a verificar?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="51"/>
+        <location filename="../gui/pages/product.py" line="73"/>
         <source>Why are you sampling?</source>
         <translation>Porque está a amostrar?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="70"/>
+        <location filename="../gui/pages/product.py" line="92"/>
         <source>How big is one place to check?</source>
         <translation>Qual é o tamanho de um local a verificar?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="79"/>
+        <location filename="../gui/pages/product.py" line="101"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="94"/>
+        <location filename="../gui/pages/product.py" line="116"/>
         <source>Advanced: random seed, map sources, cores</source>
         <translation>Avançado: semente aleatória, fontes do mapa, núcleos</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="105"/>
+        <location filename="../gui/pages/product.py" line="128"/>
         <source>New random seed</source>
         <translation>Nova semente aleatória</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="116"/>
+        <location filename="../gui/pages/product.py" line="139"/>
         <source>e.g. vhr_imagery, another_model</source>
         <translation>p. ex. vhr_imagery, outro_modelo</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="107"/>
+        <location filename="../gui/pages/product.py" line="130"/>
         <source>Seed</source>
         <translation>Semente</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="113"/>
+        <location filename="../gui/pages/product.py" line="136"/>
         <source>What was this map made from? (only if not in the list)</source>
         <translation>A partir de que foi feito este mapa? (apenas se não estiver na lista)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="130"/>
+        <location filename="../gui/pages/product.py" line="153"/>
         <source>Use up to</source>
         <translation>Usar até</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="132"/>
+        <location filename="../gui/pages/product.py" line="155"/>
         <source>cores</source>
         <translation>núcleos</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="168"/>
+        <location filename="../gui/pages/product.py" line="191"/>
         <source>What kind of map are the samples for?</source>
         <translation>A que tipo de mapa se destinam as amostras?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/product.py" line="171"/>
+        <location filename="../gui/pages/product.py" line="194"/>
         <source>How big is one place to sample?</source>
         <translation>Qual é o tamanho de um local a amostrar?</translation>
     </message>
@@ -1469,187 +1479,187 @@
         <translation>Ainda não há resultados. Execute primeiro a verificação ou abra uma pasta de resultados.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="81"/>
-        <source>ⓘ What do the colours mean?</source>
-        <translation>ⓘ O que significam as cores?</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/results.py" line="100"/>
-        <source>Show the design on the map</source>
-        <translation>Mostrar o desenho no mapa</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/results.py" line="101"/>
-        <source>Adds all places coloured by group and the sampled places outlined</source>
-        <translation>Adiciona todos os locais coloridos por grupo e os locais amostrados com contorno</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/results.py" line="104"/>
-        <source>Full technical report (HTML)</source>
-        <translation>Relatório técnico completo (HTML)</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/results.py" line="106"/>
-        <source>Notes…</source>
-        <translation>Notas…</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/results.py" line="107"/>
-        <source>Write notes on a group or a place. Notes never change a number.</source>
-        <translation>Escreva notas sobre um grupo ou um local. As notas nunca alteram um número.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/results.py" line="110"/>
-        <source>Save a copy…</source>
-        <translation>Guardar uma cópia…</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/results.py" line="111"/>
-        <source>Save the results or the design as CSV or GeoJSON. PDF comes later.</source>
-        <translation>Guarde os resultados ou o desenho como CSV ou GeoJSON. O PDF virá mais tarde.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/results.py" line="246"/>
-        <source>Open results folder</source>
-        <translation>Abrir a pasta de resultados</translation>
-    </message>
-    <message>
         <location filename="../gui/pages/results.py" line="62"/>
         <source>Groups by</source>
         <translation>Grupos por</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="136"/>
+        <location filename="../gui/pages/results.py" line="82"/>
+        <source>ⓘ What do the colours mean?</source>
+        <translation>ⓘ O que significam as cores?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="101"/>
+        <source>Show the design on the map</source>
+        <translation>Mostrar o desenho no mapa</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="102"/>
+        <source>Adds all places coloured by group and the sampled places outlined</source>
+        <translation>Adiciona todos os locais coloridos por grupo e os locais amostrados com contorno</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="105"/>
+        <source>Full technical report (HTML)</source>
+        <translation>Relatório técnico completo (HTML)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="107"/>
+        <source>Notes…</source>
+        <translation>Notas…</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="108"/>
+        <source>Write notes on a group or a place. Notes never change a number.</source>
+        <translation>Escreva notas sobre um grupo ou um local. As notas nunca alteram um número.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="111"/>
+        <source>Save a copy…</source>
+        <translation>Guardar uma cópia…</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="112"/>
+        <source>Save the results or the design as CSV or GeoJSON. PDF comes later.</source>
+        <translation>Guarde os resultados ou o desenho como CSV ou GeoJSON. O PDF virá mais tarde.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="248"/>
+        <source>Open results folder</source>
+        <translation>Abrir a pasta de resultados</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="137"/>
         <source>&lt;b&gt;Results — {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Resultados — {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="167"/>
+        <location filename="../gui/pages/results.py" line="168"/>
         <source>&lt;b&gt;Design — {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Desenho — {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="282"/>
+        <location filename="../gui/pages/results.py" line="284"/>
         <source>Could not save</source>
         <translation>Não foi possível guardar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="284"/>
+        <location filename="../gui/pages/results.py" line="286"/>
         <source>Saved {path}</source>
         <translation>{path} guardado</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="240"/>
+        <location filename="../gui/pages/results.py" line="242"/>
         <source>{n} places</source>
         <translation>{n} locais</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="37"/>
+        <location filename="../gui/pages/sample.py" line="40"/>
         <source>To include an area, add it as a group (or keep only some areas) before the draw. Places cannot be added afterwards.</source>
         <translation>Para incluir uma área, adicione-a como grupo (ou mantenha apenas algumas áreas) antes do sorteio. Não é possível acrescentar locais depois.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="48"/>
+        <location filename="../gui/pages/sample.py" line="51"/>
         <source>Advanced: extra files to save</source>
         <translation>Avançado: ficheiros adicionais a guardar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="70"/>
+        <location filename="../gui/pages/sample.py" line="74"/>
         <source>Save this choice</source>
         <translation>Guardar esta escolha</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="134"/>
+        <location filename="../gui/pages/sample.py" line="141"/>
         <source>A sample already exists</source>
         <translation>Já existe uma amostra</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="139"/>
+        <location filename="../gui/pages/sample.py" line="146"/>
         <source>Create new</source>
         <translation>Criar nova</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="140"/>
+        <location filename="../gui/pages/sample.py" line="147"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/sample.py" line="54"/>
+        <location filename="../gui/pages/sample.py" line="58"/>
         <source>Also save:</source>
         <translation>Guardar também:</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="24"/>
+        <location filename="../gui/pages/size.py" line="25"/>
         <source>Recommended (worked out from your settings)</source>
         <translation>Recomendado (calculado a partir das suas definições)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="26"/>
+        <location filename="../gui/pages/size.py" line="27"/>
         <source>Our own number</source>
         <translation>O nosso próprio número</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="78"/>
+        <location filename="../gui/pages/size.py" line="79"/>
         <source>Some groups get more (set in the settings file)</source>
         <translation>Alguns grupos recebem mais (definido no ficheiro de definições)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="87"/>
+        <location filename="../gui/pages/size.py" line="88"/>
         <source>Advanced: optimal allocation</source>
         <translation>Avançado: repartição ótima</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="100"/>
+        <location filename="../gui/pages/size.py" line="102"/>
         <source>Show expected numbers</source>
         <translation>Mostrar os números esperados</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="101"/>
+        <location filename="../gui/pages/size.py" line="103"/>
         <source>An estimate from the saved settings</source>
         <translation>Uma estimativa a partir das definições guardadas</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="126"/>
+        <location filename="../gui/pages/size.py" line="128"/>
         <source>Advanced: precision and expected accuracy</source>
         <translation>Avançado: precisão e exatidão esperada</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="254"/>
+        <location filename="../gui/pages/size.py" line="257"/>
         <source>Working it out...</source>
         <translation>A calcular...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="22"/>
+        <location filename="../gui/pages/size.py" line="23"/>
         <source>How many places can your team label?</source>
         <translation>Quantos locais pode a sua equipa etiquetar?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="46"/>
+        <location filename="../gui/pages/size.py" line="47"/>
         <source>Minutes per place (your estimate)</source>
         <translation>Minutos por local (a sua estimativa)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="59"/>
+        <location filename="../gui/pages/size.py" line="60"/>
         <source>How should places be shared between groups?</source>
         <translation>Como devem ser repartidos os locais entre os grupos?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="134"/>
+        <location filename="../gui/pages/size.py" line="137"/>
         <source>Precision wanted per group (plus or minus)</source>
         <translation>Precisão pretendida por grupo (mais ou menos)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="145"/>
+        <location filename="../gui/pages/size.py" line="148"/>
         <source>How accurate do you expect the map to be? (a guess)</source>
         <translation>Que exatidão espera do mapa? (uma estimativa)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="237"/>
+        <location filename="../gui/pages/size.py" line="240"/>
         <source>Choose your own number to see the time it needs, or use Show expected numbers below.</source>
         <translation>Escolha o seu próprio número para ver o tempo necessário, ou use Mostrar os números esperados abaixo.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="234"/>
+        <location filename="../gui/pages/size.py" line="237"/>
         <source>Your own number: {n}</source>
         <translation>O seu próprio número: {n}</translation>
     </message>

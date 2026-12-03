@@ -59,8 +59,10 @@ def _muted(widget):
 
 
 class StudyBar(QWidget):
-    """'STUDY' caption, the study name, a mode chip and the settings cog."""
+    """'STUDY' caption, the study name, a 'Studies' button back to the start
+    screen, a mode chip and the settings cog."""
     settingsClicked = pyqtSignal()
+    homeClicked = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -83,6 +85,18 @@ class StudyBar(QWidget):
         texts.addWidget(self.caption)
         texts.addWidget(self.name)
         lay.addLayout(texts, 1)
+        self.home = QToolButton()
+        self.home.setText(tr("Studies"))
+        self.home.setArrowType(Qt.ArrowType.LeftArrow)
+        self.home.setToolButtonStyle(
+            Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.home.setAutoRaise(True)
+        self.home.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.home.setToolTip(tr("Back to the start screen: open or create "
+                                "another study"))
+        self.home.clicked.connect(self.homeClicked)
+        self.home.setVisible(False)
+        lay.addWidget(self.home, 0, Qt.AlignmentFlag.AlignVCenter)
         self.chip = QLabel("")
         self.chip.setObjectName("fsChip")
         self.chip.setStyleSheet(CHIP_CSS)
@@ -105,7 +119,9 @@ class StudyBar(QWidget):
         if name is None:
             self.caption.setVisible(False)
             self.name.setText(tr("No study open"))
+            self.name.setToolTip("")
             self.chip.setVisible(False)
+            self.home.setVisible(False)
             return
         self.caption.setVisible(True)
         self.name.setText(name)
@@ -113,6 +129,7 @@ class StudyBar(QWidget):
         self.chip.setText(mode_text)
         self.chip.setToolTip(mode_tip)
         self.chip.setVisible(True)
+        self.home.setVisible(True)
 
 
 class StepButton(QToolButton):
