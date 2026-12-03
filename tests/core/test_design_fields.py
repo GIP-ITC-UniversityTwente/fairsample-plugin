@@ -157,6 +157,22 @@ def test_target_inputs_real_library_and_hint():
     assert "never remove" in df.INPUTS_HINT
 
 
+def test_unknown_target_note_in_plain_words():
+    raw = ("design.audit_target 'SAM3' is an unknown product; declare its "
+           "inputs to enable the circularity check.")
+    out = library.plain_notes([raw, "other note"])
+    assert out[1] == "other note" and len(out) == 2
+    assert "'SAM3'" in out[0] and "audit_target" not in out[0]
+    assert "What was this map made from?" in out[0]
+    # the real library's wording is still recognised (fixture target
+    # 'test_predictions' has no declared inputs)
+    fx = os.path.join(os.path.dirname(__file__), "..", "fixtures",
+                      "study.yaml")
+    _cfg, notes = library.load_and_validate(fx)
+    assert any("does not know what 'test_predictions'" in n
+               for n in notes), notes
+    assert not any("unknown product" in n for n in notes), notes
+
 if __name__ == "__main__":
     for n, fn in list(globals().items()):
         if n.startswith("test_"):

@@ -1,12 +1,33 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Thin, lazy entry points into fairsample (the only module importing it)."""
+import re
 
 
 def load_and_validate(path):
     """Load a study config and return ``(cfg, notes)``; never runs anything."""
     from fairsample.config import load_config, validate_config
     cfg = load_config(path)
-    return cfg, list(validate_config(cfg))
+    return cfg, plain_notes(validate_config(cfg))
+
+
+_UNKNOWN_TARGET = re.compile(
+    r"design\.audit_target (['\"])(?P<name>.*?)\1 is an unknown product")
+
+
+def plain_notes(notes):
+    """Library warnings in words a field team can act on. Only the wording
+    changes; every warning is kept (a note is never dropped)."""
+    out = []
+    for n in notes:
+        n = str(n)
+        m = _UNKNOWN_TARGET.search(n)
+        if m:
+            n = (f"FairSample does not know what '{m['name']}' was made "
+                 "from. Fill in 'What was this map made from?' under "
+                 "Advanced on the Product step, so FairSample can warn you "
+                 "if a group layer was made from the same source.")
+        out.append(n)
+    return out
 
 
 def run(cfg, stage="design", log=None, on_event=None, should_cancel=None):
