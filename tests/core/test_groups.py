@@ -359,6 +359,52 @@ def test_own_assign_inputs_real_library():
     assert res.ok, res.message
 
 
+def test_display_names_from_plain_names():
+    lid = "ghs_built_c"
+    e = g.entry(lid)
+    data = {"strata": {"layers": {lid: {"backend": e.backend},
+                                  "mine": {"backend": "vector"}}},
+            "output": {"report_axes": ["stratum", e.axis]},
+            "audit": {"classes": ["no_damage", "destroyed"]}}
+    dn = g.display_names(data)
+    assert dn["axes"]["stratum"] == "Sampling group"
+    assert dn["axes"][e.axis] == "Building type"
+    assert dn["axes"]["mine_class"] == "Mine"
+    assert dn["groups"]["res_lowrise"] == "low-rise homes"
+    assert "outside_msz" in dn["groups"]
+    assert "urban_centre" not in dn["groups"]   # SMOD not in this study
+    assert dn["classes"] == {"no_damage": "no damage"}   # same id: left out
+    assert g.display_names({}) == {"axes": {"stratum": "Sampling group"}}
+
+
+def test_write_display_names_keeps_hand_written():
+    p = _study()
+    d = _load(p)
+    d.setdefault("output", {})["display_names"] = {
+        "groups": {"x": "My X"}, "axes": {"stratum": "old"}}
+    with open(p, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(d, fh)
+    assert _fake(g.write_display_names, p).ok
+    dn = _load(p)["output"]["display_names"]
+    assert dn["groups"] == {"x": "My X"}
+    assert dn["axes"]["stratum"] == "Sampling group"
+    before = os.path.getmtime(p)
+    assert _fake(g.write_display_names, p).ok      # nothing changes
+    assert os.path.getmtime(p) == before
+
+
+def test_write_display_names_real_library():
+    p = _study()
+    d = _load(p)
+    d["aoi"] = {"path": _polys()}
+    with open(p, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(d, fh)
+    res = g.write_display_names(p)      # the library accepts the key
+    assert res.ok, res.message
+    names = _load(p)["output"]["display_names"]
+    assert names["axes"]["stratum"] == "Sampling group"
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

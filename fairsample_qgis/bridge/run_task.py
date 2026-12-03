@@ -7,7 +7,7 @@ result, and opening the Results page on success.
 """
 from qgis.core import Qgis, QgsApplication, QgsTask
 
-from ..core import run_job
+from ..core import groups, run_job
 from . import log as qlog
 
 
@@ -27,7 +27,8 @@ class CheckTask(QgsTask):
             self.study_path,
             progress=lambda f: self.setProgress(f * 100.0),
             log=qlog.info,
-            is_canceled=self.isCanceled, stage=self.STAGE)
+            is_canceled=self.isCanceled, stage=self.STAGE,
+            prepare=groups.write_display_names)
         return self.result.ok or self.result.cancelled
 
     def finished(self, ok):

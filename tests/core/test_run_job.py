@@ -98,6 +98,25 @@ def test_design_errors_say_design():
     assert r.message.startswith("The design could not be completed")
 
 
+def test_prepare_runs_first_and_never_blocks():
+    order, lines = [], []
+
+    def prep(path):
+        order.append("prepare")
+        raise OSError("locked")
+
+    def load(path):
+        order.append("load")
+        return _load(path)
+
+    def run(cfg, **kw):
+        order.append("run")
+    r = run_job.execute(STUDY, log=lines.append, load=load, run=run,
+                        stage="design", prepare=prep)
+    assert r.ok and order == ["prepare", "load", "run"]
+    assert any("plain names not saved" in x for x in lines)
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

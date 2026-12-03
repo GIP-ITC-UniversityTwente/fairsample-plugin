@@ -540,3 +540,71 @@ def apply_choices(study_path, choices: dict, own=_UNSET,
             _write_sidecar(study_dir, own)
         res.message = "Groups saved."
     return res
+
+
+# ---- plain names in report.html (library ``output.display_names``) --------
+def display_names(data: dict) -> dict:
+    """The plugin's plain names for the study ``data``, as the library's
+    ``output.display_names``: axes (layer titles, 'Sampling group'), groups
+    (``CLASS_TEXT`` for the classes of the catalogue layers in use) and
+    classes (``audit.classes``). Only names that differ from the id."""
+    strata = data.get("strata") or {}
+    layers = strata.get("layers") or {}
+    output = data.get("output") or {}
+    axes, grps, classes = {}, {}, {}
+    used = ["stratum"] + [str(a) for a in output.get("report_axes") or []]
+    try:
+        cat = {e.id: e for e in catalogue()}
+    except Exception:  # noqa: BLE001 - library missing: no layer names
+        cat = {}
+    for lid in layers:
+        e = cat.get(lid)
+        if e is None:
+            if _is_vector(layers[lid]):
+                used.append(f"{lid}_class")
+            continue
+        if e.axis:
+            used.append(e.axis)
+        labels = list(e.categories)
+        for t in e.table_classes.values():
+            labels += t
+        for c in labels:
+            if plain_class(c) != str(c):
+                grps[str(c)] = plain_class(c)
+    for a in _unique(used):
+        if axis_title(a) != a:
+            axes[a] = axis_title(a)
+    audit = data.get("audit") or {}
+    cls = audit.get("classes")
+    if not isinstance(cls, list):
+        cv = audit.get("class_values")
+        cls = list(cv) if isinstance(cv, dict) else []
+    for c in cls:
+        if plain_class(c) != str(c):
+            classes[str(c)] = plain_class(c)
+    return {k: v for k, v in (("axes", axes), ("groups", grps),
+                              ("classes", classes)) if v}
+
+
+def write_display_names(study_path) -> new_study.Result:
+    """Keep ``output.display_names`` in step with the study before a run.
+    The plugin's names replace the same ids; other names (hand-written) are
+    kept. Writes nothing when nothing changes."""
+    data, bad = _load(str(study_path))
+    if bad:
+        return new_study.Result(message=bad)
+    output = dict(data.get("output") or {})
+    old = output.get("display_names")
+    old = old if isinstance(old, dict) else {}
+    new = {k: dict(v) for k, v in old.items() if isinstance(v, dict)}
+    for k, v in display_names(data).items():
+        new.setdefault(k, {}).update(v)
+    new = {k: v for k, v in new.items() if v}
+    if new == old:
+        return new_study.Result(ok=True, path=os.fspath(study_path))
+    if new:
+        output["display_names"] = new
+    else:
+        output.pop("display_names", None)
+    data["output"] = output
+    return new_study._write_validated(str(study_path), data)
