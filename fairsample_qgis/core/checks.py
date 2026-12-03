@@ -7,9 +7,13 @@ option to override a refusal (a non-probability design is refused, #19).
 """
 from __future__ import annotations
 
+import json
+import os
 from dataclasses import dataclass, field
 
 from . import library
+
+_LAST = object()   # budget(): look the last sample up
 from .run_job import plain_error
 
 
@@ -18,6 +22,7 @@ class CheckOutcome:
     ok: bool = False
     title: str = ""
     lines: list = field(default_factory=list)
+    note: str = ""      # budget: where the number of groups comes from
 
     @property
     def text(self):
@@ -39,25 +44,61 @@ def validate(path, load=None) -> CheckOutcome:
                         list(notes))
 
 
-def budget(path, load=None, table=None) -> CheckOutcome:
-    """How many places must be labelled, at several precision targets."""
+def _pct(x) -> str:
+    return f"{float(x) * 100:.3g}%"
+
+
+def last_sample_groups(path):
+    """``(n_groups, changed)`` of the study's last drawn sample (its sidecar
+    lists the groups), or None when there is none. Reads files only."""
+    from . import sample_summary
+    ex = sample_summary.existing_design(path)
+    if not ex.exists:
+        return None
+    try:
+        with open(os.path.join(ex.folder, f"{ex.name}_design.json"),
+                  encoding="utf-8") as fh:
+            strata = json.load(fh).get("strata") or []
+    except (OSError, ValueError, AttributeError):
+        return None
+    return (len(strata), ex.changed) if strata else None
+
+
+def budget(path, load=None, table=None, last=_LAST) -> CheckOutcome:
+    """How many places must be labelled, at several accuracy targets. The
+    library works the numbers out; when a sample was drawn already, it is
+    given that sample's real number of groups (the library's own guess
+    counts group layers, not groups)."""
     load = load or library.load_and_validate
     table = table or library.budget_table
+    if last is _LAST:
+        last = last_sample_groups(path)
     try:
         cfg, _notes = load(path)
-        n, assumed, rows, total, ctx = table(cfg)
+        n, assumed, rows, total, ctx = (table(cfg, last[0]) if last
+                                        else table(cfg))
     except Exception as exc:  # noqa: BLE001
         return CheckOutcome(False, "The budget could not be worked out.",
                             [plain_error(exc, "budget")])
     lines = []
     for r in rows:
-        lines.append(f"+/-{r['halfwidth']:.1%} precision: "
+        lines.append(f"Accuracy known to within ±{_pct(r['halfwidth'])}: "
                      f"{int(r['n_per_stratum']):,} places per group, "
                      f"{int(r['total_labels']):,} in all")
-    title = (f"At your target of +/-{ctx.target_halfwidth:.0%}, plan on "
-             f"{total:,} places to label ({n} groups).")
-    if assumed:
-        lines.append(f"The number of groups ({n}) is an estimate from the "
-                     "settings; the real count is known once the sample "
-                     "is drawn.")
-    return CheckOutcome(True, title, lines)
+    title = (f"To know the accuracy to within "
+             f"±{_pct(ctx.target_halfwidth)}, plan on {total:,} places to "
+             f"label ({n} groups).")
+    note = ""
+    if last and not assumed:
+        note = (f"These numbers are an estimate based on the {n} groups of "
+                "your last sample.")
+        if last[1]:
+            note += (" The settings changed since, so the numbers may change "
+                     "when you draw the sample again.")
+    elif assumed:
+        note = (f"These numbers are an estimate: the number of groups ({n}) "
+                "is a rough guess until the sample is drawn. It is often "
+                "higher, because groups from different layers are combined.")
+    if note:
+        lines.append(note)
+    return CheckOutcome(True, title, lines, note)

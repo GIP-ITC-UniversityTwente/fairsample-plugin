@@ -1625,8 +1625,8 @@
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="22"/>
-        <source>How many places can your team check?</source>
-        <translation>Hoeveel plekken kan uw team controleren?</translation>
+        <source>How many places can your team label?</source>
+        <translation>Hoeveel plekken kan uw team labelen?</translation>
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="46"/>

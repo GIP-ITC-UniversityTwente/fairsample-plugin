@@ -33,6 +33,32 @@ def test_budget_fixture():
     # 2 bins + zero_label -> 3 groups; 0.15 half-width at 85% -> 22/group
     assert "3 groups" in out.title and "66" in out.title
     assert len(out.lines) >= 3
+    assert "precision" not in out.text and "Accuracy known" in out.text
+
+
+def test_budget_uses_last_sample_groups():
+    """The library's own guess counts group layers; a drawn sample gives
+    the real number of groups, passed to the library's budget."""
+    class Ctx:
+        target_halfwidth = 0.1
+    seen = []
+
+    def table(cfg, n=None):
+        seen.append(n)
+        return (n or 2, n is None,
+                [{"halfwidth": 0.1, "n_per_stratum": 49,
+                  "total_labels": 49 * (n or 2)}], 49 * (n or 2), Ctx())
+    load = lambda p: (None, [])  # noqa: E731
+    out = checks.budget("x", load=load, table=table, last=(9, False))
+    assert seen[-1] == 9 and "(9 groups)" in out.title, out.text
+    assert "last sample" in out.note and "changed" not in out.note
+    out = checks.budget("x", load=load, table=table, last=(9, True))
+    assert "changed since" in out.note
+    out = checks.budget("x", load=load, table=table, last=None)
+    assert seen[-1] is None and "rough guess" in out.note
+    # the fixture has a drawn sample: its groups are read from the sidecar
+    got = checks.last_sample_groups(STUDY)
+    assert got and got[0] > 0, got
 
 
 if __name__ == "__main__":

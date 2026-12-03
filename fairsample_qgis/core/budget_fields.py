@@ -192,8 +192,9 @@ def hours_text(n, minutes) -> str:
 
 
 def estimate(path, load=None, table=None) -> checks.CheckOutcome:
-    """The library's budget table, with the 'this is an estimate' note."""
+    """The library's budget table, with one 'this is an estimate' note
+    (the budget's own note says so already when it has one)."""
     out = checks.budget(path, load=load, table=table)
-    if out.ok:
+    if out.ok and not out.note:
         out.lines.append(ESTIMATE_NOTE)
     return out

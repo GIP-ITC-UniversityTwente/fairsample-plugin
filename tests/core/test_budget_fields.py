@@ -96,8 +96,14 @@ def test_estimate_marked_as_estimate():
     class Ctx:
         target_halfwidth = 0.1
     rows = [{"halfwidth": 0.1, "n_per_stratum": 49, "total_labels": 490}]
+    # a guessed group count: one note, which says it is an estimate
     out = bf.estimate("x", load=lambda p: (None, []),
                       table=lambda cfg: (10, True, rows, 490, Ctx()))
+    assert out.ok and "rough guess" in out.lines[-1]
+    assert sum("estimate" in x for x in out.lines) == 1
+    # no note from the budget: the general estimate note is added
+    out = bf.estimate("x", load=lambda p: (None, []),
+                      table=lambda cfg: (10, False, rows, 490, Ctx()))
     assert out.ok and out.lines[-1] == bf.ESTIMATE_NOTE
     bad = bf.estimate("x", load=lambda p: (_ for _ in ()).throw(
         ValueError("boom")))

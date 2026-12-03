@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Step 4: Size (plan mode). How many places can your team check, and how are
+"""Step 4: Size (plan mode). How many places can your team label, and how are
 they shared between groups. Logic in ``core.budget_fields``; the table of
 expected numbers is the library's budget (marked as an estimate). No fairness
 score is shown and no non-probability option exists (#12, #19).
@@ -21,7 +21,7 @@ class SizePage(QWidget):
         self.on_saved = None
         lay = QVBoxLayout(self)
         lay.addWidget(QLabel(tr("How many places can "
-                             "your team check?")))
+                             "your team label?")))
         self.auto_rb = QRadioButton(tr("Recommended (worked out from your "
                                     "settings)"))
         self.own_rb = QRadioButton(tr("Our own number"))
