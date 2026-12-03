@@ -198,6 +198,12 @@ def _best(light: Light) -> str:
     return f"in {_g(light.best_group)} ({_pct(light.best_value)} %)"
 
 
+def _all_thin(report: dict, axis: str) -> bool:
+    """Every light on this axis is "not enough data": nothing to compare."""
+    ls = lights(report, axis)
+    return bool(ls) and all(g.state == UNINFORMATIVE for g in ls)
+
+
 def headline(report: dict, axis: str) -> str:
     """Answer to "Does the map work equally well for every group?", per
     metric."""
@@ -213,6 +219,9 @@ def headline(report: dict, axis: str) -> str:
     if parts:
         text = "; ".join(parts)
         return f"Not everywhere: {text}."
+    if _all_thin(report, axis):
+        return ("Cannot tell yet: every group has too few places to "
+                "compare.")
     if any(g.state in (AMBER, UNINFORMATIVE, UNKNOWN)
            for g in lights(report, axis)):
         return ("No clear gap found, but some groups need more data "
@@ -224,6 +233,9 @@ def sentences(report: dict, axis: str, noun: str | None = None) -> list[str]:
     """ "In plain words": one sentence per amber or red light, and one per
     group that has too little data."""
     noun = noun or _noun(report)
+    if _all_thin(report, axis):
+        return ["Every group had too few places to tell. This is not the "
+                "same as low accuracy."]
     out, thin = [], {}
     for light in lights(report, axis):
         if light.state == RED and light.value is not None:
@@ -255,6 +267,9 @@ def sentences(report: dict, axis: str, noun: str | None = None) -> list[str]:
 
 def next_steps(report: dict, axis: str) -> list[str]:
     """ "What to do next", one line per group, from fixed templates."""
+    if _all_thin(report, axis):
+        return ["To compare the groups, add more sample places to every "
+                "group (Plan mode, step Size)."]
     worst: dict[str, str] = {}
     rank = {RED: 3, AMBER: 2, UNINFORMATIVE: 1}
     for light in lights(report, axis):

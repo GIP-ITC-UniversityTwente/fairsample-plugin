@@ -118,6 +118,18 @@ def test_overall_line_and_thin_wording():
             "the map misses.") in s, s
 
 
+def test_every_group_thin():
+    rep = copy.deepcopy(REPORT)
+    for rows in rep["headline"]["by_axis"]["stratum"].values():
+        for r in rows:
+            r["verdict"] = "uninformative"
+    assert lights.headline(rep, "stratum").startswith("Cannot tell yet")
+    assert lights.sentences(rep, "stratum") == [
+        "Every group had too few places to tell. This is not the same as "
+        "low accuracy."]
+    assert len(lights.next_steps(rep, "stratum")) == 1
+
+
 def test_unknown_verdict_and_missing_axis():
     rep = copy.deepcopy(REPORT)
     rep["headline"]["by_axis"]["stratum"]["omission"][0]["verdict"] = "new"
