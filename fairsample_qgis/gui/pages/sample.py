@@ -11,6 +11,7 @@ from qgis.PyQt.QtWidgets import (QCheckBox, QLabel, QMessageBox,
 
 from ...core import export_fields, sample_summary
 from ..i18n import tr
+from ..widgets import make_drawer
 
 
 class SamplePage(QWidget):
@@ -48,6 +49,7 @@ class SamplePage(QWidget):
         self.adv.setText(tr("Advanced: extra files to save"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
+        make_drawer(self.adv)
         self.adv_box = QWidget()
         ab = QVBoxLayout(self.adv_box)
         ab.setContentsMargins(0, 0, 0, 0)

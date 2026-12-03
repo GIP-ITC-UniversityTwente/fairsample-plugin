@@ -11,6 +11,7 @@ from ...bridge import map_reference_task
 from ...core import audit_fields
 from ...core.map_reference import MapReference, check_inputs
 from ..i18n import tr
+from ..widgets import make_drawer
 
 _FLT = "Layers (*.gpkg *.geojson *.shp *.parquet)"
 
@@ -53,6 +54,7 @@ class MapReferencePage(QWidget):
         self.adv.setText(tr("Advanced: overlap, label columns, memory"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
+        make_drawer(self.adv)
         self.adv_box = QWidget()
         ab = QVBoxLayout(self.adv_box)
         ab.setContentsMargins(0, 0, 0, 0)

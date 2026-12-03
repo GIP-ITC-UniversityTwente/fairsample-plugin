@@ -11,6 +11,7 @@ from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
 
 from ...core import budget_fields as bf
 from ..i18n import tr
+from ..widgets import make_drawer
 
 
 class SizePage(QWidget):
@@ -87,6 +88,7 @@ class SizePage(QWidget):
         self.adv.setText(tr("Advanced: optimal allocation"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
+        make_drawer(self.adv)
         self.adv_box.setVisible(False)
         self.adv.toggled.connect(self.adv_box.setVisible)
         lay.addWidget(self.adv)
@@ -126,6 +128,7 @@ class SizePage(QWidget):
         self.prec_adv.setText(tr("Advanced: precision and expected accuracy"))
         self.prec_adv.setCheckable(True)
         self.prec_adv.setAutoRaise(True)
+        make_drawer(self.prec_adv)
         self.prec_box = QWidget()
         pb = QVBoxLayout(self.prec_box)
         pb.setContentsMargins(0, 0, 0, 0)

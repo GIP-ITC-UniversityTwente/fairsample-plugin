@@ -3,8 +3,8 @@
 step bar (numbered circles joined by a line, with the current step's name
 below). Colours come from the QGIS palette, so light and dark themes both
 work; no traffic-light colours (they mean results elsewhere)."""
-from qgis.PyQt.QtCore import Qt, pyqtSignal
-from qgis.PyQt.QtGui import QPalette
+from qgis.PyQt.QtCore import QPointF, QRectF, Qt, pyqtSignal
+from qgis.PyQt.QtGui import QPainter, QPainterPath, QPalette, QPen
 from qgis.PyQt.QtWidgets import (QFrame, QHBoxLayout, QLabel, QSizePolicy,
                                  QToolButton, QVBoxLayout, QWidget)
 
@@ -24,7 +24,6 @@ QToolButton#fsStep {
 QToolButton#fsStep:hover { border-color: palette(highlight); }
 QToolButton#fsStep[done="true"] {
     border-color: palette(highlight);
-    color: palette(highlight);
 }
 QToolButton#fsStep:checked {
     background: palette(highlight);
@@ -116,6 +115,35 @@ class StudyBar(QWidget):
         self.chip.setVisible(True)
 
 
+class StepButton(QToolButton):
+    """A step circle; a finished step keeps its number and gets a small
+    tick badge on the top-right of the ring (drawn, not a font glyph)."""
+    BADGE = 12
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        if not self.property("done"):
+            return
+        d = self.BADGE
+        r = QRectF(self.width() - d - 0.5, 0.5, d, d)
+        pal = self.palette()
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setPen(QPen(pal.color(QPalette.ColorRole.Window), 1.5))
+        p.setBrush(pal.color(QPalette.ColorRole.Highlight))
+        p.drawEllipse(r)
+        tick = QPainterPath(QPointF(r.left() + 0.27 * d, r.top() + 0.52 * d))
+        tick.lineTo(QPointF(r.left() + 0.44 * d, r.top() + 0.70 * d))
+        tick.lineTo(QPointF(r.left() + 0.75 * d, r.top() + 0.33 * d))
+        pen = QPen(pal.color(QPalette.ColorRole.HighlightedText), 1.6)
+        pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+        pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+        p.setPen(pen)
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawPath(tick)
+        p.end()
+
+
 class Stepper(QWidget):
     """Numbered circles joined by a line; the current step's name and
     'Step n of N' below. Any unlocked step is clickable; ``buttons`` (one
@@ -140,7 +168,7 @@ class Stepper(QWidget):
                                    QSizePolicy.Policy.Fixed)
                 row.addWidget(link, 1, Qt.AlignmentFlag.AlignVCenter)
                 self.links.append(link)
-            b = QToolButton()
+            b = StepButton()
             b.setObjectName("fsStep")
             b.setText(str(i + 1))
             b.setCheckable(True)
@@ -178,15 +206,15 @@ class Stepper(QWidget):
             + "</span>")
 
     def set_done(self, done):
-        """Mark finished steps (a set of indices): a tick in a highlight
-        ring. The current step keeps its number."""
+        """Mark finished steps (a set of indices): highlight ring and a tick
+        badge; the number stays. The current step gets no badge."""
         for i, b in enumerate(self.buttons):
             on = i in done and i != self.current
-            b.setText("✓" if on else str(i + 1))
             if bool(b.property("done")) != on:
                 b.setProperty("done", on)
                 b.style().unpolish(b)
                 b.style().polish(b)
+                b.update()
         self.done = set(done)
 
     def set_sample_ready(self, ready):

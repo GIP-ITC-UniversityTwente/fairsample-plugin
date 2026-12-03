@@ -5,7 +5,6 @@ one place is, and the random seed (Advanced, dice button). All logic is in
 the name stays on the Map & reference page below. There is no control for a
 non-probability selector (#19) whatever the purpose is.
 """
-from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
                                  QLabel, QLineEdit, QPushButton,
                                  QRadioButton, QSpinBox, QToolButton,
@@ -14,6 +13,7 @@ from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
 from ...core import design_fields as df
 from ...core import performance as perf
 from .map_reference import MapReferencePage
+from ..widgets import make_drawer
 from ..i18n import tr, tr_noop
 
 _CARD_HINT = {"instance": tr_noop("outlines of buildings"),
@@ -116,12 +116,7 @@ class ProductPage(QWidget):
         self.adv.setText(tr("Advanced: random seed, map sources, cores"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
-        self.adv.setArrowType(Qt.ArrowType.RightArrow)
-        self.adv.setToolButtonStyle(
-            Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-        self.adv.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.adv.toggled.connect(lambda on: self.adv.setArrowType(
-            Qt.ArrowType.DownArrow if on else Qt.ArrowType.RightArrow))
+        make_drawer(self.adv)
         self.adv_box = QWidget()
         avl = QVBoxLayout(self.adv_box)
         avl.setContentsMargins(0, 0, 0, 0)
