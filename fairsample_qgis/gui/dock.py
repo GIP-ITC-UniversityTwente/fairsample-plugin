@@ -23,6 +23,7 @@ from .pages.groups import GroupsPage
 from .pages.product import ProductPage
 from .pages.sample import SamplePage
 from .pages.size import SizePage
+from .widgets import radio_css
 from .pages.results import ResultsPage
 from .pages.start import MODE_CHECK, StartPage
 from .i18n import tr, tr_noop
@@ -127,6 +128,7 @@ class FairSampleDock(QDockWidget):
 
         self.drawer = Drawer()
         lay.addWidget(self.drawer)
+        root.setStyleSheet(radio_css(root))
         self.setWidget(root)
 
     def _fit_notes(self):
