@@ -16,7 +16,7 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QFileDialog,
 
 from ...bridge import design_layers
 from ...core import design_view, exports, groups, lights, results
-from ..dialogs import notes_dialog, report_dialog
+from ..dialogs import notes_dialog
 from ..i18n import tr
 
 COLOURS = {
@@ -292,10 +292,9 @@ class ResultsPage(QWidget):
 
     def _open_html(self):
         if self.res and self.res.report_html:
-            # in a panel inside QGIS; the browser only if that can't render it
-            if not report_dialog.show_report(self.res.report_html, self):
-                QDesktopServices.openUrl(
-                    QUrl.fromLocalFile(str(self.res.report_html)))
+            # in the browser: the report's layout needs a full web engine
+            QDesktopServices.openUrl(
+                QUrl.fromLocalFile(str(self.res.report_html)))
 
     def _export(self, exp):
         dest, _ = QFileDialog.getSaveFileName(

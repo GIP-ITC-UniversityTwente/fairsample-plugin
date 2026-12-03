@@ -469,8 +469,13 @@ class FairSampleDock(QDockWidget):
         """Tick the steps whose settings are complete, and Sample once a
         sample exists for this study."""
         done = {STEPS.index(i.label) for i in summary.items if i.ok}
-        if sample_summary.existing_design(self.study_path).exists:
+        ex = sample_summary.existing_design(self.study_path)
+        if ex.exists:
             done.add(STEPS.index("Sample"))
+            # Check mode: Results is done once a check report exists.
+            if self.mode == MODE_CHECK and any(
+                    f.endswith("_report.json") for f in ex.report_files):
+                done.add(STEPS.index("Results"))
             # Check mode: Label is done once the outlines drawn there are
             # the reference and every place is finished.
             if self.mode == MODE_CHECK and digitise.outlines_finished(
