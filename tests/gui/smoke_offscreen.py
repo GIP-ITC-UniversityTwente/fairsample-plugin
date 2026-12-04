@@ -634,6 +634,40 @@ def check_one_save_button():
     p.deleteLater()
 
 
+def map_classes_on_step_2():
+    """Land cover and Damage: a Classes table on step 2; a raster map hides
+    the confidence rows and the field, and needs a map value per class."""
+    from fairsample_qgis.core import map_classes as mc
+    from fairsample_qgis.gui.pages.map_reference import MapReferencePage
+    m = MapReferencePage(IFACE)
+    m.set_study(fresh_study("cls_inst.yaml", COMPLETE_STUDY))
+    m.set_task("instance")
+    ensure(m.classes_wrap.isHidden(), "classes shown for Buildings")
+    m.set_task("semantic")
+    ensure(not m.classes_wrap.isHidden(), "classes hidden for Land cover")
+    tif = os.path.join(WORK, "cover.tif")
+    open(tif, "w").close()
+    m.pred.setText(tif)
+    ensure(m.conf_field.isHidden() and m.conf_min_label.isHidden()
+           and m.class_field.isHidden(), "raster: confidence/field shown")
+    ensure(not m.class_table.isColumnHidden(1), "raster: no value column")
+    m.set_classes([mc.MapClass("tree", 10), mc.MapClass("crop", 40)])
+    m._add_row("", None)
+    m.class_table.item(2, 0).setText("water")
+    m.class_table.item(2, 1).setText("80")
+    got = [(c.name, c.value) for c in m.classes()]
+    ensure(got == [("tree", 10), ("crop", 40), ("water", 80)], str(got))
+    mr = m.inputs()
+    ensure(mr.values_needed and mr.classes and mr.confidence_field == "",
+           "inputs for a raster")
+    m.class_table.selectRow(0)
+    m._remove_rows()
+    ensure(m.class_table.rowCount() == 2, "remove row")
+    m.pred.setText(os.path.join(WORK, "adv_pred.gpkg"))
+    ensure(not m.conf_field.isHidden(), "vector: confidence hidden")
+    m.deleteLater()
+
+
 def advanced_check():
     from fairsample_qgis.core import audit_fields as af
     from fairsample_qgis.gui.pages.map_reference import MapReferencePage
@@ -1174,6 +1208,7 @@ def main():
     check("advanced drawers: product and groups", advanced_drawers)
     check("advanced drawers: size and sample", advanced_size_sample)
     check("advanced drawer: check mode", advanced_check)
+    check("step 2: the map's classes", map_classes_on_step_2)
     check("check mode: one Check and save for step 2", check_one_save_button)
     check("label page: place-by-place labelling", field_labels_page)
     check("label page: buildings by digitising", building_labels_page)

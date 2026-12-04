@@ -5,13 +5,17 @@ in ``core.map_reference``; the library runs in a QgsTask.
 """
 import os
 
-from qgis.PyQt.QtWidgets import (QButtonGroup, QComboBox, QFileDialog,
-                                 QFormLayout, QHBoxLayout, QLabel, QLineEdit,
-                                 QPushButton, QRadioButton, QToolButton,
+from qgis.PyQt.QtCore import Qt
+from qgis.PyQt.QtWidgets import (QAbstractItemView, QApplication,
+                                 QButtonGroup, QComboBox, QFileDialog,
+                                 QFormLayout, QHBoxLayout, QHeaderView,
+                                 QLabel, QLineEdit, QPushButton, QRadioButton,
+                                 QTableWidget, QTableWidgetItem, QToolButton,
                                  QVBoxLayout, QWidget)
 
 from ...bridge import map_reference_task
 from ...core import audit_fields, map_download
+from ...core import map_classes as mc
 from ...core import map_values as mv
 from ...core.map_reference import (MapReference, check_inputs,
                                    is_drawn_reference, read_saved)
@@ -60,9 +64,14 @@ class MapReferencePage(QWidget):
         self.conf_field.setPlaceholderText(tr("column name (optional)"))
         self.conf_min = QLineEdit()
         self.conf_min.setPlaceholderText(tr("e.g. 0.5"))
-        form.addRow(tr("Confidence column"), self.conf_field)
-        form.addRow(tr("Minimum confidence"), self.conf_min)
+        self.conf_field_label = QLabel(tr("Confidence column"))
+        self.conf_min_label = QLabel(tr("Minimum confidence"))
+        form.addRow(self.conf_field_label, self.conf_field)
+        form.addRow(self.conf_min_label, self.conf_min)
         lay.addLayout(form)
+        self._saved_field = ""
+        self._build_classes(lay)
+        self.pred.textChanged.connect(self._map_changed)
         self._build_advanced(lay)
         # The step's one button, last on the page (below Advanced).
         self.save_btn = QPushButton(tr("Check and save"))
@@ -107,6 +116,146 @@ class MapReferencePage(QWidget):
         self.ref_file_rb.toggled.connect(self._show_reference)
         self._labels_only = False
         self._show_reference()
+
+    def _build_classes(self, lay):
+        """Land cover and Damage: the map's classes, read from the map
+        (``core.map_classes``), saved by Check and save."""
+        self.classes_wrap = QWidget()
+        cl = QVBoxLayout(self.classes_wrap)
+        cl.setContentsMargins(0, 0, 0, 0)
+        cl.addWidget(QLabel(tr("<b>Classes</b><br>The classes the map "
+                               "uses. You give each sampled place one of "
+                               "them on the Label step.")))
+        frow = QHBoxLayout()
+        self.class_field_label = QLabel(tr("Field with the map's class"))
+        self.class_field = QComboBox()
+        frow.addWidget(self.class_field_label)
+        frow.addWidget(self.class_field, 1)
+        cl.addLayout(frow)
+        self.class_field.currentIndexChanged.connect(self._field_changed)
+        self.class_table = QTableWidget(0, 2)
+        self.class_table.setHorizontalHeaderLabels(
+            [tr("Class"), tr("Map value")])
+        self.class_table.horizontalHeader().setSectionResizeMode(
+            0, QHeaderView.ResizeMode.Stretch)
+        self.class_table.verticalHeader().setVisible(False)
+        self.class_table.setSelectionBehavior(
+            QAbstractItemView.SelectionBehavior.SelectRows)
+        self.class_table.setMinimumHeight(140)
+        cl.addWidget(self.class_table)
+        brow = QHBoxLayout()
+        self.read_classes_btn = QPushButton(tr("Read classes from the map"))
+        self.read_classes_btn.clicked.connect(self.read_classes)
+        self.add_class_btn = QPushButton(tr("Add"))
+        self.add_class_btn.clicked.connect(lambda: self._add_row("", None))
+        self.remove_class_btn = QPushButton(tr("Remove"))
+        self.remove_class_btn.clicked.connect(self._remove_rows)
+        brow.addWidget(self.read_classes_btn)
+        brow.addStretch(1)
+        brow.addWidget(self.add_class_btn)
+        brow.addWidget(self.remove_class_btn)
+        cl.addLayout(brow)
+        self.classes_hint = QLabel("")
+        self.classes_hint.setWordWrap(True)
+        cl.addWidget(self.classes_hint)
+        lay.addWidget(self.classes_wrap)
+        self.classes_wrap.setVisible(False)
+
+    def _values_needed(self):
+        return mc.needs_values(self.pred.text().strip(),
+                               self.class_field.currentData() or "")
+
+    def _map_changed(self, *_):
+        """A raster has no field and no confidence column; a vector map
+        lists its fields."""
+        path = self.pred.text().strip()
+        raster = bool(path) and mv.is_raster(path)
+        for w in (self.conf_field_label, self.conf_field,
+                  self.conf_min_label, self.conf_min):
+            w.setVisible(not raster)
+        keep = self.class_field.currentData() or self._saved_field
+        self.class_field.blockSignals(True)
+        self.class_field.clear()
+        fields = mv.map_fields(path)
+        for f in fields:
+            self.class_field.addItem(f, f)
+        if not keep:
+            keep = next((f for f in fields if f.lower() in
+                         ("class", "label", "damage", "landcover",
+                          "land_cover")), "")
+        self.class_field.setCurrentIndex(
+            max(0, self.class_field.findData(keep)))
+        self.class_field.blockSignals(False)
+        show = self._labels_only and bool(path) and not raster
+        self.class_field_label.setVisible(show)
+        self.class_field.setVisible(show)
+        self._field_changed()
+
+    def _field_changed(self, *_):
+        need = self._values_needed()
+        self.class_table.setColumnHidden(1, not need)
+        if not self.pred.text().strip():
+            hint = tr("Choose the map first, then press 'Read classes from "
+                      "the map'.")
+        elif need:
+            hint = tr("The map stores each class as a number (its map "
+                      "value). Rename a class if you like; keep its value.")
+        else:
+            hint = tr("The map stores the class names in this field. Keep "
+                      "the names as the map writes them.")
+        self.classes_hint.setText(hint)
+
+    def _add_row(self, name, value):
+        r = self.class_table.rowCount()
+        self.class_table.insertRow(r)
+        self.class_table.setItem(r, 0, QTableWidgetItem(str(name)))
+        if value is None:
+            text = ""
+        elif isinstance(value, float):
+            text = f"{value:g}"
+        else:
+            text = str(value)
+        v = QTableWidgetItem(text)
+        v.setTextAlignment(int(Qt.AlignmentFlag.AlignRight
+                               | Qt.AlignmentFlag.AlignVCenter))
+        self.class_table.setItem(r, 1, v)
+
+    def _remove_rows(self):
+        rows = sorted({i.row() for i in self.class_table.selectedIndexes()},
+                      reverse=True)
+        for r in rows:
+            self.class_table.removeRow(r)
+
+    def set_classes(self, classes):
+        self.class_table.setRowCount(0)
+        for c in classes:
+            self._add_row(c.name, c.value)
+
+    def classes(self):
+        out = []
+        for r in range(self.class_table.rowCount()):
+            n, v = self.class_table.item(r, 0), self.class_table.item(r, 1)
+            out.append(mc.MapClass(n.text().strip() if n else "",
+                                   mc.parse_value(v.text() if v else "")))
+        return out
+
+    def read_classes(self):
+        """Fill the table from the map (pixel values or the field's
+        values). Replaces the rows on screen; saved by Check and save."""
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            rows = mc.read_from_map(self.pred.text().strip(),
+                                    self.class_field.currentData() or "")
+        except mv.FieldLabelError as exc:
+            self._show(str(exc), False)
+            return
+        finally:
+            QApplication.restoreOverrideCursor()
+        self.set_classes(rows)
+        self._field_changed()
+        self.status.setText(tr("%1 classes read from the map. Check the "
+                               "names, then press Check and save.")
+                            .replace("%1", str(len(rows))))
 
     def _show_reference(self, *_):
         """Hide what cannot be used for this map type and choice."""
@@ -241,6 +390,8 @@ class MapReferencePage(QWidget):
         self.download_btn.setVisible(bool(self._products))
         self._labels_only = task != audit_fields.TASK_INSTANCE
         self._show_reference()
+        self.classes_wrap.setVisible(self._labels_only)
+        self._map_changed()
 
     def _download(self):
         if not self.study_path:
@@ -262,7 +413,11 @@ class MapReferencePage(QWidget):
         """Show what the study already holds (map, reference, name)."""
         self.study_path = path
         saved = read_saved(path) if path else MapReference()
+        self._saved_field = mv.read_source(path).field if path else ""
+        self.class_field.clear()
         self.pred.setText(saved.predicted)
+        self._map_changed()
+        self.set_classes(mc.read_saved(path) if path else [])
         self.ref.setText(saved.reference)
         (self.ref_here if saved.label_here
          else self.ref_file_rb).setChecked(True)
@@ -280,10 +435,17 @@ class MapReferencePage(QWidget):
         except ValueError:
             cmin = None
         here = self._labels_only or self.ref_here.isChecked()
-        return MapReference(self.pred.text().strip(), self.ref.text().strip(),
-                            self.name.text().strip(),
-                            self.conf_field.text().strip(), cmin,
-                            label_here=here)
+        raster = mv.is_raster(self.pred.text().strip())
+        mr = MapReference(self.pred.text().strip(), self.ref.text().strip(),
+                          self.name.text().strip(),
+                          "" if raster else self.conf_field.text().strip(),
+                          cmin, label_here=here)
+        if self._labels_only:
+            mr.classes = self.classes()
+            mr.values_needed = self._values_needed()
+            mr.class_field = ("" if raster
+                              else self.class_field.currentData() or "")
+        return mr
 
     def set_reference(self, path):
         """Fill in the reference: the outlines drawn in FairSample keep

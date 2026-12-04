@@ -124,67 +124,67 @@
         <translation>Grande</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="111"/>
+        <location filename="../core/digitise.py" line="117"/>
         <source>The sample's settings file has no CRS or tile size. Run the design again.</source>
         <translation>El archivo de configuración de la muestra no tiene SRC ni tamaño de lugar. Ejecute de nuevo el diseño.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="169"/>
+        <location filename="../core/digitise.py" line="175"/>
         <source>The outlines file has no CRS.</source>
         <translation>El archivo de contornos no tiene SRC.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="240"/>
+        <location filename="../core/digitise.py" line="246"/>
         <source>Drawing outlines is for the Buildings check only.</source>
         <translation>Dibujar contornos solo sirve para la comprobación de Edificios.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="244"/>
+        <location filename="../core/digitise.py" line="250"/>
         <source>Run the design first to get the places to draw in.</source>
         <translation>Ejecute primero el diseño para obtener los lugares donde dibujar.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="254"/>
+        <location filename="../core/digitise.py" line="260"/>
         <source>The saved labelling is for another kind of check. Move inputs/labelling.json out of the study folder to start again.</source>
         <translation>El etiquetado guardado es de otro tipo de comprobación. Mueva inputs/labelling.json fuera de la carpeta del estudio para empezar de nuevo.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="105"/>
+        <location filename="../core/digitise.py" line="111"/>
         <source>The sample was not found. Run the design first.</source>
         <translation>No se encontró la muestra. Ejecute primero el diseño.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="108"/>
+        <location filename="../core/digitise.py" line="114"/>
         <source>The sample's settings file could not be read. Run the design again.</source>
         <translation>No se pudo leer el archivo de configuración de la muestra. Ejecute de nuevo el diseño.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="127"/>
+        <location filename="../core/digitise.py" line="133"/>
         <source>The sample file could not be read. Run the design again.</source>
         <translation>No se pudo leer el archivo de la muestra. Ejecute de nuevo el diseño.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="159"/>
+        <location filename="../core/digitise.py" line="165"/>
         <source>The outlines file is open in another program. Close it and try again.</source>
         <translation>El archivo de contornos está abierto en otro programa. Ciérrelo e inténtelo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="214"/>
+        <location filename="../core/digitise.py" line="220"/>
         <source>No outline is inside this place yet. Draw the buildings, or press 'No buildings here'.</source>
         <translation>Todavía no hay ningún contorno dentro de este lugar. Dibuje los edificios o pulse «Aquí no hay edificios».</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="336"/>
+        <location filename="../core/digitise.py" line="342"/>
         <source>%1 places are not finished yet. Finish them, or mark them 'No buildings here'.</source>
         <translation>%1 lugares aún no están terminados. Termínelos o márquelos como «Aquí no hay edificios».</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="340"/>
+        <location filename="../core/digitise.py" line="346"/>
         <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
         <translation>%1 lugares están marcados como «No se puede saber». Cómo se tratan depende de la decisión de método (D5), así que la comprobación aún no puede ejecutarse. Dibújelos, o márquelos como «Aquí no hay edificios» si ya puede.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="221"/>
+        <location filename="../core/digitise.py" line="227"/>
         <source>This place has %1 outline(s). Delete them first, or press 'Mark place done'.</source>
         <translation>Este lugar tiene %1 contorno(s). Bórrelos primero o pulse «Marcar el lugar como terminado».</translation>
     </message>
@@ -224,12 +224,12 @@
         <translation>Indique primero la lista de clases (al menos dos) en «Mapa y referencia» y luego vuelva a etiquetar.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="409"/>
+        <location filename="../core/field_labels.py" line="419"/>
         <source>Some labels are not in the class list.</source>
         <translation>Algunas etiquetas no están en la lista de clases.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="412"/>
+        <location filename="../core/field_labels.py" line="422"/>
         <source>Nothing is labelled yet.</source>
         <translation>Todavía no hay nada etiquetado.</translation>
     </message>
@@ -254,7 +254,7 @@
         <translation>El etiquetado guardado tiene lugares que no están en esta muestra (probablemente el diseño se volvió a hacer). Mueva inputs/labelling.json fuera de la carpeta del estudio para empezar de nuevo.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="433"/>
+        <location filename="../core/field_labels.py" line="443"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>El archivo de etiquetas está abierto en otro programa (a menudo Excel). Ciérrelo y guarde de nuevo.</translation>
     </message>
@@ -284,7 +284,7 @@
         <translation>%1 lugares aún no tienen clase. Dé una clase a cada lugar en el paso «Etiquetas».</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="385"/>
+        <location filename="../core/field_labels.py" line="395"/>
         <source>The map's class of the sampled places could not be read: %1</source>
         <translation>No se pudo leer la clase del mapa de los lugares de la muestra: %1</translation>
     </message>
@@ -299,7 +299,7 @@
         <translation>«%1» no es una de las clases de este estudio.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="418"/>
+        <location filename="../core/field_labels.py" line="428"/>
         <source>%1 labelled places have no map class: the map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
         <translation>%1 lugares etiquetados no tienen clase del mapa: el mapa no tiene nada allí (un mapa de contornos de edificios, por ejemplo, deja vacía la mayor parte del terreno). Elija «El terreno que el mapa deja vacío cuenta como» y guarde de nuevo.</translation>
     </message>
@@ -394,6 +394,56 @@
         <translation>Datos insuficientes: muy pocos lugares para decidir. No es lo mismo que una exactitud baja.</translation>
     </message>
     <message>
+        <location filename="../core/map_classes.py" line="137"/>
+        <source>List the map's classes (press 'Read classes from the map').</source>
+        <translation>Indique las clases del mapa (pulse «Leer las clases del mapa»).</translation>
+    </message>
+    <message>
+        <location filename="../core/map_classes.py" line="141"/>
+        <source>Every class needs a name.</source>
+        <translation>Cada clase necesita un nombre.</translation>
+    </message>
+    <message>
+        <location filename="../core/map_classes.py" line="97"/>
+        <source>Choose the map you want to check first.</source>
+        <translation>Elija primero el mapa que quiere comprobar.</translation>
+    </message>
+    <message>
+        <location filename="../core/map_classes.py" line="148"/>
+        <source>Every class needs the map's value (a number).</source>
+        <translation>Cada clase necesita el valor del mapa (un número).</translation>
+    </message>
+    <message>
+        <location filename="../core/map_classes.py" line="104"/>
+        <source>Choose the field with the map's class first.</source>
+        <translation>Elija primero el campo con la clase del mapa.</translation>
+    </message>
+    <message>
+        <location filename="../core/map_classes.py" line="144"/>
+        <source>Each class name may be used once: %1</source>
+        <translation>Cada nombre de clase solo puede usarse una vez: %1</translation>
+    </message>
+    <message>
+        <location filename="../core/map_classes.py" line="152"/>
+        <source>Each map value may be used once: %1</source>
+        <translation>Cada valor del mapa solo puede usarse una vez: %1</translation>
+    </message>
+    <message>
+        <location filename="../core/map_classes.py" line="122"/>
+        <source>The field has more than %1 different values, so it does not look like a class field.</source>
+        <translation>El campo tiene más de %1 valores distintos, así que no parece un campo de clases.</translation>
+    </message>
+    <message>
+        <location filename="../core/map_classes.py" line="130"/>
+        <source>The map's classes could not be read: %1</source>
+        <translation>No se pudieron leer las clases del mapa: %1</translation>
+    </message>
+    <message>
+        <location filename="../core/map_classes.py" line="67"/>
+        <source>The map has more than %1 different values, so it does not look like a map of classes.</source>
+        <translation>El mapa tiene más de %1 valores distintos, así que no parece un mapa de clases.</translation>
+    </message>
+    <message>
         <location filename="../core/map_values.py" line="76"/>
         <source>Choose how the map's class of a place is read.</source>
         <translation>Elija cómo se lee la clase del mapa en un lugar.</translation>
@@ -404,14 +454,9 @@
         <translation>Elija primero el mapa que quiere comprobar (en «Mapa y referencia»).</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="159"/>
+        <location filename="../core/map_values.py" line="160"/>
         <source>Run the design first to get the places to label.</source>
         <translation>Ejecute primero el diseño para obtener los lugares que etiquetar.</translation>
-    </message>
-    <message>
-        <location filename="../core/map_values.py" line="175"/>
-        <source>The map's classes could not be read: %1</source>
-        <translation>No se pudieron leer las clases del mapa: %1</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="84"/>
@@ -420,13 +465,13 @@
     </message>
     <message>
         <location filename="../core/map_values.py" line="145"/>
-        <source>The map is a raster: give the pixel value of each class (class values) in the study settings first.</source>
-        <translation>El mapa es un ráster: indique primero el valor de píxel de cada clase (valores de clase) en la configuración del estudio.</translation>
+        <source>The map is a raster: give the map value of each class under 'Classes' on the Product step first.</source>
+        <translation>El mapa es un ráster: indique primero el valor del mapa de cada clase en «Clases» en el paso «Producto».</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="150"/>
-        <source>Choose the field of the map that holds its class.</source>
-        <translation>Elija el campo del mapa que contiene su clase.</translation>
+        <source>Choose the field with the map's class under 'Classes' on the Product step.</source>
+        <translation>Elija el campo con la clase del mapa en «Clases» en el paso «Producto».</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="139"/>
@@ -434,7 +479,7 @@
         <translation>No se encontró el archivo del mapa: %1</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="153"/>
+        <location filename="../core/map_values.py" line="154"/>
         <source>The map has no field '%1'. Choose the field that holds its class.</source>
         <translation>El mapa no tiene el campo «%1». Elija el campo que contiene su clase.</translation>
     </message>
@@ -474,12 +519,12 @@
         <translation>%1 lugares terminados no tienen proporciones del mapa.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="375"/>
+        <location filename="../core/point_grid.py" line="386"/>
         <source>%1 places are not finished yet. Give every point of every place a class.</source>
         <translation>%1 lugares aún no están terminados. Dé una clase a cada punto de cada lugar.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="379"/>
+        <location filename="../core/point_grid.py" line="390"/>
         <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
         <translation>%1 lugares están marcados como «No se puede saber». Cómo se tratan depende de la decisión de método (D5), así que la comprobación aún no puede ejecutarse. Etiquete sus puntos si ya puede.</translation>
     </message>
@@ -889,7 +934,7 @@
         <translation>Sus contornos dibujados se han indicado como referencia. Elija el mapa que está comprobando y luego guarde.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="562"/>
+        <location filename="../gui/dock.py" line="564"/>
         <source>Open study</source>
         <translation>Abrir un estudio</translation>
     </message>
@@ -1469,129 +1514,174 @@
         <translation>La clase del mapa (se lee al guardar el archivo de etiquetas)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="70"/>
+        <location filename="../gui/pages/map_class_box.py" line="72"/>
         <source>(not counted: refuse)</source>
         <translation>(no se cuenta: rechazar)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="71"/>
+        <location filename="../gui/pages/map_class_box.py" line="73"/>
         <source>(no class)</source>
         <translation>(sin clase)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="78"/>
+        <location filename="../gui/pages/map_class_box.py" line="80"/>
         <source>Choose the map under 'Map and reference' first.</source>
         <translation>Elija primero el mapa en «Mapa y referencia».</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="81"/>
-        <source>The map is a raster: its pixel value of each class comes from the class values in the study settings.</source>
-        <translation>El mapa es un ráster: el valor de píxel de cada clase viene de los valores de clase en la configuración del estudio.</translation>
+        <location filename="../gui/pages/map_class_box.py" line="83"/>
+        <source>The map is a raster: the map value of each class is set under 'Classes' on the Product step.</source>
+        <translation>El mapa es un ráster: el valor del mapa de cada clase se indica en «Clases» en el paso «Producto».</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="85"/>
+        <location filename="../gui/pages/map_class_box.py" line="87"/>
         <source>Only read when you run the check, so the map's answer is never shown while you label.</source>
         <translation>Solo se lee al ejecutar la comprobación, así que la respuesta del mapa nunca se muestra mientras etiqueta.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="89"/>
+        <location filename="../gui/pages/map_class_box.py" line="91"/>
         <source>Only used when the labels file is saved, so the map's answer is never shown while you label.</source>
         <translation>Solo se usa al guardar el archivo de etiquetas, así que la respuesta del mapa nunca se muestra mientras etiqueta.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="44"/>
+        <location filename="../gui/pages/map_reference.py" line="54"/>
         <source>I don't have this map: download it for my area</source>
         <translation>No tengo este mapa: descargarlo para mi área</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="51"/>
+        <location filename="../gui/pages/map_reference.py" line="61"/>
         <source>Name for the report *</source>
         <translation>Nombre para el informe *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="54"/>
+        <location filename="../gui/pages/map_reference.py" line="64"/>
         <source>column name (optional)</source>
         <translation>nombre de columna (opcional)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="56"/>
+        <location filename="../gui/pages/map_reference.py" line="66"/>
         <source>e.g. 0.5</source>
         <translation>p. ej. 0.5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="57"/>
+        <location filename="../gui/pages/map_reference.py" line="67"/>
         <source>Confidence column</source>
         <translation>Columna de confianza</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="58"/>
+        <location filename="../gui/pages/map_reference.py" line="68"/>
         <source>Minimum confidence</source>
         <translation>Confianza mínima</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="78"/>
+        <location filename="../gui/pages/map_reference.py" line="93"/>
         <source>I will draw the buildings in FairSample (Label step)</source>
         <translation>Dibujaré los edificios en FairSample (paso «Etiquetas»)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="79"/>
+        <location filename="../gui/pages/map_reference.py" line="94"/>
         <source>I have a reference file</source>
         <translation>Tengo un archivo de referencia</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="93"/>
+        <location filename="../gui/pages/map_reference.py" line="108"/>
         <source>Checked reference *</source>
         <translation>Referencia verificada *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="95"/>
+        <location filename="../gui/pages/map_reference.py" line="110"/>
         <source>The checked class of each place is given on the Label step: label the sampled places in FairSample, or load labels made elsewhere.</source>
         <translation>La clase verificada de cada lugar se da en el paso «Etiquetas»: etiquete los lugares de la muestra en FairSample, o cargue etiquetas hechas en otro lugar.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="115"/>
+        <location filename="../gui/pages/map_reference.py" line="147"/>
+        <source>Read classes from the map</source>
+        <translation>Leer las clases del mapa</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="149"/>
+        <source>Add</source>
+        <translation>Añadir</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="198"/>
+        <source>Choose the map first, then press 'Read classes from the map'.</source>
+        <translation>Elija primero el mapa y luego pulse «Leer las clases del mapa».</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="270"/>
         <source>Advanced settings</source>
         <translation>Ajustes avanzados</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="155"/>
+        <location filename="../gui/pages/map_reference.py" line="310"/>
         <source>Check and save below saves these too.</source>
         <translation>«Comprobar y guardar» abajo también los guarda.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="306"/>
+        <location filename="../gui/pages/map_reference.py" line="475"/>
         <source>Product settings saved.</source>
         <translation>Ajustes del producto guardados.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="311"/>
+        <location filename="../gui/pages/map_reference.py" line="480"/>
         <source>The confidence limit must be a number, for example 0.5.</source>
         <translation>El límite de confianza debe ser un número, por ejemplo 0.5.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="319"/>
+        <location filename="../gui/pages/map_reference.py" line="488"/>
         <source>Checking...</source>
         <translation>Comprobando...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="37"/>
+        <location filename="../gui/pages/map_reference.py" line="47"/>
         <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
         <translation>&lt;b&gt;Mapa y referencia&lt;/b&gt;&lt;br&gt;¿Qué mapa está comprobando y frente a qué?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="131"/>
+        <location filename="../gui/pages/map_reference.py" line="126"/>
+        <source>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;The classes the map uses. You give each sampled place one of them on the Label step.</source>
+        <translation>&lt;b&gt;Clases&lt;/b&gt;&lt;br&gt;Las clases que usa el mapa. En el paso «Etiquetas» da una de ellas a cada lugar de la muestra.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="138"/>
+        <source>Class</source>
+        <translation>Clase</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="138"/>
+        <source>Map value</source>
+        <translation>Valor del mapa</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="201"/>
+        <source>The map stores each class as a number (its map value). Rename a class if you like; keep its value.</source>
+        <translation>El mapa guarda cada clase como un número (su valor del mapa). Puede renombrar una clase; mantenga su valor.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="204"/>
+        <source>The map stores the class names in this field. Keep the names as the map writes them.</source>
+        <translation>El mapa guarda los nombres de las clases en este campo. Mantenga los nombres tal como los escribe el mapa.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="286"/>
         <source>How much overlap counts as a match</source>
         <translation>Cuánto solape cuenta como coincidencia</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="143"/>
+        <location filename="../gui/pages/map_reference.py" line="298"/>
         <source>Where to read the map and the reference</source>
         <translation>Dónde leer el mapa y la referencia</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="240"/>
+        <location filename="../gui/pages/map_reference.py" line="398"/>
         <source>Open or create a study first.</source>
         <translation>Abra o cree primero un estudio.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="256"/>
+        <source>%1 classes read from the map. Check the names, then press Check and save.</source>
+        <translation>%1 clases leídas del mapa. Revise los nombres y luego pulse «Comprobar y guardar».</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="19"/>

@@ -113,8 +113,8 @@ def test_plain_refusals_before_the_library():
     data["audit"]["predicted"] = "classmap.tif"
     yaml.safe_dump(data, open(q, "w", encoding="utf-8"))
     open(os.path.join(os.path.dirname(q), "classmap.tif"), "wb").close()
-    assert "class values" in _raises(mv.labels_for, q, mv.MapSource(),
-                                     DAMAGE)
+    assert "map value of each class" in _raises(mv.labels_for, q,
+                                                mv.MapSource(), DAMAGE)
 
 
 def test_damage_map_label_comes_from_the_library_and_is_exported():

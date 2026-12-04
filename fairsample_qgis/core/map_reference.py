@@ -33,6 +33,13 @@ class MapReference:
     #: The reference is made in FairSample on step 6 (labels, or drawn
     #: outlines), not chosen as a file here.
     label_here: bool = False
+    #: Land cover and Damage: the map's classes (``map_classes.MapClass``
+    #: rows); None leaves the saved ones as they are.
+    classes: list | None = None
+    #: The map stores its classes as numbers (raster, number field).
+    values_needed: bool = False
+    #: A vector map's field with the class ('' for a raster).
+    class_field: str = ""
 
 
 @dataclass
@@ -60,6 +67,11 @@ def check_inputs(mr: MapReference) -> str:
         return NEEDS_TARGET
     if mr.confidence_field and mr.confidence_min is None:
         return "Enter the lowest confidence to keep, or clear the field."
+    if mr.classes is not None:
+        from . import map_classes
+        if not mr.values_needed and not mr.class_field:
+            return "Choose the field with the map's class."
+        return map_classes.check(mr.classes, mr.values_needed)
     return ""
 
 
@@ -99,6 +111,9 @@ def build_fields(data: dict, mr: MapReference, predicted_path=None,
         # made at step 6: no file of its own here (Damage and Land cover
         # use audit.labels; Buildings get the drawn outlines at step 6)
         audit.pop("reference", None)
+    if mr.classes is not None:
+        from . import map_classes
+        audit = map_classes.apply(audit, mr.classes, mr.values_needed)
     out["design"], out["audit"] = design, audit
     return out
 
@@ -229,6 +244,14 @@ def apply(study_path, mr: MapReference, filter_fn=None) -> ApplyResult:
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
+    if mr.classes is not None and mr.class_field:
+        from . import map_values as mv
+        src = mv.read_source(study_path)
+        src.field = mr.class_field
+        try:
+            mv.save_source(study_path, src)
+        except mv.FieldLabelError as exc:
+            return ApplyResult(message=str(exc))
     msg = "Map and reference saved."
     if not validated:
         msg += GROUPS_LATER

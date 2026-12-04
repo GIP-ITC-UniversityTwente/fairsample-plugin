@@ -143,12 +143,13 @@ def _inputs(study_path, src: MapSource):
     if is_raster(path):
         if not codes:
             raise FieldLabelError(tr(
-                "The map is a raster: give the pixel value of each class "
-                "(class values) in the study settings first."))
+                "The map is a raster: give the map value of each class "
+                "under 'Classes' on the Product step first."))
     else:
         if not src.field:
-            raise FieldLabelError(tr("Choose the field of the map that holds "
-                                     "its class."))
+            raise FieldLabelError(tr("Choose the field with the map's "
+                                     "class under 'Classes' on the Product "
+                                     "step."))
         if src.field not in map_fields(path):
             raise FieldLabelError(tr("The map has no field '%1'. Choose the "
                                      "field that holds its class.")

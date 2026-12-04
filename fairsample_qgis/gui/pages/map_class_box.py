@@ -62,8 +62,10 @@ class MapClassBox(QGroupBox):
                                "land_cover")), "")
                 src.field = guess
             self.field.setCurrentIndex(max(0, self.field.findData(src.field)))
-            self.field.setVisible(not raster)
-            self.field_label.setVisible(not raster)
+            # chosen on the Product step with the classes; kept here only
+            # so a change of rule or outside class saves it unchanged
+            self.field.setVisible(False)
+            self.field_label.setVisible(False)
             self.assign.setCurrentIndex(max(0, self.assign.findData(
                 src.assign)))
             self.outside.clear()
@@ -78,9 +80,9 @@ class MapClassBox(QGroupBox):
                 self.hint.setText(tr("Choose the map under 'Map and "
                                      "reference' first."))
             elif raster:
-                self.hint.setText(tr("The map is a raster: its pixel value "
-                                     "of each class comes from the class "
-                                     "values in the study settings."))
+                self.hint.setText(tr("The map is a raster: the map value "
+                                     "of each class is set under 'Classes' "
+                                     "on the Product step."))
             elif self.damage:
                 self.hint.setText(tr("Only read when you run the check, so "
                                      "the map's answer is never shown while "
@@ -93,7 +95,9 @@ class MapClassBox(QGroupBox):
             self._loading = False
 
     def source(self):
-        return mv.MapSource(field=self.field.currentData() or "",
+        saved = (mv.read_source(self.study_path).field
+                 if self.study_path else "")
+        return mv.MapSource(field=saved or self.field.currentData() or "",
                             assign=self.assign.currentData() or "centroid",
                             outside=self.outside.currentData() or "")
 
