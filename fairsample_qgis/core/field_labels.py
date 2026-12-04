@@ -164,6 +164,12 @@ class FieldLabels:
         d, s, n = len(self.labels), len(self.skipped), len(self.order)
         return Counts(d, s, n - d - s, n)
 
+    def places_marked(self, status="skipped") -> str:
+        """Place numbers (as in 'Place n of N') with this status, e.g.
+        '3, 19'."""
+        return ", ".join(str(i + 1) for i, u in enumerate(self.order)
+                         if self.status(u) == status)
+
     def first_open(self, start=0):
         """Index of the first open place at or after ``start``, wrapping;
         None when nothing is open."""
@@ -281,7 +287,8 @@ def check_ready(study_path) -> str:
     if csv_path and os.path.exists(csv_path) \
             and os.path.exists(labelling_path(study_path)):
         try:
-            k = open_session(study_path, csv_path).counts()
+            sess = open_session(study_path, csv_path)
+            k = sess.counts()
         except FieldLabelError as exc:
             msgs.append(str(exc))
         else:
@@ -291,10 +298,12 @@ def check_ready(study_path) -> str:
                             .replace("%1", str(k.remaining)))
             if k.done and k.skipped:
                 msgs.append(tr(
-                    "%1 places are marked \"Can't tell\". How they are "
-                    "treated waits on the method decision (D5), so the "
-                    "check cannot run yet. Label them if you can now.")
-                    .replace("%1", str(k.skipped)))
+                    "%1 places are marked \"Can't tell\" (place %2). How "
+                    "they are treated waits on the method decision (D5), "
+                    "so the check cannot run yet. Give them a class on the "
+                    "Label step if you can now.")
+                    .replace("%1", str(k.skipped))
+                    .replace("%2", sess.places_marked()))
     labels = str(audit.get("labels") or "").strip()
     if not labels:
         msgs.append(tr("Save the labels file on the Label step (or load labels "

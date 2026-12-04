@@ -214,22 +214,22 @@
         <translation>Het steekproefbestand vermeldt een plek meer dan één keer.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="247"/>
+        <location filename="../core/field_labels.py" line="253"/>
         <source>Give the list of classes first (at least two) under 'Map and reference', then come back to label.</source>
         <translation>Geef eerst de lijst met klassen (minstens twee) onder 'Kaart en referentie', en kom dan terug om te labelen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="300"/>
+        <location filename="../core/field_labels.py" line="309"/>
         <source>Save the labels file on the Label step (or load labels made elsewhere) first. The check reads the classes from it.</source>
         <translation>Sla eerst het labelbestand op bij de stap 'Labels' (of laad elders gemaakte labels). De controle leest de klassen uit dat bestand.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="322"/>
+        <location filename="../core/field_labels.py" line="331"/>
         <source>Some labels are not in the class list.</source>
         <translation>Sommige labels staan niet in de klassenlijst.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="325"/>
+        <location filename="../core/field_labels.py" line="334"/>
         <source>Nothing is labelled yet.</source>
         <translation>Er is nog niets gelabeld.</translation>
     </message>
@@ -244,32 +244,32 @@
         <translation>Het steekproefbestand is geopend in een ander programma (vaak Excel). Sluit het en probeer opnieuw.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="200"/>
+        <location filename="../core/field_labels.py" line="206"/>
         <source>No place to save the labelling.</source>
         <translation>Er is geen plek om het labelwerk op te slaan.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="230"/>
+        <location filename="../core/field_labels.py" line="236"/>
         <source>The saved labelling has places that are not in this sample (the design was probably drawn again). Move inputs/labelling.json out of the study folder to start again.</source>
         <translation>Het opgeslagen labelwerk bevat plekken die niet in deze steekproef zitten (het ontwerp is waarschijnlijk opnieuw getrokken). Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="346"/>
+        <location filename="../core/field_labels.py" line="355"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>Het labelbestand is geopend in een ander programma (vaak Excel). Sluit het en sla opnieuw op.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="211"/>
+        <location filename="../core/field_labels.py" line="217"/>
         <source>The labelling file is open in another program. Close it and try again.</source>
         <translation>Het labelwerkbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="224"/>
+        <location filename="../core/field_labels.py" line="230"/>
         <source>The saved labelling could not be read. Move inputs/labelling.json out of the study folder to start again.</source>
         <translation>Het opgeslagen labelwerk kon niet worden gelezen. Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="255"/>
+        <location filename="../core/field_labels.py" line="261"/>
         <source>Some saved labels use classes that are no longer in the study's list: %1.</source>
         <translation>Sommige opgeslagen labels gebruiken klassen die niet meer in de lijst van de studie staan: %1.</translation>
     </message>
@@ -279,29 +279,29 @@
         <translation>Plek %1 zit niet in de steekproef. Na de trekking kunnen geen plekken worden toegevoegd.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="182"/>
+        <location filename="../core/field_labels.py" line="188"/>
         <source>'%1' is not one of this study's classes.</source>
         <translation>'%1' is geen van de klassen van deze studie.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="306"/>
+        <location filename="../core/field_labels.py" line="315"/>
         <source>The labels file could not be found: %1. Save the labels on the Label step again.</source>
         <translation>Het labelbestand is niet gevonden: %1. Sla de labels opnieuw op bij de stap 'Labels'.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="331"/>
+        <location filename="../core/field_labels.py" line="340"/>
         <source>%1 labelled places have no map class: the map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
         <translation>%1 gelabelde plekken hebben geen klasse van de kaart: de kaart heeft daar niets (een kaart met gebouwomtrekken laat bijvoorbeeld de meeste grond leeg). Kies 'Grond die de kaart leeg laat telt als' en sla opnieuw op.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="289"/>
+        <location filename="../core/field_labels.py" line="296"/>
         <source>%1 places have no class yet. Give every place a class on the Label step.</source>
         <translation>%1 plekken hebben nog geen klasse. Geef elke plek een klasse bij de stap 'Labels'.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="293"/>
-        <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label them if you can now.</source>
-        <translation>%1 plekken zijn gemarkeerd als 'Kan ik niet zeggen'. Hoe ze worden behandeld wacht op de methodebeslissing (D5), dus de controle kan nog niet draaien. Label ze nu als dat kan.</translation>
+        <location filename="../core/field_labels.py" line="300"/>
+        <source>%1 places are marked "Can't tell" (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
+        <translation>%1 plekken zijn gemarkeerd als "Niet te zeggen" (plek %2). Hoe ze worden behandeld wacht op de methodebeslissing (D5), dus de controle kan nog niet draaien. Geef ze een klasse bij de stap 'Labels' als dat nu kan.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -1194,32 +1194,32 @@
         <translation>Label elke bemonsterde plek. Kijk alleen naar het beeld; het eigen antwoord van de kaart wordt niet getoond.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="232"/>
+        <location filename="../gui/pages/field_labels.py" line="235"/>
         <source>Save labels file</source>
         <translation>Labelbestand opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="269"/>
+        <location filename="../gui/pages/field_labels.py" line="272"/>
         <source>The check will use this file.</source>
         <translation>De controle gebruikt dit bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="259"/>
+        <location filename="../gui/pages/field_labels.py" line="262"/>
         <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
         <translation>%1 gelabelde plekken opgeslagen in %2. Plekken gemarkeerd als 'Kan ik niet zeggen' staan niet in het bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="263"/>
+        <location filename="../gui/pages/field_labels.py" line="266"/>
         <source>The map's class is NOT in the file, so the check cannot use it yet: %1</source>
         <translation>De klasse van de kaart staat NIET in het bestand, dus de controle kan het nog niet gebruiken: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="153"/>
+        <location filename="../gui/pages/field_labels.py" line="156"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Plek %1 van %2 (unit_id %3)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="164"/>
+        <location filename="../gui/pages/field_labels.py" line="167"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>klaar %1, overgeslagen %2, resterend %3 van %4</translation>
     </message>

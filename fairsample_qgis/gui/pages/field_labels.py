@@ -106,7 +106,10 @@ class FieldLabelPage(QWidget):
                 self.session = fl.open_session(self.study_path,
                                                self.design_csv)
                 first = self.session.first_open()
-                self.index = first if first is not None else 0
+                if first is None:   # all done: go to a "Can't tell" place
+                    first = next((i for i, u in enumerate(self.session.order)
+                                  if self.session.status(u) == "skipped"), 0)
+                self.index = first
             except fl.FieldLabelError as exc:
                 self.intro.setText(str(exc))
         elif self.study_path:
