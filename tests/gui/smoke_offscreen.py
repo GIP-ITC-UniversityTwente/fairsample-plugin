@@ -701,19 +701,35 @@ def field_labels_page():
     pg.ref_col.setEditText("ref_label")
     pg._save_cols()
     total = len(f.session.order)
-    ensure(f.counter.text() == "done 0, skipped 0, remaining %d of %d"
-           % (total, total), f.counter.text())
+    ensure(f.counter.text().startswith(
+        "done 0, skipped 0, remaining %d of %d" % (total, total)),
+        f.counter.text())
+    ensure("no class yet" in f.place.text(), f.place.text())
     first = f.current()
     f.class_buttons[1].click()
     ensure(f.session.labels[first] == "minor", "label not stored")
     f.skip_btn.click()
     c = f.session.counts()
     ensure((c.done, c.skipped) == (1, 1), "counts %s" % (c,))
-    ensure("skipped 1" in f.counter.text(), f.counter.text())
+    ensure("skipped 1" in f.counter.text()
+           and "Unfinished: place 2, 3" in f.counter.text(), f.counter.text())
     f.back_btn.click()
     f.back_btn.click()
     ensure(f.current() == first and f.class_buttons[1].isChecked(),
            "back did not show the label")
+    f.unfinished_btn.click()
+    ensure(f.index == 1 and "Can't tell" in f.place.text(),
+           "Next unfinished did not go to the Can't tell place")
+    f.unfinished_btn.click()
+    ensure(f.index == 2 and "no class yet" in f.place.text(),
+           "Next unfinished did not go to the next open place")
+    # the sampled places layer is added when it is not in the project
+    from qgis.core import QgsProject
+    for lyr in QgsProject.instance().mapLayersByName(f.sample_layer_name):
+        QgsProject.instance().removeMapLayer(lyr.id())
+    lyr = f._sample_layer()
+    ensure(lyr is not None and QgsProject.instance().layerTreeRoot()
+           .findLayer(lyr.id()).isVisible(), "places layer not loaded")
     ensure(os.path.exists(fl.labelling_path(dmg)), "progress not saved")
     out = os.path.join(WORK, "fl_labels.csv")
     ensure("copy" in f.save_btn.text()

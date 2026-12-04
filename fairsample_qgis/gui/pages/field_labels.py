@@ -11,7 +11,7 @@ is no score. All logic is in ``core.field_labels``.
 """
 import os
 
-from qgis.PyQt.QtCore import QCoreApplication
+from qgis.PyQt.QtCore import QCoreApplication, Qt
 from qgis.PyQt.QtWidgets import (QFileDialog, QHBoxLayout, QLabel,
                                  QPushButton, QVBoxLayout, QWidget)
 
@@ -44,6 +44,7 @@ class FieldLabelPage(QWidget):
         self.intro.setWordWrap(True)
         lay.addWidget(self.intro)
         self.place = QLabel("")
+        self.place.setTextFormat(Qt.TextFormat.RichText)
         lay.addWidget(self.place)
         self.class_row = QHBoxLayout()
         lay.addLayout(self.class_row)
@@ -55,11 +56,18 @@ class FieldLabelPage(QWidget):
         for b in (self.back_btn, self.zoom_btn, self.next_btn, self.skip_btn):
             nav.addWidget(b)
         lay.addLayout(nav)
+        self.unfinished_btn = QPushButton(tr("Next unfinished"))
+        self.unfinished_btn.setToolTip(tr(
+            "Go to the next place with no class yet or marked "
+            "\"Can't tell\"."))
+        self.unfinished_btn.clicked.connect(self.next_unfinished)
+        lay.addWidget(self.unfinished_btn)
         self.back_btn.clicked.connect(lambda: self.move(-1))
         self.next_btn.clicked.connect(lambda: self.move(1))
         self.zoom_btn.clicked.connect(self.zoom)
         self.skip_btn.clicked.connect(self.skip)
         self.counter = QLabel("")
+        self.counter.setTextFormat(Qt.TextFormat.RichText)
         lay.addWidget(self.counter)
         self.map_box = MapClassBox(damage=True)
         lay.addWidget(self.map_box)
@@ -84,6 +92,7 @@ class FieldLabelPage(QWidget):
         p = os.path.join(folder, f"{name}_design.csv")
         self.design_csv = p if name and os.path.exists(p) else None
         self.sample_layer_name = None
+        self._design = (folder, name)
         try:
             from ...core import design_map, results
             dm = design_map.design_map(results.locate(folder, name))
@@ -145,7 +154,7 @@ class FieldLabelPage(QWidget):
         s = self.session
         on = s is not None
         for b in (self.back_btn, self.zoom_btn, self.next_btn,
-                  self.skip_btn, self.save_btn):
+                  self.skip_btn, self.save_btn, self.unfinished_btn):
             b.setEnabled(on)
         for b in self.class_buttons:
             b.setEnabled(on)
@@ -155,10 +164,15 @@ class FieldLabelPage(QWidget):
             return
         uid = self.current()
         st = s.status(uid)
-        self.place.setText(tr("Place %1 of %2 (unit_id %3)")
-                           .replace("%1", str(self.index + 1))
-                           .replace("%2", str(len(s.order)))
-                           .replace("%3", uid))
+        if st == "done":
+            state = _esc(s.labels[uid])
+        else:
+            state = "<span style='color:#ef6c00'><b>%s</b></span>" % _esc(
+                tr("no class yet") if st == "open" else tr("Can't tell"))
+        self.place.setText(_esc(tr("Place %1 of %2 (unit_id %3)")
+                                .replace("%1", str(self.index + 1))
+                                .replace("%2", str(len(s.order)))
+                                .replace("%3", uid)) + ": " + state)
         for b in self.class_buttons:
             b.setChecked(st == "done" and s.labels[uid] == b.text())
         self.skip_btn.setStyleSheet("font-weight: bold;" if st == "skipped"
@@ -171,6 +185,12 @@ class FieldLabelPage(QWidget):
                              .replace("%2", str(c.skipped))
                              .replace("%3", str(c.remaining))
                              .replace("%4", str(c.total)))
+        todo = s.places_marked(("open", "skipped"))
+        if todo:
+            self.counter.setText(self.counter.text() + "<br>" + _esc(
+                tr("Unfinished: place %1").replace("%1", todo)))
+        self.unfinished_btn.setEnabled(s.next_unfinished(self.index)
+                                       is not None)
 
     def _changed(self):
         try:
@@ -198,6 +218,15 @@ class FieldLabelPage(QWidget):
         self.session.skip(self.current())
         self._changed()
 
+    def next_unfinished(self):
+        if not self.session:
+            return
+        i = self.session.next_unfinished(self.index)
+        if i is not None:
+            self.index = i
+            self._refresh()
+            self.zoom()
+
     def move(self, step):
         if not self.session:
             return
@@ -206,17 +235,36 @@ class FieldLabelPage(QWidget):
         self._refresh()
         self.zoom()
 
+    def _sample_layer(self):
+        """The sampled places layer, added to the project (with the frame,
+        as after the draw) when it is not there, and switched on when it
+        is hidden. None when it cannot be shown."""
+        from qgis.core import QgsProject
+        proj = QgsProject.instance()
+        layers = proj.mapLayersByName(self.sample_layer_name)
+        if not layers and getattr(self, "_design", None):
+            from ...bridge import design_layers
+            from ...core import results
+            design_layers.show(results.locate(*self._design))
+            layers = proj.mapLayersByName(self.sample_layer_name)
+        if not layers:
+            return None
+        node = proj.layerTreeRoot().findLayer(layers[0].id())
+        if node is not None:
+            node.setItemVisibilityCheckedParentRecursive(True)
+        return layers[0]
+
     def zoom(self):
-        """Zoom the canvas to the current place (the existing sample
-        layer); a convenience that never raises."""
+        """Zoom the canvas to the current place, loading the sampled places
+        layer if needed; a convenience that never raises."""
         uid = self.current()
         if uid is None or not self.sample_layer_name:
             return
         try:
-            from qgis.core import QgsFeatureRequest, QgsProject
-            layers = QgsProject.instance().mapLayersByName(
-                self.sample_layer_name)
+            from qgis.core import QgsFeatureRequest
             canvas = self.iface.mapCanvas() if self.iface else None
+            layer = self._sample_layer() if canvas is not None else None
+            layers = [layer] if layer is not None else []
             if not layers or canvas is None:
                 return
             req = QgsFeatureRequest().setFilterExpression(
@@ -272,3 +320,8 @@ class FieldLabelPage(QWidget):
         self.status.setText(text)
         self.exported_path = path
         return True
+
+
+def _esc(t):
+    return (str(t).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;"))

@@ -165,10 +165,21 @@ class FieldLabels:
         return Counts(d, s, n - d - s, n)
 
     def places_marked(self, status="skipped") -> str:
-        """Place numbers (as in 'Place n of N') with this status, e.g.
-        '3, 19'."""
+        """Place numbers (as in 'Place n of N') with this status (or any of
+        a tuple of statuses), e.g. '3, 19'."""
+        want = (status,) if isinstance(status, str) else tuple(status)
         return ", ".join(str(i + 1) for i, u in enumerate(self.order)
-                         if self.status(u) == status)
+                         if self.status(u) in want)
+
+    def next_unfinished(self, start=0):
+        """Index of the next place after ``start`` with no class yet or
+        marked "Can't tell", wrapping; None when every place has a class."""
+        n = len(self.order)
+        for k in range(1, n + 1):
+            i = (start + k) % n
+            if self.order[i] not in self.labels:
+                return i
+        return None
 
     def first_open(self, start=0):
         """Index of the first open place at or after ``start``, wrapping;
