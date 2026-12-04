@@ -281,6 +281,25 @@ def test_other_library_refusals_are_not_swallowed():
     assert not r.ok and "cannot use" in r.message
 
 
+def test_refusal_before_groups_names_only_the_real_fault():
+    """A study made from scratch has no groups before step 3: when something
+    else is wrong (here a missing map), the message names only that."""
+    d, folder, path = _study()
+    aoi = os.path.join(d, "aoi.geojson")
+    with open(aoi, "w", encoding="utf-8") as fh:
+        fh.write('{"type":"FeatureCollection","features":[{"type":"Feature",'
+                 '"properties":{},"geometry":{"type":"Polygon","coordinates":'
+                 '[[[30.0,-1.95],[30.02,-1.95],[30.02,-1.93],[30.0,-1.93],'
+                 '[30.0,-1.95]]]}}]}')
+    data = _load(path)
+    data["audit"] = {"predicted": "inputs/no_such_map.gpkg"}
+    with open(path, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(data, fh)
+    r = new_study.apply_area(path, Area(aoi=aoi))
+    assert not r.ok and "no_such_map.gpkg" in r.message, r.message
+    assert "strata" not in r.message, r.message
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

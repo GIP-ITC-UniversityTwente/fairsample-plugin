@@ -107,8 +107,30 @@ def read_saved(study_path) -> MapReference:
                         target if isinstance(target, str) else "")
 
 
-def plain_problems(exc: BaseException) -> str:
+GROUPS_KEY = "strata.layers"
+GROUPS_LATER = " Choose the groups (step 3) before running."
+
+
+def _is_groups_missing(p) -> bool:
+    return p.key == GROUPS_KEY and p.severity == "error"
+
+
+def only_groups_missing(exc) -> bool:
+    """True when the library's only complaint is that no groups (strata) are
+    chosen yet. The Groups step (3) sets them, so that is not a fault of the
+    step being saved. (A library option to validate without strata would be
+    cleaner.)"""
+    probs = getattr(exc, "problems", None) or []
+    return bool(probs) and all(_is_groups_missing(p) for p in probs)
+
+
+def plain_problems(exc: BaseException, groups_later=False) -> str:
+    """The library's problems in one line. ``groups_later``: leave out the
+    'no groups yet' problem, which the Groups step (3) solves, so a page
+    before step 3 names only its own faults."""
     probs = getattr(exc, "problems", None)
+    if probs and groups_later:
+        probs = [p for p in probs if not _is_groups_missing(p)] or probs
     if probs:
         parts = []
         for p in probs:
@@ -165,11 +187,15 @@ def apply(study_path, mr: MapReference, filter_fn=None) -> ApplyResult:
     try:
         with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
             yaml.safe_dump(new, fh, sort_keys=False, allow_unicode=True)
+        validated = True
         try:
             _cfg, notes = library.load_and_validate(tmp)
         except Exception as exc:  # noqa: BLE001
-            return ApplyResult(message="FairSample cannot use these "
-                               f"settings: {plain_problems(exc)}")
+            if not only_groups_missing(exc):
+                return ApplyResult(message="FairSample cannot use these "
+                                   "settings: "
+                                   f"{plain_problems(exc, groups_later=True)}")
+            validated, notes = False, []    # groups come at step 3
         shutil.move(tmp, study_path)
     except PermissionError:
         return ApplyResult(message="The study file is open in another "
@@ -178,6 +204,8 @@ def apply(study_path, mr: MapReference, filter_fn=None) -> ApplyResult:
         if os.path.exists(tmp):
             os.remove(tmp)
     msg = "Map and reference saved."
+    if not validated:
+        msg += GROUPS_LATER
     if filtered:
         msg += (f" Kept {filtered[0]} of {filtered[1]} predictions with "
                 f"confidence {mr.confidence_min:g} or more; mention this "

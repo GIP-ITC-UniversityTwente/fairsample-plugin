@@ -76,15 +76,6 @@ def build_study(name: str, audit_target: str, rng=None, defaults=None) -> dict:
     return out
 
 
-def _only_strata_missing(exc) -> bool:
-    """True when the library's only complaint is that no groups (strata) are
-    chosen yet. The Groups step (3) sets them, so that is not a fault of the
-    area. (A library option to validate without strata would be cleaner.)"""
-    probs = getattr(exc, "problems", None) or []
-    return bool(probs) and all(
-        p.key == "strata.layers" and p.severity == "error" for p in probs)
-
-
 def _write_validated(study_path, data) -> Result:
     """Dump ``data`` as UTF-8, validate, move into place (only if accepted)."""
     import yaml
@@ -97,9 +88,10 @@ def _write_validated(study_path, data) -> Result:
         try:
             _cfg, notes = library.load_and_validate(tmp)
         except Exception as exc:  # noqa: BLE001
-            if not _only_strata_missing(exc):
+            if not map_reference.only_groups_missing(exc):
                 return Result(message="FairSample cannot use these "
-                              f"settings: {map_reference.plain_problems(exc)}")
+                              "settings: " + map_reference.plain_problems(
+                                  exc, groups_later=True))
             validated = False   # groups come at step 3
         shutil.move(tmp, study_path)
     except PermissionError:

@@ -114,6 +114,38 @@ def test_read_saved_fills_the_page():
     assert m.read_saved(os.path.join(d, "missing.yaml")) == m.MapReference()
 
 
+def _no_groups(p):
+    import yaml
+    with open(p, encoding="utf-8") as fh:
+        data = yaml.safe_load(fh)
+    data.pop("strata", None)
+    with open(p, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(data, fh)
+
+
+def test_saves_before_groups_are_chosen():
+    """A Check study made from scratch reaches step 2 before the groups
+    (step 3): the map is saved and the page says the groups come next."""
+    d, p = _study()
+    _no_groups(p)
+    r = m.apply(p, _mr(d))
+    assert r.ok, r.message
+    assert "groups (step 3)" in r.message
+    assert "predicted: pred.gpkg" in open(p, encoding="utf-8").read()
+
+
+def test_refusal_before_groups_names_only_the_real_fault():
+    d, p = _study()
+    _no_groups(p)
+    before = open(p, "rb").read()
+    with open(os.path.join(d, "bad.gpkg"), "wb") as f:
+        f.write(b"x")
+    r = m.apply(p, _mr(d, predicted=os.path.join(d, "bad.gpkg")))
+    if not r.ok:
+        assert "strata" not in r.message, r.message
+        assert open(p, "rb").read() == before
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):
