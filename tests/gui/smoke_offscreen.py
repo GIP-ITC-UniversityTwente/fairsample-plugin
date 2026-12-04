@@ -657,6 +657,18 @@ def map_classes_on_step_2():
     m.class_table.item(2, 1).setText("80")
     got = [(c.name, c.value) for c in m.classes()]
     ensure(got == [("tree", 10), ("crop", 40), ("water", 80)], str(got))
+    m.class_table.setCurrentCell(2, 0)
+    m.up_class_btn.click()                  # water above crop
+    m.class_table.setCurrentCell(0, 0)
+    m.up_class_btn.click()                  # the first row stays first
+    got = [(c.name, c.value) for c in m.classes()]
+    ensure(got == [("tree", 10), ("water", 80), ("crop", 40)], str(got))
+    ensure(m.class_table.currentRow() == 0, "selection moved")
+    m.class_table.setCurrentCell(1, 0)
+    m.down_class_btn.click()
+    got = [c.name for c in m.classes()]
+    ensure(got == ["tree", "crop", "water"], str(got))
+    ensure(m.class_table.currentRow() == 2, "selection follows the row")
     mr = m.inputs()
     ensure(mr.values_needed and mr.classes and mr.confidence_field == "",
            "inputs for a raster")

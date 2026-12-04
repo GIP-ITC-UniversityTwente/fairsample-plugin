@@ -1569,6 +1569,11 @@
         <translation>Alleen gebruikt bij het opslaan van het labelbestand, dus het antwoord van de kaart wordt nooit getoond tijdens het labelen.</translation>
     </message>
     <message>
+        <location filename="../gui/pages/map_reference.py" line="153"/>
+        <source>The class buttons on the Label step follow this order.</source>
+        <translation>De klasseknoppen bij de stap 'Labels' volgen deze volgorde.</translation>
+    </message>
+    <message>
         <location filename="../gui/pages/map_reference.py" line="54"/>
         <source>I don't have this map: download it for my area</source>
         <translation>Ik heb deze kaart niet: download hem voor mijn gebied</translation>
@@ -1629,32 +1634,42 @@
         <translation>Toevoegen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="198"/>
+        <location filename="../gui/pages/map_reference.py" line="154"/>
+        <source>Move up</source>
+        <translation>Omhoog</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="157"/>
+        <source>Move down</source>
+        <translation>Omlaag</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="207"/>
         <source>Choose the map first, then press 'Read classes from the map'.</source>
         <translation>Kies eerst de kaart en druk dan op 'Klassen uit de kaart lezen'.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="270"/>
+        <location filename="../gui/pages/map_reference.py" line="294"/>
         <source>Advanced settings</source>
         <translation>Geavanceerde instellingen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="310"/>
+        <location filename="../gui/pages/map_reference.py" line="334"/>
         <source>Check and save below saves these too.</source>
         <translation>'Controleren en opslaan' hieronder slaat deze ook op.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="475"/>
+        <location filename="../gui/pages/map_reference.py" line="499"/>
         <source>Product settings saved.</source>
         <translation>Productinstellingen opgeslagen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="480"/>
+        <location filename="../gui/pages/map_reference.py" line="504"/>
         <source>The confidence limit must be a number, for example 0.5.</source>
         <translation>De betrouwbaarheidsgrens moet een getal zijn, bijvoorbeeld 0.5.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="488"/>
+        <location filename="../gui/pages/map_reference.py" line="512"/>
         <source>Checking...</source>
         <translation>Bezig met controleren...</translation>
     </message>
@@ -1679,32 +1694,32 @@
         <translation>Waarde in de kaart</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="201"/>
+        <location filename="../gui/pages/map_reference.py" line="210"/>
         <source>The map stores each class as a number (its map value). Rename a class if you like; keep its value.</source>
         <translation>De kaart slaat elke klasse op als een getal (de waarde in de kaart). Hernoem een klasse als u wilt; houd de waarde.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="204"/>
+        <location filename="../gui/pages/map_reference.py" line="213"/>
         <source>The map stores the class names in this field. Keep the names as the map writes them.</source>
         <translation>De kaart slaat de klassenamen in dit veld op. Houd de namen zoals de kaart ze schrijft.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="286"/>
+        <location filename="../gui/pages/map_reference.py" line="310"/>
         <source>How much overlap counts as a match</source>
         <translation>Hoeveel overlap als overeenkomst telt</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="298"/>
+        <location filename="../gui/pages/map_reference.py" line="322"/>
         <source>Where to read the map and the reference</source>
         <translation>Waar de kaart en de referentie worden gelezen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="398"/>
+        <location filename="../gui/pages/map_reference.py" line="422"/>
         <source>Open or create a study first.</source>
         <translation>Open of maak eerst een studie.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="256"/>
+        <location filename="../gui/pages/map_reference.py" line="280"/>
         <source>%1 classes read from the map. Check the names, then press Check and save.</source>
         <translation>%1 klassen uit de kaart gelezen. Controleer de namen en druk dan op 'Controleren en opslaan'.</translation>
     </message>

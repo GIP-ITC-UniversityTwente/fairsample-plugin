@@ -150,8 +150,17 @@ class MapReferencePage(QWidget):
         self.add_class_btn.clicked.connect(lambda: self._add_row("", None))
         self.remove_class_btn = QPushButton(tr("Remove"))
         self.remove_class_btn.clicked.connect(self._remove_rows)
+        order = tr("The class buttons on the Label step follow this order.")
+        self.up_class_btn = QPushButton(tr("Move up"))
+        self.up_class_btn.setToolTip(order)
+        self.up_class_btn.clicked.connect(lambda: self._move_row(-1))
+        self.down_class_btn = QPushButton(tr("Move down"))
+        self.down_class_btn.setToolTip(order)
+        self.down_class_btn.clicked.connect(lambda: self._move_row(1))
         brow.addWidget(self.read_classes_btn)
         brow.addStretch(1)
+        brow.addWidget(self.up_class_btn)
+        brow.addWidget(self.down_class_btn)
         brow.addWidget(self.add_class_btn)
         brow.addWidget(self.remove_class_btn)
         cl.addLayout(brow)
@@ -225,6 +234,21 @@ class MapReferencePage(QWidget):
                       reverse=True)
         for r in rows:
             self.class_table.removeRow(r)
+
+    def _move_row(self, step):
+        """Move the selected class one row up (-1) or down (1); the Label
+        step's class buttons and number keys follow the saved order."""
+        t = self.class_table
+        r = t.currentRow()
+        to = r + step
+        if r < 0 or not 0 <= to < t.rowCount():
+            return
+        for c in range(t.columnCount()):
+            a, b = t.takeItem(r, c), t.takeItem(to, c)
+            t.setItem(r, c, b)
+            t.setItem(to, c, a)
+        t.setCurrentCell(to, max(0, t.currentColumn()))
+        t.selectRow(to)
 
     def set_classes(self, classes):
         self.class_table.setRowCount(0)

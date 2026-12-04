@@ -1569,6 +1569,11 @@
         <translation>Solo se usa al guardar el archivo de etiquetas, así que la respuesta del mapa nunca se muestra mientras etiqueta.</translation>
     </message>
     <message>
+        <location filename="../gui/pages/map_reference.py" line="153"/>
+        <source>The class buttons on the Label step follow this order.</source>
+        <translation>Los botones de clase del paso «Etiquetas» siguen este orden.</translation>
+    </message>
+    <message>
         <location filename="../gui/pages/map_reference.py" line="54"/>
         <source>I don't have this map: download it for my area</source>
         <translation>No tengo este mapa: descargarlo para mi área</translation>
@@ -1629,32 +1634,42 @@
         <translation>Añadir</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="198"/>
+        <location filename="../gui/pages/map_reference.py" line="154"/>
+        <source>Move up</source>
+        <translation>Subir</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="157"/>
+        <source>Move down</source>
+        <translation>Bajar</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="207"/>
         <source>Choose the map first, then press 'Read classes from the map'.</source>
         <translation>Elija primero el mapa y luego pulse «Leer las clases del mapa».</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="270"/>
+        <location filename="../gui/pages/map_reference.py" line="294"/>
         <source>Advanced settings</source>
         <translation>Ajustes avanzados</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="310"/>
+        <location filename="../gui/pages/map_reference.py" line="334"/>
         <source>Check and save below saves these too.</source>
         <translation>«Comprobar y guardar» abajo también los guarda.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="475"/>
+        <location filename="../gui/pages/map_reference.py" line="499"/>
         <source>Product settings saved.</source>
         <translation>Ajustes del producto guardados.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="480"/>
+        <location filename="../gui/pages/map_reference.py" line="504"/>
         <source>The confidence limit must be a number, for example 0.5.</source>
         <translation>El límite de confianza debe ser un número, por ejemplo 0.5.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="488"/>
+        <location filename="../gui/pages/map_reference.py" line="512"/>
         <source>Checking...</source>
         <translation>Comprobando...</translation>
     </message>
@@ -1679,32 +1694,32 @@
         <translation>Valor del mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="201"/>
+        <location filename="../gui/pages/map_reference.py" line="210"/>
         <source>The map stores each class as a number (its map value). Rename a class if you like; keep its value.</source>
         <translation>El mapa guarda cada clase como un número (su valor del mapa). Puede renombrar una clase; mantenga su valor.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="204"/>
+        <location filename="../gui/pages/map_reference.py" line="213"/>
         <source>The map stores the class names in this field. Keep the names as the map writes them.</source>
         <translation>El mapa guarda los nombres de las clases en este campo. Mantenga los nombres tal como los escribe el mapa.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="286"/>
+        <location filename="../gui/pages/map_reference.py" line="310"/>
         <source>How much overlap counts as a match</source>
         <translation>Cuánto solape cuenta como coincidencia</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="298"/>
+        <location filename="../gui/pages/map_reference.py" line="322"/>
         <source>Where to read the map and the reference</source>
         <translation>Dónde leer el mapa y la referencia</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="398"/>
+        <location filename="../gui/pages/map_reference.py" line="422"/>
         <source>Open or create a study first.</source>
         <translation>Abra o cree primero un estudio.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="256"/>
+        <location filename="../gui/pages/map_reference.py" line="280"/>
         <source>%1 classes read from the map. Check the names, then press Check and save.</source>
         <translation>%1 clases leídas del mapa. Revise los nombres y luego pulse «Comprobar y guardar».</translation>
     </message>
