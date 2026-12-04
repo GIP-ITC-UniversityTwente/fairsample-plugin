@@ -7,6 +7,8 @@ reprojects on the fly for display only. ``frame_tiles`` is coloured by
 stratum (pale), ``sample_tiles`` on top in the same colours at full
 strength with a dark outline.
 """
+import os
+
 from qgis.core import (QgsCategorizedSymbolRenderer, QgsFillSymbol,
                        QgsProject, QgsRendererCategory, QgsVectorLayer)
 
@@ -55,3 +57,22 @@ def show(res, project=None):
         project.addMapLayer(layer, False)
         group.addLayer(layer)
     return frame, sample
+
+
+def _same(a, b):
+    return (os.path.normcase(os.path.abspath(a))
+            == os.path.normcase(os.path.abspath(b)))
+
+
+def release(gpkg, project=None):
+    """Remove every layer read from ``gpkg`` so a run can replace the file
+    (Windows refuses while QGIS holds it open). Returns how many were
+    removed; ``show`` puts the design layers back."""
+    if not gpkg:
+        return 0
+    project = project or QgsProject.instance()
+    ids = [lid for lid, layer in project.mapLayers().items()
+           if _same(layer.source().split("|")[0], gpkg)]
+    if ids:
+        project.removeMapLayers(ids)
+    return len(ids)

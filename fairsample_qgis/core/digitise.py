@@ -71,6 +71,12 @@ def design_paths(study_path):
             os.path.join(folder, f"{name}_design.json"))
 
 
+def design_gpkg(study_path):
+    """The design GeoPackage a run rewrites, or None."""
+    name, folder = sample_summary._output(study_path)
+    return os.path.join(folder, f"{name}_design.gpkg") if name else None
+
+
 def _data(study_path) -> dict:
     try:
         text, bad = study_file.read_text(study_path)

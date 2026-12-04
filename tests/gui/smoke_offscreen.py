@@ -425,6 +425,39 @@ def dock_show_results():
     d.deleteLater()
 
 
+def run_lets_go_of_the_design_file():
+    """A run rewrites the design GeoPackage; with its layers on the map
+    Windows refuses, so the run task removes them first and puts them back."""
+    from qgis.core import QgsProject
+    from fairsample_qgis.bridge import design_layers, run_task
+    from fairsample_qgis.core import results as results_core
+    work = os.path.join(TMP, "release")
+    shutil.copytree(OUT, work)
+    gpkg = os.path.join(work, "testburg_design.gpkg")
+    shutil.copy(gpkg, gpkg + ".new")
+    design_layers.show(results_core.locate(work, "testburg"))
+
+    def held():
+        return [lid for lid, lyr in QgsProject.instance().mapLayers().items()
+                if design_layers._same(lyr.source().split("|")[0], gpkg)]
+    ids = held()
+    ensure(len(ids) == 2, f"design layers not shown: {len(ids)}")
+    ensure(design_layers.release(gpkg) == 2, "release did not remove both")
+    ensure(not any(i in QgsProject.instance().mapLayers() for i in ids),
+           "layers still in the project")
+    os.replace(gpkg + ".new", gpkg)   # PermissionError while still held
+    # the run task's helper lets go, then puts them back after the run
+    study = fresh_study("release.yaml", COMPLETE_STUDY + "output: {dir: '"
+                        + work.replace(os.sep, "/") + "', name: testburg}"
+                        + chr(10))
+    design_layers.show(results_core.locate(work, "testburg"))
+    restore = run_task._release(study)
+    ensure(not held(), "run did not let go")
+    restore()
+    ensure(len(held()) == 2, "layers not put back")
+    design_layers.release(gpkg)
+
+
 # ---- exercised paths ------------------------------------------------------
 def fresh_study(name, text=None):
     p = os.path.join(WORK, name)
@@ -1093,6 +1126,21 @@ def real_design_task():
     ensure(shown, "dock.show_design was not reached (timeout)")
     ensure(os.path.isfile(os.path.join(work, "out", "testburg_design.gpkg")),
            "design gpkg not written")
+    # again with the sampled places on the map: QGIS holds the GeoPackage
+    # open, and Windows refuses to replace it unless the run lets go first
+    from fairsample_qgis.bridge import design_layers
+    from fairsample_qgis.core import results as results_core
+    design_layers.show(results_core.locate(os.path.join(work, "out"),
+                                           "testburg"))
+    shown.clear()
+    task = run_task.start_design(d, study)
+    end = time.time() + 120
+    while not shown and time.time() < end:
+        app.processEvents()
+        time.sleep(0.05)
+    ensure(task.result is not None and task.result.ok,
+           "second run with the layers on the map failed: "
+           + (task.result.message if task.result else "no result"))
     d.deleteLater()
 
 
@@ -1112,6 +1160,7 @@ def main():
     check("dock: check mode locks the sample settings",
           dock_check_mode_locks_sample_settings)
     check("dock: show_results opens Results", dock_show_results)
+    check("run: lets go of the design file", run_lets_go_of_the_design_file)
     check_discovered()
     check("real DesignTask on the local fixture", real_design_task)
     check("start page: mode", start_page)

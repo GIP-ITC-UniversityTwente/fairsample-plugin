@@ -5,10 +5,12 @@ All logic lives in ``core.run_job``; this is the Qt adapter: progress bar,
 Cancel button (QgsTask is cancellable), QgsMessageLog lines, a message-bar
 result, and opening the Results page on success.
 """
+import os
+
 from qgis.core import Qgis, QgsApplication, QgsTask
 
-from ..core import groups, run_job
-from . import fresh_thread
+from ..core import digitise, groups, results, run_job
+from . import design_layers, fresh_thread
 from . import log as qlog
 
 
@@ -46,10 +48,37 @@ class DesignTask(CheckTask):
     TITLE = "FairSample: designing the sample"
 
 
+def _release(study_path):
+    """Let go of the design GeoPackage the run rewrites: QGIS holding it open
+    (the sampled places on the map) makes the run fail on Windows. Returns
+    a callable that puts the layers back from ``folder``/``name``."""
+    gpkg = digitise.design_gpkg(study_path)
+    try:
+        removed = design_layers.release(gpkg)
+    except Exception as exc:  # noqa: BLE001 - the run then says it plainly
+        qlog.info(f"NOTE: design layers not released: {exc!r}")
+        removed = 0
+
+    def restore(folder=None, name=None):
+        if not removed:
+            return
+        try:
+            if folder is None:
+                folder = os.path.dirname(gpkg)
+                name = os.path.basename(gpkg)[:-len("_design.gpkg")]
+            design_layers.show(results.locate(folder, name))
+        except Exception as exc:  # noqa: BLE001 - only the map is affected
+            qlog.info(f"NOTE: design layers not shown again: {exc!r}")
+    return restore
+
+
 def start_check(dock, study_path):
     """Queue a Check for ``study_path``; show the outcome on ``dock``."""
+    restore = _release(study_path)
+
     def done(res):
         bar = dock.iface.messageBar()
+        restore(res.folder, res.name) if res.ok else restore()
         if res.ok:
             bar.pushMessage("FairSample", res.message, Qgis.MessageLevel.Success)
             if res.folder:
@@ -70,8 +99,12 @@ def start_check(dock, study_path):
 def start_design(dock, study_path):
     """Queue a design run; on success draw it on the canvas (frame by
     stratum, sampled places on top). Read-only: no tile editing (#18)."""
+    restore = _release(study_path)
+
     def done(res):
         bar = dock.iface.messageBar()
+        if not (res.ok and res.folder):
+            restore()   # on success show_design draws the new layers
         if res.ok:
             bar.pushMessage("FairSample", res.message, Qgis.MessageLevel.Success)
             if res.folder:
