@@ -205,6 +205,7 @@ def test_check_refused_until_every_place_is_complete():
     s.save()
     why = pg.check_ready(p)
     assert why.startswith("1 places are not finished yet")
+    assert not pg.labels_finished(p)
     last = s.order[-1]
     s.cant_tell(last)
     s.save()
@@ -215,6 +216,7 @@ def test_check_refused_until_every_place_is_complete():
     s.save()
     # the pinned library runs Land cover (PR (p)): a complete grid passes
     assert pg.LIBRARY_RUNS_SEMANTIC and pg.check_ready(p) == ""
+    assert pg.labels_finished(p)   # ticks the Label step
     # the switch still refuses in plain words when turned off
     pg.LIBRARY_RUNS_SEMANTIC = False
     try:

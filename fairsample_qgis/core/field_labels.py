@@ -356,6 +356,16 @@ def check_ready(study_path) -> str:
     return " ".join(msgs)
 
 
+def labels_finished(study_path) -> bool:
+    """The Label step is done in Check mode (Damage): every sampled place
+    has a class, or a labels file made elsewhere is loaded."""
+    try:
+        return (audit_fields.read_task(study_path) == SUPPORTED_TASK
+                and check_ready(study_path) == "")
+    except Exception:  # noqa: BLE001 - unreadable: not done
+        return False
+
+
 def write_for_check(study_path, map_labels=None) -> str:
     """Run check, Damage labelled in FairSample: write the labels file from
     the progress, with the map's class read now (so the file is never older

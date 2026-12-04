@@ -16,8 +16,8 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame,
 
 from ..bridge import design_layers, log
 from ..core import results as results_core
-from ..core import (digitise, freshness, new_study, recent,
-                    sample_summary, study_file)
+from ..core import (digitise, field_labels, freshness, new_study,
+                    point_grid, recent, sample_summary, study_file)
 from .header import StudyBar, Stepper
 from .pages.area import AreaPage
 from .pages.labels import LabelPage
@@ -537,10 +537,12 @@ class FairSampleDock(QDockWidget):
             if self.mode == MODE_CHECK and any(
                     f.endswith("_report.json") for f in ex.report_files):
                 done.add(STEPS.index("Results"))
-            # Check mode: Label is done once the outlines drawn there are
-            # the reference and every place is finished.
-            if self.mode == MODE_CHECK and digitise.outlines_finished(
-                    self.study_path):
+            # Check mode: Label is done once every sampled place is
+            # finished there (outlines, a class, or every point classed).
+            if self.mode == MODE_CHECK and (
+                    digitise.outlines_finished(self.study_path)
+                    or field_labels.labels_finished(self.study_path)
+                    or point_grid.labels_finished(self.study_path)):
                 done.add(STEPS.index("Label"))
         self.stepper.set_done(done)
         self._apply_fixed()

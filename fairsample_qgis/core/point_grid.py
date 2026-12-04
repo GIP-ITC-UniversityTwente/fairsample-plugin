@@ -352,6 +352,17 @@ def use_labels(study_path, labels_path):
 
 
 # ---- the completeness rule for Run check -----------------------------------------
+def labels_finished(study_path, reader=None) -> bool:
+    """The Label step is done in Check mode (Land cover): every point of
+    every place has a class (``check_ready`` says yes)."""
+    try:
+        return (digitise._task(study_path) == TASK
+                and os.path.isfile(points_path(study_path))
+                and check_ready(study_path, reader) == "")
+    except Exception:  # noqa: BLE001 - unreadable: not done
+        return False
+
+
 def check_ready(study_path, reader=None) -> str:
     """'' when the check may run, else the plain reason it may not.
 

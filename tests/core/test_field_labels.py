@@ -156,6 +156,7 @@ def test_check_ready_names_unfinished_and_cant_tell():
     s.label(s.order[0], "minor")
     s.skip(s.order[1])
     s.save()
+    assert not fl.labels_finished(p)
     why = fl.check_ready(p)
     assert "places have no class yet" in why, why
     assert "Can't tell\" (place 2)" in why, why
@@ -166,6 +167,7 @@ def test_check_ready_names_unfinished_and_cant_tell():
         s.label(u, "none")
     s.save()
     assert fl.check_ready(p) == ""
+    assert fl.labels_finished(p)   # ticks the Label step
 
 
 def _no_map(study, classes):
