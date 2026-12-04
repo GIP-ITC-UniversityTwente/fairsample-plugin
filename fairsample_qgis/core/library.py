@@ -19,17 +19,17 @@ _AFTER_DRAW = re.compile(
     r"audit\.(labels|reference)")
 _NO_LABELS_FILE = re.compile(r"audit\.labels: no file at (?P<path>.+?) yet")
 
-# What the check needs from step 6, per task (shown before the draw).
+# What the check needs from the Label step, per task (shown before the draw).
 _AFTER_DRAW_TEXT = {
     "classification": "After the draw, give the checked class of every "
-                      "sampled place on step 6 (Label). Run check needs "
+                      "sampled place on the Label step. Run check needs "
                       "it; drawing the sample does not.",
     "semantic": "After the draw, label the points of every sampled place "
-                "on step 6 (Label). Run check needs them; drawing the "
+                "on the Label step. Run check needs them; drawing the "
                 "sample does not.",
     "instance": "After the draw, draw the buildings of every sampled place "
-                "on step 6 (Label), or choose a reference file on step 2. "
-                "Run check needs them; drawing the sample does not.",
+                "on the Label step, or choose a reference file on the "
+                "Product step. Run check needs them; drawing the sample does not.",
 }
 
 
@@ -42,7 +42,7 @@ def plain_notes(notes):
         m = _UNKNOWN_TARGET.search(n)
         if m:
             n = (f"FairSample does not know what '{m['name']}' was made "
-                 "from. On step 2 (Product), open 'Advanced: random seed, "
+                 "from. On the Product step, open 'Advanced: random seed, "
                  "map sources, cores' and fill in 'What was this map made "
                  "from?', so FairSample can warn you if a group layer was "
                  "made from the same source.")
@@ -52,7 +52,7 @@ def plain_notes(notes):
         m = _NO_LABELS_FILE.search(n)
         if m:
             n = (f"The labels file {m['path']} does not exist yet. Save the "
-                 "labels on step 6 (Label) before Run check.")
+                 "labels on the Label step before Run check.")
         out.append(n)
     return out
 

@@ -909,6 +909,11 @@ def results_page():
     ensure(p.table.rowCount() > 0, "headline table empty")
     ensure(p.show_design_only(OUT, "testburg"), "design-only failed")
     ensure(p.table.rowCount() > 0, "design table empty")
+    ensure("Run check" not in p.design_note.text(),
+           "plan mode design table names Run check")
+    ensure(p.show_design_only(OUT, "testburg", check=True)
+           and "Label step" in p.design_note.text(),
+           "check mode design table does not point to the Label step")
     ensure(not p.show_folder(os.path.join(TMP, "nope")), "missing folder accepted")
     p.deleteLater()
 

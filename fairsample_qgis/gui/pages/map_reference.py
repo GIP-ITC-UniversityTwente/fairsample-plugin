@@ -68,14 +68,14 @@ class MapReferencePage(QWidget):
         lay.addStretch(1)
 
     def _build_reference(self, form):
-        """Buildings: label in FairSample (step 6) or a reference file.
+        """Buildings: label in FairSample (Label step) or a reference file.
         Damage and Land cover: the checked class of each place always comes
         from step 6, so only a note is shown (set_task)."""
         self.ref_box = QWidget()
         rb = QVBoxLayout(self.ref_box)
         rb.setContentsMargins(0, 0, 0, 0)
         self.ref_here = QRadioButton(
-            tr("I will draw the buildings in FairSample (step 6)"))
+            tr("I will draw the buildings in FairSample (Label step)"))
         self.ref_file_rb = QRadioButton(tr("I have a reference file"))
         self.ref_choice = QButtonGroup(self)
         for b in (self.ref_here, self.ref_file_rb):
@@ -93,7 +93,7 @@ class MapReferencePage(QWidget):
         self.ref_label = QLabel(tr("Checked reference *"))
         form.addRow(self.ref_label, self.ref_box)
         self.ref_note = QLabel(tr(
-            "The checked class of each place is given at step 6: label the "
+            "The checked class of each place is given on the Label step: label the "
             "sampled places in FairSample, or load labels made elsewhere."))
         self.ref_note.setWordWrap(True)
         form.addRow(self.ref_note)

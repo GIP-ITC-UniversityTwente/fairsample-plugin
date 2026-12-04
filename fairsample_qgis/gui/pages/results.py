@@ -162,8 +162,9 @@ class ResultsPage(QWidget):
         self._show_axis(self.axis.currentData())
         return True
 
-    def show_design_only(self, folder, name=None):
-        """A design run with no report: strata/allocation table only."""
+    def show_design_only(self, folder, name=None, check=False):
+        """A design run with no report: strata/allocation table only.
+        ``check``: Check mode, so say that the Label step comes next."""
         try:
             res = results.locate(folder, name)
             summary = design_view.summarise(results.read_design(res))
@@ -192,7 +193,10 @@ class ResultsPage(QWidget):
         if summary.design_effect is not None:
             head += f" · design effect {summary.design_effect:.2f}"
         self.headline.setText(head)
-        self.design_note.setText(_bullets(summary.notes))
+        nxt = ("<p><b>" + _esc(tr(
+            "Next: on the Label step, label the sampled places, then "
+            "press Run check.")) + "</b></p>") if check else ""
+        self.design_note.setText(_bullets(summary.notes) + nxt)
         self.map_btn.setEnabled(res.design_gpkg is not None)
         self.export_menu.clear()
         for exp in exports.available(res):

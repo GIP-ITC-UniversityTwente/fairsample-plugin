@@ -220,8 +220,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="300"/>
-        <source>Save the labels file on step 6 (or load labels made elsewhere) first. The check reads the classes from it.</source>
-        <translation>Sla eerst het labelbestand op bij stap 6 (of laad elders gemaakte labels). De controle leest de klassen uit dat bestand.</translation>
+        <source>Save the labels file on the Label step (or load labels made elsewhere) first. The check reads the classes from it.</source>
+        <translation>Sla eerst het labelbestand op bij de stap 'Labels' (of laad elders gemaakte labels). De controle leest de klassen uit dat bestand.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="322"/>
@@ -285,8 +285,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="306"/>
-        <source>The labels file could not be found: %1. Save the labels on step 6 again.</source>
-        <translation>Het labelbestand is niet gevonden: %1. Sla de labels opnieuw op bij stap 6.</translation>
+        <source>The labels file could not be found: %1. Save the labels on the Label step again.</source>
+        <translation>Het labelbestand is niet gevonden: %1. Sla de labels opnieuw op bij de stap 'Labels'.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="331"/>
@@ -295,8 +295,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="289"/>
-        <source>%1 places have no class yet. Give every place a class on step 6.</source>
-        <translation>%1 plekken hebben nog geen klasse. Geef elke plek een klasse bij stap 6.</translation>
+        <source>%1 places have no class yet. Give every place a class on the Label step.</source>
+        <translation>%1 plekken hebben nog geen klasse. Geef elke plek een klasse bij de stap 'Labels'.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="293"/>
@@ -1145,8 +1145,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="363"/>
-        <source>Choose the map you are checking under 'Map and reference' (step 2) first, then use your outlines as the reference.</source>
-        <translation>Kies eerst de kaart die u controleert onder 'Kaart en referentie' (stap 2) en gebruik daarna uw omtrekken als referentie.</translation>
+        <source>Choose the map you are checking under 'Map and reference' on the Product step first, then use your outlines as the reference.</source>
+        <translation>Kies eerst de kaart die u controleert onder 'Kaart en referentie' bij de stap 'Product' en gebruik daarna uw omtrekken als referentie.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="368"/>
@@ -1295,8 +1295,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="32"/>
-        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on step 2, go straight to Run check.</source>
-        <translation>Alleen nodig als u geen referentie hebt voor de steekproefplekken. Met een referentiebestand gekozen bij stap 2 gaat u meteen naar "Controle uitvoeren".</translation>
+        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on the Product step, go straight to Run check.</source>
+        <translation>Alleen nodig als u geen referentie hebt voor de steekproefplekken. Met een referentiebestand gekozen bij de stap 'Product' gaat u meteen naar "Controle uitvoeren".</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="48"/>
@@ -1485,8 +1485,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="78"/>
-        <source>I will draw the buildings in FairSample (step 6)</source>
-        <translation>Ik teken de gebouwen in FairSample (stap 6)</translation>
+        <source>I will draw the buildings in FairSample (Label step)</source>
+        <translation>Ik teken de gebouwen in FairSample (stap 'Labels')</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="79"/>
@@ -1500,8 +1500,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="95"/>
-        <source>The checked class of each place is given at step 6: label the sampled places in FairSample, or load labels made elsewhere.</source>
-        <translation>De gecontroleerde klasse van elke plek wordt bij stap 6 gegeven: label de getrokken plekken in FairSample, of laad elders gemaakte labels.</translation>
+        <source>The checked class of each place is given on the Label step: label the sampled places in FairSample, or load labels made elsewhere.</source>
+        <translation>De gecontroleerde klasse van elke plek wordt bij de stap 'Labels' gegeven: label de getrokken plekken in FairSample, of laad elders gemaakte labels.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="115"/>
@@ -1694,7 +1694,7 @@
         <translation>Sla de resultaten of het ontwerp op als CSV of GeoJSON. PDF komt later.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="272"/>
+        <location filename="../gui/pages/results.py" line="276"/>
         <source>Open results folder</source>
         <translation>Resultatenmap openen</translation>
     </message>
@@ -1704,27 +1704,32 @@
         <translation>&lt;b&gt;Resultaten: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="176"/>
+        <location filename="../gui/pages/results.py" line="177"/>
         <source>&lt;b&gt;Design: {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Ontwerp: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="307"/>
+        <location filename="../gui/pages/results.py" line="311"/>
         <source>Could not save</source>
         <translation>Kon niet opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="309"/>
+        <location filename="../gui/pages/results.py" line="313"/>
         <source>Saved {path}</source>
         <translation>{path} opgeslagen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="266"/>
+        <location filename="../gui/pages/results.py" line="196"/>
+        <source>Next: on the Label step, label the sampled places, then press Run check.</source>
+        <translation>Volgende: label bij de stap 'Labels' de getrokken plekken en klik dan op "Controle uitvoeren".</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="270"/>
         <source>{n} places</source>
         <translation>{n} plekken</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="237"/>
+        <location filename="../gui/pages/results.py" line="241"/>
         <source>Does the map work equally well for every group?</source>
         <translation>Werkt de kaart even goed voor elke groep?</translation>
     </message>

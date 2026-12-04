@@ -220,8 +220,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="300"/>
-        <source>Save the labels file on step 6 (or load labels made elsewhere) first. The check reads the classes from it.</source>
-        <translation>Guarde primeiro o ficheiro de etiquetas no passo 6 (ou carregue etiquetas feitas noutro lugar). A verificação lê as classes desse ficheiro.</translation>
+        <source>Save the labels file on the Label step (or load labels made elsewhere) first. The check reads the classes from it.</source>
+        <translation>Guarde primeiro o ficheiro de etiquetas no passo «Etiquetas» (ou carregue etiquetas feitas noutro lugar). A verificação lê as classes desse ficheiro.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="322"/>
@@ -285,8 +285,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="306"/>
-        <source>The labels file could not be found: %1. Save the labels on step 6 again.</source>
-        <translation>Não foi possível encontrar o ficheiro de etiquetas: %1. Guarde novamente as etiquetas no passo 6.</translation>
+        <source>The labels file could not be found: %1. Save the labels on the Label step again.</source>
+        <translation>Não foi possível encontrar o ficheiro de etiquetas: %1. Guarde novamente as etiquetas no passo «Etiquetas».</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="331"/>
@@ -295,8 +295,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="289"/>
-        <source>%1 places have no class yet. Give every place a class on step 6.</source>
-        <translation>%1 locais ainda não têm classe. Dê uma classe a cada local no passo 6.</translation>
+        <source>%1 places have no class yet. Give every place a class on the Label step.</source>
+        <translation>%1 locais ainda não têm classe. Dê uma classe a cada local no passo «Etiquetas».</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="293"/>
@@ -1145,8 +1145,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="363"/>
-        <source>Choose the map you are checking under 'Map and reference' (step 2) first, then use your outlines as the reference.</source>
-        <translation>Escolha primeiro o mapa que está a verificar em «Mapa e referência» (passo 2) e depois use os seus contornos como referência.</translation>
+        <source>Choose the map you are checking under 'Map and reference' on the Product step first, then use your outlines as the reference.</source>
+        <translation>Escolha primeiro o mapa que está a verificar em «Mapa e referência» no passo «Produto» e depois use os seus contornos como referência.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="368"/>
@@ -1295,8 +1295,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="32"/>
-        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on step 2, go straight to Run check.</source>
-        <translation>Só é necessário se não tiver referência para os locais da amostra. Com um ficheiro de referência escolhido no passo 2, avance diretamente para "Executar a verificação".</translation>
+        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on the Product step, go straight to Run check.</source>
+        <translation>Só é necessário se não tiver referência para os locais da amostra. Com um ficheiro de referência escolhido no passo «Produto», avance diretamente para "Executar a verificação".</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="48"/>
@@ -1485,8 +1485,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="78"/>
-        <source>I will draw the buildings in FairSample (step 6)</source>
-        <translation>Vou desenhar os edifícios no FairSample (passo 6)</translation>
+        <source>I will draw the buildings in FairSample (Label step)</source>
+        <translation>Vou desenhar os edifícios no FairSample (passo «Etiquetas»)</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="79"/>
@@ -1500,8 +1500,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="95"/>
-        <source>The checked class of each place is given at step 6: label the sampled places in FairSample, or load labels made elsewhere.</source>
-        <translation>A classe verificada de cada local é dada no passo 6: etiquete os locais da amostra no FairSample, ou carregue etiquetas feitas noutro lugar.</translation>
+        <source>The checked class of each place is given on the Label step: label the sampled places in FairSample, or load labels made elsewhere.</source>
+        <translation>A classe verificada de cada local é dada no passo «Etiquetas»: etiquete os locais da amostra no FairSample, ou carregue etiquetas feitas noutro lugar.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="115"/>
@@ -1694,7 +1694,7 @@
         <translation>Guarde os resultados ou o desenho como CSV ou GeoJSON. O PDF virá mais tarde.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="272"/>
+        <location filename="../gui/pages/results.py" line="276"/>
         <source>Open results folder</source>
         <translation>Abrir a pasta de resultados</translation>
     </message>
@@ -1704,27 +1704,32 @@
         <translation>&lt;b&gt;Resultados: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="176"/>
+        <location filename="../gui/pages/results.py" line="177"/>
         <source>&lt;b&gt;Design: {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Desenho: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="307"/>
+        <location filename="../gui/pages/results.py" line="311"/>
         <source>Could not save</source>
         <translation>Não foi possível guardar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="309"/>
+        <location filename="../gui/pages/results.py" line="313"/>
         <source>Saved {path}</source>
         <translation>{path} guardado</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="266"/>
+        <location filename="../gui/pages/results.py" line="196"/>
+        <source>Next: on the Label step, label the sampled places, then press Run check.</source>
+        <translation>A seguir: no passo «Etiquetas», etiquete os locais da amostra e depois clique em "Executar a verificação".</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="270"/>
         <source>{n} places</source>
         <translation>{n} locais</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="237"/>
+        <location filename="../gui/pages/results.py" line="241"/>
         <source>Does the map work equally well for every group?</source>
         <translation>O mapa funciona igualmente bem para cada grupo?</translation>
     </message>

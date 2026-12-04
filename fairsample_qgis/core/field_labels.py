@@ -287,7 +287,7 @@ def check_ready(study_path) -> str:
         else:
             if k.done and k.remaining:
                 msgs.append(tr("%1 places have no class yet. Give every "
-                               "place a class on step 6.")
+                               "place a class on the Label step.")
                             .replace("%1", str(k.remaining)))
             if k.done and k.skipped:
                 msgs.append(tr(
@@ -297,14 +297,14 @@ def check_ready(study_path) -> str:
                     .replace("%1", str(k.skipped)))
     labels = str(audit.get("labels") or "").strip()
     if not labels:
-        msgs.append(tr("Save the labels file on step 6 (or load labels "
+        msgs.append(tr("Save the labels file on the Label step (or load labels "
                        "made elsewhere) first. The check reads the classes "
                        "from it."))
     else:
         base = os.path.dirname(os.path.abspath(str(study_path)))
         if not os.path.exists(os.path.join(base, labels)):
             msgs.append(tr("The labels file could not be found: %1. Save "
-                           "the labels on step 6 again.")
+                           "the labels on the Label step again.")
                         .replace("%1", labels))
     return " ".join(msgs)
 

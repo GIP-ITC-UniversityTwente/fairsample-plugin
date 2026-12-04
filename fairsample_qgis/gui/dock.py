@@ -343,7 +343,7 @@ class FairSampleDock(QDockWidget):
                 self.go_to(STEPS.index("Sample"))
         elif res.has_report:
             self.show_results(folder, name)
-        elif self.results_page.show_design_only(folder, name):
+        elif self.results_page.show_design_only(folder, name, check=True):
             self.label_page.set_sample(folder, name)
             self.stepper.set_sample_ready(True)
             self.go_to(STEPS.index("Results"))
@@ -516,8 +516,8 @@ class FairSampleDock(QDockWidget):
             self.sample_page.show_design(ex.folder, ex.name)
             ok = (self.results_page.show_folder(ex.folder, ex.name)
                   if res.has_report
-                  else self.results_page.show_design_only(ex.folder,
-                                                          ex.name))
+                  else self.results_page.show_design_only(
+                      ex.folder, ex.name, check=True))
         if ok:
             self.label_page.set_sample(ex.folder, ex.name)
             self.stepper.set_sample_ready(True)

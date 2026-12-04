@@ -362,7 +362,7 @@ class BuildingLabelPage(QWidget):
         if not dg.map_chosen(self.study_path):
             self.status.setText(tr(
                 "Choose the map you are checking under 'Map and reference' "
-                "(step 2) first, then use your outlines as the reference."))
+                "on the Product step first, then use your outlines as the reference."))
             return
         res = dg.apply_reference(self.study_path)
         self.status.setText(tr("Saved: the check now uses your outlines "

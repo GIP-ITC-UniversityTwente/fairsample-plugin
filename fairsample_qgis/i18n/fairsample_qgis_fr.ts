@@ -220,8 +220,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="300"/>
-        <source>Save the labels file on step 6 (or load labels made elsewhere) first. The check reads the classes from it.</source>
-        <translation>Enregistrez d'abord le fichier d'étiquettes à l'étape 6 (ou chargez des étiquettes faites ailleurs). La vérification y lit les classes.</translation>
+        <source>Save the labels file on the Label step (or load labels made elsewhere) first. The check reads the classes from it.</source>
+        <translation>Enregistrez d'abord le fichier d'étiquettes à l'étape « Étiquettes » (ou chargez des étiquettes faites ailleurs). La vérification y lit les classes.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="322"/>
@@ -285,8 +285,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="306"/>
-        <source>The labels file could not be found: %1. Save the labels on step 6 again.</source>
-        <translation>Le fichier d'étiquettes est introuvable : %1. Enregistrez à nouveau les étiquettes à l'étape 6.</translation>
+        <source>The labels file could not be found: %1. Save the labels on the Label step again.</source>
+        <translation>Le fichier d'étiquettes est introuvable : %1. Enregistrez à nouveau les étiquettes à l'étape « Étiquettes ».</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="331"/>
@@ -295,8 +295,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="289"/>
-        <source>%1 places have no class yet. Give every place a class on step 6.</source>
-        <translation>%1 emplacements n'ont pas encore de classe. Donnez une classe à chaque emplacement à l'étape 6.</translation>
+        <source>%1 places have no class yet. Give every place a class on the Label step.</source>
+        <translation>%1 emplacements n'ont pas encore de classe. Donnez une classe à chaque emplacement à l'étape « Étiquettes ».</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="293"/>
@@ -1145,8 +1145,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="363"/>
-        <source>Choose the map you are checking under 'Map and reference' (step 2) first, then use your outlines as the reference.</source>
-        <translation>Choisissez d'abord la carte que vous contrôlez sous « Carte et référence » (étape 2), puis utilisez vos contours comme référence.</translation>
+        <source>Choose the map you are checking under 'Map and reference' on the Product step first, then use your outlines as the reference.</source>
+        <translation>Choisissez d'abord la carte que vous contrôlez sous « Carte et référence » à l'étape « Produit », puis utilisez vos contours comme référence.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="368"/>
@@ -1295,8 +1295,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="32"/>
-        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on step 2, go straight to Run check.</source>
-        <translation>Nécessaire seulement si vous n'avez pas de référence pour les emplacements échantillonnés. Avec un fichier de référence choisi à l'étape 2, passez directement à « Lancer le contrôle ».</translation>
+        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on the Product step, go straight to Run check.</source>
+        <translation>Nécessaire seulement si vous n'avez pas de référence pour les emplacements échantillonnés. Avec un fichier de référence choisi à l'étape « Produit », passez directement à « Lancer le contrôle ».</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="48"/>
@@ -1485,8 +1485,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="78"/>
-        <source>I will draw the buildings in FairSample (step 6)</source>
-        <translation>Je dessinerai les bâtiments dans FairSample (étape 6)</translation>
+        <source>I will draw the buildings in FairSample (Label step)</source>
+        <translation>Je dessinerai les bâtiments dans FairSample (étape « Étiquettes »)</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="79"/>
@@ -1500,8 +1500,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="95"/>
-        <source>The checked class of each place is given at step 6: label the sampled places in FairSample, or load labels made elsewhere.</source>
-        <translation>La classe contrôlée de chaque emplacement est donnée à l'étape 6 : étiquetez les emplacements tirés dans FairSample, ou chargez des étiquettes faites ailleurs.</translation>
+        <source>The checked class of each place is given on the Label step: label the sampled places in FairSample, or load labels made elsewhere.</source>
+        <translation>La classe contrôlée de chaque emplacement est donnée à l'étape « Étiquettes » : étiquetez les emplacements tirés dans FairSample, ou chargez des étiquettes faites ailleurs.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="115"/>
@@ -1694,7 +1694,7 @@
         <translation>Enregistrez les résultats ou le plan en CSV ou GeoJSON. Le PDF viendra plus tard.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="272"/>
+        <location filename="../gui/pages/results.py" line="276"/>
         <source>Open results folder</source>
         <translation>Ouvrir le dossier des résultats</translation>
     </message>
@@ -1704,27 +1704,32 @@
         <translation>&lt;b&gt;Résultats: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="176"/>
+        <location filename="../gui/pages/results.py" line="177"/>
         <source>&lt;b&gt;Design: {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Plan d'échantillonnage: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="307"/>
+        <location filename="../gui/pages/results.py" line="311"/>
         <source>Could not save</source>
         <translation>Enregistrement impossible</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="309"/>
+        <location filename="../gui/pages/results.py" line="313"/>
         <source>Saved {path}</source>
         <translation>{path} enregistré</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="266"/>
+        <location filename="../gui/pages/results.py" line="196"/>
+        <source>Next: on the Label step, label the sampled places, then press Run check.</source>
+        <translation>Ensuite : à l'étape « Étiquettes », étiquetez les emplacements tirés, puis cliquez sur « Lancer le contrôle ».</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="270"/>
         <source>{n} places</source>
         <translation>{n} emplacements</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="237"/>
+        <location filename="../gui/pages/results.py" line="241"/>
         <source>Does the map work equally well for every group?</source>
         <translation>La carte fonctionne-t-elle aussi bien pour chaque groupe ?</translation>
     </message>

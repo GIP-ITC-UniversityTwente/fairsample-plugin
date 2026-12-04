@@ -31,7 +31,7 @@ class LabelPage(QWidget):
         lay = QVBoxLayout(self)
         self.check_note = QLabel(tr(
             "Only needed if you have no reference for the sampled places. "
-            "With a reference file chosen on step 2, go straight to Run "
+            "With a reference file chosen on the Product step, go straight to Run "
             "check."))
         self.check_note.setWordWrap(True)
         self.check_note.setVisible(False)

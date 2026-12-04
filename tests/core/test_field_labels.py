@@ -139,7 +139,7 @@ def _ready_study(labels_line=""):
 def test_check_ready_needs_the_labels_file():
     d, p = _ready_study()
     why = fl.check_ready(p)
-    assert "Save the labels file on step 6" in why, why
+    assert "Save the labels file on the Label step" in why, why
     d, p = _ready_study(", labels: labels.csv")
     assert "could not be found" in fl.check_ready(p)
     open(os.path.join(d, "labels.csv"), "w").close()
