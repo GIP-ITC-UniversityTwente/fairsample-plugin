@@ -88,7 +88,9 @@ def execute(path, progress=None, log=None, is_canceled=None,
                         or field_labels.check_ready(study)
                         # Damage: the labels file is written from the
                         # progress now, so it is never older than it
-                        or field_labels.write_for_check(study))
+                        or field_labels.write_for_check(study)
+                        # Land cover: the same, from the points
+                        or point_grid.write_for_check(study))
         try:
             why = precheck(path)
         except Exception as exc:  # noqa: BLE001 - never block on a bug here

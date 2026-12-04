@@ -175,13 +175,13 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="342"/>
-        <source>%1 places are not finished yet. Finish them, or mark them 'No buildings here'.</source>
-        <translation>%1 plekken zijn nog niet klaar. Rond ze af, of markeer ze als 'Hier geen gebouwen'.</translation>
+        <source>Places not finished yet: %1. Finish them, or mark them 'No buildings here'.</source>
+        <translation>Plekken nog niet klaar: %1. Rond ze af, of markeer ze als 'Hier geen gebouwen'.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="346"/>
-        <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
-        <translation>%1 plekken zijn gemarkeerd als 'Kan ik niet zeggen'. Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Teken ze, of markeer 'Hier geen gebouwen' als u dat nu kunt.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
+        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Teken ze, of markeer 'Hier geen gebouwen' als u dat nu kunt.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="227"/>
@@ -280,8 +280,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="345"/>
-        <source>%1 places have no class yet. Give every place a class on the Label step.</source>
-        <translation>%1 plekken hebben nog geen klasse. Geef elke plek een klasse bij de stap 'Labels'.</translation>
+        <source>Places with no class yet: %1. Give every place a class on the Label step.</source>
+        <translation>Plekken nog zonder klasse: %1. Geef elke plek een klasse bij de stap 'Labels'.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="395"/>
@@ -300,13 +300,13 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="428"/>
-        <source>%1 labelled places have no map class: the map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
-        <translation>%1 gelabelde plekken hebben geen klasse van de kaart: de kaart heeft daar niets (een kaart met gebouwomtrekken laat bijvoorbeeld de meeste grond leeg). Kies 'Grond die de kaart leeg laat telt als' en sla opnieuw op.</translation>
+        <source>Labelled places with no map class: %1. The map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
+        <translation>Gelabelde plekken zonder klasse van de kaart: %1. De kaart heeft daar niets (een kaart met gebouwomtrekken laat bijvoorbeeld de meeste grond leeg). Kies 'Grond die de kaart leeg laat telt als' en sla opnieuw op.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
-        <source>%1 places are marked "Can't tell" (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
-        <translation>%1 plekken zijn gemarkeerd als "Niet te zeggen" (plek %2). Hoe ze worden behandeld wacht op de methodebeslissing (D5), dus de controle kan nog niet draaien. Geef ze een klasse bij de stap 'Labels' als dat nu kan.</translation>
+        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
+        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1 (plek %2). Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Geef ze een klasse bij de stap 'Labels' als dat nu kan.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -520,13 +520,13 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="386"/>
-        <source>%1 places are not finished yet. Give every point of every place a class.</source>
-        <translation>%1 plekken zijn nog niet klaar. Geef elk punt van elke plek een klasse.</translation>
+        <source>Places not finished yet: %1. Give every point of every place a class.</source>
+        <translation>Plekken nog niet klaar: %1. Geef elk punt van elke plek een klasse.</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="390"/>
-        <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
-        <translation>%1 plekken zijn gemarkeerd als 'Kan ik niet zeggen'. Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Label hun punten als u dat nu kunt.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
+        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Label hun punten als u dat nu kunt.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="38"/>

@@ -342,12 +342,12 @@ def check_ready(study_path) -> str:
                   "labels made elsewhere) first.")
     k, msgs = sess.counts(), []
     if k.remaining:
-        msgs.append(tr("%1 places have no class yet. Give every "
+        msgs.append(tr("Places with no class yet: %1. Give every "
                        "place a class on the Label step.")
                     .replace("%1", str(k.remaining)))
     if k.skipped:
         msgs.append(tr(
-            "%1 places are marked \"Can't tell\" (place %2). How "
+            "Places marked \"Can't tell\": %1 (place %2). How "
             "they are treated waits on the method decision (D5), "
             "so the check cannot run yet. Give them a class on the "
             "Label step if you can now.")
@@ -426,7 +426,7 @@ def export_csv(fl: FieldLabels, study_path, out_path, map_labels=None) -> int:
         miss = [u for u, _ in rows if u not in norm]
         if miss:
             raise FieldLabelError(tr(
-                "%1 labelled places have no map class: the map has nothing "
+                "Labelled places with no map class: %1. The map has nothing "
                 "there (a map of building outlines, for example, leaves most "
                 "ground empty). Choose what 'Ground the map leaves empty "
                 "counts as', then save again.")

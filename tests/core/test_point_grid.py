@@ -204,7 +204,7 @@ def test_check_refused_until_every_place_is_complete():
         s.sync(u)
     s.save()
     why = pg.check_ready(p)
-    assert why.startswith("1 places are not finished yet")
+    assert why.startswith("Places not finished yet: 1.")
     assert not pg.labels_finished(p)
     last = s.order[-1]
     s.cant_tell(last)
@@ -223,6 +223,42 @@ def test_check_refused_until_every_place_is_complete():
         assert pg.check_ready(p) == pg.NEEDS_LIBRARY
     finally:
         pg.LIBRARY_RUNS_SEMANTIC = True
+
+
+def test_run_check_writes_the_labels_file_from_the_points():
+    p = _study()
+    s = _session(p)
+    for u in s.order:
+        _classify(s, u, _all("trees"))
+        s.sync(u)
+    s.save()
+
+    def maps(study, classes):
+        return {u: {c: float(c == "crops") for c in classes}
+                for u in s.order}
+    assert pg.write_for_check(p, map_shares=maps) == ""
+    out = pg.field_labels.labels_path(p)
+    with open(out, newline="", encoding="utf-8") as fh:
+        rows = list(csv.reader(fh))
+    assert rows[0][:2] == ["unit_id", "ref_trees"] and "map_crops" in rows[0]
+    assert len(rows) == len(s.order) + 1
+    cfg = yaml.safe_load(open(p, encoding="utf-8"))
+    assert cfg["audit"]["labels"] == "inputs/labels.csv", cfg["audit"]
+    # labelled again: the next Run check writes the new class
+    _classify(s, s.order[0], _all("water"))
+    s.sync(s.order[0])
+    s.save()
+    assert pg.write_for_check(p, map_shares=maps) == ""
+    with open(out, newline="", encoding="utf-8") as fh:
+        row = next(r for r in csv.reader(fh) if r[0] == s.order[0])
+    assert row[rows[0].index("ref_water")] == "1.000000", row
+
+    def broken(study, classes):
+        raise RuntimeError("disk")
+    assert "could not be read: disk" in pg.write_for_check(
+        p, map_shares=broken)
+    # nothing labelled here, or another task: nothing to do
+    assert pg.write_for_check(_study(), map_shares=broken) == ""
 
 
 def test_other_tasks_are_not_judged_and_classes_are_needed():

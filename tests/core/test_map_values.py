@@ -210,6 +210,7 @@ def test_land_cover_check_runs_with_the_library():
     assert r.ok, r.message
     data = yaml.safe_load(open(p, encoding="utf-8"))
     assert data["audit"]["labels"] == "inputs/labels.csv"
+    mv.save_source(p, mv.MapSource("cls"))   # Run check reads it
     res = run_job.execute(p)
     assert res.ok, res.message
     rep = [f for f in os.listdir(os.path.join(os.path.dirname(p), "out"))

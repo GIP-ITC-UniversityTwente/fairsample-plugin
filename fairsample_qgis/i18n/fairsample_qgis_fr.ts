@@ -175,13 +175,13 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="342"/>
-        <source>%1 places are not finished yet. Finish them, or mark them 'No buildings here'.</source>
-        <translation>%1 emplacements ne sont pas encore terminés. Terminez-les, ou marquez-les « Aucun bâtiment ici ».</translation>
+        <source>Places not finished yet: %1. Finish them, or mark them 'No buildings here'.</source>
+        <translation>Emplacements pas encore terminés : %1. Terminez-les, ou marquez-les « Aucun bâtiment ici ».</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="346"/>
-        <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
-        <translation>%1 emplacements sont marqués « Impossible à dire ». La façon de les traiter dépend de la décision de méthode (D5), donc le contrôle ne peut pas encore être lancé. Dessinez-les, ou marquez « Aucun bâtiment ici » si vous le pouvez maintenant.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
+        <translation>Emplacements marqués « Impossible à dire » : %1. La façon de les traiter dépend de la décision de méthode (D5), donc le contrôle ne peut pas encore être lancé. Dessinez-les, ou marquez « Aucun bâtiment ici » si vous le pouvez maintenant.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="227"/>
@@ -280,8 +280,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="345"/>
-        <source>%1 places have no class yet. Give every place a class on the Label step.</source>
-        <translation>%1 emplacements n'ont pas encore de classe. Donnez une classe à chaque emplacement à l'étape « Étiquettes ».</translation>
+        <source>Places with no class yet: %1. Give every place a class on the Label step.</source>
+        <translation>Emplacements sans classe pour l'instant : %1. Donnez une classe à chaque emplacement à l'étape « Étiquettes ».</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="395"/>
@@ -300,13 +300,13 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="428"/>
-        <source>%1 labelled places have no map class: the map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
-        <translation>%1 emplacements étiquetés n'ont pas de classe de la carte : la carte n'a rien à cet endroit (une carte de contours de bâtiments, par exemple, laisse la plupart du sol vide). Choisissez « Le sol que la carte laisse vide compte comme », puis enregistrez à nouveau.</translation>
+        <source>Labelled places with no map class: %1. The map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
+        <translation>Emplacements étiquetés sans classe de la carte : %1. La carte n'a rien à cet endroit (une carte de contours de bâtiments, par exemple, laisse la plupart du sol vide). Choisissez « Le sol que la carte laisse vide compte comme », puis enregistrez à nouveau.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
-        <source>%1 places are marked "Can't tell" (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
-        <translation>%1 emplacements sont marqués « Impossible à dire » (emplacement %2). Leur traitement attend la décision de méthode (D5), la vérification ne peut donc pas encore être lancée. Donnez-leur une classe à l'étape « Étiquettes » si vous le pouvez maintenant.</translation>
+        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
+        <translation>Emplacements marqués « Impossible à dire » : %1 (emplacement %2). La façon de les traiter dépend de la décision de méthode (D5), donc le contrôle ne peut pas encore être lancé. Donnez-leur une classe à l'étape « Étiquettes » si vous le pouvez maintenant.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -520,13 +520,13 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="386"/>
-        <source>%1 places are not finished yet. Give every point of every place a class.</source>
-        <translation>%1 emplacements ne sont pas encore terminés. Donnez une classe à chaque point de chaque emplacement.</translation>
+        <source>Places not finished yet: %1. Give every point of every place a class.</source>
+        <translation>Emplacements pas encore terminés : %1. Donnez une classe à chaque point de chaque emplacement.</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="390"/>
-        <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
-        <translation>%1 emplacements sont marqués « Impossible à dire ». La façon de les traiter dépend de la décision de méthode (D5), donc le contrôle ne peut pas encore être lancé. Étiquetez leurs points si vous le pouvez maintenant.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
+        <translation>Emplacements marqués « Impossible à dire » : %1. La façon de les traiter dépend de la décision de méthode (D5), donc le contrôle ne peut pas encore être lancé. Étiquetez leurs points si vous le pouvez maintenant.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="38"/>

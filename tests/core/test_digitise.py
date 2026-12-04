@@ -154,13 +154,13 @@ def test_check_refused_until_every_place_is_finished():
     s = dg.open_session(p)
     n = len(s.order)
     msg = dg.check_ready(p)
-    assert f"{n} places are not finished yet" in msg and \
+    assert f"Places not finished yet: {n}." in msg and \
         "No buildings here" in msg
     # all but one finished: still refused
     for u in s.order[:-1]:
         s.mark_none(u, 0)
     s.save()
-    assert "1 places are not finished" in dg.check_ready(p)
+    assert "Places not finished yet: 1." in dg.check_ready(p)
     # "Can't tell" blocks with its own words
     s.cant_tell(s.order[-1])
     s.save()
@@ -181,11 +181,11 @@ def test_marks_that_no_longer_match_the_file_block():
         s.mark_none(u, 0)
     s.mark_done(s.order[0], 1)            # claims an outline that is not there
     s.save()
-    assert "1 places are not finished" in dg.check_ready(p)
+    assert "Places not finished yet: 1." in dg.check_ready(p)
     s.mark_none(s.order[0], 0)
     s.save()
     # marked empty but an outline was drawn in afterwards
-    assert "1 places are not finished" in dg.check_ready(
+    assert "Places not finished yet: 1." in dg.check_ready(
         p, reader=Fake(s, {s.order[0]: 1}))
     assert dg.check_ready(p) == ""
 

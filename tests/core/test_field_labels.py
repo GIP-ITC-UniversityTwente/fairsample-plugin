@@ -158,8 +158,8 @@ def test_check_ready_names_unfinished_and_cant_tell():
     s.save()
     assert not fl.labels_finished(p)
     why = fl.check_ready(p)
-    assert "places have no class yet" in why, why
-    assert "Can't tell\" (place 2)" in why, why
+    assert "Places with no class yet:" in why, why
+    assert "Can't tell\": 1 (place 2)" in why, why
     assert s.places_marked() == "2"
     assert s.places_marked(("open", "skipped")).startswith("2, 3")
     assert s.next_unfinished(0) == 1 and s.next_unfinished(1) == 2

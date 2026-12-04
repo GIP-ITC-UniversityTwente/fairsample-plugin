@@ -340,11 +340,11 @@ def check_ready(study_path, reader=None) -> str:
     msgs = []
     if unv or wrong:
         msgs.append(tr(
-            "%1 places are not finished yet. Finish them, or mark them "
+            "Places not finished yet: %1. Finish them, or mark them "
             "'No buildings here'.").replace("%1", str(len(unv) + len(wrong))))
     if cant:
         msgs.append(tr(
-            "%1 places are marked \"Can't tell\". How they are treated "
+            "Places marked \"Can't tell\": %1. How they are treated "
             "waits on the method decision (D5), so the check cannot run "
             "yet. Draw them, or mark 'No buildings here' if you can now.")
             .replace("%1", str(len(cant))))

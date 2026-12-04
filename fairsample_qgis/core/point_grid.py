@@ -384,14 +384,53 @@ def check_ready(study_path, reader=None) -> str:
         unfinished = k["partial"] + k["unvisited"]
         if unfinished:
             msgs.append(tr(
-                "%1 places are not finished yet. Give every point of "
+                "Places not finished yet: %1. Give every point of "
                 "every place a class.").replace("%1", str(unfinished)))
         if k["cant_tell"]:
             msgs.append(tr(
-                "%1 places are marked \"Can't tell\". How they are treated "
+                "Places marked \"Can't tell\": %1. How they are treated "
                 "waits on the method decision (D5), so the check cannot run "
                 "yet. Label their points if you can now.")
                 .replace("%1", str(k["cant_tell"])))
     if not LIBRARY_RUNS_SEMANTIC:
         msgs.append(tr(NEEDS_LIBRARY))
     return " ".join(msgs)
+
+
+def write_for_check(study_path, map_shares=None, reader=None) -> str:
+    """Run check, Land cover labelled in FairSample: write ``labels.csv``
+    from the points, with the map's shares read now (so the file is never
+    older than the labelling), and point the study at it. '' when done or
+    not needed (another task, nothing labelled here, or labels made
+    elsewhere), else the plain reason the check cannot run. Slow for big
+    maps: call from the run task. ``map_shares(study, classes)`` returns
+    {unit_id: {class: share}}; the default reads the map with the library."""
+    if digitise._task(study_path) != TASK \
+            or field_labels.labels_made_elsewhere(study_path) \
+            or not os.path.isfile(points_path(study_path)):
+        return ""
+    try:
+        sess = open_session(study_path, reader)
+    except FieldLabelError as exc:
+        return str(exc)
+    if map_shares is None:
+        from . import map_values as mv
+
+        def map_shares(study, classes):
+            return mv.shares_for(study, mv.read_source(study), classes)
+    try:
+        maps = map_shares(study_path, sess.point_classes)
+    except FieldLabelError as exc:
+        return str(exc)
+    except Exception as exc:  # noqa: BLE001 - never run on an old file
+        return tr("The map's class of the sampled places could not be "
+                  "read: %1").replace("%1", str(exc) or type(exc).__name__)
+    out = field_labels.labels_path(study_path)
+    try:
+        export_csv(sess, out, map_shares=maps)
+    except FieldLabelError as exc:
+        return str(exc)
+    if field_labels._audit(study_path).get("labels"):
+        return ""   # already points at it
+    r = use_labels(study_path, out)
+    return "" if r.ok else r.message

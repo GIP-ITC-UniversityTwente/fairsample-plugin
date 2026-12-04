@@ -175,13 +175,13 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="342"/>
-        <source>%1 places are not finished yet. Finish them, or mark them 'No buildings here'.</source>
-        <translation>%1 lugares aún no están terminados. Termínelos o márquelos como «Aquí no hay edificios».</translation>
+        <source>Places not finished yet: %1. Finish them, or mark them 'No buildings here'.</source>
+        <translation>Lugares aún sin terminar: %1. Termínelos o márquelos como «Aquí no hay edificios».</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="346"/>
-        <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
-        <translation>%1 lugares están marcados como «No se puede saber». Cómo se tratan depende de la decisión de método (D5), así que la comprobación aún no puede ejecutarse. Dibújelos, o márquelos como «Aquí no hay edificios» si ya puede.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
+        <translation>Lugares marcados como «No se puede saber»: %1. Cómo se tratan depende de la decisión de método (D5), así que la comprobación aún no puede ejecutarse. Dibújelos, o márquelos como «Aquí no hay edificios» si ya puede.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="227"/>
@@ -280,8 +280,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="345"/>
-        <source>%1 places have no class yet. Give every place a class on the Label step.</source>
-        <translation>%1 lugares aún no tienen clase. Dé una clase a cada lugar en el paso «Etiquetas».</translation>
+        <source>Places with no class yet: %1. Give every place a class on the Label step.</source>
+        <translation>Lugares aún sin clase: %1. Dé una clase a cada lugar en el paso «Etiquetas».</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="395"/>
@@ -300,13 +300,13 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="428"/>
-        <source>%1 labelled places have no map class: the map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
-        <translation>%1 lugares etiquetados no tienen clase del mapa: el mapa no tiene nada allí (un mapa de contornos de edificios, por ejemplo, deja vacía la mayor parte del terreno). Elija «El terreno que el mapa deja vacío cuenta como» y guarde de nuevo.</translation>
+        <source>Labelled places with no map class: %1. The map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
+        <translation>Lugares etiquetados sin clase del mapa: %1. El mapa no tiene nada allí (un mapa de contornos de edificios, por ejemplo, deja vacía la mayor parte del terreno). Elija «El terreno que el mapa deja vacío cuenta como» y guarde de nuevo.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
-        <source>%1 places are marked "Can't tell" (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
-        <translation>%1 lugares están marcados como "No se puede saber" (lugar %2). Su tratamiento depende de la decisión de método (D5), así que la verificación aún no puede ejecutarse. Deles una clase en el paso «Etiquetas» si puede ahora.</translation>
+        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
+        <translation>Lugares marcados como «No se puede saber»: %1 (lugar %2). Cómo se tratan depende de la decisión de método (D5), así que la comprobación aún no puede ejecutarse. Deles una clase en el paso «Etiquetas» si puede ahora.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -520,13 +520,13 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="386"/>
-        <source>%1 places are not finished yet. Give every point of every place a class.</source>
-        <translation>%1 lugares aún no están terminados. Dé una clase a cada punto de cada lugar.</translation>
+        <source>Places not finished yet: %1. Give every point of every place a class.</source>
+        <translation>Lugares aún sin terminar: %1. Dé una clase a cada punto de cada lugar.</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="390"/>
-        <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
-        <translation>%1 lugares están marcados como «No se puede saber». Cómo se tratan depende de la decisión de método (D5), así que la comprobación aún no puede ejecutarse. Etiquete sus puntos si ya puede.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
+        <translation>Lugares marcados como «No se puede saber»: %1. Cómo se tratan depende de la decisión de método (D5), así que la comprobación aún no puede ejecutarse. Etiquete sus puntos si ya puede.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="38"/>
