@@ -641,6 +641,9 @@ def advanced_check():
         open(os.path.join(WORK, n), "w").close()   # existence is validated
     base = COMPLETE_STUDY + (
         "audit: {predicted: adv_pred.gpkg, reference: adv_ref.gpkg%s}\n")
+    from fairsample_qgis.gui.pages import map_reference as mrp
+    ensure("*.tif" in mrp._MAP_FLT and "*.tif" not in mrp._FLT,
+           "the map may be a raster, the reference not")
     m = MapReferencePage(IFACE)
     ensure(m.adv_box.isHidden() and not m.adv.isChecked(), "check open")
     m.set_study(fresh_study("adv_check.yaml", base % ""))

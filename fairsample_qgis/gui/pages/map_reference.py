@@ -12,13 +12,19 @@ from qgis.PyQt.QtWidgets import (QButtonGroup, QComboBox, QFileDialog,
 
 from ...bridge import map_reference_task
 from ...core import audit_fields, map_download
+from ...core import map_values as mv
 from ...core.map_reference import (MapReference, check_inputs,
                                    is_drawn_reference, read_saved)
 from ..dialogs.map_download_dialog import MapDownloadDialog
 from ..i18n import tr
 from ..widgets import make_drawer
 
-_FLT = "Layers (*.gpkg *.geojson *.shp *.parquet)"
+_VEC = "*.gpkg *.geojson *.shp *.parquet"
+_FLT = f"Layers ({_VEC})"
+# the map being checked may also be a raster (a land cover map, often)
+_RAS = " ".join("*" + s for s in mv.RASTER_SUFFIXES)
+_MAP_FLT = (f"Maps ({_VEC} {_RAS});;Vector layers ({_VEC});;"
+            f"Rasters ({_RAS})")
 
 
 class MapReferencePage(QWidget):
@@ -222,8 +228,9 @@ class MapReferencePage(QWidget):
         return edit
 
     def _pick(self, edit):
+        flt = _MAP_FLT if edit is self.pred else _FLT
         path, _ = QFileDialog.getOpenFileName(self, tr("Choose file"),
-                                              edit.text(), _FLT)
+                                              edit.text(), flt)
         if path:
             edit.setText(path)
 
