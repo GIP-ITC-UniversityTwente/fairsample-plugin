@@ -711,7 +711,13 @@ def label_step_view():
     ensure(root.children()[-1].layerId() == lyr.id(), "imagery not last")
     pg.enter()
     ensure(pg.imagery_btn.isHidden(), "button shown with imagery there")
+    ensure(not pg.imagery_credit.isHidden()
+           and "Source: Esri, Vantor" in pg.imagery_credit.text(),
+           "imagery credit: " + pg.imagery_credit.text())
+    ensure(imagery.ATTRIBUTION in lyr.metadata().rights(), "credit in metadata")
     proj.removeMapLayer(lyr.id())
+    pg.enter()
+    ensure(pg.imagery_credit.isHidden(), "credit shown without the imagery")
     design_layers.release(os.path.join(OUT, "testburg_design.gpkg"))
     ensure(CLASS_COLS == 4, "class rows")
     pg.deleteLater()

@@ -45,6 +45,11 @@ class LabelPage(QWidget):
         self.imagery_btn.clicked.connect(self.add_imagery)
         self.imagery_btn.setVisible(False)
         lay.addWidget(self.imagery_btn)
+        # Esri's terms ask for its credit wherever the imagery is shown
+        self.imagery_credit = QLabel("")
+        self.imagery_credit.setWordWrap(True)
+        self.imagery_credit.setVisible(False)
+        lay.addWidget(self.imagery_credit)
         self.field_page = FieldLabelPage(iface)
         lay.addWidget(self.field_page)
         self.building_page = BuildingLabelPage(iface)
@@ -149,8 +154,17 @@ class LabelPage(QWidget):
             from ...bridge import design_layers, imagery
             design_layers.label_view()
             self.imagery_btn.setVisible(not imagery.has_imagery())
+            self._show_credit()
         except Exception:  # noqa: BLE001
             pass
+
+    def _show_credit(self):
+        from ...bridge import imagery
+        on = imagery.ours_in_project()
+        self.imagery_credit.setText(tr(
+            "Imagery: %1. Keep this credit on screenshots or maps you "
+            "share.").replace("%1", imagery.ATTRIBUTION) if on else "")
+        self.imagery_credit.setVisible(on)
 
     def add_imagery(self):
         from ...bridge import imagery
@@ -161,6 +175,7 @@ class LabelPage(QWidget):
                 "connection, or add your own imagery layer."))
             return
         self.imagery_btn.setVisible(False)
+        self._show_credit()
         if self.iface:
             self.iface.mapCanvas().refresh()
 

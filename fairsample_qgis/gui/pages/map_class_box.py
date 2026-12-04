@@ -4,8 +4,9 @@
 A small box under the labelling: the map's class field (vector maps), for
 Damage the rule (class at the centre of the place, or covering most of it),
 and the class for ground the map leaves empty. The values are used only when
-the labels file is saved, after the labelling, so the labeller never sees the
-map's answer. Saved in ``inputs/map_classes.json`` (``core.map_values``).
+Run check writes the labels file, after the labelling, so the labeller never
+sees the map's answer. Saved in ``inputs/map_classes.json``
+(``core.map_values``).
 """
 from qgis.PyQt.QtWidgets import QComboBox, QFormLayout, QGroupBox, QLabel
 
@@ -17,10 +18,8 @@ NONE_DATA = ""
 
 class MapClassBox(QGroupBox):
     def __init__(self, damage=True, parent=None):
-        super().__init__(tr("The map's class (read when you run the check)")
-                         if damage else
-                         tr("The map's class (read when you save the labels "
-                            "file)"), parent)
+        super().__init__(tr("The map's class (read when you run the check)"),
+                         parent)
         self.damage = damage
         self.study_path = None
         self._loading = False
@@ -83,14 +82,10 @@ class MapClassBox(QGroupBox):
                 self.hint.setText(tr("The map is a raster: the map value "
                                      "of each class is set under 'Classes' "
                                      "on the Product step."))
-            elif self.damage:
+            else:
                 self.hint.setText(tr("Only read when you run the check, so "
                                      "the map's answer is never shown while "
                                      "you label."))
-            else:
-                self.hint.setText(tr("Only used when the labels file is "
-                                     "saved, so the map's answer is never "
-                                     "shown while you label."))
         finally:
             self._loading = False
 
