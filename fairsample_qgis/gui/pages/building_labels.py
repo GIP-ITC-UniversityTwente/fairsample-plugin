@@ -42,9 +42,9 @@ class BuildingLabelPage(QWidget):
         self.place = QLabel("")
         lay.addWidget(self.place)
         nav = QHBoxLayout()
-        self.back_btn = QPushButton(tr("◀ Back"))
+        self.back_btn = QPushButton(tr("Back"))
         self.zoom_btn = QPushButton(tr("Zoom to place"))
-        self.next_btn = QPushButton(tr("Next ▶"))
+        self.next_btn = QPushButton(tr("Next"))
         for b in (self.back_btn, self.zoom_btn, self.next_btn):
             nav.addWidget(b)
         lay.addLayout(nav)

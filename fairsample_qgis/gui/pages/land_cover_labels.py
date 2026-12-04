@@ -65,9 +65,9 @@ class LandCoverLabelPage(QWidget):
         self.class_row = QGridLayout()   # rows of CLASS_COLS buttons
         lay.addLayout(self.class_row)
         nav = QHBoxLayout()
-        self.back_btn = QPushButton(tr("◀ Back"))
+        self.back_btn = QPushButton(tr("Back"))
         self.zoom_btn = QPushButton(tr("Zoom to place"))
-        self.next_btn = QPushButton(tr("Next ▶"))
+        self.next_btn = QPushButton(tr("Next"))
         self.skip_btn = QPushButton(tr("Can't tell"))
         for b in (self.back_btn, self.zoom_btn, self.next_btn, self.skip_btn):
             nav.addWidget(b)

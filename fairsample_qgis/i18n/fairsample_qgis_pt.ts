@@ -895,13 +895,13 @@
     </message>
     <message>
         <location filename="../gui/dock.py" line="263"/>
-        <source>‹ Back</source>
-        <translation>‹ Anterior</translation>
+        <source>Back</source>
+        <translation>Anterior</translation>
     </message>
     <message>
         <location filename="../gui/dock.py" line="264"/>
-        <source>Next ›</source>
-        <translation>Seguinte ›</translation>
+        <source>Next</source>
+        <translation>Seguinte</translation>
     </message>
     <message>
         <location filename="../gui/dock.py" line="267"/>
@@ -1104,19 +1104,9 @@
         <translation>Nota: {note}</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="45"/>
-        <source>◀ Back</source>
-        <translation>◀ Anterior</translation>
-    </message>
-    <message>
         <location filename="../gui/pages/building_labels.py" line="46"/>
         <source>Zoom to place</source>
         <translation>Ampliar para o local</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/building_labels.py" line="47"/>
-        <source>Next ▶</source>
-        <translation>Seguinte ▶</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="51"/>
