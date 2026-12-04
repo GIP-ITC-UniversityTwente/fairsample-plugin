@@ -482,7 +482,7 @@ class FairSampleDock(QDockWidget):
         Same study file, sample and labels."""
         path, name = self.study_path, self.study_bar.name.text()
         self._enter_study(MODE_CHECK, path, name)
-        self.map_page.ref.setText(ref_path)
+        self.map_page.set_reference(ref_path)
         self.go_to(STEPS.index("Product"))
         self.map_page.status.setText(tr(
             "Your drawn outlines are filled in as the reference. Choose the "

@@ -146,6 +146,40 @@ def test_refusal_before_groups_names_only_the_real_fault():
         assert open(p, "rb").read() == before
 
 
+def test_label_here_needs_no_reference_file():
+    """Damage and Land cover (and Buildings drawn on step 6): the reference
+    is made on step 6, so step 2 saves without a file and drops an old one."""
+    d, p = _study()
+    _no_groups(p)       # the fixture's groups are counted from the reference
+    assert m.check_inputs(_mr(d, reference="", label_here=True)) == ""
+    assert "reference" in m.check_inputs(_mr(d, reference=""))
+    r = m.apply(p, _mr(d, reference=os.path.join(d, "ref.gpkg"),
+                       label_here=True))
+    assert r.ok, r.message
+    text = open(p, encoding="utf-8").read()
+    assert "reference:" not in text and "predicted: pred.gpkg" in text
+    saved = m.read_saved(p)
+    assert saved.label_here and saved.reference == ""
+
+
+def test_drawn_outlines_stay_the_reference():
+    d, p = _study()
+    os.makedirs(os.path.join(d, "inputs"))
+    drawn = os.path.join(d, "inputs", "reference_buildings.gpkg")
+    shutil.copy(os.path.join(d, "ref.gpkg"), drawn)
+    assert m.is_drawn_reference(d, drawn)
+    assert m.is_drawn_reference(d, "inputs/reference_buildings.gpkg")
+    assert not m.is_drawn_reference(d, os.path.join(d, "ref.gpkg"))
+    r = m.apply(p, _mr(d, reference=drawn, label_here=True))
+    assert r.ok, r.message
+    text = open(p, encoding="utf-8").read()
+    assert "reference: inputs/reference_buildings.gpkg" in text
+    assert m.read_saved(p).label_here
+    # any other file is a reference file
+    r = m.apply(p, _mr(d))
+    assert r.ok and not m.read_saved(p).label_here
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

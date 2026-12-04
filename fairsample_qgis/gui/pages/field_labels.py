@@ -17,6 +17,7 @@ from qgis.PyQt.QtWidgets import (QFileDialog, QHBoxLayout, QLabel,
 
 from ...core import field_labels as fl
 from ...core import map_values as mv
+from ...core import point_grid as pg
 from .map_class_box import MapClassBox
 
 
@@ -259,10 +260,14 @@ class FieldLabelPage(QWidget):
                   "tell' are not in the file.").replace(
             "%1", str(n)).replace("%2", path)
         if maps is None:
-            text += " " + tr("The map's class is NOT in the file: %1").replace(
-                "%1", why)
-        elif notes:
-            text += " " + " ".join(notes)
+            text += " " + tr("The map's class is NOT in the file, so the "
+                             "check cannot use it yet: %1").replace("%1", why)
+        else:
+            if notes:
+                text += " " + " ".join(notes)
+            r = pg.use_labels(self.study_path, path)
+            text += " " + (tr("The check will use this file.") if r.ok
+                           else r.message)
         self.status.setText(text)
         self.exported_path = path
         return True

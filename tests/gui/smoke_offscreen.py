@@ -613,8 +613,25 @@ def advanced_check():
     m.set_study(fresh_study("adv_check.yaml", base % ""))
     m.adv.setChecked(True)
     ensure(not m.adv_box.isHidden(), "drawer did not open")
-    # buildings: overlap shown, label columns hidden, 'all' never offered
-    ensure(not m.iou_wrap.isHidden() and m.cols_wrap.isHidden(), "instance")
+    # the labels file's columns live on step 6 now, never on step 2
+    ensure(not hasattr(m, "cols_wrap"), "label columns still on step 2")
+    # buildings: two reference choices; a saved file -> 'I have a file'
+    m.set_task(af.TASK_INSTANCE)
+    ensure(not m.ref_box.isHidden() and m.ref_note.isHidden(), "ref box")
+    ensure(m.ref_file_rb.isChecked() and not m.ref_row.isHidden(),
+           "saved reference not shown as a file")
+    m.ref_here.setChecked(True)
+    ensure(m.ref_row.isHidden() and m.inputs().label_here, "draw choice")
+    m.ref_file_rb.setChecked(True)
+    ensure(not m.inputs().label_here, "file choice")
+    # damage / land cover: no reference row, only the step 6 note
+    m.set_task("classification")
+    ensure(m.ref_box.isHidden() and m.ref_label.isHidden()
+           and not m.ref_note.isHidden() and m.inputs().label_here,
+           "damage reference")
+    m.set_task(af.TASK_INSTANCE)
+    # buildings: overlap shown, 'all' never offered
+    ensure(not m.iou_wrap.isHidden(), "instance")
     ensure(m.iou.currentData() == 0.5 and m.iou.count() == 3, "iou default")
     ensure([m.extent.itemData(i) for i in range(m.extent.count())]
            == ["aoi", "sample"], "extent choices")
@@ -627,24 +644,22 @@ def advanced_check():
     ensure((f.iou, f.read_extent) == (0.25, "sample"), "not read back")
     m.set_study(m.study_path)
     ensure(m.iou.currentData() == 0.25, "not shown after reopen")
-    # damage: label columns shown, overlap hidden
-    dmg = fresh_study("adv_check_dmg.yaml", (base % ", classes: [a, b]").replace(
-        "task: instance", "task: classification"))
+    # damage: overlap hidden; step 2 keeps the saved label columns as they are
+    dmg = fresh_study("adv_check_dmg.yaml", (base % (
+        ", classes: [a, b], map_label_col: dmg_map, ref_label_col: dmg_ref")
+    ).replace("task: instance", "task: classification"))
     m.set_study(dmg)
-    ensure(m.iou_wrap.isHidden() and not m.cols_wrap.isHidden(), "damage")
-    ensure(m.map_col.currentText() == "map_label", "column default")
-    m.map_col.setEditText("dmg_map")
-    m.ref_col.setEditText("dmg_map")
+    ensure(m.iou_wrap.isHidden(), "damage")
     r = m.save_advanced()
-    ensure(not r.ok and "different" in r.message, r.message)
-    m.ref_col.setEditText("dmg_ref")
-    m.save_advanced()
-    ensure(af.read_fields(dmg).map_col == "dmg_map", "columns not saved")
-    # land cover: neither
+    ensure(r.ok, r.message)
+    f = af.read_fields(dmg)
+    ensure((f.map_col, f.ref_col) == ("dmg_map", "dmg_ref"),
+           "step 2 changed the label columns")
+    # land cover: no overlap either
     sem = fresh_study("adv_check_sem.yaml", (base % ", classes: [a, b]").replace(
         "task: instance", "task: semantic"))
     m.set_study(sem)
-    ensure(m.iou_wrap.isHidden() and m.cols_wrap.isHidden(), "semantic")
+    ensure(m.iou_wrap.isHidden(), "semantic")
     m.deleteLater()
 
 
@@ -672,6 +687,19 @@ def field_labels_page():
     ensure([b.text() for b in f.class_buttons] == ["none", "minor", "major"],
            "class buttons")
     ensure(pg.label_cols() == ("map_label", "ref_label"), "label_cols")
+    # 'Labels made elsewhere': the two columns are here (Damage only)
+    ensure(not pg.cols_wrap.isHidden()
+           and pg.map_col.currentText() == "map_label", "drawer columns")
+    pg.map_col.setEditText("dmg_map")
+    pg.ref_col.setEditText("dmg_map")
+    cols, why = pg._save_cols()
+    ensure(cols is None and "different" in why, why)
+    pg.ref_col.setEditText("dmg_ref")
+    cols, why = pg._save_cols()
+    ensure(cols == ("dmg_map", "dmg_ref") and not why, why)
+    pg.map_col.setEditText("map_label")
+    pg.ref_col.setEditText("ref_label")
+    pg._save_cols()
     total = len(f.session.order)
     ensure(f.counter.text() == "done 0, skipped 0, remaining %d of %d"
            % (total, total), f.counter.text())
@@ -703,6 +731,7 @@ def field_labels_page():
     ensure(pg3.field_page.session is None and not pg3.field_page.class_buttons
            and "outlines" in pg3.field_page.intro.text(), "buildings page")
     ensure(pg3.label_cols() is None, "label_cols for buildings")
+    ensure(pg3.cols_wrap.isHidden(), "drawer columns for buildings")
 
 
 

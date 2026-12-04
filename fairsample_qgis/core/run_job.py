@@ -79,12 +79,13 @@ def execute(path, progress=None, log=None, is_canceled=None,
 
     if stage != "design":
         if precheck is None:
-            from . import digitise, point_grid, sample_summary
+            from . import digitise, field_labels, point_grid, sample_summary
 
             def precheck(study):
                 return (sample_summary.draw_guard(study)
                         or digitise.check_ready(study)
-                        or point_grid.check_ready(study))
+                        or point_grid.check_ready(study)
+                        or field_labels.check_ready(study))
         try:
             why = precheck(path)
         except Exception as exc:  # noqa: BLE001 - never block on a bug here

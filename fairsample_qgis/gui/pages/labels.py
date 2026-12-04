@@ -7,12 +7,14 @@ guessed or repaired here. All logic is in ``core.labels``.
 """
 import os
 
-from qgis.PyQt.QtWidgets import (QFileDialog, QHBoxLayout, QLabel,
-                                 QLineEdit, QPushButton, QToolButton,
-                                 QVBoxLayout, QWidget)
+import dataclasses
+
+from qgis.PyQt.QtWidgets import (QComboBox, QFileDialog, QFormLayout,
+                                 QHBoxLayout, QLabel, QLineEdit, QPushButton,
+                                 QToolButton, QVBoxLayout, QWidget)
 
 from ...bridge import label_task
-from ...core import audit_fields
+from ...core import audit_fields, point_grid
 from .building_labels import BuildingLabelPage
 from .field_labels import FieldLabelPage
 from .land_cover_labels import LandCoverLabelPage
@@ -59,6 +61,22 @@ class LabelPage(QWidget):
         self.labels_edit = self._row(el, "Labels file (CSV or GIS layer)",
                                      "Choose labels...",
                                      "Labels (*.csv *.gpkg *.geojson *.shp)")
+        self.labels_edit.editingFinished.connect(self._fill_columns)
+        # Damage: the labels file's columns with the two classes
+        self.cols_wrap = QWidget()
+        cw = QFormLayout(self.cols_wrap)
+        cw.setContentsMargins(0, 0, 0, 0)
+        self.map_col = QComboBox()
+        self.ref_col = QComboBox()
+        for c in (self.map_col, self.ref_col):
+            c.setEditable(True)
+        cw.addRow(tr("Column with the map's class"), self.map_col)
+        cw.addRow(tr("Column with the checked class"), self.ref_col)
+        hint = QLabel(tr(audit_fields.LABEL_HINT))
+        hint.setWordWrap(True)
+        cw.addRow(hint)
+        el.addWidget(self.cols_wrap)
+        self.cols_wrap.setVisible(False)
         self.load_btn = QPushButton(tr("Load labels"))
         self.load_btn.clicked.connect(self.load)
         el.addWidget(self.load_btn)
@@ -86,6 +104,24 @@ class LabelPage(QWidget):
                                               edit.text(), flt)
         if path:
             edit.setText(path)
+            if edit is self.labels_edit:
+                self._fill_columns()
+
+    def _fill_columns(self):
+        """Offer the columns of the chosen labels file (never the map's)."""
+        names = []
+        p = self.labels_edit.text().strip()
+        if p and os.path.exists(p):
+            try:
+                from qgis.core import QgsVectorLayer
+                names = list(QgsVectorLayer(p, "x", "ogr").fields().names())
+            except Exception:  # noqa: BLE001
+                names = []
+        for box in (self.map_col, self.ref_col):
+            cur = box.currentText()
+            box.clear()
+            box.addItems([n for n in names if n != "unit_id"])
+            box.setEditText(cur)
 
     def set_sample(self, folder, name):
         """Pre-fill the sample file from a finished design/check."""
@@ -105,6 +141,11 @@ class LabelPage(QWidget):
         self.field_page.set_study(path)
         self.building_page.set_study(path)
         self.land_page.set_study(path)
+        cols = self.label_cols()
+        self.cols_wrap.setVisible(cols is not None)
+        if cols:
+            self.map_col.setEditText(cols[0])
+            self.ref_col.setEditText(cols[1])
 
     def label_cols(self):
         """(map column, checked column) for a Damage study, else None."""
@@ -116,12 +157,31 @@ class LabelPage(QWidget):
         f = audit_fields.read_fields(self.study_path)
         return (f.map_col, f.ref_col)
 
+    def _save_cols(self):
+        """Damage: save the two column names; (columns, refusal)."""
+        if self.label_cols() is None:
+            return None, ""
+        f = dataclasses.replace(audit_fields.read_fields(self.study_path),
+                                map_col=self.map_col.currentText().strip(),
+                                ref_col=self.ref_col.currentText().strip())
+        res = audit_fields.apply_fields(self.study_path, f)
+        if not res.ok:
+            return None, res.message
+        return (f.map_col, f.ref_col), ""
+
     def load(self):
+        cols, why = self._save_cols()
+        if why:
+            self.status.setText(
+                f"<span style='color:#c62828'><b>{_esc(tr('Not loaded.'))}"
+                f"</b> {_esc(tr(why))}</span>")
+            return
         self.load_btn.setEnabled(False)
         self.status.setText(tr("Loading..."))
-        label_task.start_load(self, self.labels_edit.text().strip(),
+        self._loading = self.labels_edit.text().strip()
+        label_task.start_load(self, self._loading,
                               self.sample_edit.text().strip(), self._done,
-                              label_cols=self.label_cols())
+                              label_cols=cols)
 
     def _done(self, res):
         self.load_btn.setEnabled(True)
@@ -129,11 +189,25 @@ class LabelPage(QWidget):
         if res.ok:
             lines = [f"<b>{_esc(res.message)}</b>"]
             lines += [f"<br>Warning: {_esc(w)}" for w in res.warnings]
+            lines += self._use_file()
             self.status.setText("".join(lines))
         else:
             self.status.setText(
                 f"<span style='color:#c62828'><b>Not loaded.</b> "
                 f"{_esc(res.message)}</span>")
+
+    def _use_file(self):
+        """Damage and Land cover: the check reads the loaded file
+        (``audit.labels``). Lines for the status."""
+        if not self.study_path:
+            return []
+        task = audit_fields.read_task(self.study_path)
+        if task not in ("classification", point_grid.TASK):
+            return []
+        r = point_grid.use_labels(self.study_path,
+                                  getattr(self, "_loading", ""))
+        text = tr("The check will use this file.") if r.ok else r.message
+        return ["<br>" + _esc(text)]
 
 
 def _esc(t):

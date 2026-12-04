@@ -334,9 +334,10 @@ def export_csv(session, out_path, map_shares=None) -> int:
 
 def use_labels(study_path, labels_path):
     """Point the study at the exported table: ``audit.labels`` (relative to
-    the study file when possible; the default ``ref_<class>``/``map_<class>``
-    columns need no keys). Validate, then save; the file is unchanged on any
-    refusal. Returns the new_study.Result."""
+    the study file when possible; the default columns, ``ref_<class>`` /
+    ``map_<class>`` for Land cover and ``ref_label`` / ``map_label`` for
+    Damage, need no keys). Used for both. Validate, then save; the file is
+    unchanged on any refusal. Returns the new_study.Result."""
     from . import new_study
     data = digitise._data(study_path)
     audit = dict(data.get("audit") or {})

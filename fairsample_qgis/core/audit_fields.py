@@ -39,10 +39,10 @@ IOU_HINT = (tr_noop("How much a drawn shape must overlap the checked shape to co
                     "down and some lights can look better. A stricter overlap "
                     "(75 %) does the opposite. The report always also shows 25, 50 "
                     "and 75 %, so you can see how much this matters."))
-LABEL_HINT = (tr_noop("Names of the two columns in your labels file (step 6) that "
-              "hold the map's class and the checked class for each place. "
-                      "Change them only if your file does not use the standard "
-                      "names."))
+LABEL_HINT = (tr_noop("Names of the two columns in your labels file that hold "
+                      "the map's class and the checked class of each place. "
+                      "Change them only if your file does not use the "
+                      "standard names (map_label, ref_label)."))
 EXTENT_HINT = (tr_noop("Choose 'around the sample' if the PC runs out of memory: "
                "only the parts of the map and the reference near the "
                        "sampled places are read."))

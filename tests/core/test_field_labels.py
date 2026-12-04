@@ -124,6 +124,49 @@ def test_stale_progress_refused():
     assert "no longer" in _raises(fl.open_session, s, SAMPLE)
 
 
+def _ready_study(labels_line=""):
+    """A Damage study whose design is the testburg fixture."""
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, "study.yaml")
+    out = os.path.dirname(SAMPLE).replace("\\", "/")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write("design: {task: classification}\n"
+                f"output: {{dir: '{out}', name: testburg}}\n"
+                "audit: {classes: [none, minor, major]%s}\n" % labels_line)
+    return d, p
+
+
+def test_check_ready_needs_the_labels_file():
+    d, p = _ready_study()
+    why = fl.check_ready(p)
+    assert "Save the labels file on step 6" in why, why
+    d, p = _ready_study(", labels: labels.csv")
+    assert "could not be found" in fl.check_ready(p)
+    open(os.path.join(d, "labels.csv"), "w").close()
+    assert fl.check_ready(p) == ""
+
+
+def test_check_ready_names_unfinished_and_cant_tell():
+    d, p = _ready_study(", labels: labels.csv")
+    open(os.path.join(d, "labels.csv"), "w").close()
+    s = fl.open_session(p, SAMPLE)
+    s.label(s.order[0], "minor")
+    s.skip(s.order[1])
+    s.save()
+    why = fl.check_ready(p)
+    assert "places have no class yet" in why, why
+    assert "Can't tell" in why, why
+    for u in s.order[1:]:
+        s.label(u, "none")
+    s.save()
+    assert fl.check_ready(p) == ""
+
+
+def test_check_ready_ignores_other_tasks():
+    p = _study(task="semantic")
+    assert fl.check_ready(p) == ""
+
+
 if __name__ == "__main__":
     n = 0
     for name, fn in sorted(globals().items()):

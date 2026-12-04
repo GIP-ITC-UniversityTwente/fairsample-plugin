@@ -3,13 +3,17 @@
 for the report (required). The coverage question waits on O-1. All logic is
 in ``core.map_reference``; the library runs in a QgsTask.
 """
-from qgis.PyQt.QtWidgets import (QComboBox, QFileDialog, QFormLayout,
-                                 QHBoxLayout, QLabel, QLineEdit, QPushButton,
-                                 QToolButton, QVBoxLayout, QWidget)
+import os
+
+from qgis.PyQt.QtWidgets import (QButtonGroup, QComboBox, QFileDialog,
+                                 QFormLayout, QHBoxLayout, QLabel, QLineEdit,
+                                 QPushButton, QRadioButton, QToolButton,
+                                 QVBoxLayout, QWidget)
 
 from ...bridge import map_reference_task
 from ...core import audit_fields, map_download
-from ...core.map_reference import MapReference, check_inputs, read_saved
+from ...core.map_reference import (MapReference, check_inputs,
+                                   is_drawn_reference, read_saved)
 from ..dialogs.map_download_dialog import MapDownloadDialog
 from ..i18n import tr
 from ..widgets import make_drawer
@@ -45,7 +49,7 @@ class MapReferencePage(QWidget):
         self.name = QLineEdit()
         self.name.setPlaceholderText(tr("e.g. SAM3 roofs Kigali 30 cm"))
         form.addRow(tr("Name for the report *"), self.name)
-        self.ref = self._file_row(form, "Checked reference *")
+        self._build_reference(form)
         self.conf_field = QLineEdit()
         self.conf_field.setPlaceholderText(tr("column name (optional)"))
         self.conf_min = QLineEdit()
@@ -62,6 +66,48 @@ class MapReferencePage(QWidget):
         self.status.setWordWrap(True)
         lay.addWidget(self.status)
         lay.addStretch(1)
+
+    def _build_reference(self, form):
+        """Buildings: label in FairSample (step 6) or a reference file.
+        Damage and Land cover: the checked class of each place always comes
+        from step 6, so only a note is shown (set_task)."""
+        self.ref_box = QWidget()
+        rb = QVBoxLayout(self.ref_box)
+        rb.setContentsMargins(0, 0, 0, 0)
+        self.ref_here = QRadioButton(
+            tr("I will draw the buildings in FairSample (step 6)"))
+        self.ref_file_rb = QRadioButton(tr("I have a reference file"))
+        self.ref_choice = QButtonGroup(self)
+        for b in (self.ref_here, self.ref_file_rb):
+            self.ref_choice.addButton(b)
+            rb.addWidget(b)
+        self.ref_row = QWidget()
+        row = QHBoxLayout(self.ref_row)
+        row.setContentsMargins(0, 0, 0, 0)
+        self.ref = QLineEdit()
+        btn = QPushButton("...")
+        btn.clicked.connect(lambda: self._pick(self.ref))
+        row.addWidget(self.ref, 1)
+        row.addWidget(btn)
+        rb.addWidget(self.ref_row)
+        self.ref_label = QLabel(tr("Checked reference *"))
+        form.addRow(self.ref_label, self.ref_box)
+        self.ref_note = QLabel(tr(
+            "The checked class of each place is given at step 6: label the "
+            "sampled places in FairSample, or load labels made elsewhere."))
+        self.ref_note.setWordWrap(True)
+        form.addRow(self.ref_note)
+        self.ref_here.setChecked(True)
+        self.ref_file_rb.toggled.connect(self._show_reference)
+        self._labels_only = False
+        self._show_reference()
+
+    def _show_reference(self, *_):
+        """Hide what cannot be used for this map type and choice."""
+        self.ref_label.setVisible(not self._labels_only)
+        self.ref_box.setVisible(not self._labels_only)
+        self.ref_row.setVisible(self.ref_file_rb.isChecked())
+        self.ref_note.setVisible(self._labels_only)
 
     def _build_advanced(self, lay):
         """Advanced drawer (closed): overlap, label columns, read extent."""
@@ -91,20 +137,8 @@ class MapReferencePage(QWidget):
         self.iou_hint.setWordWrap(True)
         iw.addWidget(self.iou_hint)
         ab.addWidget(self.iou_wrap)
-        # damage (classification): columns of the labels file
-        self.cols_wrap = QWidget()
-        cw = QFormLayout(self.cols_wrap)
-        cw.setContentsMargins(0, 0, 0, 0)
-        self.map_col = QComboBox()
-        self.ref_col = QComboBox()
-        for c in (self.map_col, self.ref_col):
-            c.setEditable(True)
-        cw.addRow(tr("Column with the map's class"), self.map_col)
-        cw.addRow(tr("Column with the checked class"), self.ref_col)
-        self.cols_hint = QLabel(tr(audit_fields.LABEL_HINT))
-        self.cols_hint.setWordWrap(True)
-        cw.addRow(self.cols_hint)
-        ab.addWidget(self.cols_wrap)
+        # The labels file's column names (Damage) are set where a labels
+        # file made elsewhere is loaded: step 6, "Labels made elsewhere".
         # memory
         ab.addWidget(QLabel(tr("Where to read the map and the reference")))
         self.extent = QComboBox()
@@ -126,7 +160,6 @@ class MapReferencePage(QWidget):
         lay.addWidget(self.adv)
         lay.addWidget(self.adv_box)
         self.iou_wrap.setVisible(False)
-        self.cols_wrap.setVisible(False)
 
     def _task(self):
         if not self.study_path:
@@ -139,7 +172,6 @@ class MapReferencePage(QWidget):
         choices on screen are what is being saved."""
         task = self._task()
         self.iou_wrap.setVisible(audit_fields.shows_iou(task))
-        self.cols_wrap.setVisible(audit_fields.shows_label_cols(task))
         if not load:
             return
         try:
@@ -151,38 +183,25 @@ class MapReferencePage(QWidget):
         self.iou.setCurrentIndex(max(i, 0))
         i = self.extent.findData(f.read_extent)
         self.extent.setCurrentIndex(max(i, 0))
-        for box, name in ((self.map_col, f.map_col),
-                          (self.ref_col, f.ref_col)):
-            box.setEditText(name)
-        self._fill_columns()
 
-    def _fill_columns(self):
-        """Offer the columns of the picked layers as suggestions; the labels
-        file itself is only known at step 6, so any name can be typed."""
-        names = []
-        for edit in (self.pred, self.ref):
-            p = edit.text().strip()
-            if not p:
-                continue
-            try:
-                from qgis.core import QgsVectorLayer
-                lyr = QgsVectorLayer(p, "x", "ogr")
-                names += [n for n in lyr.fields().names() if n not in names]
-            except Exception:  # noqa: BLE001
-                pass
-        for box in (self.map_col, self.ref_col):
-            cur = box.currentText()
-            box.clear()
-            box.addItems(names)
-            box.setEditText(cur)
+    def _saved_label_cols(self):
+        """The labels file's column names as saved (set on step 6); step 2
+        keeps them as they are."""
+        try:
+            f = (audit_fields.read_fields(self.study_path)
+                 if self.study_path else audit_fields.defaults())
+        except Exception:  # noqa: BLE001 - library missing
+            f = audit_fields.defaults()
+        return f.map_col, f.ref_col
 
     def advanced_fields(self):
         d = audit_fields.defaults()
+        map_col, ref_col = self._saved_label_cols()
         return audit_fields.AuditFields(
             iou=self.iou.currentData() if self.iou.currentIndex() >= 0
             else d.iou,
-            map_col=self.map_col.currentText(),
-            ref_col=self.ref_col.currentText(),
+            map_col=map_col,
+            ref_col=ref_col,
             read_extent=self.extent.currentData()
             if self.extent.currentIndex() >= 0 else d.read_extent)
 
@@ -207,13 +226,14 @@ class MapReferencePage(QWidget):
                                               edit.text(), _FLT)
         if path:
             edit.setText(path)
-            self._fill_columns()
 
     def set_task(self, task):
         """Show the download button only when a product of this map type
         (``task``) can be downloaded; hidden otherwise."""
         self._products = map_download.products_for(task)
         self.download_btn.setVisible(bool(self._products))
+        self._labels_only = task != audit_fields.TASK_INSTANCE
+        self._show_reference()
 
     def _download(self):
         if not self.study_path:
@@ -226,7 +246,6 @@ class MapReferencePage(QWidget):
         self.pred.setText(res.path)
         # the product id is the report name: the circularity check runs (#7)
         self.name.setText(res.product)
-        self._fill_columns()
         self._show(res.message, True)
         for n in res.notes:
             self.status.setText(self.status.text() + "<br>"
@@ -238,6 +257,9 @@ class MapReferencePage(QWidget):
         saved = read_saved(path) if path else MapReference()
         self.pred.setText(saved.predicted)
         self.ref.setText(saved.reference)
+        (self.ref_here if saved.label_here
+         else self.ref_file_rb).setChecked(True)
+        self._show_reference()
         self.name.setText(saved.audit_target)
         self.conf_field.clear()
         self.conf_min.clear()
@@ -250,9 +272,20 @@ class MapReferencePage(QWidget):
             cmin = float(txt) if txt else None
         except ValueError:
             cmin = None
+        here = self._labels_only or self.ref_here.isChecked()
         return MapReference(self.pred.text().strip(), self.ref.text().strip(),
                             self.name.text().strip(),
-                            self.conf_field.text().strip(), cmin)
+                            self.conf_field.text().strip(), cmin,
+                            label_here=here)
+
+    def set_reference(self, path):
+        """Fill in the reference: the outlines drawn in FairSample keep
+        'I will draw the buildings', any other file is a reference file."""
+        self.ref.setText(path)
+        drawn = bool(self.study_path) and is_drawn_reference(
+            os.path.dirname(os.path.abspath(self.study_path)), path)
+        (self.ref_here if drawn else self.ref_file_rb).setChecked(True)
+        self._show_reference()
 
     def save(self):
         """The step's one Check and save: the product settings (Product

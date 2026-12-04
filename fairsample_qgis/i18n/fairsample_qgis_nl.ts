@@ -10,8 +10,8 @@
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="42"/>
-        <source>Names of the two columns in your labels file (step 6) that hold the map's class and the checked class for each place. Change them only if your file does not use the standard names.</source>
-        <translation>Namen van de twee kolommen in uw labelbestand (stap 6) met de klasse van de kaart en de gecontroleerde klasse voor elke plek. Wijzig ze alleen als uw bestand niet de standaardnamen gebruikt.</translation>
+        <source>Names of the two columns in your labels file that hold the map's class and the checked class of each place. Change them only if your file does not use the standard names (map_label, ref_label).</source>
+        <translation>Namen van de twee kolommen in uw labelbestand met de klasse van de kaart en de gecontroleerde klasse van elke plek. Wijzig ze alleen als uw bestand niet de standaardnamen gebruikt (map_label, ref_label).</translation>
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="46"/>
@@ -219,12 +219,17 @@
         <translation>Geef eerst de lijst met klassen (minstens twee) onder 'Kaart en referentie', en kom dan terug om te labelen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="271"/>
+        <location filename="../core/field_labels.py" line="299"/>
+        <source>Save the labels file on step 6 (or load labels made elsewhere) first. The check reads the classes from it.</source>
+        <translation>Sla eerst het labelbestand op bij stap 6 (of laad elders gemaakte labels). De controle leest de klassen uit dat bestand.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="321"/>
         <source>Some labels are not in the class list.</source>
         <translation>Sommige labels staan niet in de klassenlijst.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="274"/>
+        <location filename="../core/field_labels.py" line="324"/>
         <source>Nothing is labelled yet.</source>
         <translation>Er is nog niets gelabeld.</translation>
     </message>
@@ -249,7 +254,7 @@
         <translation>Het opgeslagen labelwerk bevat plekken die niet in deze steekproef zitten (het ontwerp is waarschijnlijk opnieuw getrokken). Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="292"/>
+        <location filename="../core/field_labels.py" line="342"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>Het labelbestand is geopend in een ander programma (vaak Excel). Sluit het en sla opnieuw op.</translation>
     </message>
@@ -279,9 +284,24 @@
         <translation>'%1' is geen van de klassen van deze studie.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="280"/>
+        <location filename="../core/field_labels.py" line="305"/>
+        <source>The labels file could not be found: %1. Save the labels on step 6 again.</source>
+        <translation>Het labelbestand is niet gevonden: %1. Sla de labels opnieuw op bij stap 6.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="330"/>
         <source>%1 labelled places have no map class.</source>
         <translation>%1 gelabelde plekken hebben geen kaartklasse.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="288"/>
+        <source>%1 places have no class yet. Give every place a class on step 6.</source>
+        <translation>%1 plekken hebben nog geen klasse. Geef elke plek een klasse bij stap 6.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="292"/>
+        <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label them if you can now.</source>
+        <translation>%1 plekken zijn gemarkeerd als 'Kan ik niet zeggen'. Hoe ze worden behandeld wacht op de methodebeslissing (D5), dus de controle kan nog niet draaien. Label ze nu als dat kan.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -449,12 +469,12 @@
         <translation>%1 afgeronde plekken hebben geen kaartaandelen.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="374"/>
+        <location filename="../core/point_grid.py" line="375"/>
         <source>%1 places are not finished yet. Give every point of every place a class.</source>
         <translation>%1 plekken zijn nog niet klaar. Geef elk punt van elke plek een klasse.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="378"/>
+        <location filename="../core/point_grid.py" line="379"/>
         <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
         <translation>%1 plekken zijn gemarkeerd als 'Kan ik niet zeggen'. Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Label hun punten als u dat nu kunt.</translation>
     </message>
@@ -1164,37 +1184,42 @@
         <translation>getekend %1, geen gebouwen %2, kan ik niet zeggen %3, nog niet %4 van %5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="66"/>
+        <location filename="../gui/pages/field_labels.py" line="67"/>
         <source>Save labels file...</source>
         <translation>Labelbestand opslaan...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="101"/>
+        <location filename="../gui/pages/field_labels.py" line="102"/>
         <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
         <translation>Label elke bemonsterde plek. Kijk alleen naar het beeld; het eigen antwoord van de kaart wordt niet getoond.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="231"/>
+        <location filename="../gui/pages/field_labels.py" line="232"/>
         <source>Save labels file</source>
         <translation>Labelbestand opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="258"/>
+        <location filename="../gui/pages/field_labels.py" line="269"/>
+        <source>The check will use this file.</source>
+        <translation>De controle gebruikt dit bestand.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="259"/>
         <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
         <translation>%1 gelabelde plekken opgeslagen in %2. Plekken gemarkeerd als 'Kan ik niet zeggen' staan niet in het bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="262"/>
-        <source>The map's class is NOT in the file: %1</source>
-        <translation>De klasse van de kaart staat NIET in het bestand: %1</translation>
+        <location filename="../gui/pages/field_labels.py" line="263"/>
+        <source>The map's class is NOT in the file, so the check cannot use it yet: %1</source>
+        <translation>De klasse van de kaart staat NIET in het bestand, dus de controle kan het nog niet gebruiken: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="152"/>
+        <location filename="../gui/pages/field_labels.py" line="153"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Plek %1 van %2 (unit_id %3)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="163"/>
+        <location filename="../gui/pages/field_labels.py" line="164"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>klaar %1, overgeslagen %2, resterend %3 van %4</translation>
     </message>
@@ -1269,34 +1294,49 @@
         <translation>Hoe is deze groep gemaakt en wat zijn de beperkingen?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="30"/>
+        <location filename="../gui/pages/labels.py" line="32"/>
         <source>Only needed if you have no reference for the sampled places. With a reference layer chosen under 'Map and reference', go straight to Run check.</source>
         <translation>Alleen nodig als u geen referentie hebt voor de bemonsterde plekken. Met een referentielaag gekozen onder 'Kaart en referentie' gaat u direct naar Controle uitvoeren.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="46"/>
+        <location filename="../gui/pages/labels.py" line="48"/>
         <source>Labels made elsewhere</source>
         <translation>Elders gemaakte labels</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="62"/>
+        <location filename="../gui/pages/labels.py" line="73"/>
+        <source>Column with the map's class</source>
+        <translation>Kolom met de klasse van de kaart</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="74"/>
+        <source>Column with the checked class</source>
+        <translation>Kolom met de gecontroleerde klasse</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="80"/>
         <source>Load labels</source>
         <translation>Labels laden</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="85"/>
+        <location filename="../gui/pages/labels.py" line="103"/>
         <source>Choose file</source>
         <translation>Bestand kiezen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="121"/>
+        <location filename="../gui/pages/labels.py" line="180"/>
         <source>Loading...</source>
         <translation>Laden...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="54"/>
+        <location filename="../gui/pages/labels.py" line="56"/>
         <source>Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
         <translation>Laad de labels die u voor de steekproefplekken hebt geïnterpreteerd. Elke rij moet de &lt;i&gt;unit_id&lt;/i&gt; uit het steekproefbestand behouden.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="176"/>
+        <source>Not loaded.</source>
+        <translation>Niet geladen.</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="72"/>
@@ -1327,11 +1367,6 @@
         <location filename="../gui/pages/land_cover_labels.py" line="177"/>
         <source>not set</source>
         <translation>niet ingesteld</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="467"/>
-        <source>The check will use this file.</source>
-        <translation>De controle gebruikt dit bestand.</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="458"/>
@@ -1419,87 +1454,97 @@
         <translation>Alleen gebruikt bij het opslaan van het labelbestand, dus het antwoord van de kaart wordt nooit getoond tijdens het labelen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="40"/>
+        <location filename="../gui/pages/map_reference.py" line="44"/>
         <source>I don't have this map: download it for my area</source>
         <translation>Ik heb deze kaart niet: download hem voor mijn gebied</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="47"/>
+        <location filename="../gui/pages/map_reference.py" line="51"/>
         <source>Name for the report *</source>
         <translation>Naam voor het rapport *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="50"/>
+        <location filename="../gui/pages/map_reference.py" line="54"/>
         <source>column name (optional)</source>
         <translation>kolomnaam (optioneel)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="52"/>
+        <location filename="../gui/pages/map_reference.py" line="56"/>
         <source>e.g. 0.5</source>
         <translation>bijv. 0.5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="53"/>
+        <location filename="../gui/pages/map_reference.py" line="57"/>
         <source>Confidence column</source>
         <translation>Betrouwbaarheidskolom</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="54"/>
+        <location filename="../gui/pages/map_reference.py" line="58"/>
         <source>Minimum confidence</source>
         <translation>Minimale betrouwbaarheid</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="69"/>
+        <location filename="../gui/pages/map_reference.py" line="78"/>
+        <source>I will draw the buildings in FairSample (step 6)</source>
+        <translation>Ik teken de gebouwen in FairSample (stap 6)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="79"/>
+        <source>I have a reference file</source>
+        <translation>Ik heb een referentiebestand</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="93"/>
+        <source>Checked reference *</source>
+        <translation>Gecontroleerde referentie *</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="95"/>
+        <source>The checked class of each place is given at step 6: label the sampled places in FairSample, or load labels made elsewhere.</source>
+        <translation>De gecontroleerde klasse van elke plek wordt bij stap 6 gegeven: label de getrokken plekken in FairSample, of laad elders gemaakte labels.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="115"/>
         <source>Advanced settings</source>
         <translation>Geavanceerde instellingen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="102"/>
-        <source>Column with the map's class</source>
-        <translation>Kolom met de klasse van de kaart</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/map_reference.py" line="103"/>
-        <source>Column with the checked class</source>
-        <translation>Kolom met de gecontroleerde klasse</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/map_reference.py" line="121"/>
+        <location filename="../gui/pages/map_reference.py" line="155"/>
         <source>Check and save below saves these too.</source>
         <translation>'Controleren en opslaan' hieronder slaat deze ook op.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="273"/>
+        <location filename="../gui/pages/map_reference.py" line="306"/>
         <source>Product settings saved.</source>
         <translation>Productinstellingen opgeslagen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="278"/>
+        <location filename="../gui/pages/map_reference.py" line="311"/>
         <source>The confidence limit must be a number, for example 0.5.</source>
         <translation>De betrouwbaarheidsgrens moet een getal zijn, bijvoorbeeld 0.5.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="286"/>
+        <location filename="../gui/pages/map_reference.py" line="319"/>
         <source>Checking...</source>
         <translation>Bezig met controleren...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="33"/>
+        <location filename="../gui/pages/map_reference.py" line="37"/>
         <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
         <translation>&lt;b&gt;Kaart en referentie&lt;/b&gt;&lt;br&gt;Welke kaart controleert u, en waartegen?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="85"/>
+        <location filename="../gui/pages/map_reference.py" line="131"/>
         <source>How much overlap counts as a match</source>
         <translation>Hoeveel overlap als overeenkomst telt</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="109"/>
+        <location filename="../gui/pages/map_reference.py" line="143"/>
         <source>Where to read the map and the reference</source>
         <translation>Waar de kaart en de referentie worden gelezen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="220"/>
+        <location filename="../gui/pages/map_reference.py" line="240"/>
         <source>Open or create a study first.</source>
         <translation>Open of maak eerst een studie.</translation>
     </message>

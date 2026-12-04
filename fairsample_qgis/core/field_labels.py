@@ -258,6 +258,57 @@ def open_session(study_path, design_csv) -> FieldLabels:
     return fl
 
 
+# ---- the completeness rule for Run check -----------------------------------
+def check_ready(study_path) -> str:
+    """'' when a Damage check may run, else the plain reason it may not.
+
+    The check reads the labels file the study points at (``audit.labels``,
+    set when the labels are saved on step 6 or loaded from elsewhere). When
+    the places were labelled in FairSample, unfinished and "Can't tell"
+    places are named first; the library itself also refuses any sampled
+    place without both classes."""
+    if audit_fields.read_task(study_path) != SUPPORTED_TASK:
+        return ""
+    text, bad = study_file.read_text(study_path)
+    try:
+        audit = {} if bad else (
+            (yaml.safe_load(text) or {}).get("audit") or {})
+    except yaml.YAMLError:
+        audit = {}
+    msgs = []
+    from . import digitise
+    csv_path, _side = digitise.design_paths(study_path)
+    if csv_path and os.path.exists(csv_path) \
+            and os.path.exists(labelling_path(study_path)):
+        try:
+            k = open_session(study_path, csv_path).counts()
+        except FieldLabelError as exc:
+            msgs.append(str(exc))
+        else:
+            if k.done and k.remaining:
+                msgs.append(tr("%1 places have no class yet. Give every "
+                               "place a class on step 6.")
+                            .replace("%1", str(k.remaining)))
+            if k.done and k.skipped:
+                msgs.append(tr(
+                    "%1 places are marked \"Can't tell\". How they are "
+                    "treated waits on the method decision (D5), so the "
+                    "check cannot run yet. Label them if you can now.")
+                    .replace("%1", str(k.skipped)))
+    labels = str(audit.get("labels") or "").strip()
+    if not labels:
+        msgs.append(tr("Save the labels file on step 6 (or load labels "
+                       "made elsewhere) first. The check reads the classes "
+                       "from it."))
+    else:
+        base = os.path.dirname(os.path.abspath(str(study_path)))
+        if not os.path.exists(os.path.join(base, labels)):
+            msgs.append(tr("The labels file could not be found: %1. Save "
+                           "the labels on step 6 again.")
+                        .replace("%1", labels))
+    return " ".join(msgs)
+
+
 # ---- export in the schema io.load_labels reads ----------------------------
 def export_csv(fl: FieldLabels, study_path, out_path, map_labels=None) -> int:
     """Write ``unit_id`` plus the study's reference column, one row per

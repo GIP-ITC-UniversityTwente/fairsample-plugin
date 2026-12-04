@@ -30,6 +30,9 @@ class MapReference:
     audit_target: str = ""
     confidence_field: str = ""
     confidence_min: float | None = None
+    #: The reference is made in FairSample on step 6 (labels, or drawn
+    #: outlines), not chosen as a file here.
+    label_here: bool = False
 
 
 @dataclass
@@ -45,9 +48,12 @@ def check_inputs(mr: MapReference) -> str:
     """First missing input in plain words, or '' if complete."""
     if not mr.predicted:
         return "Choose the map you want to check."
-    if not mr.reference:
+    if not mr.reference and not mr.label_here:
         return "Choose your checked reference data."
-    for what, p in (("map", mr.predicted), ("reference", mr.reference)):
+    files = [("map", mr.predicted)]
+    if not mr.label_here:
+        files.append(("reference", mr.reference))
+    for what, p in files:
         if not os.path.exists(p):
             return f"The {what} file could not be found: {p}"
     if not mr.audit_target.strip():
@@ -64,6 +70,17 @@ def _path_for(study_dir, p):
         return os.path.abspath(p).replace("\\", "/")
 
 
+def is_drawn_reference(study_dir, path) -> bool:
+    """Is ``path`` the outlines drawn in FairSample (step 6, Buildings)?"""
+    from .digitise import REF_REL
+    if not path:
+        return False
+    p = path if os.path.isabs(path) else os.path.join(study_dir, path)
+    own = os.path.join(study_dir, *REF_REL.split("/"))
+    return os.path.normcase(os.path.normpath(p)) == \
+        os.path.normcase(os.path.normpath(own))
+
+
 def build_fields(data: dict, mr: MapReference, predicted_path=None,
                  study_dir=".") -> dict:
     """Return a copy of the study dict with the three fields set; other
@@ -73,7 +90,15 @@ def build_fields(data: dict, mr: MapReference, predicted_path=None,
     design["audit_target"] = mr.audit_target.strip()
     audit = dict(out.get("audit") or {})
     audit["predicted"] = _path_for(study_dir, predicted_path or mr.predicted)
-    audit["reference"] = _path_for(study_dir, mr.reference)
+    if not mr.label_here:
+        audit["reference"] = _path_for(study_dir, mr.reference)
+    elif is_drawn_reference(study_dir, mr.reference):
+        # outlines drawn in FairSample: keep them as the reference
+        audit["reference"] = _path_for(study_dir, mr.reference)
+    else:
+        # made at step 6: no file of its own here (Damage and Land cover
+        # use audit.labels; Buildings get the drawn outlines at step 6)
+        audit.pop("reference", None)
     out["design"], out["audit"] = design, audit
     return out
 
@@ -102,9 +127,10 @@ def read_saved(study_path) -> MapReference:
         return os.path.normpath(os.path.join(base, p.strip()))
 
     target = design.get("audit_target")
-    return MapReference(full(audit.get("predicted")),
-                        full(audit.get("reference")),
-                        target if isinstance(target, str) else "")
+    ref = full(audit.get("reference"))
+    return MapReference(full(audit.get("predicted")), ref,
+                        target if isinstance(target, str) else "",
+                        label_here=not ref or is_drawn_reference(base, ref))
 
 
 GROUPS_KEY = "strata.layers"
