@@ -254,7 +254,7 @@
         <translation>Het opgeslagen labelwerk bevat plekken die niet in deze steekproef zitten (het ontwerp is waarschijnlijk opnieuw getrokken). Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="343"/>
+        <location filename="../core/field_labels.py" line="346"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>Het labelbestand is geopend in een ander programma (vaak Excel). Sluit het en sla opnieuw op.</translation>
     </message>
@@ -290,8 +290,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="331"/>
-        <source>%1 labelled places have no map class.</source>
-        <translation>%1 gelabelde plekken hebben geen kaartklasse.</translation>
+        <source>%1 labelled places have no map class: the map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
+        <translation>%1 gelabelde plekken hebben geen klasse van de kaart: de kaart heeft daar niets (een kaart met gebouwomtrekken laat bijvoorbeeld de meeste grond leeg). Kies 'Grond die de kaart leeg laat telt als' en sla opnieuw op.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="289"/>

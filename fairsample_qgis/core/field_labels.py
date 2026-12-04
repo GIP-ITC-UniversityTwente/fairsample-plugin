@@ -329,7 +329,10 @@ def export_csv(fl: FieldLabels, study_path, out_path, map_labels=None) -> int:
         miss = [u for u, _ in rows if u not in norm]
         if miss:
             raise FieldLabelError(tr(
-                "%1 labelled places have no map class.")
+                "%1 labelled places have no map class: the map has nothing "
+                "there (a map of building outlines, for example, leaves most "
+                "ground empty). Choose what 'Ground the map leaves empty "
+                "counts as', then save again.")
                 .replace("%1", str(len(miss))))
         header.append(map_col)
     try:

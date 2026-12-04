@@ -254,7 +254,7 @@
         <translation>L'étiquetage enregistré contient des emplacements qui ne sont pas dans cet échantillon (l'échantillon a probablement été tiré à nouveau). Déplacez inputs/labelling.json hors du dossier de l'étude pour recommencer.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="343"/>
+        <location filename="../core/field_labels.py" line="346"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>Le fichier d'étiquettes est ouvert dans un autre programme (souvent Excel). Fermez-le et enregistrez à nouveau.</translation>
     </message>
@@ -290,8 +290,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="331"/>
-        <source>%1 labelled places have no map class.</source>
-        <translation>%1 emplacements étiquetés n'ont pas de classe de carte.</translation>
+        <source>%1 labelled places have no map class: the map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
+        <translation>%1 emplacements étiquetés n'ont pas de classe de la carte : la carte n'a rien à cet endroit (une carte de contours de bâtiments, par exemple, laisse la plupart du sol vide). Choisissez « Le sol que la carte laisse vide compte comme », puis enregistrez à nouveau.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="289"/>

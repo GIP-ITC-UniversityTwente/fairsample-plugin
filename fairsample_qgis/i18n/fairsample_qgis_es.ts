@@ -254,7 +254,7 @@
         <translation>El etiquetado guardado tiene lugares que no están en esta muestra (probablemente el diseño se volvió a hacer). Mueva inputs/labelling.json fuera de la carpeta del estudio para empezar de nuevo.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="343"/>
+        <location filename="../core/field_labels.py" line="346"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>El archivo de etiquetas está abierto en otro programa (a menudo Excel). Ciérrelo y guarde de nuevo.</translation>
     </message>
@@ -290,8 +290,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="331"/>
-        <source>%1 labelled places have no map class.</source>
-        <translation>%1 lugares etiquetados no tienen clase de mapa.</translation>
+        <source>%1 labelled places have no map class: the map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
+        <translation>%1 lugares etiquetados no tienen clase del mapa: el mapa no tiene nada allí (un mapa de contornos de edificios, por ejemplo, deja vacía la mayor parte del terreno). Elija «El terreno que el mapa deja vacío cuenta como» y guarde de nuevo.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="289"/>
