@@ -153,6 +153,37 @@ def test_check_and_save_keeps_the_field_of_a_vector_map():
     assert audit["classes"] == ["minor", "none"]
     assert "class_values" not in audit
 
+def _aoi(d, x1):
+    import geopandas as gpd
+    from shapely.geometry import box
+    p = os.path.join(d, f"aoi_{x1}.geojson")
+    gpd.GeoDataFrame(geometry=[box(30.0, -1.902, x1, -1.9)],
+                     crs="+proj=longlat +datum=WGS84 +no_defs").to_file(p)
+    return p
+
+
+def test_a_map_smaller_than_the_study_area_is_named_on_step_2():
+    d = tempfile.mkdtemp()
+    tif = _raster(d, [[10, 40], [50, 10]])      # lon 30.000 .. 30.002
+    assert mc.coverage_note(tif, _aoi(d, 30.002)) == ""
+    assert abs(mc.uncovered_share(tif, _aoi(d, 30.004)) - 0.5) < 1e-6
+    note = mc.coverage_note(tif, _aoi(d, 30.004))
+    assert "50% of it is outside the map" in note, note
+    assert mc.coverage_note(tif, os.path.join(d, "missing.geojson")) == ""
+
+
+def test_run_check_names_places_the_map_does_not_reach():
+    from fairsample_qgis.core import map_values as mv
+    why = mv._plain(ValueError(
+        "1 sampled place(s) has no map pixels, e.g. unit_id ['10268']. "
+        "Class shares must add up to 1: name the class for uncovered "
+        "ground with outside=, or fix the map"))
+    assert why.startswith("Places with no map data: 1 (for example "
+                          "unit_id 10268)"), why
+    assert "outside=" not in why
+    assert mv._plain(ValueError("other")).endswith("read: other")
+
+
 
 if __name__ == "__main__":
     for k, v in list(globals().items()):

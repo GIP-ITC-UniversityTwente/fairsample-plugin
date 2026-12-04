@@ -414,6 +414,11 @@
         <translation>Cada classe precisa do valor do mapa (um número).</translation>
     </message>
     <message>
+        <location filename="../core/map_classes.py" line="239"/>
+        <source>The map does not cover the whole study area (%1% of it is outside the map). Places drawn there have no map class, so the check will refuse them. Use a map that covers the whole study area, or a smaller study area, before you run the design.</source>
+        <translation>O mapa não cobre toda a área de estudo (%1 % dela fica fora do mapa). Os locais sorteados aí não têm classe do mapa, por isso a verificação vai recusá-los. Use um mapa que cubra toda a área de estudo, ou uma área de estudo menor, antes de executar o desenho.</translation>
+    </message>
+    <message>
         <location filename="../core/map_classes.py" line="104"/>
         <source>Choose the field with the map's class first.</source>
         <translation>Escolha primeiro o campo com a classe do mapa.</translation>
@@ -444,44 +449,49 @@
         <translation>O mapa tem mais de %1 valores diferentes, por isso não parece um mapa de classes.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="76"/>
+        <location filename="../core/map_values.py" line="77"/>
         <source>Choose how the map's class of a place is read.</source>
         <translation>Escolha como é lida a classe do mapa num local.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="136"/>
+        <location filename="../core/map_values.py" line="137"/>
         <source>Choose the map you want to check first (under 'Map and reference').</source>
         <translation>Escolha primeiro o mapa que quer verificar (em «Mapa e referência»).</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="160"/>
+        <location filename="../core/map_values.py" line="161"/>
         <source>Run the design first to get the places to label.</source>
         <translation>Execute primeiro o desenho para obter os locais a etiquetar.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="84"/>
+        <location filename="../core/map_values.py" line="85"/>
         <source>The settings file is open in another program. Close it and try again.</source>
         <translation>O ficheiro de definições está aberto noutro programa. Feche-o e tente de novo.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="145"/>
+        <location filename="../core/map_values.py" line="146"/>
         <source>The map is a raster: give the map value of each class under 'Classes' on the Product step first.</source>
         <translation>O mapa é um raster: indique primeiro o valor do mapa de cada classe em «Classes» no passo «Produto».</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="150"/>
+        <location filename="../core/map_values.py" line="151"/>
         <source>Choose the field with the map's class under 'Classes' on the Product step.</source>
         <translation>Escolha o campo com a classe do mapa em «Classes» no passo «Produto».</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="139"/>
+        <location filename="../core/map_values.py" line="140"/>
         <source>The map file could not be found: %1</source>
         <translation>O ficheiro do mapa não foi encontrado: %1</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="154"/>
+        <location filename="../core/map_values.py" line="155"/>
         <source>The map has no field '%1'. Choose the field that holds its class.</source>
         <translation>O mapa não tem o campo «%1». Escolha o campo que contém a sua classe.</translation>
+    </message>
+    <message>
+        <location filename="../core/map_values.py" line="182"/>
+        <source>Places with no map data: %1 (for example unit_id %2). The map does not reach them. Use a map that covers the whole study area, then run the design again. If the map leaves this ground empty on purpose, choose what 'Ground the map leaves empty counts as' on the Label step.</source>
+        <translation>Locais sem dados do mapa: %1 (por exemplo unit_id %2). O mapa não chega até eles. Use um mapa que cubra toda a área de estudo e execute de novo o desenho. Se o mapa deixa esse terreno vazio de propósito, escolha «O terreno que o mapa deixa vazio conta como» no passo «Etiquetas».</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="115"/>

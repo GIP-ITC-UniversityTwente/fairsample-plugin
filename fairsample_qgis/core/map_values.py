@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import warnings
 from dataclasses import asdict, dataclass
 
@@ -173,8 +174,20 @@ def _inputs(study_path, src: MapSource):
 
 
 def _plain(exc) -> str:
+    text = str(exc).strip()
+    m = re.search(r"(\d+) sampled place\(s\) ha\w* no map pixels"
+                  r"(?:, e\.g\. unit_id \[([^\]]*)\])?", text)
+    if m:   # the map does not reach these places (library wording)
+        ids = (m.group(2) or "").replace("'", "").strip()
+        return tr(
+            "Places with no map data: %1 (for example unit_id %2). The map "
+            "does not reach them. Use a map that covers the whole study "
+            "area, then run the design again. If the map leaves this ground "
+            "empty on purpose, choose what 'Ground the map leaves empty "
+            "counts as' on the Label step.").replace(
+                "%1", m.group(1)).replace("%2", ids or "?")
     return tr("The map's classes could not be read: %1").replace(
-        "%1", str(exc).strip())
+        "%1", text)
 
 
 def labels_for(study_path, src: MapSource, classes):

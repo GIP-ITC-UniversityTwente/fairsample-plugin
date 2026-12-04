@@ -414,6 +414,11 @@
         <translation>Elke klasse heeft de waarde van de kaart nodig (een getal).</translation>
     </message>
     <message>
+        <location filename="../core/map_classes.py" line="239"/>
+        <source>The map does not cover the whole study area (%1% of it is outside the map). Places drawn there have no map class, so the check will refuse them. Use a map that covers the whole study area, or a smaller study area, before you run the design.</source>
+        <translation>De kaart dekt niet het hele studiegebied (%1% ervan ligt buiten de kaart). Plekken die daar getrokken worden hebben geen klasse van de kaart, dus de controle weigert ze. Gebruik een kaart die het hele studiegebied dekt, of een kleiner studiegebied, voordat u het ontwerp uitvoert.</translation>
+    </message>
+    <message>
         <location filename="../core/map_classes.py" line="104"/>
         <source>Choose the field with the map's class first.</source>
         <translation>Kies eerst het veld met de klasse van de kaart.</translation>
@@ -444,44 +449,49 @@
         <translation>De kaart heeft meer dan %1 verschillende waarden, dus het lijkt geen kaart van klassen.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="76"/>
+        <location filename="../core/map_values.py" line="77"/>
         <source>Choose how the map's class of a place is read.</source>
         <translation>Kies hoe de klasse van de kaart op een plek wordt gelezen.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="136"/>
+        <location filename="../core/map_values.py" line="137"/>
         <source>Choose the map you want to check first (under 'Map and reference').</source>
         <translation>Kies eerst de kaart die u wilt controleren (onder 'Kaart en referentie').</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="160"/>
+        <location filename="../core/map_values.py" line="161"/>
         <source>Run the design first to get the places to label.</source>
         <translation>Voer eerst het ontwerp uit om de te labelen plekken te krijgen.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="84"/>
+        <location filename="../core/map_values.py" line="85"/>
         <source>The settings file is open in another program. Close it and try again.</source>
         <translation>Het instellingenbestand is geopend in een ander programma. Sluit het en probeer het opnieuw.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="145"/>
+        <location filename="../core/map_values.py" line="146"/>
         <source>The map is a raster: give the map value of each class under 'Classes' on the Product step first.</source>
         <translation>De kaart is een raster: geef eerst de waarde van de kaart voor elke klasse onder 'Klassen' bij de stap 'Product'.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="150"/>
+        <location filename="../core/map_values.py" line="151"/>
         <source>Choose the field with the map's class under 'Classes' on the Product step.</source>
         <translation>Kies het veld met de klasse van de kaart onder 'Klassen' bij de stap 'Product'.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="139"/>
+        <location filename="../core/map_values.py" line="140"/>
         <source>The map file could not be found: %1</source>
         <translation>Het kaartbestand is niet gevonden: %1</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="154"/>
+        <location filename="../core/map_values.py" line="155"/>
         <source>The map has no field '%1'. Choose the field that holds its class.</source>
         <translation>De kaart heeft geen veld '%1'. Kies het veld dat de klasse bevat.</translation>
+    </message>
+    <message>
+        <location filename="../core/map_values.py" line="182"/>
+        <source>Places with no map data: %1 (for example unit_id %2). The map does not reach them. Use a map that covers the whole study area, then run the design again. If the map leaves this ground empty on purpose, choose what 'Ground the map leaves empty counts as' on the Label step.</source>
+        <translation>Plekken zonder gegevens van de kaart: %1 (bijvoorbeeld unit_id %2). De kaart reikt niet tot daar. Gebruik een kaart die het hele studiegebied dekt en voer het ontwerp opnieuw uit. Laat de kaart die grond met opzet leeg, kies dan 'Grond die de kaart leeg laat telt als' bij de stap 'Labels'.</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="115"/>

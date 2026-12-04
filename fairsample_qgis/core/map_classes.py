@@ -195,3 +195,49 @@ def parse_value(text):
         return _number(t)
     except ValueError:
         return None
+
+
+# ---- does the map cover the study area? -----------------------------------------
+#: Warn when more of the study area than this lies outside the map.
+GAP_WARN = 0.001
+
+
+def uncovered_share(map_path, aoi_path) -> float:
+    """The share (0..1) of the study area outside the map's extent (its
+    bounding box, in the map's CRS). A place drawn there has no map pixels
+    and the check of a Land cover or Damage map refuses it. Raises on an
+    unreadable file."""
+    import geopandas as gpd
+    from shapely.geometry import box
+    if mv.is_raster(map_path):
+        import rasterio
+        with rasterio.open(map_path) as src:
+            crs, ext = src.crs, box(*src.bounds)
+    else:
+        import pyogrio
+        info = pyogrio.read_info(map_path)
+        crs, ext = info["crs"], box(*info["total_bounds"])
+    aoi = gpd.read_file(aoi_path)
+    if crs is not None and aoi.crs is not None:
+        aoi = aoi.to_crs(crs)
+    area = aoi.union_all() if hasattr(aoi, "union_all") else aoi.unary_union
+    if area.is_empty or not area.area:
+        return 0.0
+    return max(0.0, 1.0 - area.intersection(ext).area / area.area)
+
+
+def coverage_note(map_path, aoi_path) -> str:
+    """A plain warning when part of the study area is outside the map, else
+    '' (also when either file cannot be read: the library judges those)."""
+    try:
+        gap = uncovered_share(map_path, aoi_path)
+    except Exception:  # noqa: BLE001 - a convenience check, never blocks
+        return ""
+    if gap <= GAP_WARN:
+        return ""
+    pct = f"{gap * 100:.0f}" if gap >= 0.01 else "less than 1"
+    return tr("The map does not cover the whole study area (%1% of it is "
+              "outside the map). Places drawn there have no map class, so "
+              "the check will refuse them. Use a map that covers the whole "
+              "study area, or a smaller study area, before you run the "
+              "design.").replace("%1", pct)

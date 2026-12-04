@@ -252,6 +252,15 @@ def apply(study_path, mr: MapReference, filter_fn=None) -> ApplyResult:
             mv.save_source(study_path, src)
         except mv.FieldLabelError as exc:
             return ApplyResult(message=str(exc))
+    notes = list(notes)
+    aoi = str((new.get("aoi") or {}).get("path") or "").strip()
+    if mr.classes is not None and aoi:
+        # Land cover and Damage: a place outside the map has no map class
+        from . import map_classes
+        gap = map_classes.coverage_note(
+            pred, aoi if os.path.isabs(aoi) else os.path.join(study_dir, aoi))
+        if gap:
+            notes.insert(0, gap)
     msg = "Map and reference saved."
     if not validated:
         msg += GROUPS_LATER
@@ -259,5 +268,5 @@ def apply(study_path, mr: MapReference, filter_fn=None) -> ApplyResult:
         msg += (f" Kept {filtered[0]} of {filtered[1]} predictions with "
                 f"confidence {mr.confidence_min:g} or more; mention this "
                 "when you share the report.")
-    return ApplyResult(ok=True, message=msg, notes=list(notes),
+    return ApplyResult(ok=True, message=msg, notes=notes,
                        path=study_path, filtered=filtered)
