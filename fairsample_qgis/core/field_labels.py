@@ -265,57 +265,124 @@ def open_session(study_path, design_csv) -> FieldLabels:
 
 
 # ---- the completeness rule for Run check -----------------------------------
+LABELS_NAME = "labels.csv"
+
+
+def labels_path(study_path) -> str:
+    """The labels file Run check writes from the progress (Damage)."""
+    return os.path.join(os.path.dirname(labelling_path(study_path)),
+                        LABELS_NAME)
+
+
+def _audit(study_path) -> dict:
+    text, bad = study_file.read_text(study_path)
+    try:
+        return {} if bad else (
+            (yaml.safe_load(text) or {}).get("audit") or {})
+    except yaml.YAMLError:
+        return {}
+
+
+def labels_made_elsewhere(study_path) -> str:
+    """The labels file loaded under 'Labels made elsewhere' (``audit.labels``
+    pointing at another file than the one Run check writes), else ''."""
+    labels = str(_audit(study_path).get("labels") or "").strip()
+    if not labels:
+        return ""
+    base = os.path.dirname(os.path.abspath(str(study_path)))
+    full = os.path.normcase(os.path.normpath(os.path.join(base, labels)))
+    own = os.path.normcase(os.path.normpath(labels_path(study_path)))
+    return "" if full == own else labels
+
+
+def _session(study_path):
+    """The labelling progress, or None when nothing was labelled here."""
+    from . import digitise
+    csv_path, _side = digitise.design_paths(study_path)
+    if not (csv_path and os.path.exists(csv_path)
+            and os.path.exists(labelling_path(study_path))):
+        return None
+    return open_session(study_path, csv_path)
+
+
 def check_ready(study_path) -> str:
     """'' when a Damage check may run, else the plain reason it may not.
 
-    The check reads the labels file the study points at (``audit.labels``,
-    set when the labels are saved on step 6 or loaded from elsewhere). When
-    the places were labelled in FairSample, unfinished and "Can't tell"
-    places are named first; the library itself also refuses any sampled
-    place without both classes."""
+    Labelled in FairSample: unfinished and "Can't tell" places are named
+    (Run check then writes the labels file itself, ``write_for_check``).
+    Labels made elsewhere: that file must exist. The library itself also
+    refuses any sampled place without both classes."""
     if audit_fields.read_task(study_path) != SUPPORTED_TASK:
         return ""
-    text, bad = study_file.read_text(study_path)
-    try:
-        audit = {} if bad else (
-            (yaml.safe_load(text) or {}).get("audit") or {})
-    except yaml.YAMLError:
-        audit = {}
-    msgs = []
-    from . import digitise
-    csv_path, _side = digitise.design_paths(study_path)
-    if csv_path and os.path.exists(csv_path) \
-            and os.path.exists(labelling_path(study_path)):
-        try:
-            sess = open_session(study_path, csv_path)
-            k = sess.counts()
-        except FieldLabelError as exc:
-            msgs.append(str(exc))
-        else:
-            if k.done and k.remaining:
-                msgs.append(tr("%1 places have no class yet. Give every "
-                               "place a class on the Label step.")
-                            .replace("%1", str(k.remaining)))
-            if k.done and k.skipped:
-                msgs.append(tr(
-                    "%1 places are marked \"Can't tell\" (place %2). How "
-                    "they are treated waits on the method decision (D5), "
-                    "so the check cannot run yet. Give them a class on the "
-                    "Label step if you can now.")
-                    .replace("%1", str(k.skipped))
-                    .replace("%2", sess.places_marked()))
-    labels = str(audit.get("labels") or "").strip()
-    if not labels:
-        msgs.append(tr("Save the labels file on the Label step (or load labels "
-                       "made elsewhere) first. The check reads the classes "
-                       "from it."))
-    else:
+    other = labels_made_elsewhere(study_path)
+    if other:
         base = os.path.dirname(os.path.abspath(str(study_path)))
-        if not os.path.exists(os.path.join(base, labels)):
-            msgs.append(tr("The labels file could not be found: %1. Save "
-                           "the labels on the Label step again.")
-                        .replace("%1", labels))
+        if not os.path.exists(os.path.join(base, other)):
+            return tr("The labels file could not be found: %1. Load it "
+                      "again under 'Labels made elsewhere'.").replace(
+                "%1", other)
+        return ""
+    try:
+        sess = _session(study_path)
+    except FieldLabelError as exc:
+        return str(exc)
+    if sess is None or not sess.counts().done:
+        return tr("Label the sampled places on the Label step (or load "
+                  "labels made elsewhere) first.")
+    k, msgs = sess.counts(), []
+    if k.remaining:
+        msgs.append(tr("%1 places have no class yet. Give every "
+                       "place a class on the Label step.")
+                    .replace("%1", str(k.remaining)))
+    if k.skipped:
+        msgs.append(tr(
+            "%1 places are marked \"Can't tell\" (place %2). How "
+            "they are treated waits on the method decision (D5), "
+            "so the check cannot run yet. Give them a class on the "
+            "Label step if you can now.")
+            .replace("%1", str(k.skipped))
+            .replace("%2", sess.places_marked()))
     return " ".join(msgs)
+
+
+def write_for_check(study_path, map_labels=None) -> str:
+    """Run check, Damage labelled in FairSample: write the labels file from
+    the progress, with the map's class read now (so the file is never older
+    than the labelling), and point the study at it. '' when done or not
+    needed, else the plain reason the check cannot run. Slow for big maps:
+    call from the run task. ``map_labels(study, classes)`` returns
+    ({unit_id: class}, notes); the default reads the map with the library."""
+    if audit_fields.read_task(study_path) != SUPPORTED_TASK \
+            or labels_made_elsewhere(study_path):
+        return ""
+    try:
+        sess = _session(study_path)
+    except FieldLabelError as exc:
+        return str(exc)
+    if sess is None:
+        return ""
+    if map_labels is None:
+        from . import map_values as mv
+
+        def map_labels(study, classes):
+            return mv.labels_for(study, mv.read_source(study), classes)
+    try:
+        maps, _notes = map_labels(study_path, sess.classes)
+    except FieldLabelError as exc:
+        return str(exc)
+    except Exception as exc:  # noqa: BLE001 - never run on an old file
+        return tr("The map's class of the sampled places could not be "
+                  "read: %1").replace("%1", str(exc) or type(exc).__name__)
+    try:
+        export_csv(sess, study_path, labels_path(study_path),
+                   map_labels=maps)
+    except FieldLabelError as exc:
+        return str(exc)
+    from . import point_grid
+    if _audit(study_path).get("labels"):
+        return ""   # already points at it
+    r = point_grid.use_labels(study_path, labels_path(study_path))
+    return "" if r.ok else r.message
 
 
 # ---- export in the schema io.load_labels reads ----------------------------

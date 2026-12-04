@@ -17,7 +17,6 @@ from qgis.PyQt.QtWidgets import (QFileDialog, QHBoxLayout, QLabel,
 
 from ...core import field_labels as fl
 from ...core import map_values as mv
-from ...core import point_grid as pg
 from .map_class_box import MapClassBox
 
 
@@ -64,7 +63,10 @@ class FieldLabelPage(QWidget):
         lay.addWidget(self.counter)
         self.map_box = MapClassBox(damage=True)
         lay.addWidget(self.map_box)
-        self.save_btn = QPushButton(tr("Save labels file..."))
+        self.save_btn = QPushButton(tr("Save a copy of the labels..."))
+        self.save_btn.setToolTip(tr(
+            "Optional. Run check writes the labels file itself from your "
+            "labelling."))
         self.save_btn.clicked.connect(self.save_file)
         lay.addWidget(self.save_btn)
         self.status = QLabel("")
@@ -230,16 +232,17 @@ class FieldLabelPage(QWidget):
         if not self.session:
             return
         start = os.path.join(os.path.dirname(fl.labelling_path(
-            self.study_path)), "labels.csv")
+            self.study_path)), "labels_copy.csv")
         path, _ = QFileDialog.getSaveFileName(
-            self, tr("Save labels file"), start, "CSV (*.csv)")
+            self, tr("Save a copy of the labels"), start, "CSV (*.csv)")
         if path:
             self.export_to(path)
 
     def export_to(self, path):
-        """Save the labels; the map's class is added when the library can
-        read it. If it cannot, the labels are still saved and the reason is
-        shown, so no labelling work is lost."""
+        """Save a copy of the labels (optional: Run check writes the file it
+        reads itself); the map's class is added when the library can read
+        it. If it cannot, the labels are still saved and the reason is
+        shown. The study is not pointed at the copy."""
         why, notes = "", []
         try:
             maps, notes = mv.labels_for(self.study_path,
@@ -263,14 +266,9 @@ class FieldLabelPage(QWidget):
                   "tell' are not in the file.").replace(
             "%1", str(n)).replace("%2", path)
         if maps is None:
-            text += " " + tr("The map's class is NOT in the file, so the "
-                             "check cannot use it yet: %1").replace("%1", why)
-        else:
-            if notes:
-                text += " " + " ".join(notes)
-            r = pg.use_labels(self.study_path, path)
-            text += " " + (tr("The check will use this file.") if r.ok
-                           else r.message)
+            text += " " + tr("The map's class is NOT in the file: %1")                 .replace("%1", why)
+        elif notes:
+            text += " " + " ".join(notes)
         self.status.setText(text)
         self.exported_path = path
         return True

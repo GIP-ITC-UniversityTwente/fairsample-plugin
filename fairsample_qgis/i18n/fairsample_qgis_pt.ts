@@ -204,6 +204,11 @@
         <translation>Para Ocupação do solo, dá uma classe a cada um dos pontos de cada local (a grelha de pontos), não uma classe por local. Os botões de classe por local não se aplicam.</translation>
     </message>
     <message>
+        <location filename="../core/field_labels.py" line="330"/>
+        <source>Label the sampled places on the Label step (or load labels made elsewhere) first.</source>
+        <translation>Etiquete primeiro os locais da amostra no passo «Etiquetas» (ou carregue etiquetas feitas noutro lugar).</translation>
+    </message>
+    <message>
         <location filename="../core/field_labels.py" line="129"/>
         <source>The sample file has no usable 'unit_id' column.</source>
         <translation>O ficheiro da amostra não tem uma coluna «unit_id» utilizável.</translation>
@@ -219,17 +224,12 @@
         <translation>Indique primeiro a lista de classes (pelo menos duas) em «Mapa e referência» e depois volte para etiquetar.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="309"/>
-        <source>Save the labels file on the Label step (or load labels made elsewhere) first. The check reads the classes from it.</source>
-        <translation>Guarde primeiro o ficheiro de etiquetas no passo «Etiquetas» (ou carregue etiquetas feitas noutro lugar). A verificação lê as classes desse ficheiro.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="331"/>
+        <location filename="../core/field_labels.py" line="398"/>
         <source>Some labels are not in the class list.</source>
         <translation>Algumas etiquetas não estão na lista de classes.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="334"/>
+        <location filename="../core/field_labels.py" line="401"/>
         <source>Nothing is labelled yet.</source>
         <translation>Ainda não há nada etiquetado.</translation>
     </message>
@@ -254,7 +254,7 @@
         <translation>A etiquetagem guardada tem locais que não estão nesta amostra (o desenho foi provavelmente refeito). Mova inputs/labelling.json para fora da pasta do estudo para recomeçar.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="355"/>
+        <location filename="../core/field_labels.py" line="422"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>O ficheiro de etiquetas está aberto noutro programa (muitas vezes o Excel). Feche-o e guarde novamente.</translation>
     </message>
@@ -274,6 +274,21 @@
         <translation>Algumas etiquetas guardadas usam classes que já não estão na lista do estudo: %1.</translation>
     </message>
     <message>
+        <location filename="../core/field_labels.py" line="321"/>
+        <source>The labels file could not be found: %1. Load it again under 'Labels made elsewhere'.</source>
+        <translation>Não foi possível encontrar o ficheiro de etiquetas: %1. Carregue-o novamente em «Etiquetas feitas noutro local».</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="334"/>
+        <source>%1 places have no class yet. Give every place a class on the Label step.</source>
+        <translation>%1 locais ainda não têm classe. Dê uma classe a cada local no passo «Etiquetas».</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="374"/>
+        <source>The map's class of the sampled places could not be read: %1</source>
+        <translation>Não foi possível ler a classe do mapa dos locais da amostra: %1</translation>
+    </message>
+    <message>
         <location filename="../core/field_labels.py" line="151"/>
         <source>Place %1 is not in the sample. Places cannot be added after the draw.</source>
         <translation>O local %1 não está na amostra. Não é possível acrescentar locais depois do sorteio.</translation>
@@ -284,22 +299,12 @@
         <translation>«%1» não é uma das classes deste estudo.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="315"/>
-        <source>The labels file could not be found: %1. Save the labels on the Label step again.</source>
-        <translation>Não foi possível encontrar o ficheiro de etiquetas: %1. Guarde novamente as etiquetas no passo «Etiquetas».</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="340"/>
+        <location filename="../core/field_labels.py" line="407"/>
         <source>%1 labelled places have no map class: the map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
         <translation>%1 locais etiquetados não têm classe do mapa: o mapa não tem nada ali (um mapa de contornos de edifícios, por exemplo, deixa vazia a maior parte do terreno). Escolha «O terreno que o mapa deixa vazio conta como» e guarde novamente.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="296"/>
-        <source>%1 places have no class yet. Give every place a class on the Label step.</source>
-        <translation>%1 locais ainda não têm classe. Dê uma classe a cada local no passo «Etiquetas».</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="300"/>
+        <location filename="../core/field_labels.py" line="338"/>
         <source>%1 places are marked "Can't tell" (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
         <translation>%1 locais estão marcados como "Não é possível dizer" (local %2). O seu tratamento aguarda a decisão de método (D5), por isso a verificação ainda não pode ser executada. Dê-lhes uma classe no passo «Etiquetas», se puder agora.</translation>
     </message>
@@ -1184,42 +1189,42 @@
         <translation>desenhados %1, sem edifícios %2, não é possível dizer %3, ainda não %4 de %5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="67"/>
-        <source>Save labels file...</source>
-        <translation>Guardar o ficheiro de etiquetas...</translation>
+        <location filename="../gui/pages/field_labels.py" line="66"/>
+        <source>Save a copy of the labels...</source>
+        <translation>Guardar uma cópia das etiquetas...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="102"/>
+        <location filename="../gui/pages/field_labels.py" line="67"/>
+        <source>Optional. Run check writes the labels file itself from your labelling.</source>
+        <translation>Opcional. "Executar a verificação" escreve o próprio ficheiro de etiquetas a partir da sua etiquetagem.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="104"/>
         <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
         <translation>Etiquete cada local amostrado. Olhe apenas para a imagem; a resposta do próprio mapa não é mostrada.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="235"/>
-        <source>Save labels file</source>
-        <translation>Guardar o ficheiro de etiquetas</translation>
+        <location filename="../gui/pages/field_labels.py" line="237"/>
+        <source>Save a copy of the labels</source>
+        <translation>Guardar uma cópia das etiquetas</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="272"/>
-        <source>The check will use this file.</source>
-        <translation>A verificação vai usar este ficheiro.</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/field_labels.py" line="262"/>
+        <location filename="../gui/pages/field_labels.py" line="265"/>
         <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
         <translation>%1 locais etiquetados guardados em %2. Os locais marcados como «Não é possível dizer» não estão no ficheiro.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="266"/>
-        <source>The map's class is NOT in the file, so the check cannot use it yet: %1</source>
-        <translation>A classe do mapa NÃO está no ficheiro, por isso a verificação ainda não o pode usar: %1</translation>
+        <location filename="../gui/pages/field_labels.py" line="269"/>
+        <source>The map's class is NOT in the file: %1</source>
+        <translation>A classe do mapa NÃO está no ficheiro: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="156"/>
+        <location filename="../gui/pages/field_labels.py" line="158"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Local %1 de %2 (unit_id %3)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="167"/>
+        <location filename="../gui/pages/field_labels.py" line="169"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>concluídos %1, ignorados %2, restantes %3 de %4</translation>
     </message>
@@ -1329,6 +1334,11 @@
         <translation>A carregar...</translation>
     </message>
     <message>
+        <location filename="../gui/pages/labels.py" line="218"/>
+        <source>The check will use this file.</source>
+        <translation>A verificação vai usar este ficheiro.</translation>
+    </message>
+    <message>
         <location filename="../gui/pages/labels.py" line="56"/>
         <source>Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
         <translation>Carregue as etiquetas que interpretou para os locais da amostra. Cada linha deve manter o &lt;i&gt;unit_id&lt;/i&gt; do ficheiro da amostra.</translation>
@@ -1344,6 +1354,11 @@
         <translation>Clique num ponto do mapa</translation>
     </message>
     <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="79"/>
+        <source>Save labels file...</source>
+        <translation>Guardar o ficheiro de etiquetas...</translation>
+    </message>
+    <message>
         <location filename="../gui/pages/land_cover_labels.py" line="302"/>
         <source>in progress</source>
         <translation>em curso</translation>
@@ -1352,6 +1367,11 @@
         <location filename="../gui/pages/land_cover_labels.py" line="348"/>
         <source>The class could not be saved. Is the points file open in another program?</source>
         <translation>Não foi possível guardar a classe. O ficheiro de pontos está aberto noutro programa?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/land_cover_labels.py" line="432"/>
+        <source>Save labels file</source>
+        <translation>Guardar o ficheiro de etiquetas</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="112"/>
@@ -1399,57 +1419,67 @@
         <translation>concluídos %1, não é possível dizer %2, restantes %3 de %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="20"/>
-        <source>The map's class (read when you save the labels file)</source>
-        <translation>A classe do mapa (lida ao guardar o ficheiro de etiquetas)</translation>
-    </message>
-    <message>
-        <location filename="../gui/pages/map_class_box.py" line="30"/>
+        <location filename="../gui/pages/map_class_box.py" line="32"/>
         <source>Field with the map's class</source>
         <translation>Campo com a classe do mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="33"/>
+        <location filename="../gui/pages/map_class_box.py" line="35"/>
         <source>At the centre of the place</source>
         <translation>No centro do local</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="34"/>
+        <location filename="../gui/pages/map_class_box.py" line="36"/>
         <source>Covering most of the place</source>
         <translation>A que cobre a maior parte do local</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="35"/>
+        <location filename="../gui/pages/map_class_box.py" line="37"/>
         <source>The map's class of a place is</source>
         <translation>A classe do mapa de um local é</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="40"/>
+        <location filename="../gui/pages/map_class_box.py" line="42"/>
         <source>Ground the map leaves empty counts as</source>
         <translation>O terreno que o mapa deixa vazio conta como</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="68"/>
+        <location filename="../gui/pages/map_class_box.py" line="20"/>
+        <source>The map's class (read when you run the check)</source>
+        <translation>A classe do mapa (lida ao executar a verificação)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="22"/>
+        <source>The map's class (read when you save the labels file)</source>
+        <translation>A classe do mapa (lida ao guardar o ficheiro de etiquetas)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="70"/>
         <source>(not counted: refuse)</source>
         <translation>(não contado: recusar)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="69"/>
+        <location filename="../gui/pages/map_class_box.py" line="71"/>
         <source>(no class)</source>
         <translation>(sem classe)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="76"/>
+        <location filename="../gui/pages/map_class_box.py" line="78"/>
         <source>Choose the map under 'Map and reference' first.</source>
         <translation>Escolha primeiro o mapa em «Mapa e referência».</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="79"/>
+        <location filename="../gui/pages/map_class_box.py" line="81"/>
         <source>The map is a raster: its pixel value of each class comes from the class values in the study settings.</source>
         <translation>O mapa é um raster: o valor de píxel de cada classe vem dos valores das classes nas definições do estudo.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_class_box.py" line="83"/>
+        <location filename="../gui/pages/map_class_box.py" line="85"/>
+        <source>Only read when you run the check, so the map's answer is never shown while you label.</source>
+        <translation>Só é lida ao executar a verificação, por isso a resposta do mapa nunca é mostrada enquanto etiqueta.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_class_box.py" line="89"/>
         <source>Only used when the labels file is saved, so the map's answer is never shown while you label.</source>
         <translation>Só é usado ao guardar o ficheiro de etiquetas, por isso a resposta do mapa nunca é mostrada enquanto etiqueta.</translation>
     </message>

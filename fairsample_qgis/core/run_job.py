@@ -85,7 +85,10 @@ def execute(path, progress=None, log=None, is_canceled=None,
                 return (sample_summary.draw_guard(study)
                         or digitise.check_ready(study)
                         or point_grid.check_ready(study)
-                        or field_labels.check_ready(study))
+                        or field_labels.check_ready(study)
+                        # Damage: the labels file is written from the
+                        # progress now, so it is never older than it
+                        or field_labels.write_for_check(study))
         try:
             why = precheck(path)
         except Exception as exc:  # noqa: BLE001 - never block on a bug here

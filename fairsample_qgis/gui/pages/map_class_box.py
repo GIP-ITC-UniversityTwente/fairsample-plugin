@@ -17,7 +17,9 @@ NONE_DATA = ""
 
 class MapClassBox(QGroupBox):
     def __init__(self, damage=True, parent=None):
-        super().__init__(tr("The map's class (read when you save the labels "
+        super().__init__(tr("The map's class (read when you run the check)")
+                         if damage else
+                         tr("The map's class (read when you save the labels "
                             "file)"), parent)
         self.damage = damage
         self.study_path = None
@@ -79,6 +81,10 @@ class MapClassBox(QGroupBox):
                 self.hint.setText(tr("The map is a raster: its pixel value "
                                      "of each class comes from the class "
                                      "values in the study settings."))
+            elif self.damage:
+                self.hint.setText(tr("Only read when you run the check, so "
+                                     "the map's answer is never shown while "
+                                     "you label."))
             else:
                 self.hint.setText(tr("Only used when the labels file is "
                                      "saved, so the map's answer is never "

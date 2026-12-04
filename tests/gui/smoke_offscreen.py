@@ -716,6 +716,9 @@ def field_labels_page():
            "back did not show the label")
     ensure(os.path.exists(fl.labelling_path(dmg)), "progress not saved")
     out = os.path.join(WORK, "fl_labels.csv")
+    ensure("copy" in f.save_btn.text()
+           and "run the check" in f.map_box.title(),
+           "Damage: Run check writes the labels file, saving is a copy")
     ensure(f.export_to(out), f.status.text())
     ensure(open(out, encoding="utf-8").readline().strip()
            == "unit_id,ref_label", "export header")

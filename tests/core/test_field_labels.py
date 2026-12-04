@@ -136,19 +136,22 @@ def _ready_study(labels_line=""):
     return d, p
 
 
-def test_check_ready_needs_the_labels_file():
+def test_check_ready_needs_labelling_or_a_file():
     d, p = _ready_study()
     why = fl.check_ready(p)
-    assert "Save the labels file on the Label step" in why, why
-    d, p = _ready_study(", labels: labels.csv")
-    assert "could not be found" in fl.check_ready(p)
-    open(os.path.join(d, "labels.csv"), "w").close()
+    assert "Label the sampled places on the Label step" in why, why
+    # labels made elsewhere: that file must exist; the progress is not read
+    d, p = _ready_study(", labels: field.csv")
+    why = fl.check_ready(p)
+    assert "could not be found" in why and "made elsewhere" in why, why
+    open(os.path.join(d, "field.csv"), "w").close()
     assert fl.check_ready(p) == ""
+    assert fl.write_for_check(p, map_labels=_no_map) == ""
+    assert not os.path.exists(fl.labels_path(p))
 
 
 def test_check_ready_names_unfinished_and_cant_tell():
-    d, p = _ready_study(", labels: labels.csv")
-    open(os.path.join(d, "labels.csv"), "w").close()
+    d, p = _ready_study(", labels: inputs/labels.csv")
     s = fl.open_session(p, SAMPLE)
     s.label(s.order[0], "minor")
     s.skip(s.order[1])
@@ -161,6 +164,39 @@ def test_check_ready_names_unfinished_and_cant_tell():
         s.label(u, "none")
     s.save()
     assert fl.check_ready(p) == ""
+
+
+def _no_map(study, classes):
+    raise fl.FieldLabelError("no map here")
+
+
+def test_run_check_writes_the_labels_file_from_the_progress():
+    d, p = _ready_study(", labels: inputs/labels.csv")
+    s = fl.open_session(p, SAMPLE)
+    for u in s.order:
+        s.label(u, "none")
+    s.save()
+
+    def maps(study, classes):
+        return {u: "minor" for u in s.order}, []
+    assert fl.write_for_check(p, map_labels=maps) == ""
+    with open(fl.labels_path(p), encoding="utf-8") as fh:
+        rows = fh.read().splitlines()
+    assert rows[0] == "unit_id,ref_label,map_label", rows[0]
+    assert len(rows) == len(s.order) + 1
+    # labelled again after that: the next Run check writes the new class
+    s.label(s.order[0], "major")
+    s.save()
+    assert fl.write_for_check(p, map_labels=maps) == ""
+    with open(fl.labels_path(p), encoding="utf-8") as fh:
+        assert f"{s.order[0]},major,minor" in fh.read()
+    # the map cannot be read: refused in plain words, never run on old data
+    assert fl.write_for_check(p, map_labels=_no_map) == "no map here"
+
+    def broken(study, classes):
+        raise RuntimeError("disk")
+    why = fl.write_for_check(p, map_labels=broken)
+    assert "could not be read: disk" in why, why
 
 
 def test_check_ready_ignores_other_tasks():
