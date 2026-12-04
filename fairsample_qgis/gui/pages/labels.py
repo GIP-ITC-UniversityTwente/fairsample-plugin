@@ -31,8 +31,8 @@ class LabelPage(QWidget):
         lay = QVBoxLayout(self)
         self.check_note = QLabel(tr(
             "Only needed if you have no reference for the sampled places. "
-            "With a reference layer chosen under 'Map and reference', go "
-            "straight to Run check."))
+            "With a reference file chosen on step 2, go straight to Run "
+            "check."))
         self.check_note.setWordWrap(True)
         self.check_note.setVisible(False)
         lay.addWidget(self.check_note)
@@ -133,14 +133,23 @@ class LabelPage(QWidget):
         self.land_page.set_sample(folder, name)
 
     def set_mode(self, check):
-        self.check_note.setVisible(bool(check))
+        self._check = bool(check)
+        self._show_check_note()
         self.building_page.set_mode(check)
+
+    def _show_check_note(self):
+        """Buildings only: Damage and Land cover always label at step 6."""
+        task = (audit_fields.read_task(self.study_path)
+                if self.study_path else None)
+        self.check_note.setVisible(getattr(self, "_check", False)
+                                   and task == "instance")
 
     def set_study(self, path):
         self.study_path = path
         self.field_page.set_study(path)
         self.building_page.set_study(path)
         self.land_page.set_study(path)
+        self._show_check_note()
         cols = self.label_cols()
         self.cols_wrap.setVisible(cols is not None)
         if cols:

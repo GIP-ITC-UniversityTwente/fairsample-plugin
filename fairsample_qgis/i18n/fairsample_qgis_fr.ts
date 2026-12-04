@@ -219,17 +219,17 @@
         <translation>Donnez d'abord la liste des classes (au moins deux) sous « Carte et référence », puis revenez étiqueter.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="299"/>
+        <location filename="../core/field_labels.py" line="300"/>
         <source>Save the labels file on step 6 (or load labels made elsewhere) first. The check reads the classes from it.</source>
         <translation>Enregistrez d'abord le fichier d'étiquettes à l'étape 6 (ou chargez des étiquettes faites ailleurs). La vérification y lit les classes.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="321"/>
+        <location filename="../core/field_labels.py" line="322"/>
         <source>Some labels are not in the class list.</source>
         <translation>Certaines étiquettes ne figurent pas dans la liste des classes.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="324"/>
+        <location filename="../core/field_labels.py" line="325"/>
         <source>Nothing is labelled yet.</source>
         <translation>Rien n'est encore étiqueté.</translation>
     </message>
@@ -254,7 +254,7 @@
         <translation>L'étiquetage enregistré contient des emplacements qui ne sont pas dans cet échantillon (l'échantillon a probablement été tiré à nouveau). Déplacez inputs/labelling.json hors du dossier de l'étude pour recommencer.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="342"/>
+        <location filename="../core/field_labels.py" line="343"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>Le fichier d'étiquettes est ouvert dans un autre programme (souvent Excel). Fermez-le et enregistrez à nouveau.</translation>
     </message>
@@ -284,22 +284,22 @@
         <translation>« %1 » n'est pas une des classes de cette étude.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="305"/>
+        <location filename="../core/field_labels.py" line="306"/>
         <source>The labels file could not be found: %1. Save the labels on step 6 again.</source>
         <translation>Le fichier d'étiquettes est introuvable : %1. Enregistrez à nouveau les étiquettes à l'étape 6.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="330"/>
+        <location filename="../core/field_labels.py" line="331"/>
         <source>%1 labelled places have no map class.</source>
         <translation>%1 emplacements étiquetés n'ont pas de classe de carte.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="288"/>
+        <location filename="../core/field_labels.py" line="289"/>
         <source>%1 places have no class yet. Give every place a class on step 6.</source>
         <translation>%1 emplacements n'ont pas encore de classe. Donnez une classe à chaque emplacement à l'étape 6.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="292"/>
+        <location filename="../core/field_labels.py" line="293"/>
         <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label them if you can now.</source>
         <translation>%1 emplacements sont marqués « Impossible à dire ». Leur traitement attend la décision de méthode (D5), la vérification ne peut donc pas encore être lancée. Étiquetez-les maintenant si vous le pouvez.</translation>
     </message>
@@ -1295,8 +1295,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="32"/>
-        <source>Only needed if you have no reference for the sampled places. With a reference layer chosen under 'Map and reference', go straight to Run check.</source>
-        <translation>Nécessaire seulement si vous n'avez pas de référence pour les emplacements échantillonnés. Avec une couche de référence choisie sous « Carte et référence », passez directement à Lancer le contrôle.</translation>
+        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on step 2, go straight to Run check.</source>
+        <translation>Nécessaire seulement si vous n'avez pas de référence pour les emplacements échantillonnés. Avec un fichier de référence choisi à l'étape 2, passez directement à « Lancer le contrôle ».</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="48"/>
@@ -1324,7 +1324,7 @@
         <translation>Choisir un fichier</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="180"/>
+        <location filename="../gui/pages/labels.py" line="189"/>
         <source>Loading...</source>
         <translation>Chargement...</translation>
     </message>
@@ -1334,7 +1334,7 @@
         <translation>Chargez les étiquettes que vous avez interprétées pour les emplacements de l'échantillon. Chaque ligne doit conserver le &lt;i&gt;unit_id&lt;/i&gt; du fichier de l'échantillon.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="176"/>
+        <location filename="../gui/pages/labels.py" line="185"/>
         <source>Not loaded.</source>
         <translation>Non chargé.</translation>
     </message>

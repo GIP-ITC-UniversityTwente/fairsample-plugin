@@ -178,3 +178,25 @@ if __name__ == "__main__":
         if n.startswith("test_"):
             fn()
     print("ok")
+
+
+def test_reference_after_draw_notes_in_plain_words():
+    # the library's wording (fairsample.config.validate_config)
+    raws = {
+        "classification": "a classification audit needs audit.labels, a "
+                          "table with the map class and the reference class "
+                          "of every sampled tile, before the report can run "
+                          "(not needed to draw the design)",
+        "semantic": "a semantic audit needs audit.labels, a table with the "
+                    "class shares per sampled tile, before the report can "
+                    "run (not needed to draw the design)",
+        "instance": "an instance audit needs audit.reference, the reference "
+                    "objects of the sampled tiles, before the report can run "
+                    "(not needed to draw the design)",
+    }
+    for task, raw in raws.items():
+        out = library.plain_notes([raw])[0]
+        assert "audit." not in out and "step 6 (Label)" in out, (task, out)
+    out = library.plain_notes(["audit.labels: no file at labels/x.csv yet; "
+                               "it is needed before the report can run"])[0]
+    assert "labels/x.csv" in out and "audit." not in out

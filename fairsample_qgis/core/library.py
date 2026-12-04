@@ -14,6 +14,25 @@ _UNKNOWN_TARGET = re.compile(
     r"design\.audit_target (['\"])(?P<name>.*?)\1 is an unknown product")
 
 
+_AFTER_DRAW = re.compile(
+    r"an? (?P<task>classification|semantic|instance) audit needs "
+    r"audit\.(labels|reference)")
+_NO_LABELS_FILE = re.compile(r"audit\.labels: no file at (?P<path>.+?) yet")
+
+# What the check needs from step 6, per task (shown before the draw).
+_AFTER_DRAW_TEXT = {
+    "classification": "After the draw, give the checked class of every "
+                      "sampled place on step 6 (Label). Run check needs "
+                      "it; drawing the sample does not.",
+    "semantic": "After the draw, label the points of every sampled place "
+                "on step 6 (Label). Run check needs them; drawing the "
+                "sample does not.",
+    "instance": "After the draw, draw the buildings of every sampled place "
+                "on step 6 (Label), or choose a reference file on step 2. "
+                "Run check needs them; drawing the sample does not.",
+}
+
+
 def plain_notes(notes):
     """Library warnings in words a field team can act on. Only the wording
     changes; every warning is kept (a note is never dropped)."""
@@ -27,6 +46,13 @@ def plain_notes(notes):
                  "map sources, cores' and fill in 'What was this map made "
                  "from?', so FairSample can warn you if a group layer was "
                  "made from the same source.")
+        m = _AFTER_DRAW.search(n)
+        if m:
+            n = _AFTER_DRAW_TEXT[m["task"]]
+        m = _NO_LABELS_FILE.search(n)
+        if m:
+            n = (f"The labels file {m['path']} does not exist yet. Save the "
+                 "labels on step 6 (Label) before Run check.")
         out.append(n)
     return out
 

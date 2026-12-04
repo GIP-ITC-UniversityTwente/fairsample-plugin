@@ -219,17 +219,17 @@
         <translation>Indique primero la lista de clases (al menos dos) en «Mapa y referencia» y luego vuelva a etiquetar.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="299"/>
+        <location filename="../core/field_labels.py" line="300"/>
         <source>Save the labels file on step 6 (or load labels made elsewhere) first. The check reads the classes from it.</source>
         <translation>Guarde primero el archivo de etiquetas en el paso 6 (o cargue etiquetas hechas en otro lugar). La verificación lee las clases de ese archivo.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="321"/>
+        <location filename="../core/field_labels.py" line="322"/>
         <source>Some labels are not in the class list.</source>
         <translation>Algunas etiquetas no están en la lista de clases.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="324"/>
+        <location filename="../core/field_labels.py" line="325"/>
         <source>Nothing is labelled yet.</source>
         <translation>Todavía no hay nada etiquetado.</translation>
     </message>
@@ -254,7 +254,7 @@
         <translation>El etiquetado guardado tiene lugares que no están en esta muestra (probablemente el diseño se volvió a hacer). Mueva inputs/labelling.json fuera de la carpeta del estudio para empezar de nuevo.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="342"/>
+        <location filename="../core/field_labels.py" line="343"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>El archivo de etiquetas está abierto en otro programa (a menudo Excel). Ciérrelo y guarde de nuevo.</translation>
     </message>
@@ -284,22 +284,22 @@
         <translation>«%1» no es una de las clases de este estudio.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="305"/>
+        <location filename="../core/field_labels.py" line="306"/>
         <source>The labels file could not be found: %1. Save the labels on step 6 again.</source>
         <translation>No se encontró el archivo de etiquetas: %1. Guarde de nuevo las etiquetas en el paso 6.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="330"/>
+        <location filename="../core/field_labels.py" line="331"/>
         <source>%1 labelled places have no map class.</source>
         <translation>%1 lugares etiquetados no tienen clase de mapa.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="288"/>
+        <location filename="../core/field_labels.py" line="289"/>
         <source>%1 places have no class yet. Give every place a class on step 6.</source>
         <translation>%1 lugares aún no tienen clase. Dé una clase a cada lugar en el paso 6.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="292"/>
+        <location filename="../core/field_labels.py" line="293"/>
         <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label them if you can now.</source>
         <translation>%1 lugares están marcados como «No se puede saber». Su tratamiento depende de la decisión de método (D5), así que la verificación aún no puede ejecutarse. Etiquételos ahora si puede.</translation>
     </message>
@@ -1295,8 +1295,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="32"/>
-        <source>Only needed if you have no reference for the sampled places. With a reference layer chosen under 'Map and reference', go straight to Run check.</source>
-        <translation>Solo es necesario si no tiene una referencia para los lugares de la muestra. Con una capa de referencia elegida en «Mapa y referencia», vaya directamente a Ejecutar comprobación.</translation>
+        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on step 2, go straight to Run check.</source>
+        <translation>Solo es necesario si no tiene referencia para los lugares de la muestra. Con un archivo de referencia elegido en el paso 2, vaya directamente a "Ejecutar la comprobación".</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="48"/>
@@ -1324,7 +1324,7 @@
         <translation>Elegir archivo</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="180"/>
+        <location filename="../gui/pages/labels.py" line="189"/>
         <source>Loading...</source>
         <translation>Cargando...</translation>
     </message>
@@ -1334,7 +1334,7 @@
         <translation>Cargue las etiquetas que interpretó para los lugares de la muestra. Cada fila debe conservar el &lt;i&gt;unit_id&lt;/i&gt; del archivo de la muestra.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="176"/>
+        <location filename="../gui/pages/labels.py" line="185"/>
         <source>Not loaded.</source>
         <translation>No cargado.</translation>
     </message>

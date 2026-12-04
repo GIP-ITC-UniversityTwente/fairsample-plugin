@@ -219,17 +219,17 @@
         <translation>Geef eerst de lijst met klassen (minstens twee) onder 'Kaart en referentie', en kom dan terug om te labelen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="299"/>
+        <location filename="../core/field_labels.py" line="300"/>
         <source>Save the labels file on step 6 (or load labels made elsewhere) first. The check reads the classes from it.</source>
         <translation>Sla eerst het labelbestand op bij stap 6 (of laad elders gemaakte labels). De controle leest de klassen uit dat bestand.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="321"/>
+        <location filename="../core/field_labels.py" line="322"/>
         <source>Some labels are not in the class list.</source>
         <translation>Sommige labels staan niet in de klassenlijst.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="324"/>
+        <location filename="../core/field_labels.py" line="325"/>
         <source>Nothing is labelled yet.</source>
         <translation>Er is nog niets gelabeld.</translation>
     </message>
@@ -254,7 +254,7 @@
         <translation>Het opgeslagen labelwerk bevat plekken die niet in deze steekproef zitten (het ontwerp is waarschijnlijk opnieuw getrokken). Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="342"/>
+        <location filename="../core/field_labels.py" line="343"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>Het labelbestand is geopend in een ander programma (vaak Excel). Sluit het en sla opnieuw op.</translation>
     </message>
@@ -284,22 +284,22 @@
         <translation>'%1' is geen van de klassen van deze studie.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="305"/>
+        <location filename="../core/field_labels.py" line="306"/>
         <source>The labels file could not be found: %1. Save the labels on step 6 again.</source>
         <translation>Het labelbestand is niet gevonden: %1. Sla de labels opnieuw op bij stap 6.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="330"/>
+        <location filename="../core/field_labels.py" line="331"/>
         <source>%1 labelled places have no map class.</source>
         <translation>%1 gelabelde plekken hebben geen kaartklasse.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="288"/>
+        <location filename="../core/field_labels.py" line="289"/>
         <source>%1 places have no class yet. Give every place a class on step 6.</source>
         <translation>%1 plekken hebben nog geen klasse. Geef elke plek een klasse bij stap 6.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="292"/>
+        <location filename="../core/field_labels.py" line="293"/>
         <source>%1 places are marked "Can't tell". How they are treated waits on the method decision (D5), so the check cannot run yet. Label them if you can now.</source>
         <translation>%1 plekken zijn gemarkeerd als 'Kan ik niet zeggen'. Hoe ze worden behandeld wacht op de methodebeslissing (D5), dus de controle kan nog niet draaien. Label ze nu als dat kan.</translation>
     </message>
@@ -1295,8 +1295,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="32"/>
-        <source>Only needed if you have no reference for the sampled places. With a reference layer chosen under 'Map and reference', go straight to Run check.</source>
-        <translation>Alleen nodig als u geen referentie hebt voor de bemonsterde plekken. Met een referentielaag gekozen onder 'Kaart en referentie' gaat u direct naar Controle uitvoeren.</translation>
+        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on step 2, go straight to Run check.</source>
+        <translation>Alleen nodig als u geen referentie hebt voor de steekproefplekken. Met een referentiebestand gekozen bij stap 2 gaat u meteen naar "Controle uitvoeren".</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="48"/>
@@ -1324,7 +1324,7 @@
         <translation>Bestand kiezen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="180"/>
+        <location filename="../gui/pages/labels.py" line="189"/>
         <source>Loading...</source>
         <translation>Laden...</translation>
     </message>
@@ -1334,7 +1334,7 @@
         <translation>Laad de labels die u voor de steekproefplekken hebt geïnterpreteerd. Elke rij moet de &lt;i&gt;unit_id&lt;/i&gt; uit het steekproefbestand behouden.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="176"/>
+        <location filename="../gui/pages/labels.py" line="185"/>
         <source>Not loaded.</source>
         <translation>Niet geladen.</translation>
     </message>
