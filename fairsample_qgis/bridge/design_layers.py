@@ -16,6 +16,10 @@ from ..core import design_map
 from ..core.results import ResultsError
 
 
+PROP = "fairsample/design"
+LABEL_OUTLINE = "#ffeb3b"
+
+
 def _renderer(dm, style):
     """Categorized on stratum; same colours for frame and sample."""
     cats = []
@@ -53,10 +57,46 @@ def show(res, project=None):
         project.removeMapLayers(old.findLayerIds())
         root.removeChildNode(old)
     group = root.insertGroup(0, dm.group)
+    frame.setCustomProperty(PROP, "frame")
+    sample.setCustomProperty(PROP, "sample")
     for layer in (sample, frame):  # sample on top
         project.addMapLayer(layer, False)
         group.addLayer(layer)
     return frame, sample
+
+
+def label_view(project=None):
+    """For labelling: the sampled places as a bright outline with no fill,
+    and the frame switched off, so the points and the imagery below show.
+    Returns how many sampled-places layers were changed."""
+    from qgis.core import QgsSingleSymbolRenderer
+    project = project or QgsProject.instance()
+    root = project.layerTreeRoot()
+    n = 0
+    # layers added before they were marked: the design group holds the
+    # sampled places first, then the frame
+    by_group = {}
+    for g in root.findGroups():
+        if g.name().startswith("FairSample: "):
+            ids = g.findLayerIds()
+            for lid, kind in zip(ids, ("sample", "frame")):
+                by_group[lid] = kind
+    for layer in project.mapLayers().values():
+        kind = layer.customProperty(PROP) or by_group.get(layer.id())
+        node = root.findLayer(layer.id())
+        if kind == "frame" and node is not None:
+            node.setItemVisibilityChecked(False)
+        elif kind == "sample":
+            sym = QgsFillSymbol.createSimple({
+                "style": "no", "outline_color": LABEL_OUTLINE,
+                "outline_width": "0.8"})
+            layer.setRenderer(QgsSingleSymbolRenderer(sym))
+            layer.setOpacity(1.0)
+            layer.triggerRepaint()
+            if node is not None:
+                node.setItemVisibilityCheckedParentRecursive(True)
+            n += 1
+    return n
 
 
 def _same(a, b):

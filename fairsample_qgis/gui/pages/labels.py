@@ -36,6 +36,15 @@ class LabelPage(QWidget):
         self.check_note.setWordWrap(True)
         self.check_note.setVisible(False)
         lay.addWidget(self.check_note)
+        # Something to look at under the places: offered once, hidden when
+        # the project already has an imagery layer.
+        self.imagery_btn = QPushButton(tr("Add satellite imagery"))
+        self.imagery_btn.setToolTip(tr(
+            "Adds Esri World Imagery under the places (needs internet). "
+            "You can use your own imagery layer instead."))
+        self.imagery_btn.clicked.connect(self.add_imagery)
+        self.imagery_btn.setVisible(False)
+        lay.addWidget(self.imagery_btn)
         self.field_page = FieldLabelPage(iface)
         lay.addWidget(self.field_page)
         self.building_page = BuildingLabelPage(iface)
@@ -131,6 +140,29 @@ class LabelPage(QWidget):
         self.field_page.set_sample(folder, name)
         self.building_page.set_sample(folder, name)
         self.land_page.set_sample(folder, name)
+
+    def enter(self):
+        """The Label step is shown: the places as outlines (the points and
+        imagery below must show) and the imagery button when needed. A
+        convenience that never raises."""
+        try:
+            from ...bridge import design_layers, imagery
+            design_layers.label_view()
+            self.imagery_btn.setVisible(not imagery.has_imagery())
+        except Exception:  # noqa: BLE001
+            pass
+
+    def add_imagery(self):
+        from ...bridge import imagery
+        layer = imagery.add_imagery()
+        if layer is None:
+            self.imagery_btn.setToolTip(tr(
+                "The imagery could not be added. Check the internet "
+                "connection, or add your own imagery layer."))
+            return
+        self.imagery_btn.setVisible(False)
+        if self.iface:
+            self.iface.mapCanvas().refresh()
 
     def set_mode(self, check):
         self._check = bool(check)

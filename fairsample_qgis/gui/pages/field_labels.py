@@ -12,7 +12,7 @@ is no score. All logic is in ``core.field_labels``.
 import os
 
 from qgis.PyQt.QtCore import QCoreApplication, Qt
-from qgis.PyQt.QtWidgets import (QFileDialog, QHBoxLayout, QLabel,
+from qgis.PyQt.QtWidgets import (QFileDialog, QGridLayout, QHBoxLayout, QLabel,
                                  QPushButton, QVBoxLayout, QWidget)
 
 from ...core import field_labels as fl
@@ -25,6 +25,9 @@ def tr(text):
 
 
 fl.set_translator(tr)
+
+
+CLASS_COLS = 4
 
 
 class FieldLabelPage(QWidget):
@@ -46,7 +49,7 @@ class FieldLabelPage(QWidget):
         self.place = QLabel("")
         self.place.setTextFormat(Qt.TextFormat.RichText)
         lay.addWidget(self.place)
-        self.class_row = QHBoxLayout()
+        self.class_row = QGridLayout()   # rows of CLASS_COLS buttons
         lay.addLayout(self.class_row)
         nav = QHBoxLayout()
         self.back_btn = QPushButton(tr("◀ Back"))
@@ -142,7 +145,8 @@ class FieldLabelPage(QWidget):
             b = QPushButton(c)
             b.setCheckable(True)
             b.clicked.connect(lambda _=False, cls=c: self.choose(cls))
-            self.class_row.addWidget(b)
+            self.class_row.addWidget(
+                b, *divmod(len(self.class_buttons), CLASS_COLS))
             self.class_buttons.append(b)
 
     # -- state
@@ -246,6 +250,7 @@ class FieldLabelPage(QWidget):
             from ...bridge import design_layers
             from ...core import results
             design_layers.show(results.locate(*self._design))
+            design_layers.label_view(proj)   # outlines, frame off
             layers = proj.mapLayersByName(self.sample_layer_name)
         if not layers:
             return None

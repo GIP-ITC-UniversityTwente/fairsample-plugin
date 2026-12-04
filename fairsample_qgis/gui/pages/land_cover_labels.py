@@ -10,7 +10,7 @@ The map's own classes are never shown (blind). All logic is in
 """
 from qgis.PyQt.QtCore import QCoreApplication, Qt
 from qgis.PyQt.QtGui import QKeySequence, QShortcut
-from qgis.PyQt.QtWidgets import (QFileDialog, QHBoxLayout, QLabel,
+from qgis.PyQt.QtWidgets import (QFileDialog, QGridLayout, QHBoxLayout, QLabel,
                                  QPushButton, QVBoxLayout, QWidget)
 
 from ...core import field_labels
@@ -38,6 +38,9 @@ def subset_for(uid) -> str:
         return '"unit_id" = \'%s\'' % str(uid).replace("'", "''")
 
 
+CLASS_COLS = 4
+
+
 class LandCoverLabelPage(QWidget):
     def __init__(self, iface=None, parent=None):
         super().__init__(parent)
@@ -59,7 +62,7 @@ class LandCoverLabelPage(QWidget):
         lay.addWidget(self.place)
         self.point_label = QLabel("")
         lay.addWidget(self.point_label)
-        self.class_row = QHBoxLayout()
+        self.class_row = QGridLayout()   # rows of CLASS_COLS buttons
         lay.addLayout(self.class_row)
         nav = QHBoxLayout()
         self.back_btn = QPushButton(tr("◀ Back"))
@@ -213,7 +216,8 @@ class LandCoverLabelPage(QWidget):
         for i, c in enumerate(self.session.point_classes):
             b = QPushButton("%d  %s" % (i + 1, c) if i < 9 else c)
             b.clicked.connect(lambda _=False, cls=c: self.choose(cls))
-            self.class_row.addWidget(b)
+            self.class_row.addWidget(
+                b, *divmod(len(self.class_buttons), CLASS_COLS))
             self.class_buttons.append(b)
             if i < 9:
                 sc = QShortcut(QKeySequence(str(i + 1)), self)

@@ -309,6 +309,7 @@ class FairSampleDock(QDockWidget):
             # settings saved on other steps (e.g. the purpose) change what
             # the Label step offers
             self.label_page.building_page._refresh()
+            self.label_page.enter()
         self.pages.setCurrentIndex(index)
         self.stepper.set_current(index)
         self.back_btn.setEnabled(index > shown[0])

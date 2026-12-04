@@ -914,57 +914,57 @@
         <translation>Sortear la muestra (se ejecuta en segundo plano; Cancelar en la lista de tareas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="358"/>
+        <location filename="../gui/dock.py" line="359"/>
         <source>Working...</source>
         <translation>Trabajando...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="411"/>
+        <location filename="../gui/dock.py" line="412"/>
         <source>Restart QGIS</source>
         <translation>Reiniciar QGIS</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="413"/>
+        <location filename="../gui/dock.py" line="414"/>
         <source>Run anyway</source>
         <translation>Ejecutar de todos modos</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="487"/>
+        <location filename="../gui/dock.py" line="488"/>
         <source>Your drawn outlines are filled in as the reference. Choose the map you are checking, then save.</source>
         <translation>Sus contornos dibujados se han indicado como referencia. Elija el mapa que está comprobando y luego guarde.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="564"/>
+        <location filename="../gui/dock.py" line="565"/>
         <source>Open study</source>
         <translation>Abrir un estudio</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="355"/>
+        <location filename="../gui/dock.py" line="356"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="355"/>
+        <location filename="../gui/dock.py" line="356"/>
         <source>Open a study settings file first.</source>
         <translation>Abra primero un archivo de configuración de estudio.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="462"/>
+        <location filename="../gui/dock.py" line="463"/>
         <source>Check</source>
         <translation>Comprobar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="462"/>
+        <location filename="../gui/dock.py" line="463"/>
         <source>Plan</source>
         <translation>Planificar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="463"/>
+        <location filename="../gui/dock.py" line="464"/>
         <source>Check an existing map</source>
         <translation>Comprobar un mapa existente</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="464"/>
+        <location filename="../gui/dock.py" line="465"/>
         <source>Plan where to collect samples</source>
         <translation>Planificar dónde recoger muestras</translation>
     </message>
@@ -1234,62 +1234,62 @@
         <translation>dibujados %1, sin edificios %2, no se puede saber %3, todavía no %4 de %5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="59"/>
+        <location filename="../gui/pages/field_labels.py" line="62"/>
         <source>Next unfinished</source>
         <translation>Siguiente sin terminar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="60"/>
+        <location filename="../gui/pages/field_labels.py" line="63"/>
         <source>Go to the next place with no class yet or marked "Can't tell".</source>
         <translation>Ir al siguiente lugar sin clase o marcado como "No se puede saber".</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="74"/>
+        <location filename="../gui/pages/field_labels.py" line="77"/>
         <source>Save a copy of the labels...</source>
         <translation>Guardar una copia de las etiquetas...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="75"/>
+        <location filename="../gui/pages/field_labels.py" line="78"/>
         <source>Optional. Run check writes the labels file itself from your labelling.</source>
         <translation>Opcional. "Ejecutar la comprobación" escribe por sí mismo el archivo de etiquetas a partir de su etiquetado.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="113"/>
+        <location filename="../gui/pages/field_labels.py" line="116"/>
         <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
         <translation>Etiquete cada lugar muestreado. Mire solo la imagen; la respuesta del propio mapa no se muestra.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="285"/>
+        <location filename="../gui/pages/field_labels.py" line="290"/>
         <source>Save a copy of the labels</source>
         <translation>Guardar una copia de las etiquetas</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="171"/>
+        <location filename="../gui/pages/field_labels.py" line="175"/>
         <source>no class yet</source>
         <translation>aún sin clase</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="313"/>
+        <location filename="../gui/pages/field_labels.py" line="318"/>
         <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
         <translation>%1 lugares etiquetados guardados en %2. Los lugares marcados como «No se puede saber» no están en el archivo.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="317"/>
+        <location filename="../gui/pages/field_labels.py" line="322"/>
         <source>The map's class is NOT in the file: %1</source>
         <translation>La clase del mapa NO está en el archivo: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="191"/>
+        <location filename="../gui/pages/field_labels.py" line="195"/>
         <source>Unfinished: place %1</source>
         <translation>Sin terminar: lugar %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="183"/>
+        <location filename="../gui/pages/field_labels.py" line="187"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>terminados %1, omitidos %2, restantes %3 de %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="172"/>
+        <location filename="../gui/pages/field_labels.py" line="176"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Lugar %1 de %2 (unit_id %3)</translation>
     </message>
@@ -1369,112 +1369,127 @@
         <translation>Solo es necesario si no tiene referencia para los lugares de la muestra. Con un archivo de referencia elegido en el paso «Producto», vaya directamente a "Ejecutar la comprobación".</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="48"/>
+        <location filename="../gui/pages/labels.py" line="41"/>
+        <source>Add satellite imagery</source>
+        <translation>Añadir imágenes de satélite</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="42"/>
+        <source>Adds Esri World Imagery under the places (needs internet). You can use your own imagery layer instead.</source>
+        <translation>Añade Esri World Imagery bajo los lugares (necesita internet). También puede usar su propia capa de imágenes.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="57"/>
         <source>Labels made elsewhere</source>
         <translation>Etiquetas hechas en otro lugar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="73"/>
+        <location filename="../gui/pages/labels.py" line="82"/>
         <source>Column with the map's class</source>
         <translation>Columna con la clase del mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="74"/>
+        <location filename="../gui/pages/labels.py" line="83"/>
         <source>Column with the checked class</source>
         <translation>Columna con la clase comprobada</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="80"/>
+        <location filename="../gui/pages/labels.py" line="89"/>
         <source>Load labels</source>
         <translation>Cargar etiquetas</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="103"/>
+        <location filename="../gui/pages/labels.py" line="112"/>
         <source>Choose file</source>
         <translation>Elegir archivo</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="189"/>
+        <location filename="../gui/pages/labels.py" line="221"/>
         <source>Loading...</source>
         <translation>Cargando...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="218"/>
+        <location filename="../gui/pages/labels.py" line="250"/>
         <source>The check will use this file.</source>
         <translation>La comprobación usará este archivo.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="56"/>
+        <location filename="../gui/pages/labels.py" line="65"/>
         <source>Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
         <translation>Cargue las etiquetas que interpretó para los lugares de la muestra. Cada fila debe conservar el &lt;i&gt;unit_id&lt;/i&gt; del archivo de la muestra.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="185"/>
+        <location filename="../gui/pages/labels.py" line="159"/>
+        <source>The imagery could not be added. Check the internet connection, or add your own imagery layer.</source>
+        <translation>No se pudieron añadir las imágenes. Compruebe la conexión a internet o añada su propia capa de imágenes.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="217"/>
         <source>Not loaded.</source>
         <translation>No cargado.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="72"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="75"/>
         <source>Click a point on the map</source>
         <translation>Haga clic en un punto del mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="79"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="82"/>
         <source>Save labels file...</source>
         <translation>Guardar el archivo de etiquetas...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="302"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="306"/>
         <source>in progress</source>
         <translation>en curso</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="348"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="352"/>
         <source>The class could not be saved. Is the points file open in another program?</source>
         <translation>No se pudo guardar la clase. ¿Está el archivo de puntos abierto en otro programa?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="432"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="436"/>
         <source>Save labels file</source>
         <translation>Guardar el archivo de etiquetas</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="112"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="115"/>
         <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the map's own answer.</source>
         <translation>Mire cada punto en la imagen y asígnele una clase: haga clic en el punto y luego en un botón de clase o en la tecla numérica de la clase. Un lugar está terminado cuando todos sus puntos tienen clase; si no puede decidirlo, pulse «No se puede saber» para todo el lugar. Solo se muestra la imagen, no la respuesta del propio mapa.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="157"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="160"/>
         <source>The points file could not be opened.</source>
         <translation>No se pudo abrir el archivo de puntos.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="177"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="180"/>
         <source>not set</source>
         <translation>sin definir</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="458"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="462"/>
         <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" or not finished are not in the file.</source>
         <translation>Se guardaron las proporciones de clase de %1 lugares terminados en %2. Los lugares marcados como «No se puede saber» o sin terminar no están en el archivo.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="463"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="467"/>
         <source>The map's shares are NOT in the file, so the check cannot use it yet: %1</source>
         <translation>Las proporciones del mapa NO están en el archivo, así que la comprobación aún no puede usarlo: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="129"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="132"/>
         <source>The point grid is not available: %1</source>
         <translation>La cuadrícula de puntos no está disponible: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="308"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="312"/>
         <source>Point %1 of %2: %3 (points with a class: %4)</source>
         <translation>Punto %1 de %2: %3 (puntos con clase: %4)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="321"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="325"/>
         <source>done %1, can't tell %2, remaining %3 of %4</source>
         <translation>terminados %1, no se puede saber %2, restantes %3 de %4</translation>
     </message>

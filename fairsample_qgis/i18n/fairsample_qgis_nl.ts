@@ -914,57 +914,57 @@
         <translation>De steekproef trekken (draait op de achtergrond; Annuleren in de takenlijst)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="358"/>
+        <location filename="../gui/dock.py" line="359"/>
         <source>Working...</source>
         <translation>Bezig...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="411"/>
+        <location filename="../gui/dock.py" line="412"/>
         <source>Restart QGIS</source>
         <translation>QGIS opnieuw starten</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="413"/>
+        <location filename="../gui/dock.py" line="414"/>
         <source>Run anyway</source>
         <translation>Toch uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="487"/>
+        <location filename="../gui/dock.py" line="488"/>
         <source>Your drawn outlines are filled in as the reference. Choose the map you are checking, then save.</source>
         <translation>Uw getekende omtrekken zijn ingevuld als referentie. Kies de kaart die u controleert en sla daarna op.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="564"/>
+        <location filename="../gui/dock.py" line="565"/>
         <source>Open study</source>
         <translation>Studie openen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="355"/>
+        <location filename="../gui/dock.py" line="356"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="355"/>
+        <location filename="../gui/dock.py" line="356"/>
         <source>Open a study settings file first.</source>
         <translation>Open eerst een instellingenbestand van een studie.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="462"/>
+        <location filename="../gui/dock.py" line="463"/>
         <source>Check</source>
         <translation>Controleren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="462"/>
+        <location filename="../gui/dock.py" line="463"/>
         <source>Plan</source>
         <translation>Plannen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="463"/>
+        <location filename="../gui/dock.py" line="464"/>
         <source>Check an existing map</source>
         <translation>Een bestaande kaart controleren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="464"/>
+        <location filename="../gui/dock.py" line="465"/>
         <source>Plan where to collect samples</source>
         <translation>Plannen waar steekproefgegevens worden verzameld</translation>
     </message>
@@ -1234,62 +1234,62 @@
         <translation>getekend %1, geen gebouwen %2, kan ik niet zeggen %3, nog niet %4 van %5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="59"/>
+        <location filename="../gui/pages/field_labels.py" line="62"/>
         <source>Next unfinished</source>
         <translation>Volgende onafgemaakte</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="60"/>
+        <location filename="../gui/pages/field_labels.py" line="63"/>
         <source>Go to the next place with no class yet or marked "Can't tell".</source>
         <translation>Ga naar de volgende plek zonder klasse of gemarkeerd als "Kan ik niet zeggen".</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="74"/>
+        <location filename="../gui/pages/field_labels.py" line="77"/>
         <source>Save a copy of the labels...</source>
         <translation>Een kopie van de labels opslaan...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="75"/>
+        <location filename="../gui/pages/field_labels.py" line="78"/>
         <source>Optional. Run check writes the labels file itself from your labelling.</source>
         <translation>Optioneel. "Controle uitvoeren" schrijft het labelbestand zelf op basis van uw labels.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="113"/>
+        <location filename="../gui/pages/field_labels.py" line="116"/>
         <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
         <translation>Label elke bemonsterde plek. Kijk alleen naar het beeld; het eigen antwoord van de kaart wordt niet getoond.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="285"/>
+        <location filename="../gui/pages/field_labels.py" line="290"/>
         <source>Save a copy of the labels</source>
         <translation>Een kopie van de labels opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="171"/>
+        <location filename="../gui/pages/field_labels.py" line="175"/>
         <source>no class yet</source>
         <translation>nog geen klasse</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="313"/>
+        <location filename="../gui/pages/field_labels.py" line="318"/>
         <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
         <translation>%1 gelabelde plekken opgeslagen in %2. Plekken gemarkeerd als 'Kan ik niet zeggen' staan niet in het bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="317"/>
+        <location filename="../gui/pages/field_labels.py" line="322"/>
         <source>The map's class is NOT in the file: %1</source>
         <translation>De klasse van de kaart staat NIET in het bestand: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="191"/>
+        <location filename="../gui/pages/field_labels.py" line="195"/>
         <source>Unfinished: place %1</source>
         <translation>Onafgemaakt: plek %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="183"/>
+        <location filename="../gui/pages/field_labels.py" line="187"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>klaar %1, overgeslagen %2, resterend %3 van %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="172"/>
+        <location filename="../gui/pages/field_labels.py" line="176"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Plek %1 van %2 (unit_id %3)</translation>
     </message>
@@ -1369,112 +1369,127 @@
         <translation>Alleen nodig als u geen referentie hebt voor de steekproefplekken. Met een referentiebestand gekozen bij de stap 'Product' gaat u meteen naar "Controle uitvoeren".</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="48"/>
+        <location filename="../gui/pages/labels.py" line="41"/>
+        <source>Add satellite imagery</source>
+        <translation>Satellietbeelden toevoegen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="42"/>
+        <source>Adds Esri World Imagery under the places (needs internet). You can use your own imagery layer instead.</source>
+        <translation>Voegt Esri World Imagery toe onder de plekken (internet nodig). U kunt ook uw eigen beeldlaag gebruiken.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="57"/>
         <source>Labels made elsewhere</source>
         <translation>Elders gemaakte labels</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="73"/>
+        <location filename="../gui/pages/labels.py" line="82"/>
         <source>Column with the map's class</source>
         <translation>Kolom met de klasse van de kaart</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="74"/>
+        <location filename="../gui/pages/labels.py" line="83"/>
         <source>Column with the checked class</source>
         <translation>Kolom met de gecontroleerde klasse</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="80"/>
+        <location filename="../gui/pages/labels.py" line="89"/>
         <source>Load labels</source>
         <translation>Labels laden</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="103"/>
+        <location filename="../gui/pages/labels.py" line="112"/>
         <source>Choose file</source>
         <translation>Bestand kiezen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="189"/>
+        <location filename="../gui/pages/labels.py" line="221"/>
         <source>Loading...</source>
         <translation>Laden...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="218"/>
+        <location filename="../gui/pages/labels.py" line="250"/>
         <source>The check will use this file.</source>
         <translation>De controle gebruikt dit bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="56"/>
+        <location filename="../gui/pages/labels.py" line="65"/>
         <source>Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
         <translation>Laad de labels die u voor de steekproefplekken hebt geïnterpreteerd. Elke rij moet de &lt;i&gt;unit_id&lt;/i&gt; uit het steekproefbestand behouden.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="185"/>
+        <location filename="../gui/pages/labels.py" line="159"/>
+        <source>The imagery could not be added. Check the internet connection, or add your own imagery layer.</source>
+        <translation>De beelden konden niet worden toegevoegd. Controleer de internetverbinding of voeg uw eigen beeldlaag toe.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="217"/>
         <source>Not loaded.</source>
         <translation>Niet geladen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="72"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="75"/>
         <source>Click a point on the map</source>
         <translation>Klik op een punt op de kaart</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="79"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="82"/>
         <source>Save labels file...</source>
         <translation>Labelbestand opslaan...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="302"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="306"/>
         <source>in progress</source>
         <translation>bezig</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="348"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="352"/>
         <source>The class could not be saved. Is the points file open in another program?</source>
         <translation>De klasse kon niet worden opgeslagen. Is het puntenbestand geopend in een ander programma?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="432"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="436"/>
         <source>Save labels file</source>
         <translation>Labelbestand opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="112"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="115"/>
         <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the map's own answer.</source>
         <translation>Bekijk elk punt op het beeld en geef het één klasse: klik op het punt en dan op een klassenknop of op de cijfertoets van de klasse. Een plek is klaar als al haar punten een klasse hebben; als u het niet kunt zeggen, druk dan op 'Kan ik niet zeggen' voor de hele plek. Alleen het beeld wordt getoond, niet het eigen antwoord van de kaart.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="157"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="160"/>
         <source>The points file could not be opened.</source>
         <translation>Het puntenbestand kon niet worden geopend.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="177"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="180"/>
         <source>not set</source>
         <translation>niet ingesteld</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="458"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="462"/>
         <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" or not finished are not in the file.</source>
         <translation>De klasseaandelen van %1 afgeronde plekken zijn opgeslagen in %2. Plekken gemarkeerd als 'Niet te zien' of niet afgerond staan niet in het bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="463"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="467"/>
         <source>The map's shares are NOT in the file, so the check cannot use it yet: %1</source>
         <translation>De aandelen van de kaart staan NIET in het bestand, dus de controle kan het nog niet gebruiken: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="129"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="132"/>
         <source>The point grid is not available: %1</source>
         <translation>Het puntenraster is niet beschikbaar: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="308"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="312"/>
         <source>Point %1 of %2: %3 (points with a class: %4)</source>
         <translation>Punt %1 van %2: %3 (punten met een klasse: %4)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="321"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="325"/>
         <source>done %1, can't tell %2, remaining %3 of %4</source>
         <translation>klaar %1, kan ik niet zeggen %2, resterend %3 van %4</translation>
     </message>

@@ -668,6 +668,43 @@ def map_classes_on_step_2():
     m.deleteLater()
 
 
+def label_step_view():
+    """The Label step shows the places as outlines with the frame off (the
+    points and imagery below must show); the imagery button adds Esri World
+    Imagery once, at the bottom; class buttons wrap onto rows."""
+    from qgis.core import QgsProject, QgsSingleSymbolRenderer
+    from qgis.PyQt.QtCore import Qt
+    from fairsample_qgis.bridge import design_layers, imagery
+    from fairsample_qgis.core import results as results_core
+    from fairsample_qgis.gui.pages.field_labels import CLASS_COLS
+    from fairsample_qgis.gui.pages.labels import LabelPage
+    proj = QgsProject.instance()
+    for lid, lyr in list(proj.mapLayers().items()):
+        if lyr.customProperty(imagery.PROP):
+            proj.removeMapLayer(lid)
+    frame, sample = design_layers.show(results_core.locate(OUT, "testburg"))
+    pg = LabelPage(IFACE)
+    pg.enter()
+    root = proj.layerTreeRoot()
+    ensure(not root.findLayer(frame.id()).isVisible(), "frame still on")
+    ensure(isinstance(sample.renderer(), QgsSingleSymbolRenderer)
+           and sample.renderer().symbol().symbolLayer(0).brushStyle()
+           == Qt.BrushStyle.NoBrush, "sampled places still filled")
+    if imagery.has_imagery():
+        raise Skip("the project already has an imagery layer")
+    ensure(not pg.imagery_btn.isHidden(), "imagery button hidden")
+    lyr = imagery.add_imagery()
+    if lyr is None:
+        raise Skip("no XYZ provider in this QGIS")
+    ensure(root.children()[-1].layerId() == lyr.id(), "imagery not last")
+    pg.enter()
+    ensure(pg.imagery_btn.isHidden(), "button shown with imagery there")
+    proj.removeMapLayer(lyr.id())
+    design_layers.release(os.path.join(OUT, "testburg_design.gpkg"))
+    ensure(CLASS_COLS == 4, "class rows")
+    pg.deleteLater()
+
+
 def advanced_check():
     from fairsample_qgis.core import audit_fields as af
     from fairsample_qgis.gui.pages.map_reference import MapReferencePage
@@ -1209,6 +1246,7 @@ def main():
     check("advanced drawers: size and sample", advanced_size_sample)
     check("advanced drawer: check mode", advanced_check)
     check("step 2: the map's classes", map_classes_on_step_2)
+    check("label step: outlines and imagery", label_step_view)
     check("check mode: one Check and save for step 2", check_one_save_button)
     check("label page: place-by-place labelling", field_labels_page)
     check("label page: buildings by digitising", building_labels_page)
