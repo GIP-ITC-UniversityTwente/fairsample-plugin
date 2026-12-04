@@ -141,6 +141,26 @@ def test_cant_tell_is_skipped_and_stays_until_completed():
     assert u not in s.skipped
 
 
+def test_next_unfinished_skips_complete_places_and_wraps():
+    p = _study()
+    s = _session(p)
+    n = len(s.order)
+    assert n >= 4
+    for u in s.order:
+        if u not in (s.order[1], s.order[3]):
+            _classify(s, u, _all("trees"))      # complete, not yet synced
+    _classify(s, s.order[3], {1: "crops"})      # partial
+    s.cant_tell(s.order[1])
+    assert s.next_unfinished(0) == 1
+    assert s.next_unfinished(1) == 3
+    assert s.next_unfinished(3) == 1             # wraps past the end
+    assert s.unfinished_places() == "2, 4"
+    _classify(s, s.order[1], _all("water"))
+    _classify(s, s.order[3], _all("water"))
+    s.sync(s.order[1])            # the page syncs on each class
+    assert s.next_unfinished(0) is None and s.unfinished_places() == ""
+
+
 def test_unknown_place_is_refused_never_added():
     s = _session(_study())
     assert "not in the sample" in _raises(s.place_points, "99999")

@@ -242,6 +242,25 @@ class PointLabels(FieldLabels):
     def cant_tell(self, uid):
         self.skip(uid)
 
+    def next_unfinished(self, start=0, table=None):
+        """Index of the next place after ``start`` that is not complete (no
+        or some points classed, or marked "Can't tell"), wrapping; None when
+        every place is complete. Read from the points, not the stored
+        status, so a place classed point by point counts at once."""
+        table = self.read() if table is None else table
+        n = len(self.order)
+        for k in range(1, n + 1):
+            i = (start + k) % n
+            if self.kind(self.order[i], table) != "complete":
+                return i
+        return None
+
+    def unfinished_places(self, table=None) -> str:
+        """Place numbers (as in 'Place n of N') not complete, e.g. '3, 19'."""
+        table = self.read() if table is None else table
+        return ", ".join(str(i + 1) for i, u in enumerate(self.order)
+                         if self.kind(u, table) != "complete")
+
     def summary_counts(self, table=None) -> dict:
         table = self.read() if table is None else table
         k = {"complete": 0, "cant_tell": 0, "partial": 0, "unvisited": 0}

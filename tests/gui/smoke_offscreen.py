@@ -972,8 +972,10 @@ def land_cover_labels_page():
            + str(lc.layer.featureCount()))
     ensure(len(lc.class_buttons) == 3, "class buttons")
     total = len(lc.session.order)
-    ensure(lc.counter.text() == "done 0, can't tell 0, remaining %d of %d"
-           % (total, total), lc.counter.text())
+    ensure(lc.counter.text().startswith(
+        "done 0, can't tell 0, remaining %d of %d" % (total, total)),
+        lc.counter.text())
+    ensure("Unfinished: place 1," in lc.counter.text(), lc.counter.text())
     first = lc.current()
     # 24 points by class buttons / number keys, then the check is refused
     for _ in range(24):
@@ -997,6 +999,11 @@ def land_cover_labels_page():
     ensure(lc.session.counts().skipped == 1, "can't tell not counted")
     lc.back_btn.click()
     ensure(lc.session.kind(lc.current()) == "cant_tell", "back status")
+    here = lc.index
+    lc.unfinished_btn.click()               # the next place not complete
+    ensure(lc.index != here and lc.session.kind(lc.current()) != "complete"
+           and lc.point == 1, "next unfinished")
+    lc.go_to_place(here)
     out = os.path.join(WORK, "lc_labels.csv")
     ensure(lc.export_to(out), "export failed: " + lc.status.text())
     ensure(open(out, encoding="utf-8").readline().strip()

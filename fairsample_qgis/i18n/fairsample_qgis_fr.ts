@@ -504,12 +504,12 @@
         <translation>Chaque point a d'abord besoin d'une des classes de l'étude.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="261"/>
+        <location filename="../core/point_grid.py" line="280"/>
         <source>The point grid is for the Land cover check only.</source>
         <translation>La grille de points ne concerne que le contrôle de l'Occupation du sol.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="310"/>
+        <location filename="../core/point_grid.py" line="329"/>
         <source>No place is complete yet.</source>
         <translation>Aucun emplacement n'est encore complet.</translation>
     </message>
@@ -524,17 +524,17 @@
         <translation>Le fichier de points n'a pas pu être lu.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="316"/>
+        <location filename="../core/point_grid.py" line="335"/>
         <source>%1 finished places have no map shares.</source>
         <translation>%1 lieux terminés n'ont pas de parts de la carte.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="386"/>
+        <location filename="../core/point_grid.py" line="405"/>
         <source>Places not finished yet: %1. Give every point of every place a class.</source>
         <translation>Emplacements pas encore terminés : %1. Donnez une classe à chaque point de chaque emplacement.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="390"/>
+        <location filename="../core/point_grid.py" line="409"/>
         <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
         <translation>Emplacements marqués « Impossible à dire » : %1. La façon de les traiter dépend de la décision de méthode (D5), donc le contrôle ne peut pas encore être lancé. Étiquetez leurs points si vous le pouvez maintenant.</translation>
     </message>
@@ -1439,67 +1439,67 @@
         <translation>Non chargé.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="75"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="80"/>
         <source>Click a point on the map</source>
         <translation>Cliquez sur un point de la carte</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="82"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="88"/>
         <source>Save labels file...</source>
         <translation>Enregistrer le fichier d'étiquettes...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="306"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="314"/>
         <source>in progress</source>
         <translation>en cours</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="352"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="366"/>
         <source>The class could not be saved. Is the points file open in another program?</source>
         <translation>La classe n'a pas pu être enregistrée. Le fichier de points est-il ouvert dans un autre programme ?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="436"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="464"/>
         <source>Save labels file</source>
         <translation>Enregistrer le fichier d'étiquettes</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="115"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="122"/>
         <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the map's own answer.</source>
         <translation>Regardez chaque point sur l'image et donnez-lui une classe : cliquez sur le point, puis sur un bouton de classe ou sur la touche numérique de la classe. Un emplacement est terminé quand tous ses points ont une classe ; si vous ne pouvez pas trancher, appuyez sur « Impossible à dire » pour tout l'emplacement. Seule l'image est affichée, pas la réponse de la carte elle-même.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="160"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="167"/>
         <source>The points file could not be opened.</source>
         <translation>Le fichier de points n'a pas pu être ouvert.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="180"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="187"/>
         <source>not set</source>
         <translation>non défini</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="462"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="490"/>
         <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" or not finished are not in the file.</source>
         <translation>Parts de classes de %1 lieux terminés enregistrées dans %2. Les lieux marqués « Impossible à dire » ou non terminés ne sont pas dans le fichier.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="467"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="495"/>
         <source>The map's shares are NOT in the file, so the check cannot use it yet: %1</source>
         <translation>Les parts de la carte ne sont PAS dans le fichier, la vérification ne peut donc pas encore l'utiliser : %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="132"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="139"/>
         <source>The point grid is not available: %1</source>
         <translation>La grille de points n'est pas disponible : %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="312"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="320"/>
         <source>Point %1 of %2: %3 (points with a class: %4)</source>
         <translation>Point %1 sur %2 : %3 (points avec une classe : %4)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="325"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="333"/>
         <source>done %1, can't tell %2, remaining %3 of %4</source>
         <translation>terminés %1, impossible à dire %2, restants %3 sur %4</translation>
     </message>

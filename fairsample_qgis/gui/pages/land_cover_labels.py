@@ -72,10 +72,16 @@ class LandCoverLabelPage(QWidget):
         for b in (self.back_btn, self.zoom_btn, self.next_btn, self.skip_btn):
             nav.addWidget(b)
         lay.addLayout(nav)
+        self.unfinished_btn = QPushButton(tr("Next unfinished"))
+        self.unfinished_btn.setToolTip(tr(
+            "Go to the next place with no class yet or marked "
+            "\"Can't tell\"."))
+        lay.addWidget(self.unfinished_btn)
         self.pick_btn = QPushButton(tr("Click a point on the map"))
         self.pick_btn.setCheckable(True)
         lay.addWidget(self.pick_btn)
         self.counter = QLabel("")
+        self.counter.setWordWrap(True)
         lay.addWidget(self.counter)
         self.map_box = MapClassBox(damage=False)
         lay.addWidget(self.map_box)
@@ -87,6 +93,7 @@ class LandCoverLabelPage(QWidget):
         self.back_btn.clicked.connect(lambda: self.move(-1))
         self.next_btn.clicked.connect(lambda: self.move(1))
         self.zoom_btn.clicked.connect(self.zoom)
+        self.unfinished_btn.clicked.connect(self.next_unfinished)
         self.skip_btn.clicked.connect(self.cant_tell)
         self.pick_btn.clicked.connect(self.toggle_pick)
         self.save_btn.clicked.connect(self.save_file)
@@ -290,7 +297,8 @@ class LandCoverLabelPage(QWidget):
         s = self.session
         on = s is not None
         for b in (self.back_btn, self.zoom_btn, self.next_btn,
-                  self.skip_btn, self.pick_btn, self.save_btn):
+                  self.skip_btn, self.pick_btn, self.save_btn,
+                  self.unfinished_btn):
             b.setEnabled(on)
         for b in self.class_buttons:
             b.setEnabled(on)
@@ -327,6 +335,12 @@ class LandCoverLabelPage(QWidget):
                              .replace("%2", str(c.skipped))
                              .replace("%3", str(c.remaining))
                              .replace("%4", str(c.total)))
+        todo = s.unfinished_places(table)
+        if todo:
+            self.counter.setText(self.counter.text() + "\n" + tr(
+                "Unfinished: place %1").replace("%1", todo))
+        self.unfinished_btn.setEnabled(
+            s.next_unfinished(self.index, table) is not None)
 
     def _save(self):
         try:
@@ -392,6 +406,20 @@ class LandCoverLabelPage(QWidget):
             self._next_point(first=True)
             self._show_place()
         self._refresh()
+
+    def next_unfinished(self):
+        if not self.session:
+            return
+        i = self.session.next_unfinished(self.index)
+        if i is not None:
+            self.go_to_place(i)
+
+    def go_to_place(self, index):
+        self.index = index
+        self.point = 1
+        self._next_point(first=True)
+        self._refresh()
+        self._show_place()
 
     def move(self, step):
         if not self.session:
