@@ -1007,6 +1007,17 @@ def land_cover_labels_page():
     lc.select_point(7)
     lc.choose("crops")
     ensure(lc.session.place_points(lc.current())[7] == "crops", "point 7")
+    # the points layer removed from the project (QGIS deletes it): a class
+    # button opens the file again instead of failing on the dead layer
+    from qgis.core import QgsProject
+    QgsProject.instance().removeMapLayer(lc.layer.id())
+    app.processEvents()
+    lc.select_point(8)
+    lc.choose("crops")
+    ensure(lc.session.place_points(lc.current())[8] == "crops",
+           "class after the layer was removed: " + lc.status.text())
+    ensure(QgsProject.instance().mapLayer(lc.layer.id()) is not None,
+           "points layer not back in the project")
     lc.skip_btn.click()
     ensure(lc.session.counts().skipped == 1, "can't tell not counted")
     lc.back_btn.click()

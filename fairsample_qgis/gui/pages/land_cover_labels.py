@@ -16,6 +16,7 @@ from qgis.PyQt.QtWidgets import (QFileDialog, QGridLayout, QHBoxLayout, QLabel,
 from ...core import field_labels
 from ...core import map_values as mv
 from ...core import point_grid as pg
+from .building_labels import _alive
 from .map_class_box import MapClassBox
 from ...core.field_labels import FieldLabelError
 
@@ -203,10 +204,29 @@ class LandCoverLabelPage(QWidget):
         except Exception:  # noqa: BLE001
             pass
 
+    def _live_layer(self):
+        """The points layer. QGIS deletes a layer removed from the project
+        (by the user or a new project); the old reference is then dead, so
+        the file is opened again (no class is lost: it is on disk)."""
+        if _alive(self.layer):
+            return self.layer
+        self.layer = None
+        self._stop_pick()   # its map tool points at the dead layer
+        if self.session is None:
+            return None
+        try:
+            self._load_layer()
+            self.layer.setSubsetString(subset_for(self.current()))
+        except FieldLabelError as exc:
+            self.status.setText(str(exc))
+            self.layer = None
+        return self.layer
+
     def _show_place(self):
         """Only this place's points are shown; zoom to the place."""
-        if self.layer is not None:
-            self.layer.setSubsetString(subset_for(self.current()))
+        lyr = self._live_layer()
+        if lyr is not None:
+            lyr.setSubsetString(subset_for(self.current()))
         self.zoom()
 
     # -- the class buttons and number keys
@@ -241,7 +261,7 @@ class LandCoverLabelPage(QWidget):
 
     def _start_pick(self):
         canvas = self.iface.mapCanvas() if self.iface else None
-        if canvas is None or self.layer is None:
+        if canvas is None or self._live_layer() is None:
             self.pick_btn.setChecked(False)
             return
         try:
@@ -350,7 +370,7 @@ class LandCoverLabelPage(QWidget):
 
     def _set_class(self, uid, pid, cls) -> bool:
         """Write one point's class through the layer (and so the file)."""
-        lyr = self.layer
+        lyr = self._live_layer()
         if lyr is None:
             return False
         idx = lyr.fields().indexFromName("class")
@@ -392,8 +412,9 @@ class LandCoverLabelPage(QWidget):
         else:
             self._next_point()
         self._refresh()
-        if self.layer is not None:
-            self.layer.triggerRepaint()
+        lyr = self._live_layer()
+        if lyr is not None:
+            lyr.triggerRepaint()
 
     def cant_tell(self):
         if not self.session:
