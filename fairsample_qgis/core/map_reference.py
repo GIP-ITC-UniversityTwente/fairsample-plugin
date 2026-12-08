@@ -18,9 +18,9 @@ from dataclasses import dataclass, field
 
 from . import library, study_file
 
-NEEDS_TARGET = ("Give the map a name (for example 'SAM3 roofs Kigali'). "
+NEEDS_TARGET = ("Give the dataset a name (for example 'SAM3 roofs Kigali'). "
                 "The report uses it, and FairSample needs it to check "
-                "whether the map and the groups share the same data.")
+                "whether the dataset and the groups share the same data.")
 
 
 @dataclass
@@ -54,10 +54,10 @@ class ApplyResult:
 def check_inputs(mr: MapReference) -> str:
     """First missing input in plain words, or '' if complete."""
     if not mr.predicted:
-        return "Choose the map you want to check."
+        return "Choose the dataset you want to check."
     if not mr.reference and not mr.label_here:
         return "Choose your checked reference data."
-    files = [("map", mr.predicted)]
+    files = [("dataset", mr.predicted)]
     if not mr.label_here:
         files.append(("reference", mr.reference))
     for what, p in files:
@@ -70,7 +70,7 @@ def check_inputs(mr: MapReference) -> str:
     if mr.classes is not None:
         from . import map_classes
         if not mr.values_needed and not mr.class_field:
-            return "Choose the field with the map's class."
+            return "Choose the field with the dataset's class."
         return map_classes.check(mr.classes, mr.values_needed)
     return ""
 
@@ -213,7 +213,7 @@ def apply(study_path, mr: MapReference, filter_fn=None) -> ApplyResult:
             filtered = filter_fn(mr.predicted, dst, mr.confidence_field,
                                  mr.confidence_min)
         except KeyError:
-            return ApplyResult(message=f"The map has no column called "
+            return ApplyResult(message=f"The dataset has no column called "
                                f"'{mr.confidence_field}'. Check the spelling.")
         except Exception as exc:  # noqa: BLE001
             return ApplyResult(message="The confidence filter failed: "
@@ -261,7 +261,7 @@ def apply(study_path, mr: MapReference, filter_fn=None) -> ApplyResult:
             pred, aoi if os.path.isabs(aoi) else os.path.join(study_dir, aoi))
         if gap:
             notes.insert(0, gap)
-    msg = "Map and reference saved."
+    msg = "Dataset and reference saved."
     if not validated:
         msg += GROUPS_LATER
     if filtered:

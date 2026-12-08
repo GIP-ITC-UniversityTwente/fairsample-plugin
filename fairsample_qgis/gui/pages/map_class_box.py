@@ -18,7 +18,7 @@ NONE_DATA = ""
 
 class MapClassBox(QGroupBox):
     def __init__(self, damage=True, parent=None):
-        super().__init__(tr("The map's class (read when you run the check)"),
+        super().__init__(tr("The dataset's class (read when you run the check)"),
                          parent)
         self.damage = damage
         self.study_path = None
@@ -28,17 +28,17 @@ class MapClassBox(QGroupBox):
         self.hint.setWordWrap(True)
         form.addRow(self.hint)
         self.field = QComboBox()
-        self.field_label = QLabel(tr("Field with the map's class"))
+        self.field_label = QLabel(tr("Field with the dataset's class"))
         form.addRow(self.field_label, self.field)
         self.assign = QComboBox()
         self.assign.addItem(tr("At the centre of the place"), "centroid")
         self.assign.addItem(tr("Covering most of the place"), "majority")
-        self.assign_label = QLabel(tr("The map's class of a place is"))
+        self.assign_label = QLabel(tr("The dataset's class of a place is"))
         form.addRow(self.assign_label, self.assign)
         self.assign_label.setVisible(damage)
         self.assign.setVisible(damage)
         self.outside = QComboBox()
-        form.addRow(tr("Ground the map leaves empty counts as"), self.outside)
+        form.addRow(tr("Ground the dataset leaves empty counts as"), self.outside)
         for w in (self.field, self.assign, self.outside):
             w.currentIndexChanged.connect(self._save)
 
@@ -76,15 +76,15 @@ class MapClassBox(QGroupBox):
             self.outside.setCurrentIndex(max(0, self.outside.findData(
                 src.outside)))
             if not mp:
-                self.hint.setText(tr("Choose the map under 'Map and "
+                self.hint.setText(tr("Choose the dataset under 'Dataset and "
                                      "reference' first."))
             elif raster:
-                self.hint.setText(tr("The map is a raster: the map value "
+                self.hint.setText(tr("The dataset is a raster: the dataset value "
                                      "of each class is set under 'Classes' "
                                      "on the Product step."))
             else:
                 self.hint.setText(tr("Only read when you run the check, so "
-                                     "the map's answer is never shown while "
+                                     "the dataset's answer is never shown while "
                                      "you label."))
         finally:
             self._loading = False

@@ -110,7 +110,7 @@ def test_export_without_map_column_and_empty():
     fl.export_csv(f, s, out)
     assert open(out, encoding="utf-8").readline().strip() == \
         "unit_id,ref_label"
-    assert "no map class" in _raises(fl.export_csv, f, s, out, {})
+    assert "no dataset class" in _raises(fl.export_csv, f, s, out, {})
 
 
 def test_stale_progress_refused():

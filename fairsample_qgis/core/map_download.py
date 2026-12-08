@@ -21,9 +21,9 @@ from . import new_study
 _KIND_TASKS = {"buildings": ("instance",)}
 
 NEEDS_AREA = ("Save the area on step 1 (Area) first: FairSample downloads "
-              "the map only for your area.")
+              "the dataset only for your area.")
 OFFLINE = ("FairSample could not reach the download server. Check the "
-           "internet connection and try again, or choose your own map file.")
+           "internet connection and try again, or choose your own dataset file.")
 
 
 class Cancelled(Exception):
@@ -108,8 +108,8 @@ def _plain(exc) -> str:
         return text if "Use your own" in text or "Try again" in text \
             else OFFLINE
     if isinstance(exc, KeyError):
-        return ("This map cannot be downloaded by FairSample. Choose your "
-                "own map file.")
+        return ("This dataset cannot be downloaded by FairSample. Choose your "
+                "own dataset file.")
     return str(exc)
 
 
@@ -161,5 +161,5 @@ def fetch(study_path, product, plan_dict=None, progress=None,
         ok=True, product=product, path=str(info.get("path") or out),
         n_buildings=n, notes=list(info.get("notes") or []),
         message=f"Downloaded {n:,} buildings of {info.get('title') or product}"
-                f" for your area. The map file and the name are filled in; "
+                f" for your area. The dataset file and the name are filled in; "
                 f"press Check and save.")

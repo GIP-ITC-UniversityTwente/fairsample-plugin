@@ -59,7 +59,7 @@ def plain_note(note: str) -> str:
     return (f"The smallest group has only {small} sampled places. Even with "
             f"{enough} places, a group's accuracy (near {float(acc):.0%}) is "
             f"only known to within about ±{pts} points, so with fewer it is "
-            "not enough to say whether the map is fair to that group. Label "
+            "not enough to say whether the dataset is fair to that group. Label "
             "more places, merge groups, or report those groups as \"too few "
             "places to tell\", not as low accuracy.")
 

@@ -84,7 +84,7 @@ class LabelPage(QWidget):
         self.ref_col = QComboBox()
         for c in (self.map_col, self.ref_col):
             c.setEditable(True)
-        cw.addRow(tr("Column with the map's class"), self.map_col)
+        cw.addRow(tr("Column with the dataset's class"), self.map_col)
         cw.addRow(tr("Column with the checked class"), self.ref_col)
         hint = QLabel(tr(audit_fields.LABEL_HINT))
         hint.setWordWrap(True)

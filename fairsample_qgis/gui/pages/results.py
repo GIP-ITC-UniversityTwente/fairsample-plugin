@@ -241,7 +241,7 @@ class ResultsPage(QWidget):
         level = lights.overall(rep)
         self.headline.setText(
             (_esc(level) + "<br>" if level else "")
-            + "<b>" + _esc(tr("Does the map work equally well for every "
+            + "<b>" + _esc(tr("Does the dataset work equally well for every "
                               "group?")) + "</b> "
             + _esc(lights.headline(rep, axis)))
         self.table.clear()

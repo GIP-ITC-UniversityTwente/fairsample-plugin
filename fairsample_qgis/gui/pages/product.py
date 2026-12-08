@@ -17,7 +17,7 @@ from ..widgets import make_drawer
 from ..i18n import tr, tr_noop
 
 _CARD_HINT = {"instance": tr_noop("outlines of buildings"),
-              "semantic": tr_noop("a map of classes"),
+              "semantic": tr_noop("a dataset of classes"),
               "classification": tr_noop("damage levels per building")}
 
 # The chosen card must stand out in light and dark themes alike.
@@ -44,7 +44,7 @@ class ProductPage(QWidget):
         self.check_mode = True
         self.on_saved = None
         lay = QVBoxLayout(self)
-        self.header = QLabel(tr("What map are you "
+        self.header = QLabel(tr("What dataset are you "
                                 "checking?"))
         lay.addWidget(self.header)
         self.cards = QButtonGroup(self)
@@ -65,7 +65,7 @@ class ProductPage(QWidget):
         lay.addWidget(cards_box)
 
         # Plan mode only (Check mode names the map under Map & reference).
-        self.name_label = QLabel(tr("Name of the map the samples are for *"))
+        self.name_label = QLabel(tr("Name of the dataset the samples are for *"))
         self.name = QLineEdit()
         self.name.setPlaceholderText(tr("e.g. SAM3 roofs Kigali 30 cm"))
         lay.addWidget(self.name_label)
@@ -114,7 +114,7 @@ class ProductPage(QWidget):
         self._select_size(df.DEFAULT_TILE)
 
         self.adv = QToolButton()
-        self.adv.setText(tr("Advanced: random seed, map sources, cores"))
+        self.adv.setText(tr("Advanced: random seed, dataset sources, cores"))
         self.adv.setCheckable(True)
         self.adv.setAutoRaise(True)
         make_drawer(self.adv)
@@ -136,7 +136,7 @@ class ProductPage(QWidget):
         arow.addStretch(1)
         avl.addLayout(arow)
         irow = QHBoxLayout()
-        irow.addWidget(QLabel(tr("What was this map made from? (only if not "
+        irow.addWidget(QLabel(tr("What was this dataset made from? (only if not "
                               "in the list)")))
         self.inputs = QLineEdit()
         self.inputs.setPlaceholderText(tr("e.g. vhr_imagery, another_model"))
@@ -202,9 +202,9 @@ class ProductPage(QWidget):
     def set_mode(self, check):
         self.check_mode = check
         self.header.setText(
-            tr("What map are you checking?")
+            tr("What dataset are you checking?")
             if check else
-            tr("What kind of map are the samples "
+            tr("What kind of dataset are the samples "
                "for?"))
         self.size_label.setText(tr("How big is one place to check?") if check
                                 else tr("How big is one place to sample?"))
@@ -249,7 +249,7 @@ class ProductPage(QWidget):
     def _adv_label(self):
         """Plan mode's drawer (Check mode uses the one under Map and
         reference)."""
-        self.adv.setText(tr("Advanced: random seed, map sources"))
+        self.adv.setText(tr("Advanced: random seed, dataset sources"))
 
     def _cores_visible(self, *_):
         # audit.n_jobs only affects the measure stage, so Check mode only

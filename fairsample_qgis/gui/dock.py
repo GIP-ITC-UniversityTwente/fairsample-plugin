@@ -271,7 +271,7 @@ class FairSampleDock(QDockWidget):
         self.back_btn.clicked.connect(lambda: self.go_to(self.step - 1))
         self.next_btn.clicked.connect(lambda: self.go_to(self.step + 1))
         self.check_btn = QPushButton(tr("Run check"))
-        self.check_btn.setToolTip(tr("Measure the map against the reference "
+        self.check_btn.setToolTip(tr("Measure the dataset against the reference "
                                   "(runs in the background; Cancel in the "
                                      "task list)"))
         self.check_btn.clicked.connect(self.run_check)
@@ -493,7 +493,7 @@ class FairSampleDock(QDockWidget):
         self.go_to(STEPS.index("Product"))
         self.map_page.status.setText(tr(
             "Your drawn outlines are filled in as the reference. Choose the "
-            "map you are checking, then save."))
+            "dataset you are checking, then save."))
 
     def leave_study(self):
         """Back to the start screen. Outlines being drawn are saved first

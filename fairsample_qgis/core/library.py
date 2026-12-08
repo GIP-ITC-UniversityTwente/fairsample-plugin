@@ -43,7 +43,7 @@ def plain_notes(notes):
         if m:
             n = (f"FairSample does not know what '{m['name']}' was made "
                  "from. On the Product step, open 'Advanced: random seed, "
-                 "map sources, cores' and fill in 'What was this map made "
+                 "dataset sources, cores' and fill in 'What was this dataset made "
                  "from?', so FairSample can warn you if a group layer was "
                  "made from the same source.")
         m = _AFTER_DRAW.search(n)

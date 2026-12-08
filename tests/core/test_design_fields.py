@@ -163,7 +163,7 @@ def test_unknown_target_note_in_plain_words():
     out = library.plain_notes([raw, "other note"])
     assert out[1] == "other note" and len(out) == 2
     assert "'SAM3'" in out[0] and "audit_target" not in out[0]
-    assert "What was this map made from?" in out[0]
+    assert "What was this dataset made from?" in out[0]
     # the real library's wording is still recognised (fixture target
     # 'test_predictions' has no declared inputs)
     fx = os.path.join(os.path.dirname(__file__), "..", "fixtures",

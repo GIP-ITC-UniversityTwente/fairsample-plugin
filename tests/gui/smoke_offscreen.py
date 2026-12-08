@@ -221,7 +221,7 @@ def dock_walk(mode):
     ensure(d.mode == mode)
     # labels name the mode (check the map / collect samples), never mixed
     check = mode == MODE_CHECK
-    ensure(("check the map" in d.area_page.header.text()) == check,
+    ensure(("check the dataset" in d.area_page.header.text()) == check,
            "Area header does not follow the mode")
     ensure(("check inside" in d.area_page.keep_title.text()) == check,
            "Area 'only ... inside' does not follow the mode")
@@ -404,7 +404,7 @@ def dock_design_run_loads_label():
     ensure(d.label_page.elsewhere.isHidden(), "labels-elsewhere not closed")
     # plan mode: the outlines lead to a check of a map, in Check mode
     from fairsample_qgis.core import digitise as dg
-    ensure(bp.use_btn.text() == "Check a map against these outlines",
+    ensure(bp.use_btn.text() == "Check a dataset against these outlines",
            "plan-mode button: " + bp.use_btn.text())
     bp.use_reference()
     ensure(d.mode == MODE_CHECK, "study not reopened in Check mode")
@@ -628,7 +628,7 @@ def check_one_save_button():
     ensure(m._pending_adv.read_extent == m.extent.currentData(),
            "the choice on screen is not what is saved")
     t = p.map_page.status.text()
-    ensure("Product settings saved" in t and "Choose the map" in t, t)
+    ensure("Product settings saved" in t and "Choose the dataset" in t, t)
     p.set_mode(False)
     ensure(not p.save_btn.isHidden(), "plan mode lost its button")
     p.deleteLater()

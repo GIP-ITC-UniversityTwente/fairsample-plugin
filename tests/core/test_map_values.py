@@ -113,7 +113,7 @@ def test_plain_refusals_before_the_library():
     data["audit"]["predicted"] = "classmap.tif"
     yaml.safe_dump(data, open(q, "w", encoding="utf-8"))
     open(os.path.join(os.path.dirname(q), "classmap.tif"), "wb").close()
-    assert "map value of each class" in _raises(mv.labels_for, q,
+    assert "dataset value of each class" in _raises(mv.labels_for, q,
                                                 mv.MapSource(), DAMAGE)
 
 
@@ -178,7 +178,7 @@ def test_land_cover_map_shares_exported_beside_the_reference():
         assert sum(Decimal(r[c]) for c in ("map_trees", "map_water")) == 1
     # a share missing for a finished place is refused, not written short
     del sh[s.order[0]]
-    assert "no map shares" in _raises(pg.export_csv, s, out, map_shares=sh)
+    assert "no dataset shares" in _raises(pg.export_csv, s, out, map_shares=sh)
 
 
 def test_fixed_row_sums_to_exactly_one():

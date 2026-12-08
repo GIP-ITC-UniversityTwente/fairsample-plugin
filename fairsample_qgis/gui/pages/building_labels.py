@@ -86,7 +86,7 @@ class BuildingLabelPage(QWidget):
         self.training_note = QLabel(tr(
             "These outlines are training data: they are saved in the study "
             "folder (inputs/reference_buildings.gpkg). Never use them to "
-            "check a map trained on them."))
+            "check a dataset trained on them."))
         self.training_note.setWordWrap(True)
         self.training_note.setVisible(False)
         lay.addWidget(self.training_note)
@@ -105,11 +105,11 @@ class BuildingLabelPage(QWidget):
             self.use_btn.setText(tr("Use my outlines as the reference"))
             self.use_btn.setToolTip("")
         else:
-            self.use_btn.setText(tr("Check a map against these outlines"))
+            self.use_btn.setText(tr("Check a dataset against these outlines"))
             self.use_btn.setToolTip(tr(
                 "Your outlines are saved in the study folder. This opens "
                 "the study in Check mode with them as the reference; you "
-                "then choose the map you are checking."))
+                "then choose the dataset you are checking."))
 
     def set_study(self, path):
         self.study_path = path
@@ -134,7 +134,7 @@ class BuildingLabelPage(QWidget):
                 "place, then press 'Mark place done'. If there are none, "
                 "press 'No buildings here'. Add an imagery layer below "
                 "'Buildings you draw' to see the buildings, and keep the "
-                "map's own buildings hidden while you draw. ")
+                "dataset's own buildings hidden while you draw. ")
                 + tr(dg.EDGE_HINT))
             try:
                 self.session = dg.open_session(self.study_path)
@@ -361,7 +361,7 @@ class BuildingLabelPage(QWidget):
             return
         if not dg.map_chosen(self.study_path):
             self.status.setText(tr(
-                "Choose the map you are checking under 'Map and reference' "
+                "Choose the dataset you are checking under 'Dataset and reference' "
                 "on the Product step first, then use your outlines as the reference."))
             return
         res = dg.apply_reference(self.study_path)

@@ -10,13 +10,13 @@
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="42"/>
-        <source>Names of the two columns in your labels file that hold the map's class and the checked class of each place. Change them only if your file does not use the standard names (map_label, ref_label).</source>
-        <translation>Noms des deux colonnes de votre fichier d'étiquettes qui contiennent la classe de la carte et la classe contrôlée de chaque emplacement. Ne les modifiez que si votre fichier n'utilise pas les noms standard (map_label, ref_label).</translation>
+        <source>Names of the two columns in your labels file that hold the dataset's class and the checked class of each place. Change them only if your file does not use the standard names (map_label, ref_label).</source>
+        <translation>Noms des deux colonnes de votre fichier d'étiquettes qui contiennent la classe du jeu de données et la classe contrôlée de chaque emplacement. Ne les modifiez que si votre fichier n'utilise pas les noms standard (map_label, ref_label).</translation>
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="46"/>
-        <source>Choose 'around the sample' if the PC runs out of memory: only the parts of the map and the reference near the sampled places are read.</source>
-        <translation>Choisissez « autour de l'échantillon » si le PC manque de mémoire : seules les parties de la carte et de la référence proches des emplacements échantillonnés sont lues.</translation>
+        <source>Choose 'around the sample' if the PC runs out of memory: only the parts of the dataset and the reference near the sampled places are read.</source>
+        <translation>Choisissez « autour de l'échantillon » si le PC manque de mémoire : seules les parties du jeu de données et de la référence proches des emplacements échantillonnés sont lues.</translation>
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="49"/>
@@ -80,8 +80,8 @@
     </message>
     <message>
         <location filename="../core/design_fields.py" line="49"/>
-        <source>Only fill this in if your map is not in the list. Say what it was made from (for example vhr_imagery or google_open_buildings_v3). FairSample then warns if a group layer was made from the same source. This can only add warnings, never remove one.</source>
-        <translation>À remplir seulement si votre carte n'est pas dans la liste. Indiquez de quoi elle a été produite (par exemple vhr_imagery ou google_open_buildings_v3). FairSample avertit alors si une couche de groupe a été produite à partir de la même source. Cela ne peut qu'ajouter des avertissements, jamais en supprimer.</translation>
+        <source>Only fill this in if your dataset is not in the list. Say what it was made from (for example vhr_imagery or google_open_buildings_v3). FairSample then warns if a group layer was made from the same source. This can only add warnings, never remove one.</source>
+        <translation>À remplir seulement si votre jeu de données n'est pas dans la liste. Indiquez de quoi il a été produit (par exemple vhr_imagery ou google_open_buildings_v3). FairSample avertit alors si une couche de groupe a été produite à partir de la même source. Cela ne peut qu'ajouter des avertissements, jamais en supprimer.</translation>
     </message>
     <message>
         <location filename="../core/design_fields.py" line="26"/>
@@ -220,8 +220,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="264"/>
-        <source>Give the list of classes first (at least two) under 'Map and reference', then come back to label.</source>
-        <translation>Donnez d'abord la liste des classes (au moins deux) sous « Carte et référence », puis revenez étiqueter.</translation>
+        <source>Give the list of classes first (at least two) under 'Dataset and reference', then come back to label.</source>
+        <translation>Donnez d'abord la liste des classes (au moins deux) sous « Jeu de données et référence », puis revenez étiqueter.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="419"/>
@@ -285,8 +285,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="395"/>
-        <source>The map's class of the sampled places could not be read: %1</source>
-        <translation>La classe de la carte des emplacements tirés n'a pas pu être lue : %1</translation>
+        <source>The dataset's class of the sampled places could not be read: %1</source>
+        <translation>La classe du jeu de données des emplacements tirés n'a pas pu être lue : %1</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="151"/>
@@ -300,8 +300,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="428"/>
-        <source>Labelled places with no map class: %1. The map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
-        <translation>Emplacements étiquetés sans classe de la carte : %1. La carte n'a rien à cet endroit (une carte de contours de bâtiments, par exemple, laisse la plupart du sol vide). Choisissez « Le sol que la carte laisse vide compte comme », puis enregistrez à nouveau.</translation>
+        <source>Labelled places with no dataset class: %1. The dataset has nothing there (a dataset of building outlines, for example, leaves most ground empty). Choose what 'Ground the dataset leaves empty counts as', then save again.</source>
+        <translation>Emplacements étiquetés sans classe du jeu de données : %1. Le jeu de données n'a rien à cet endroit (un jeu de données de contours de bâtiments, par exemple, laisse la plupart du sol vide). Choisissez « Le sol que le jeu de données laisse vide compte comme », puis enregistrez à nouveau.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
@@ -325,8 +325,8 @@
     </message>
     <message>
         <location filename="../core/groups.py" line="301"/>
-        <source>Only if the layer was made from another map or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the map you check. This can only add warnings.</source>
-        <translation>Seulement si la couche a été produite à partir d'une autre carte ou d'un autre modèle (par exemple google_open_buildings_v3). FairSample avertit alors si elle est trop proche de la carte que vous contrôlez. Cela ne peut qu'ajouter des avertissements.</translation>
+        <source>Only if the layer was made from another dataset or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the dataset you check. This can only add warnings.</source>
+        <translation>Seulement si la couche a été produite à partir d'un autre jeu de données ou d'un autre modèle (par exemple google_open_buildings_v3). FairSample avertit alors si elle est trop proche du jeu de données que vous contrôlez. Cela ne peut qu'ajouter des avertissements.</translation>
     </message>
     <message>
         <location filename="../core/groups.py" line="305"/>
@@ -395,8 +395,8 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="137"/>
-        <source>List the map's classes (press 'Read classes from the map').</source>
-        <translation>Indiquez les classes de la carte (appuyez sur « Lire les classes de la carte »).</translation>
+        <source>List the dataset's classes (press 'Read classes from the dataset').</source>
+        <translation>Indiquez les classes du jeu de données (appuyez sur « Lire les classes du jeu de données »).</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="141"/>
@@ -405,23 +405,23 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="97"/>
-        <source>Choose the map you want to check first.</source>
-        <translation>Choisissez d'abord la carte à vérifier.</translation>
+        <source>Choose the dataset you want to check first.</source>
+        <translation>Choisissez d'abord le jeu de données à vérifier.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="148"/>
-        <source>Every class needs the map's value (a number).</source>
-        <translation>Chaque classe doit avoir la valeur de la carte (un nombre).</translation>
+        <source>Every class needs the dataset's value (a number).</source>
+        <translation>Chaque classe doit avoir la valeur du jeu de données (un nombre).</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="239"/>
-        <source>The map does not cover the whole study area (%1% of it is outside the map). Places drawn there have no map class, so the check will refuse them. Use a map that covers the whole study area, or a smaller study area, before you run the design.</source>
-        <translation>La carte ne couvre pas toute la zone d'étude (%1 % de celle-ci est hors de la carte). Les emplacements tirés à cet endroit n'ont pas de classe de la carte, donc le contrôle les refusera. Utilisez une carte qui couvre toute la zone d'étude, ou une zone d'étude plus petite, avant de lancer le plan.</translation>
+        <source>The dataset does not cover the whole study area (%1% of it is outside the dataset). Places drawn there have no dataset class, so the check will refuse them. Use a dataset that covers the whole study area, or a smaller study area, before you run the design.</source>
+        <translation>Le jeu de données ne couvre pas toute la zone d'étude (%1 % de celle-ci est hors du jeu de données). Les emplacements tirés à cet endroit n'ont pas de classe du jeu de données, donc le contrôle les refusera. Utilisez un jeu de données qui couvre toute la zone d'étude, ou une zone d'étude plus petite, avant de lancer le plan.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="104"/>
-        <source>Choose the field with the map's class first.</source>
-        <translation>Choisissez d'abord le champ qui contient la classe de la carte.</translation>
+        <source>Choose the field with the dataset's class first.</source>
+        <translation>Choisissez d'abord le champ qui contient la classe du jeu de données.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="144"/>
@@ -430,8 +430,8 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="152"/>
-        <source>Each map value may be used once: %1</source>
-        <translation>Chaque valeur de la carte ne peut servir qu'une fois : %1</translation>
+        <source>Each dataset value may be used once: %1</source>
+        <translation>Chaque valeur du jeu de données ne peut servir qu'une fois : %1</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="122"/>
@@ -440,23 +440,23 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="130"/>
-        <source>The map's classes could not be read: %1</source>
-        <translation>Les classes de la carte n'ont pas pu être lues : %1</translation>
+        <source>The dataset's classes could not be read: %1</source>
+        <translation>Les classes du jeu de données n'ont pas pu être lues : %1</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="67"/>
-        <source>The map has more than %1 different values, so it does not look like a map of classes.</source>
-        <translation>La carte a plus de %1 valeurs différentes : elle ne ressemble pas à une carte de classes.</translation>
+        <source>The dataset has more than %1 different values, so it does not look like a dataset of classes.</source>
+        <translation>Le jeu de données a plus de %1 valeurs différentes : il ne ressemble pas à un jeu de données de classes.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="77"/>
-        <source>Choose how the map's class of a place is read.</source>
-        <translation>Choisissez comment la classe de la carte d'un lieu est lue.</translation>
+        <source>Choose how the dataset's class of a place is read.</source>
+        <translation>Choisissez comment la classe du jeu de données d'un lieu est lue.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="137"/>
-        <source>Choose the map you want to check first (under 'Map and reference').</source>
-        <translation>Choisissez d'abord la carte à vérifier (sous « Carte et référence »).</translation>
+        <source>Choose the dataset you want to check first (under 'Dataset and reference').</source>
+        <translation>Choisissez d'abord le jeu de données à vérifier (sous « Jeu de données et référence »).</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="161"/>
@@ -470,28 +470,28 @@
     </message>
     <message>
         <location filename="../core/map_values.py" line="146"/>
-        <source>The map is a raster: give the map value of each class under 'Classes' on the Product step first.</source>
-        <translation>La carte est un raster : indiquez d'abord la valeur de la carte de chaque classe sous « Classes » à l'étape « Produit ».</translation>
+        <source>The dataset is a raster: give the dataset value of each class under 'Classes' on the Product step first.</source>
+        <translation>Le jeu de données est un raster : indiquez d'abord la valeur du jeu de données de chaque classe sous « Classes » à l'étape « Produit ».</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="151"/>
-        <source>Choose the field with the map's class under 'Classes' on the Product step.</source>
-        <translation>Choisissez le champ qui contient la classe de la carte sous « Classes » à l'étape « Produit ».</translation>
+        <source>Choose the field with the dataset's class under 'Classes' on the Product step.</source>
+        <translation>Choisissez le champ qui contient la classe du jeu de données sous « Classes » à l'étape « Produit ».</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="140"/>
-        <source>The map file could not be found: %1</source>
-        <translation>Le fichier de la carte est introuvable : %1</translation>
+        <source>The dataset file could not be found: %1</source>
+        <translation>Le fichier du jeu de données est introuvable : %1</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="155"/>
-        <source>The map has no field '%1'. Choose the field that holds its class.</source>
-        <translation>La carte n'a pas de champ « %1 ». Choisissez le champ qui contient sa classe.</translation>
+        <source>The dataset has no field '%1'. Choose the field that holds its class.</source>
+        <translation>Le jeu de données n'a pas de champ « %1 ». Choisissez le champ qui contient sa classe.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="182"/>
-        <source>Places with no map data: %1 (for example unit_id %2). The map does not reach them. Use a map that covers the whole study area, then run the design again. If the map leaves this ground empty on purpose, choose what 'Ground the map leaves empty counts as' on the Label step.</source>
-        <translation>Emplacements sans données de la carte : %1 (par exemple unit_id %2). La carte ne les atteint pas. Utilisez une carte qui couvre toute la zone d'étude, puis relancez le plan. Si la carte laisse ce sol vide exprès, choisissez « Le sol que la carte laisse vide compte comme » à l'étape « Étiquettes ».</translation>
+        <source>Places with no value in the dataset: %1 (for example unit_id %2). The dataset does not reach them. Use a dataset that covers the whole study area, then run the design again. If the dataset leaves this ground empty on purpose, choose what 'Ground the dataset leaves empty counts as' on the Label step.</source>
+        <translation>Emplacements sans valeur du jeu de données : %1 (par exemple unit_id %2). Le jeu de données ne les atteint pas. Utilisez un jeu de données qui couvre toute la zone d'étude, puis relancez le plan. Si le jeu de données laisse ce sol vide exprès, choisissez « Le sol que le jeu de données laisse vide compte comme » à l'étape « Étiquettes ».</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="115"/>
@@ -525,8 +525,8 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="335"/>
-        <source>%1 finished places have no map shares.</source>
-        <translation>%1 lieux terminés n'ont pas de parts de la carte.</translation>
+        <source>%1 finished places have no dataset shares.</source>
+        <translation>%1 lieux terminés n'ont pas de parts du jeu de données.</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="405"/>
@@ -660,8 +660,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="26"/>
-        <source>FairSample: download the map</source>
-        <translation>FairSample : télécharger la carte</translation>
+        <source>FairSample: download the dataset</source>
+        <translation>FairSample : télécharger le jeu de données</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="29"/>
@@ -670,8 +670,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="39"/>
-        <source>Map</source>
-        <translation>Carte</translation>
+        <source>Dataset</source>
+        <translation>Jeu de données</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="57"/>
@@ -745,18 +745,18 @@
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="51"/>
-        <source>Name of the map the samples are for *</source>
-        <translation>Nom de la carte à laquelle servent les échantillons *</translation>
+        <source>Name of the dataset the samples are for *</source>
+        <translation>Nom du jeu de données auquel servent les échantillons *</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="52"/>
-        <source>Name of the map being checked *</source>
-        <translation>Nom de la carte contrôlée *</translation>
+        <source>Name of the dataset being checked *</source>
+        <translation>Nom du jeu de données contrôlé *</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="55"/>
-        <source>The samples will be used to check (or train) this map. FairSample uses its name to warn you when the map and the groups come from the same data.</source>
-        <translation>Les échantillons serviront à vérifier (ou à entraîner) cette carte. FairSample utilise son nom pour vous avertir quand la carte et les groupes proviennent des mêmes données.</translation>
+        <source>The samples will be used to check (or train) this dataset. FairSample uses its name to warn you when the dataset and the groups come from the same data.</source>
+        <translation>Les échantillons serviront à vérifier (ou à entraîner) ce jeu de données. FairSample utilise son nom pour vous avertir quand le jeu de données et les groupes proviennent des mêmes données.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/notes_dialog.py" line="22"/>
@@ -910,8 +910,8 @@
     </message>
     <message>
         <location filename="../gui/dock.py" line="274"/>
-        <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
-        <translation>Mesurer la carte par rapport à la référence (s'exécute en arrière-plan ; Annuler dans la liste des tâches)</translation>
+        <source>Measure the dataset against the reference (runs in the background; Cancel in the task list)</source>
+        <translation>Mesurer le jeu de données par rapport à la référence (s'exécute en arrière-plan ; Annuler dans la liste des tâches)</translation>
     </message>
     <message>
         <location filename="../gui/dock.py" line="278"/>
@@ -940,8 +940,8 @@
     </message>
     <message>
         <location filename="../gui/dock.py" line="494"/>
-        <source>Your drawn outlines are filled in as the reference. Choose the map you are checking, then save.</source>
-        <translation>Vos contours dessinés sont indiqués comme référence. Choisissez la carte que vous contrôlez, puis enregistrez.</translation>
+        <source>Your drawn outlines are filled in as the reference. Choose the dataset you are checking, then save.</source>
+        <translation>Vos contours dessinés sont indiqués comme référence. Choisissez le jeu de données que vous contrôlez, puis enregistrez.</translation>
     </message>
     <message>
         <location filename="../gui/dock.py" line="571"/>
@@ -1040,8 +1040,8 @@
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="46"/>
-        <source>Where do you want to check the map? Choose the area your team will cover.</source>
-        <translation>Où voulez-vous contrôler la carte ? Choisissez la zone que votre équipe couvrira.</translation>
+        <source>Where do you want to check the dataset? Choose the area your team will cover.</source>
+        <translation>Où voulez-vous contrôler le jeu de données ? Choisissez la zone que votre équipe couvrira.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="51"/>
@@ -1150,8 +1150,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="86"/>
-        <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to check a map trained on them.</source>
-        <translation>Ces contours sont des données d'entraînement : ils sont enregistrés dans le dossier de l'étude (inputs/reference_buildings.gpkg). Ne les utilisez jamais pour contrôler une carte entraînée avec eux.</translation>
+        <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to check a dataset trained on them.</source>
+        <translation>Ces contours sont des données d'entraînement : ils sont enregistrés dans le dossier de l'étude (inputs/reference_buildings.gpkg). Ne les utilisez jamais pour contrôler un jeu de données entraîné avec eux.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="296"/>
@@ -1175,13 +1175,13 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="108"/>
-        <source>Check a map against these outlines</source>
-        <translation>Contrôler une carte avec ces contours</translation>
+        <source>Check a dataset against these outlines</source>
+        <translation>Contrôler un jeu de données avec ces contours</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="109"/>
-        <source>Your outlines are saved in the study folder. This opens the study in Check mode with them as the reference; you then choose the map you are checking.</source>
-        <translation>Vos contours sont enregistrés dans le dossier de l'étude. Ceci ouvre l'étude en mode Contrôle avec eux comme référence ; vous choisissez ensuite la carte que vous contrôlez.</translation>
+        <source>Your outlines are saved in the study folder. This opens the study in Check mode with them as the reference; you then choose the dataset you are checking.</source>
+        <translation>Vos contours sont enregistrés dans le dossier de l'étude. Ceci ouvre l'étude en mode Contrôle avec eux comme référence ; vous choisissez ensuite le jeu de données que vous contrôlez.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="173"/>
@@ -1200,8 +1200,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="363"/>
-        <source>Choose the map you are checking under 'Map and reference' on the Product step first, then use your outlines as the reference.</source>
-        <translation>Choisissez d'abord la carte que vous contrôlez sous « Carte et référence » à l'étape « Produit », puis utilisez vos contours comme référence.</translation>
+        <source>Choose the dataset you are checking under 'Dataset and reference' on the Product step first, then use your outlines as the reference.</source>
+        <translation>Choisissez d'abord le jeu de données que vous contrôlez sous « Jeu de données et référence » à l'étape « Produit », puis utilisez vos contours comme référence.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="368"/>
@@ -1210,8 +1210,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="132"/>
-        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the map's own buildings hidden while you draw. </source>
-        <translation>Dessinez le contour de chaque bâtiment que vous voyez dans chaque emplacement, puis appuyez sur « Marquer l'emplacement comme terminé ». S'il n'y en a aucun, appuyez sur « Aucun bâtiment ici ». Ajoutez une couche d'imagerie sous « Buildings you draw » pour voir les bâtiments, et gardez masqués les bâtiments de la carte elle-même pendant que vous dessinez. </translation>
+        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the dataset's own buildings hidden while you draw. </source>
+        <translation>Dessinez le contour de chaque bâtiment que vous voyez dans chaque emplacement, puis appuyez sur « Marquer l'emplacement comme terminé ». S'il n'y en a aucun, appuyez sur « Aucun bâtiment ici ». Ajoutez une couche d'imagerie sous « Buildings you draw » pour voir les bâtiments, et gardez masqués les bâtiments du jeu de données lui-même pendant que vous dessinez. </translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="258"/>
@@ -1260,8 +1260,8 @@
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="116"/>
-        <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
-        <translation>Étiquetez chaque emplacement échantillonné. Regardez seulement l'image ; la réponse de la carte elle-même n'est pas affichée.</translation>
+        <source>Label each sampled place. Look only at the image; the dataset's own answer is not shown.</source>
+        <translation>Étiquetez chaque emplacement échantillonné. Regardez seulement l'image ; la réponse du jeu de données lui-même n'est pas affichée.</translation>
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="290"/>
@@ -1280,8 +1280,8 @@
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="322"/>
-        <source>The map's class is NOT in the file: %1</source>
-        <translation>La classe de la carte n'est PAS dans le fichier : %1</translation>
+        <source>The dataset's class is NOT in the file: %1</source>
+        <translation>La classe du jeu de données n'est PAS dans le fichier : %1</translation>
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="195"/>
@@ -1315,8 +1315,8 @@
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="190"/>
-        <source>only if it came from another map</source>
-        <translation>seulement si elle provient d'une autre carte</translation>
+        <source>only if it came from another dataset</source>
+        <translation>seulement si elle provient d'un autre jeu de données</translation>
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="310"/>
@@ -1390,8 +1390,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="87"/>
-        <source>Column with the map's class</source>
-        <translation>Colonne de la classe de la carte</translation>
+        <source>Column with the dataset's class</source>
+        <translation>Colonne de la classe du jeu de données</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="88"/>
@@ -1465,8 +1465,8 @@
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="123"/>
-        <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the map's own answer.</source>
-        <translation>Regardez chaque point sur l'image et donnez-lui une classe : cliquez sur le point, puis sur un bouton de classe ou sur la touche numérique de la classe. Un emplacement est terminé quand tous ses points ont une classe ; si vous ne pouvez pas trancher, appuyez sur « Impossible à dire » pour tout l'emplacement. Seule l'image est affichée, pas la réponse de la carte elle-même.</translation>
+        <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the dataset's own answer.</source>
+        <translation>Regardez chaque point sur l'image et donnez-lui une classe : cliquez sur le point, puis sur un bouton de classe ou sur la touche numérique de la classe. Un emplacement est terminé quand tous ses points ont une classe ; si vous ne pouvez pas trancher, appuyez sur « Impossible à dire » pour tout l'emplacement. Seule l'image est affichée, pas la réponse du jeu de données lui-même.</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="168"/>
@@ -1485,8 +1485,8 @@
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="516"/>
-        <source>The map's shares are NOT in the file, so the check cannot use it yet: %1</source>
-        <translation>Les parts de la carte ne sont PAS dans le fichier, la vérification ne peut donc pas encore l'utiliser : %1</translation>
+        <source>The dataset's shares are NOT in the file, so the check cannot use it yet: %1</source>
+        <translation>Les parts du jeu de données ne sont PAS dans le fichier, la vérification ne peut donc pas encore l'utiliser : %1</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="140"/>
@@ -1505,13 +1505,13 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="21"/>
-        <source>The map's class (read when you run the check)</source>
-        <translation>La classe de la carte (lue au lancement du contrôle)</translation>
+        <source>The dataset's class (read when you run the check)</source>
+        <translation>La classe du jeu de données (lue au lancement du contrôle)</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="31"/>
-        <source>Field with the map's class</source>
-        <translation>Champ contenant la classe de la carte</translation>
+        <source>Field with the dataset's class</source>
+        <translation>Champ contenant la classe du jeu de données</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="34"/>
@@ -1525,13 +1525,13 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="36"/>
-        <source>The map's class of a place is</source>
-        <translation>La classe de la carte d'un lieu est</translation>
+        <source>The dataset's class of a place is</source>
+        <translation>La classe du jeu de données d'un lieu est</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="41"/>
-        <source>Ground the map leaves empty counts as</source>
-        <translation>Le sol que la carte laisse vide compte comme</translation>
+        <source>Ground the dataset leaves empty counts as</source>
+        <translation>Le sol que le jeu de données laisse vide compte comme</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="71"/>
@@ -1545,18 +1545,18 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="79"/>
-        <source>Choose the map under 'Map and reference' first.</source>
-        <translation>Choisissez d'abord la carte sous « Carte et référence ».</translation>
+        <source>Choose the dataset under 'Dataset and reference' first.</source>
+        <translation>Choisissez d'abord le jeu de données sous « Jeu de données et référence ».</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="82"/>
-        <source>The map is a raster: the map value of each class is set under 'Classes' on the Product step.</source>
-        <translation>La carte est un raster : la valeur de la carte de chaque classe se règle sous « Classes » à l'étape « Produit ».</translation>
+        <source>The dataset is a raster: the dataset value of each class is set under 'Classes' on the Product step.</source>
+        <translation>Le jeu de données est un raster : la valeur du jeu de données de chaque classe se règle sous « Classes » à l'étape « Produit ».</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="86"/>
-        <source>Only read when you run the check, so the map's answer is never shown while you label.</source>
-        <translation>Lue seulement au lancement du contrôle, la réponse de la carte n'est donc jamais affichée pendant que vous étiquetez.</translation>
+        <source>Only read when you run the check, so the dataset's answer is never shown while you label.</source>
+        <translation>Lue seulement au lancement du contrôle, la réponse du jeu de données n'est donc jamais affichée pendant que vous étiquetez.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="153"/>
@@ -1565,8 +1565,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="54"/>
-        <source>I don't have this map: download it for my area</source>
-        <translation>Je n'ai pas cette carte : la télécharger pour ma zone</translation>
+        <source>I don't have this dataset: download it for my area</source>
+        <translation>Je n'ai pas ce jeu de données : le télécharger pour ma zone</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="61"/>
@@ -1615,8 +1615,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="147"/>
-        <source>Read classes from the map</source>
-        <translation>Lire les classes de la carte</translation>
+        <source>Read classes from the dataset</source>
+        <translation>Lire les classes du jeu de données</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="149"/>
@@ -1635,8 +1635,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="207"/>
-        <source>Choose the map first, then press 'Read classes from the map'.</source>
-        <translation>Choisissez d'abord la carte, puis appuyez sur « Lire les classes de la carte ».</translation>
+        <source>Choose the dataset first, then press 'Read classes from the dataset'.</source>
+        <translation>Choisissez d'abord le jeu de données, puis appuyez sur « Lire les classes du jeu de données ».</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="294"/>
@@ -1665,13 +1665,13 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="47"/>
-        <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
-        <translation>&lt;b&gt;Carte et référence&lt;/b&gt;&lt;br&gt;Quelle carte contrôlez-vous, et par rapport à quoi ?</translation>
+        <source>&lt;b&gt;Dataset and reference&lt;/b&gt;&lt;br&gt;Which dataset are you checking, and what is it checked against?</source>
+        <translation>&lt;b&gt;Jeu de données et référence&lt;/b&gt;&lt;br&gt;Quel jeu de données contrôlez-vous, et par rapport à quoi ?</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="126"/>
-        <source>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;The classes the map uses. You give each sampled place one of them on the Label step.</source>
-        <translation>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;Les classes qu'utilise la carte. À l'étape « Étiquettes », vous donnez l'une d'elles à chaque emplacement tiré.</translation>
+        <source>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;The classes the dataset uses. You give each sampled place one of them on the Label step.</source>
+        <translation>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;Les classes qu'utilise le jeu de données. À l'étape « Étiquettes », vous donnez l'une d'elles à chaque emplacement tiré.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="138"/>
@@ -1680,18 +1680,18 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="138"/>
-        <source>Map value</source>
-        <translation>Valeur de la carte</translation>
+        <source>Dataset value</source>
+        <translation>Valeur du jeu de données</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="210"/>
-        <source>The map stores each class as a number (its map value). Rename a class if you like; keep its value.</source>
-        <translation>La carte enregistre chaque classe sous forme de nombre (sa valeur de la carte). Renommez une classe si vous le souhaitez ; gardez sa valeur.</translation>
+        <source>The dataset stores each class as a number (its dataset value). Rename a class if you like; keep its value.</source>
+        <translation>Le jeu de données enregistre chaque classe sous forme de nombre (sa valeur du jeu de données). Renommez une classe si vous le souhaitez ; gardez sa valeur.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="213"/>
-        <source>The map stores the class names in this field. Keep the names as the map writes them.</source>
-        <translation>La carte enregistre les noms de classes dans ce champ. Gardez les noms tels que la carte les écrit.</translation>
+        <source>The dataset stores the class names in this field. Keep the names as the dataset writes them.</source>
+        <translation>Le jeu de données enregistre les noms de classes dans ce champ. Gardez les noms tels que le jeu de données les écrit.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="310"/>
@@ -1700,8 +1700,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="322"/>
-        <source>Where to read the map and the reference</source>
-        <translation>Où lire la carte et la référence</translation>
+        <source>Where to read the dataset and the reference</source>
+        <translation>Où lire le jeu de données et la référence</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="422"/>
@@ -1710,8 +1710,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="280"/>
-        <source>%1 classes read from the map. Check the names, then press Check and save.</source>
-        <translation>%1 classes lues dans la carte. Vérifiez les noms, puis appuyez sur « Vérifier et enregistrer ».</translation>
+        <source>%1 classes read from the dataset. Check the names, then press Check and save.</source>
+        <translation>%1 classes lues dans le jeu de données. Vérifiez les noms, puis appuyez sur « Vérifier et enregistrer ».</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="19"/>
@@ -1720,8 +1720,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="20"/>
-        <source>a map of classes</source>
-        <translation>une carte de classes</translation>
+        <source>a dataset of classes</source>
+        <translation>un jeu de données de classes</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="21"/>
@@ -1730,8 +1730,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="47"/>
-        <source>What map are you checking?</source>
-        <translation>Quelle carte contrôlez-vous ?</translation>
+        <source>What dataset are you checking?</source>
+        <translation>Quel jeu de données contrôlez-vous ?</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="74"/>
@@ -1750,8 +1750,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="117"/>
-        <source>Advanced: random seed, map sources, cores</source>
-        <translation>Avancé : graine aléatoire, sources de la carte, cœurs</translation>
+        <source>Advanced: random seed, dataset sources, cores</source>
+        <translation>Avancé : graine aléatoire, sources du jeu de données, cœurs</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="130"/>
@@ -1770,13 +1770,13 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="252"/>
-        <source>Advanced: random seed, map sources</source>
-        <translation>Avancé : graine aléatoire, sources de la carte</translation>
+        <source>Advanced: random seed, dataset sources</source>
+        <translation>Avancé : graine aléatoire, sources du jeu de données</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="139"/>
-        <source>What was this map made from? (only if not in the list)</source>
-        <translation>De quoi cette carte a-t-elle été produite ? (seulement si elle n'est pas dans la liste)</translation>
+        <source>What was this dataset made from? (only if not in the list)</source>
+        <translation>De quoi ce jeu de données a-t-il été produit ? (seulement s'il n'est pas dans la liste)</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="156"/>
@@ -1790,8 +1790,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="207"/>
-        <source>What kind of map are the samples for?</source>
-        <translation>À quel type de carte servent les échantillons ?</translation>
+        <source>What kind of dataset are the samples for?</source>
+        <translation>À quel type de jeu de données servent les échantillons ?</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="210"/>
@@ -1895,8 +1895,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="244"/>
-        <source>Does the map work equally well for every group?</source>
-        <translation>La carte fonctionne-t-elle aussi bien pour chaque groupe ?</translation>
+        <source>Does the dataset work equally well for every group?</source>
+        <translation>Le jeu de données fonctionne-t-il aussi bien pour chaque groupe ?</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="17"/>
@@ -2005,8 +2005,8 @@
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="149"/>
-        <source>How accurate do you expect the map to be? (a guess)</source>
-        <translation>Quelle exactitude attendez-vous de la carte ? (une estimation)</translation>
+        <source>How accurate do you expect the dataset to be? (a guess)</source>
+        <translation>Quelle exactitude attendez-vous du jeu de données ? (une estimation)</translation>
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="242"/>

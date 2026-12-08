@@ -40,11 +40,11 @@ IOU_HINT = (tr_noop("How much a drawn shape must overlap the checked shape to co
                     "(75 %) does the opposite. The report always also shows 25, 50 "
                     "and 75 %, so you can see how much this matters."))
 LABEL_HINT = (tr_noop("Names of the two columns in your labels file that hold "
-                      "the map's class and the checked class of each place. "
+                      "the dataset's class and the checked class of each place. "
                       "Change them only if your file does not use the "
                       "standard names (map_label, ref_label)."))
 EXTENT_HINT = (tr_noop("Choose 'around the sample' if the PC runs out of memory: "
-               "only the parts of the map and the reference near the "
+               "only the parts of the dataset and the reference near the "
                        "sampled places are read."))
 EXTENT_LABELS = {"aoi": tr_noop("Around the whole area"),
                  "sample": tr_noop("Around the sample only")}
@@ -138,14 +138,14 @@ def check_fields(f: AuditFields, task=None) -> str:
             or float(f.iou) not in IOU_CHOICES):
         return "Choose 25 %, 50 % or 75 % for how much overlap counts."
     if task is None or shows_label_cols(task):
-        for col, what in ((f.map_col, "map's"), (f.ref_col, "checked")):
+        for col, what in ((f.map_col, "dataset's"), (f.ref_col, "checked")):
             if not isinstance(col, str) or not col.strip():
                 return f"Give the name of the column with the {what} class."
         if f.map_col.strip() == f.ref_col.strip():
-            return ("The map's column and the checked column must be two "
+            return ("The dataset's column and the checked column must be two "
                     "different columns.")
     if f.read_extent not in extent_values():
-        return "Choose where to read the map and the reference."
+        return "Choose where to read the dataset and the reference."
     return ""
 
 
@@ -159,7 +159,7 @@ def missing_label_columns(columns, map_col, ref_col) -> str:
     names = " and ".join(f"'{c}'" for c in miss)
     return (f"The labels file has no column {names}. Rename the column in "
             "your file, or change the column names under Advanced in "
-            "'Map and reference'.")
+            "'Dataset and reference'.")
 
 
 def apply_fields(study_path, f: AuditFields, task=None) -> new_study.Result:

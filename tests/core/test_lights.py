@@ -53,7 +53,7 @@ def test_uninformative_is_never_amber():
 
 def test_sentences_from_templates():
     s = lights.sentences(REPORT, "stratum")
-    assert s[0] == ("In high the map misses about 34 % of the buildings (±9). "
+    assert s[0] == ("In high the dataset misses about 34 % of the buildings (±9). "
                     "That may be more than in low (22 %); more samples "
                     "would tell.")
     assert s[-1] == "For empty there were too few places to tell."
@@ -72,12 +72,12 @@ def test_clear_gap_is_red():
     assert states(rep)[("high", "commission")] == lights.RED
     assert states(rep)[("high", "omission")] == lights.AMBER  # unchanged
     s = lights.sentences(rep, "stratum")
-    assert ("In high about 20 % of the buildings on the map are extra (±5). "
+    assert ("In high about 20 % of the buildings in the dataset are extra (±5). "
             "That is clearly more than in low (0 %).") in s
     assert lights.headline(rep, "stratum") == \
         "Not everywhere: too many extra buildings in high."
     assert lights.next_steps(rep, "stratum")[0].startswith(
-        "Before relying on this map in high")
+        "Before relying on this dataset in high")
 
 
 def test_plain_group_and_axis_names():
@@ -103,8 +103,8 @@ def test_plain_group_and_axis_names():
 
 def test_overall_line_and_thin_wording():
     assert lights.overall(REPORT) == (
-        "Overall, the map misses about 30 % of the buildings and about 0 % "
-        "of the buildings on the map are extra.")
+        "Overall, the dataset misses about 30 % of the buildings and about 0 % "
+        "of the buildings in the dataset are extra.")
     rep = copy.deepcopy(REPORT)
     for m in rep["headline"]["metrics"]:
         m.pop("overall", None)
@@ -115,7 +115,7 @@ def test_overall_line_and_thin_wording():
             r["verdict"] = "no_gap"
     s = lights.sentences(rep, "stratum")
     assert ("For empty there were too few places to tell how many buildings "
-            "the map misses.") in s, s
+            "the dataset misses.") in s, s
 
 
 def test_every_group_thin():

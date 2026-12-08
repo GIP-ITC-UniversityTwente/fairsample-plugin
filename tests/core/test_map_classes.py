@@ -86,7 +86,7 @@ def test_check_names_and_values_plainly():
     assert "Read classes" in mc.check([], True)
     assert "name" in mc.check([C("", 1)], True)
     assert "once: a" in mc.check([C("a", 1), C("a", 2)], True)
-    assert "map's value" in mc.check([C("a", None)], True)
+    assert "dataset's value" in mc.check([C("a", None)], True)
     assert "once: 1" in mc.check([C("a", 1), C("b", 1)], True)
     assert mc.check([C("a"), C("b")], False) == ""
     assert mc.parse_value("250,0") == 250 and mc.parse_value("x") is None
@@ -168,7 +168,7 @@ def test_a_map_smaller_than_the_study_area_is_named_on_step_2():
     assert mc.coverage_note(tif, _aoi(d, 30.002)) == ""
     assert abs(mc.uncovered_share(tif, _aoi(d, 30.004)) - 0.5) < 1e-6
     note = mc.coverage_note(tif, _aoi(d, 30.004))
-    assert "50% of it is outside the map" in note, note
+    assert "50% of it is outside the dataset" in note, note
     assert mc.coverage_note(tif, os.path.join(d, "missing.geojson")) == ""
 
 
@@ -178,7 +178,7 @@ def test_run_check_names_places_the_map_does_not_reach():
         "1 sampled place(s) has no map pixels, e.g. unit_id ['10268']. "
         "Class shares must add up to 1: name the class for uncovered "
         "ground with outside=, or fix the map"))
-    assert why.startswith("Places with no map data: 1 (for example "
+    assert why.startswith("Places with no value in the dataset: 1 (for example "
                           "unit_id 10268)"), why
     assert "outside=" not in why
     assert mv._plain(ValueError("other")).endswith("read: other")

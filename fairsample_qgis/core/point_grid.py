@@ -55,7 +55,7 @@ DECIMALS = 6
 #: semantic columns); False would refuse the check with NEEDS_LIBRARY.
 LIBRARY_RUNS_SEMANTIC = True
 
-NEEDS_LIBRARY = ("Checking land cover maps needs a library update (p); your "
+NEEDS_LIBRARY = ("Checking land cover datasets needs a library update; your "
                  "point labels are saved and will be used once it lands.")
 
 
@@ -287,7 +287,7 @@ def open_session(study_path, reader=None) -> PointLabels:
     if len(classes) < 2:
         raise FieldLabelError(tr(
             "Give the list of classes first (at least two) under "
-            "'Map and reference', then come back to label."))
+            "'Dataset and reference', then come back to label."))
     crs, size = digitise.read_context(side)
     tiles = digitise.read_tiles(csv_path, size)
     order = field_labels.visiting_order(csv_path)
@@ -333,7 +333,7 @@ def export_csv(session, out_path, map_shares=None) -> int:
         miss = [r[0] for r in rows if r[0] not in norm]
         if miss:
             raise FieldLabelError(tr(
-                "%1 finished places have no map shares.")
+                "%1 finished places have no dataset shares.")
                 .replace("%1", str(len(miss))))
         header += ["map_" + c for c in classes]
         for r in rows:
@@ -442,7 +442,7 @@ def write_for_check(study_path, map_shares=None, reader=None) -> str:
     except FieldLabelError as exc:
         return str(exc)
     except Exception as exc:  # noqa: BLE001 - never run on an old file
-        return tr("The map's class of the sampled places could not be "
+        return tr("The dataset's class of the sampled places could not be "
                   "read: %1").replace("%1", str(exc) or type(exc).__name__)
     out = field_labels.labels_path(study_path)
     try:

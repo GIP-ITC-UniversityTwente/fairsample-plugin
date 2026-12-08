@@ -34,7 +34,7 @@ def _mr(d, **kw):
 def test_audit_target_required():
     d, p = _study()
     r = m.apply(p, _mr(d, audit_target="  "))
-    assert not r.ok and "Give the map a name" in r.message
+    assert not r.ok and "Give the dataset a name" in r.message
 
 
 def test_missing_file_plain():

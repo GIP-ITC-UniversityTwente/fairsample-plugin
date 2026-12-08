@@ -46,7 +46,7 @@ class DesignFields:
     target_inputs: list | None = None
 
 
-INPUTS_HINT = (tr_noop("Only fill this in if your map is not in the list. Say what "
+INPUTS_HINT = (tr_noop("Only fill this in if your dataset is not in the list. Say what "
                "it was made from (for example vhr_imagery or "
                        "google_open_buildings_v3). FairSample then warns if a group "
                        "layer was made from the same source. This can only add "
@@ -77,7 +77,7 @@ def allowed(key: str) -> list:
 def check_fields(f: DesignFields) -> str:
     """Plain-language problem, or '' when fine."""
     if f.task not in allowed("task") or f.task not in {v for _, v in CARDS}:
-        return "Choose what the map shows (buildings, land cover or damage)."
+        return "Choose what the dataset shows (buildings, land cover or damage)."
     if f.purpose not in allowed("purpose"):
         return "Choose why you are sampling."
     try:

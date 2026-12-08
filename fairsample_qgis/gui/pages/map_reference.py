@@ -27,7 +27,7 @@ _VEC = "*.gpkg *.geojson *.shp *.parquet"
 _FLT = f"Layers ({_VEC})"
 # the map being checked may also be a raster (a land cover map, often)
 _RAS = " ".join("*" + s for s in mv.RASTER_SUFFIXES)
-_MAP_FLT = (f"Maps ({_VEC} {_RAS});;Vector layers ({_VEC});;"
+_MAP_FLT = (f"Datasets ({_VEC} {_RAS});;Vector layers ({_VEC});;"
             f"Rasters ({_RAS})")
 
 
@@ -44,14 +44,14 @@ class MapReferencePage(QWidget):
         # (cores), saved once the map is in the study.
         self.after_map = None
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel(tr("<b>Map and reference</b><br>Which map "
+        lay.addWidget(QLabel(tr("<b>Dataset and reference</b><br>Which dataset "
                              "are you checking, and what is it checked "
                                 "against?")))
         form = QFormLayout()
-        self.pred = self._file_row(form, "Map being checked *")
+        self.pred = self._file_row(form, "Dataset being checked *")
         # Only for map types FairSample can download (set_task).
         self.download_btn = QPushButton(
-            tr("I don't have this map: download it for my area"))
+            tr("I don't have this dataset: download it for my area"))
         self.download_btn.clicked.connect(self._download)
         self.download_btn.setVisible(False)
         self._products = []
@@ -123,11 +123,11 @@ class MapReferencePage(QWidget):
         self.classes_wrap = QWidget()
         cl = QVBoxLayout(self.classes_wrap)
         cl.setContentsMargins(0, 0, 0, 0)
-        cl.addWidget(QLabel(tr("<b>Classes</b><br>The classes the map "
+        cl.addWidget(QLabel(tr("<b>Classes</b><br>The classes the dataset "
                                "uses. You give each sampled place one of "
                                "them on the Label step.")))
         frow = QHBoxLayout()
-        self.class_field_label = QLabel(tr("Field with the map's class"))
+        self.class_field_label = QLabel(tr("Field with the dataset's class"))
         self.class_field = QComboBox()
         frow.addWidget(self.class_field_label)
         frow.addWidget(self.class_field, 1)
@@ -135,7 +135,7 @@ class MapReferencePage(QWidget):
         self.class_field.currentIndexChanged.connect(self._field_changed)
         self.class_table = QTableWidget(0, 2)
         self.class_table.setHorizontalHeaderLabels(
-            [tr("Class"), tr("Map value")])
+            [tr("Class"), tr("Dataset value")])
         self.class_table.horizontalHeader().setSectionResizeMode(
             0, QHeaderView.ResizeMode.Stretch)
         self.class_table.verticalHeader().setVisible(False)
@@ -144,7 +144,7 @@ class MapReferencePage(QWidget):
         self.class_table.setMinimumHeight(140)
         cl.addWidget(self.class_table)
         brow = QHBoxLayout()
-        self.read_classes_btn = QPushButton(tr("Read classes from the map"))
+        self.read_classes_btn = QPushButton(tr("Read classes from the dataset"))
         self.read_classes_btn.clicked.connect(self.read_classes)
         self.add_class_btn = QPushButton(tr("Add"))
         self.add_class_btn.clicked.connect(lambda: self._add_row("", None))
@@ -204,14 +204,14 @@ class MapReferencePage(QWidget):
         need = self._values_needed()
         self.class_table.setColumnHidden(1, not need)
         if not self.pred.text().strip():
-            hint = tr("Choose the map first, then press 'Read classes from "
-                      "the map'.")
+            hint = tr("Choose the dataset first, then press 'Read classes from "
+                      "the dataset'.")
         elif need:
-            hint = tr("The map stores each class as a number (its map "
+            hint = tr("The dataset stores each class as a number (its dataset "
                       "value). Rename a class if you like; keep its value.")
         else:
-            hint = tr("The map stores the class names in this field. Keep "
-                      "the names as the map writes them.")
+            hint = tr("The dataset stores the class names in this field. Keep "
+                      "the names as the dataset writes them.")
         self.classes_hint.setText(hint)
 
     def _add_row(self, name, value):
@@ -277,7 +277,7 @@ class MapReferencePage(QWidget):
             QApplication.restoreOverrideCursor()
         self.set_classes(rows)
         self._field_changed()
-        self.status.setText(tr("%1 classes read from the map. Check the "
+        self.status.setText(tr("%1 classes read from the dataset. Check the "
                                "names, then press Check and save.")
                             .replace("%1", str(len(rows))))
 
@@ -319,7 +319,7 @@ class MapReferencePage(QWidget):
         # The labels file's column names (Damage) are set where a labels
         # file made elsewhere is loaded: step 6, "Labels made elsewhere".
         # memory
-        ab.addWidget(QLabel(tr("Where to read the map and the reference")))
+        ab.addWidget(QLabel(tr("Where to read the dataset and the reference")))
         self.extent = QComboBox()
         try:
             values = audit_fields.extent_values()

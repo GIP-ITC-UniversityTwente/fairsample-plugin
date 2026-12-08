@@ -146,7 +146,7 @@ class SizePage(QWidget):
         self.hw_hint = QLabel(tr(bf.HALFWIDTH_HINT))
         self.hw_hint.setWordWrap(True)
         pb.addWidget(self.hw_hint)
-        pb.addWidget(QLabel(tr("How accurate do you expect the map to be? "
+        pb.addWidget(QLabel(tr("How accurate do you expect the dataset to be? "
                             "(a guess)")))
         arow = QHBoxLayout()
         self.acc_slider = self._slider(bf.ACCURACY_MIN_PCT,

@@ -10,7 +10,7 @@ from . import log as qlog
 
 class PlanTask(QgsTask):
     def __init__(self, study_path, product, on_done):
-        super().__init__("FairSample: checking the map download")
+        super().__init__("FairSample: checking the dataset download")
         self.args = (study_path, product)
         self.on_done = on_done  # callable(PlanResult), UI thread
         self.result = None
@@ -27,7 +27,7 @@ class PlanTask(QgsTask):
 
 class FetchTask(QgsTask):
     def __init__(self, study_path, product, plan, on_done, on_progress=None):
-        super().__init__("FairSample: downloading the map",
+        super().__init__("FairSample: downloading the dataset",
                          QgsTask.Flag.CanCancel)
         self.args = (study_path, product, plan)
         self.on_done = on_done  # callable(FetchResult), UI thread

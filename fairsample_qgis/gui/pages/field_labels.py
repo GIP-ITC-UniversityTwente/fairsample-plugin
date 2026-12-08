@@ -114,7 +114,7 @@ class FieldLabelPage(QWidget):
         self.setVisible(bool(self.study_path) and digitise._task(
             self.study_path) == fl.SUPPORTED_TASK)
         self.intro.setText(tr("Label each sampled place. Look only at the "
-                              "image; the map's own answer is not shown."))
+                              "image; the dataset's own answer is not shown."))
         if self.study_path and self.design_csv:
             try:
                 self.session = fl.open_session(self.study_path,
@@ -319,7 +319,7 @@ class FieldLabelPage(QWidget):
                   "tell' are not in the file.").replace(
             "%1", str(n)).replace("%2", path)
         if maps is None:
-            text += " " + tr("The map's class is NOT in the file: %1")                 .replace("%1", why)
+            text += " " + tr("The dataset's class is NOT in the file: %1")                 .replace("%1", why)
         elif notes:
             text += " " + " ".join(notes)
         self.status.setText(text)

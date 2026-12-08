@@ -23,7 +23,7 @@ class MapDownloadDialog(QDialog):
         self._plan = None
         self._fetch = None          # running FetchTask
         self._closed = False
-        self.setWindowTitle(tr("FairSample: download the map"))
+        self.setWindowTitle(tr("FairSample: download the dataset"))
         self.resize(520, 360)
         lay = QVBoxLayout(self)
         intro = QLabel(tr("FairSample downloads only the tiles over your "
@@ -36,7 +36,7 @@ class MapDownloadDialog(QDialog):
         for pid, title in products:
             self.product.addItem(title, pid)
         self.product.currentIndexChanged.connect(self._replan)
-        form.addRow(tr("Map"), self.product)
+        form.addRow(tr("Dataset"), self.product)
         self.info = QLabel("")
         self.info.setWordWrap(True)
         form.addRow(self.info)

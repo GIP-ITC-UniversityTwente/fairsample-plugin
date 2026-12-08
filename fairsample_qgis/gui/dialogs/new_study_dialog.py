@@ -48,13 +48,13 @@ class NewStudyDialog(QDialog):
         row.addWidget(pick)
         form.addRow(tr("Study name *"), self.name)
         form.addRow(tr("Folder *"), row)
-        form.addRow(tr("Name of the map the samples are for *") if plan
-                    else tr("Name of the map being checked *"), self.target)
+        form.addRow(tr("Name of the dataset the samples are for *") if plan
+                    else tr("Name of the dataset being checked *"), self.target)
         lay.addLayout(form)
         if plan:
             hint = QLabel(tr("The samples will be used to check (or train) "
-                             "this map. FairSample uses its name to warn you "
-                             "when the map and the groups come from the "
+                             "this dataset. FairSample uses its name to warn you "
+                             "when the dataset and the groups come from the "
                              "same data."))
             hint.setWordWrap(True)
             lay.addWidget(hint)

@@ -16,7 +16,7 @@ from . import log as qlog
 
 class CheckTask(QgsTask):
     STAGE = "run"
-    TITLE = "FairSample: checking the map"
+    TITLE = "FairSample: checking the dataset"
 
     def __init__(self, study_path, on_done=None):
         super().__init__(self.TITLE, QgsTask.Flag.CanCancel)

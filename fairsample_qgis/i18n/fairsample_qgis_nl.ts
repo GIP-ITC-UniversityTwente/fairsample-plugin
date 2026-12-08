@@ -10,13 +10,13 @@
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="42"/>
-        <source>Names of the two columns in your labels file that hold the map's class and the checked class of each place. Change them only if your file does not use the standard names (map_label, ref_label).</source>
-        <translation>Namen van de twee kolommen in uw labelbestand met de klasse van de kaart en de gecontroleerde klasse van elke plek. Wijzig ze alleen als uw bestand niet de standaardnamen gebruikt (map_label, ref_label).</translation>
+        <source>Names of the two columns in your labels file that hold the dataset's class and the checked class of each place. Change them only if your file does not use the standard names (map_label, ref_label).</source>
+        <translation>Namen van de twee kolommen in uw labelbestand met de klasse van de dataset en de gecontroleerde klasse van elke plek. Wijzig ze alleen als uw bestand niet de standaardnamen gebruikt (map_label, ref_label).</translation>
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="46"/>
-        <source>Choose 'around the sample' if the PC runs out of memory: only the parts of the map and the reference near the sampled places are read.</source>
-        <translation>Kies 'rond de steekproef' als de pc te weinig geheugen heeft: alleen de delen van de kaart en de referentie bij de bemonsterde plekken worden gelezen.</translation>
+        <source>Choose 'around the sample' if the PC runs out of memory: only the parts of the dataset and the reference near the sampled places are read.</source>
+        <translation>Kies 'rond de steekproef' als de pc te weinig geheugen heeft: alleen de delen van de dataset en de referentie bij de bemonsterde plekken worden gelezen.</translation>
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="49"/>
@@ -80,8 +80,8 @@
     </message>
     <message>
         <location filename="../core/design_fields.py" line="49"/>
-        <source>Only fill this in if your map is not in the list. Say what it was made from (for example vhr_imagery or google_open_buildings_v3). FairSample then warns if a group layer was made from the same source. This can only add warnings, never remove one.</source>
-        <translation>Vul dit alleen in als uw kaart niet in de lijst staat. Geef aan waarvan hij is gemaakt (bijvoorbeeld vhr_imagery of google_open_buildings_v3). FairSample waarschuwt dan als een groepslaag van dezelfde bron is gemaakt. Dit kan alleen waarschuwingen toevoegen, nooit weghalen.</translation>
+        <source>Only fill this in if your dataset is not in the list. Say what it was made from (for example vhr_imagery or google_open_buildings_v3). FairSample then warns if a group layer was made from the same source. This can only add warnings, never remove one.</source>
+        <translation>Vul dit alleen in als uw dataset niet in de lijst staat. Geef aan waarvan hij is gemaakt (bijvoorbeeld vhr_imagery of google_open_buildings_v3). FairSample waarschuwt dan als een groepslaag van dezelfde bron is gemaakt. Dit kan alleen waarschuwingen toevoegen, nooit weghalen.</translation>
     </message>
     <message>
         <location filename="../core/design_fields.py" line="26"/>
@@ -220,8 +220,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="264"/>
-        <source>Give the list of classes first (at least two) under 'Map and reference', then come back to label.</source>
-        <translation>Geef eerst de lijst met klassen (minstens twee) onder 'Kaart en referentie', en kom dan terug om te labelen.</translation>
+        <source>Give the list of classes first (at least two) under 'Dataset and reference', then come back to label.</source>
+        <translation>Geef eerst de lijst met klassen (minstens twee) onder 'Dataset en referentie', en kom dan terug om te labelen.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="419"/>
@@ -285,8 +285,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="395"/>
-        <source>The map's class of the sampled places could not be read: %1</source>
-        <translation>De klasse van de kaart voor de getrokken plekken kon niet worden gelezen: %1</translation>
+        <source>The dataset's class of the sampled places could not be read: %1</source>
+        <translation>De klasse van de dataset voor de getrokken plekken kon niet worden gelezen: %1</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="151"/>
@@ -300,8 +300,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="428"/>
-        <source>Labelled places with no map class: %1. The map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
-        <translation>Gelabelde plekken zonder klasse van de kaart: %1. De kaart heeft daar niets (een kaart met gebouwomtrekken laat bijvoorbeeld de meeste grond leeg). Kies 'Grond die de kaart leeg laat telt als' en sla opnieuw op.</translation>
+        <source>Labelled places with no dataset class: %1. The dataset has nothing there (a dataset of building outlines, for example, leaves most ground empty). Choose what 'Ground the dataset leaves empty counts as', then save again.</source>
+        <translation>Gelabelde plekken zonder klasse van de dataset: %1. De dataset heeft daar niets (een dataset met gebouwomtrekken laat bijvoorbeeld de meeste grond leeg). Kies 'Grond die de dataset leeg laat telt als' en sla opnieuw op.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
@@ -325,8 +325,8 @@
     </message>
     <message>
         <location filename="../core/groups.py" line="301"/>
-        <source>Only if the layer was made from another map or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the map you check. This can only add warnings.</source>
-        <translation>Alleen als de laag is gemaakt van een andere kaart of een ander model (bijvoorbeeld google_open_buildings_v3). FairSample waarschuwt dan als ze te dicht bij de kaart ligt die u controleert. Dit kan alleen waarschuwingen toevoegen.</translation>
+        <source>Only if the layer was made from another dataset or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the dataset you check. This can only add warnings.</source>
+        <translation>Alleen als de laag is gemaakt van een andere dataset of een ander model (bijvoorbeeld google_open_buildings_v3). FairSample waarschuwt dan als ze te dicht bij de dataset ligt die u controleert. Dit kan alleen waarschuwingen toevoegen.</translation>
     </message>
     <message>
         <location filename="../core/groups.py" line="305"/>
@@ -395,8 +395,8 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="137"/>
-        <source>List the map's classes (press 'Read classes from the map').</source>
-        <translation>Geef de klassen van de kaart (druk op 'Klassen uit de kaart lezen').</translation>
+        <source>List the dataset's classes (press 'Read classes from the dataset').</source>
+        <translation>Geef de klassen van de dataset (druk op 'Klassen uit de dataset lezen').</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="141"/>
@@ -405,23 +405,23 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="97"/>
-        <source>Choose the map you want to check first.</source>
-        <translation>Kies eerst de kaart die u wilt controleren.</translation>
+        <source>Choose the dataset you want to check first.</source>
+        <translation>Kies eerst de dataset die u wilt controleren.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="148"/>
-        <source>Every class needs the map's value (a number).</source>
-        <translation>Elke klasse heeft de waarde van de kaart nodig (een getal).</translation>
+        <source>Every class needs the dataset's value (a number).</source>
+        <translation>Elke klasse heeft de waarde van de dataset nodig (een getal).</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="239"/>
-        <source>The map does not cover the whole study area (%1% of it is outside the map). Places drawn there have no map class, so the check will refuse them. Use a map that covers the whole study area, or a smaller study area, before you run the design.</source>
-        <translation>De kaart dekt niet het hele studiegebied (%1% ervan ligt buiten de kaart). Plekken die daar getrokken worden hebben geen klasse van de kaart, dus de controle weigert ze. Gebruik een kaart die het hele studiegebied dekt, of een kleiner studiegebied, voordat u het ontwerp uitvoert.</translation>
+        <source>The dataset does not cover the whole study area (%1% of it is outside the dataset). Places drawn there have no dataset class, so the check will refuse them. Use a dataset that covers the whole study area, or a smaller study area, before you run the design.</source>
+        <translation>De dataset dekt niet het hele studiegebied (%1% ervan ligt buiten de dataset). Plekken die daar getrokken worden hebben geen klasse van de dataset, dus de controle weigert ze. Gebruik een dataset die het hele studiegebied dekt, of een kleiner studiegebied, voordat u het ontwerp uitvoert.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="104"/>
-        <source>Choose the field with the map's class first.</source>
-        <translation>Kies eerst het veld met de klasse van de kaart.</translation>
+        <source>Choose the field with the dataset's class first.</source>
+        <translation>Kies eerst het veld met de klasse van de dataset.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="144"/>
@@ -430,8 +430,8 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="152"/>
-        <source>Each map value may be used once: %1</source>
-        <translation>Elke waarde van de kaart mag maar één keer voorkomen: %1</translation>
+        <source>Each dataset value may be used once: %1</source>
+        <translation>Elke waarde van de dataset mag maar één keer voorkomen: %1</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="122"/>
@@ -440,23 +440,23 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="130"/>
-        <source>The map's classes could not be read: %1</source>
-        <translation>De klassen van de kaart konden niet worden gelezen: %1</translation>
+        <source>The dataset's classes could not be read: %1</source>
+        <translation>De klassen van de dataset konden niet worden gelezen: %1</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="67"/>
-        <source>The map has more than %1 different values, so it does not look like a map of classes.</source>
-        <translation>De kaart heeft meer dan %1 verschillende waarden, dus het lijkt geen kaart van klassen.</translation>
+        <source>The dataset has more than %1 different values, so it does not look like a dataset of classes.</source>
+        <translation>De dataset heeft meer dan %1 verschillende waarden, dus het lijkt geen dataset van klassen.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="77"/>
-        <source>Choose how the map's class of a place is read.</source>
-        <translation>Kies hoe de klasse van de kaart op een plek wordt gelezen.</translation>
+        <source>Choose how the dataset's class of a place is read.</source>
+        <translation>Kies hoe de klasse van de dataset op een plek wordt gelezen.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="137"/>
-        <source>Choose the map you want to check first (under 'Map and reference').</source>
-        <translation>Kies eerst de kaart die u wilt controleren (onder 'Kaart en referentie').</translation>
+        <source>Choose the dataset you want to check first (under 'Dataset and reference').</source>
+        <translation>Kies eerst de dataset die u wilt controleren (onder 'Dataset en referentie').</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="161"/>
@@ -470,28 +470,28 @@
     </message>
     <message>
         <location filename="../core/map_values.py" line="146"/>
-        <source>The map is a raster: give the map value of each class under 'Classes' on the Product step first.</source>
-        <translation>De kaart is een raster: geef eerst de waarde van de kaart voor elke klasse onder 'Klassen' bij de stap 'Product'.</translation>
+        <source>The dataset is a raster: give the dataset value of each class under 'Classes' on the Product step first.</source>
+        <translation>De dataset is een raster: geef eerst de waarde van de dataset voor elke klasse onder 'Klassen' bij de stap 'Product'.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="151"/>
-        <source>Choose the field with the map's class under 'Classes' on the Product step.</source>
-        <translation>Kies het veld met de klasse van de kaart onder 'Klassen' bij de stap 'Product'.</translation>
+        <source>Choose the field with the dataset's class under 'Classes' on the Product step.</source>
+        <translation>Kies het veld met de klasse van de dataset onder 'Klassen' bij de stap 'Product'.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="140"/>
-        <source>The map file could not be found: %1</source>
-        <translation>Het kaartbestand is niet gevonden: %1</translation>
+        <source>The dataset file could not be found: %1</source>
+        <translation>Het datasetbestand is niet gevonden: %1</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="155"/>
-        <source>The map has no field '%1'. Choose the field that holds its class.</source>
-        <translation>De kaart heeft geen veld '%1'. Kies het veld dat de klasse bevat.</translation>
+        <source>The dataset has no field '%1'. Choose the field that holds its class.</source>
+        <translation>De dataset heeft geen veld '%1'. Kies het veld dat de klasse bevat.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="182"/>
-        <source>Places with no map data: %1 (for example unit_id %2). The map does not reach them. Use a map that covers the whole study area, then run the design again. If the map leaves this ground empty on purpose, choose what 'Ground the map leaves empty counts as' on the Label step.</source>
-        <translation>Plekken zonder gegevens van de kaart: %1 (bijvoorbeeld unit_id %2). De kaart reikt niet tot daar. Gebruik een kaart die het hele studiegebied dekt en voer het ontwerp opnieuw uit. Laat de kaart die grond met opzet leeg, kies dan 'Grond die de kaart leeg laat telt als' bij de stap 'Labels'.</translation>
+        <source>Places with no value in the dataset: %1 (for example unit_id %2). The dataset does not reach them. Use a dataset that covers the whole study area, then run the design again. If the dataset leaves this ground empty on purpose, choose what 'Ground the dataset leaves empty counts as' on the Label step.</source>
+        <translation>Plekken zonder waarde in de dataset: %1 (bijvoorbeeld unit_id %2). De dataset reikt niet tot daar. Gebruik een dataset die het hele studiegebied dekt en voer het ontwerp opnieuw uit. Laat de dataset die grond met opzet leeg, kies dan 'Grond die de dataset leeg laat telt als' bij de stap 'Labels'.</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="115"/>
@@ -525,8 +525,8 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="335"/>
-        <source>%1 finished places have no map shares.</source>
-        <translation>%1 afgeronde plekken hebben geen kaartaandelen.</translation>
+        <source>%1 finished places have no dataset shares.</source>
+        <translation>%1 afgeronde plekken hebben geen datasetaandelen.</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="405"/>
@@ -660,8 +660,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="26"/>
-        <source>FairSample: download the map</source>
-        <translation>FairSample: de kaart downloaden</translation>
+        <source>FairSample: download the dataset</source>
+        <translation>FairSample: de dataset downloaden</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="29"/>
@@ -670,8 +670,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="39"/>
-        <source>Map</source>
-        <translation>Kaart</translation>
+        <source>Dataset</source>
+        <translation>Dataset</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="57"/>
@@ -745,18 +745,18 @@
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="51"/>
-        <source>Name of the map the samples are for *</source>
-        <translation>Naam van de kaart waarvoor de steekproeven zijn *</translation>
+        <source>Name of the dataset the samples are for *</source>
+        <translation>Naam van de dataset waarvoor de steekproeven zijn *</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="52"/>
-        <source>Name of the map being checked *</source>
-        <translation>Naam van de gecontroleerde kaart *</translation>
+        <source>Name of the dataset being checked *</source>
+        <translation>Naam van de gecontroleerde dataset *</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="55"/>
-        <source>The samples will be used to check (or train) this map. FairSample uses its name to warn you when the map and the groups come from the same data.</source>
-        <translation>De steekproeven worden gebruikt om deze kaart te controleren (of te trainen). FairSample gebruikt de naam om u te waarschuwen als de kaart en de groepen uit dezelfde gegevens komen.</translation>
+        <source>The samples will be used to check (or train) this dataset. FairSample uses its name to warn you when the dataset and the groups come from the same data.</source>
+        <translation>De steekproeven worden gebruikt om deze dataset te controleren (of te trainen). FairSample gebruikt de naam om u te waarschuwen als de dataset en de groepen uit dezelfde gegevens komen.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/notes_dialog.py" line="22"/>
@@ -910,8 +910,8 @@
     </message>
     <message>
         <location filename="../gui/dock.py" line="274"/>
-        <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
-        <translation>De kaart meten tegen de referentie (draait op de achtergrond; Annuleren in de takenlijst)</translation>
+        <source>Measure the dataset against the reference (runs in the background; Cancel in the task list)</source>
+        <translation>De dataset meten tegen de referentie (draait op de achtergrond; Annuleren in de takenlijst)</translation>
     </message>
     <message>
         <location filename="../gui/dock.py" line="278"/>
@@ -940,8 +940,8 @@
     </message>
     <message>
         <location filename="../gui/dock.py" line="494"/>
-        <source>Your drawn outlines are filled in as the reference. Choose the map you are checking, then save.</source>
-        <translation>Uw getekende omtrekken zijn ingevuld als referentie. Kies de kaart die u controleert en sla daarna op.</translation>
+        <source>Your drawn outlines are filled in as the reference. Choose the dataset you are checking, then save.</source>
+        <translation>Uw getekende omtrekken zijn ingevuld als referentie. Kies de dataset die u controleert en sla daarna op.</translation>
     </message>
     <message>
         <location filename="../gui/dock.py" line="571"/>
@@ -1040,8 +1040,8 @@
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="46"/>
-        <source>Where do you want to check the map? Choose the area your team will cover.</source>
-        <translation>Waar wilt u de kaart controleren? Kies het gebied dat uw team gaat bestrijken.</translation>
+        <source>Where do you want to check the dataset? Choose the area your team will cover.</source>
+        <translation>Waar wilt u de dataset controleren? Kies het gebied dat uw team gaat bestrijken.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="51"/>
@@ -1150,8 +1150,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="86"/>
-        <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to check a map trained on them.</source>
-        <translation>Deze omtrekken zijn trainingsdata: ze zijn opgeslagen in de studiemap (inputs/reference_buildings.gpkg). Gebruik ze nooit om een kaart te controleren die ermee getraind is.</translation>
+        <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to check a dataset trained on them.</source>
+        <translation>Deze omtrekken zijn trainingsdata: ze zijn opgeslagen in de studiemap (inputs/reference_buildings.gpkg). Gebruik ze nooit om een dataset te controleren die ermee getraind is.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="296"/>
@@ -1175,13 +1175,13 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="108"/>
-        <source>Check a map against these outlines</source>
-        <translation>Een kaart controleren met deze omtrekken</translation>
+        <source>Check a dataset against these outlines</source>
+        <translation>Een dataset controleren met deze omtrekken</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="109"/>
-        <source>Your outlines are saved in the study folder. This opens the study in Check mode with them as the reference; you then choose the map you are checking.</source>
-        <translation>Uw omtrekken zijn opgeslagen in de studiemap. Dit opent de studie in de modus Controleren met deze als referentie; daarna kiest u de kaart die u controleert.</translation>
+        <source>Your outlines are saved in the study folder. This opens the study in Check mode with them as the reference; you then choose the dataset you are checking.</source>
+        <translation>Uw omtrekken zijn opgeslagen in de studiemap. Dit opent de studie in de modus Controleren met deze als referentie; daarna kiest u de dataset die u controleert.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="173"/>
@@ -1200,8 +1200,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="363"/>
-        <source>Choose the map you are checking under 'Map and reference' on the Product step first, then use your outlines as the reference.</source>
-        <translation>Kies eerst de kaart die u controleert onder 'Kaart en referentie' bij de stap 'Product' en gebruik daarna uw omtrekken als referentie.</translation>
+        <source>Choose the dataset you are checking under 'Dataset and reference' on the Product step first, then use your outlines as the reference.</source>
+        <translation>Kies eerst de dataset die u controleert onder 'Dataset en referentie' bij de stap 'Product' en gebruik daarna uw omtrekken als referentie.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="368"/>
@@ -1210,8 +1210,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="132"/>
-        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the map's own buildings hidden while you draw. </source>
-        <translation>Teken de omtrek van elk gebouw dat u in elke plek ziet en druk dan op 'Plek als klaar markeren'. Zijn er geen, druk dan op 'Hier geen gebouwen'. Voeg een beeldlaag toe onder 'Buildings you draw' om de gebouwen te zien, en houd de gebouwen van de kaart zelf verborgen terwijl u tekent. </translation>
+        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the dataset's own buildings hidden while you draw. </source>
+        <translation>Teken de omtrek van elk gebouw dat u in elke plek ziet en druk dan op 'Plek als klaar markeren'. Zijn er geen, druk dan op 'Hier geen gebouwen'. Voeg een beeldlaag toe onder 'Buildings you draw' om de gebouwen te zien, en houd de gebouwen van de dataset zelf verborgen terwijl u tekent. </translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="258"/>
@@ -1260,8 +1260,8 @@
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="116"/>
-        <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
-        <translation>Label elke bemonsterde plek. Kijk alleen naar het beeld; het eigen antwoord van de kaart wordt niet getoond.</translation>
+        <source>Label each sampled place. Look only at the image; the dataset's own answer is not shown.</source>
+        <translation>Label elke bemonsterde plek. Kijk alleen naar het beeld; het eigen antwoord van de dataset wordt niet getoond.</translation>
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="290"/>
@@ -1280,8 +1280,8 @@
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="322"/>
-        <source>The map's class is NOT in the file: %1</source>
-        <translation>De klasse van de kaart staat NIET in het bestand: %1</translation>
+        <source>The dataset's class is NOT in the file: %1</source>
+        <translation>De klasse van de dataset staat NIET in het bestand: %1</translation>
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="195"/>
@@ -1315,8 +1315,8 @@
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="190"/>
-        <source>only if it came from another map</source>
-        <translation>alleen als ze van een andere kaart komt</translation>
+        <source>only if it came from another dataset</source>
+        <translation>alleen als ze van een andere dataset komt</translation>
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="310"/>
@@ -1390,8 +1390,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="87"/>
-        <source>Column with the map's class</source>
-        <translation>Kolom met de klasse van de kaart</translation>
+        <source>Column with the dataset's class</source>
+        <translation>Kolom met de klasse van de dataset</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="88"/>
@@ -1465,8 +1465,8 @@
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="123"/>
-        <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the map's own answer.</source>
-        <translation>Bekijk elk punt op het beeld en geef het één klasse: klik op het punt en dan op een klassenknop of op de cijfertoets van de klasse. Een plek is klaar als al haar punten een klasse hebben; als u het niet kunt zeggen, druk dan op 'Kan ik niet zeggen' voor de hele plek. Alleen het beeld wordt getoond, niet het eigen antwoord van de kaart.</translation>
+        <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the dataset's own answer.</source>
+        <translation>Bekijk elk punt op het beeld en geef het één klasse: klik op het punt en dan op een klassenknop of op de cijfertoets van de klasse. Een plek is klaar als al haar punten een klasse hebben; als u het niet kunt zeggen, druk dan op 'Kan ik niet zeggen' voor de hele plek. Alleen het beeld wordt getoond, niet het eigen antwoord van de dataset.</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="168"/>
@@ -1485,8 +1485,8 @@
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="516"/>
-        <source>The map's shares are NOT in the file, so the check cannot use it yet: %1</source>
-        <translation>De aandelen van de kaart staan NIET in het bestand, dus de controle kan het nog niet gebruiken: %1</translation>
+        <source>The dataset's shares are NOT in the file, so the check cannot use it yet: %1</source>
+        <translation>De aandelen van de dataset staan NIET in het bestand, dus de controle kan het nog niet gebruiken: %1</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="140"/>
@@ -1505,13 +1505,13 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="21"/>
-        <source>The map's class (read when you run the check)</source>
-        <translation>De klasse van de kaart (gelezen bij het uitvoeren van de controle)</translation>
+        <source>The dataset's class (read when you run the check)</source>
+        <translation>De klasse van de dataset (gelezen bij het uitvoeren van de controle)</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="31"/>
-        <source>Field with the map's class</source>
-        <translation>Veld met de klasse van de kaart</translation>
+        <source>Field with the dataset's class</source>
+        <translation>Veld met de klasse van de dataset</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="34"/>
@@ -1525,13 +1525,13 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="36"/>
-        <source>The map's class of a place is</source>
-        <translation>De klasse van de kaart op een plek is</translation>
+        <source>The dataset's class of a place is</source>
+        <translation>De klasse van de dataset op een plek is</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="41"/>
-        <source>Ground the map leaves empty counts as</source>
-        <translation>Grond die de kaart leeg laat telt als</translation>
+        <source>Ground the dataset leaves empty counts as</source>
+        <translation>Grond die de dataset leeg laat telt als</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="71"/>
@@ -1545,18 +1545,18 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="79"/>
-        <source>Choose the map under 'Map and reference' first.</source>
-        <translation>Kies eerst de kaart onder 'Kaart en referentie'.</translation>
+        <source>Choose the dataset under 'Dataset and reference' first.</source>
+        <translation>Kies eerst de dataset onder 'Dataset en referentie'.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="82"/>
-        <source>The map is a raster: the map value of each class is set under 'Classes' on the Product step.</source>
-        <translation>De kaart is een raster: de waarde van de kaart voor elke klasse staat onder 'Klassen' bij de stap 'Product'.</translation>
+        <source>The dataset is a raster: the dataset value of each class is set under 'Classes' on the Product step.</source>
+        <translation>De dataset is een raster: de waarde van de dataset voor elke klasse staat onder 'Klassen' bij de stap 'Product'.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="86"/>
-        <source>Only read when you run the check, so the map's answer is never shown while you label.</source>
-        <translation>Alleen gelezen bij het uitvoeren van de controle, dus het antwoord van de kaart wordt nooit getoond terwijl u labelt.</translation>
+        <source>Only read when you run the check, so the dataset's answer is never shown while you label.</source>
+        <translation>Alleen gelezen bij het uitvoeren van de controle, dus het antwoord van de dataset wordt nooit getoond terwijl u labelt.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="153"/>
@@ -1565,8 +1565,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="54"/>
-        <source>I don't have this map: download it for my area</source>
-        <translation>Ik heb deze kaart niet: download hem voor mijn gebied</translation>
+        <source>I don't have this dataset: download it for my area</source>
+        <translation>Ik heb deze dataset niet: download hem voor mijn gebied</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="61"/>
@@ -1615,8 +1615,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="147"/>
-        <source>Read classes from the map</source>
-        <translation>Klassen uit de kaart lezen</translation>
+        <source>Read classes from the dataset</source>
+        <translation>Klassen uit de dataset lezen</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="149"/>
@@ -1635,8 +1635,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="207"/>
-        <source>Choose the map first, then press 'Read classes from the map'.</source>
-        <translation>Kies eerst de kaart en druk dan op 'Klassen uit de kaart lezen'.</translation>
+        <source>Choose the dataset first, then press 'Read classes from the dataset'.</source>
+        <translation>Kies eerst de dataset en druk dan op 'Klassen uit de dataset lezen'.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="294"/>
@@ -1665,13 +1665,13 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="47"/>
-        <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
-        <translation>&lt;b&gt;Kaart en referentie&lt;/b&gt;&lt;br&gt;Welke kaart controleert u, en waartegen?</translation>
+        <source>&lt;b&gt;Dataset and reference&lt;/b&gt;&lt;br&gt;Which dataset are you checking, and what is it checked against?</source>
+        <translation>&lt;b&gt;Dataset en referentie&lt;/b&gt;&lt;br&gt;Welke dataset controleert u, en waartegen?</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="126"/>
-        <source>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;The classes the map uses. You give each sampled place one of them on the Label step.</source>
-        <translation>&lt;b&gt;Klassen&lt;/b&gt;&lt;br&gt;De klassen die de kaart gebruikt. Bij de stap 'Labels' geeft u elke getrokken plek een van deze klassen.</translation>
+        <source>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;The classes the dataset uses. You give each sampled place one of them on the Label step.</source>
+        <translation>&lt;b&gt;Klassen&lt;/b&gt;&lt;br&gt;De klassen die de dataset gebruikt. Bij de stap 'Labels' geeft u elke getrokken plek een van deze klassen.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="138"/>
@@ -1680,18 +1680,18 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="138"/>
-        <source>Map value</source>
-        <translation>Waarde in de kaart</translation>
+        <source>Dataset value</source>
+        <translation>Waarde in de dataset</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="210"/>
-        <source>The map stores each class as a number (its map value). Rename a class if you like; keep its value.</source>
-        <translation>De kaart slaat elke klasse op als een getal (de waarde in de kaart). Hernoem een klasse als u wilt; houd de waarde.</translation>
+        <source>The dataset stores each class as a number (its dataset value). Rename a class if you like; keep its value.</source>
+        <translation>De dataset slaat elke klasse op als een getal (de waarde in de dataset). Hernoem een klasse als u wilt; houd de waarde.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="213"/>
-        <source>The map stores the class names in this field. Keep the names as the map writes them.</source>
-        <translation>De kaart slaat de klassenamen in dit veld op. Houd de namen zoals de kaart ze schrijft.</translation>
+        <source>The dataset stores the class names in this field. Keep the names as the dataset writes them.</source>
+        <translation>De dataset slaat de klassenamen in dit veld op. Houd de namen zoals de dataset ze schrijft.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="310"/>
@@ -1700,8 +1700,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="322"/>
-        <source>Where to read the map and the reference</source>
-        <translation>Waar de kaart en de referentie worden gelezen</translation>
+        <source>Where to read the dataset and the reference</source>
+        <translation>Waar de dataset en de referentie worden gelezen</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="422"/>
@@ -1710,8 +1710,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="280"/>
-        <source>%1 classes read from the map. Check the names, then press Check and save.</source>
-        <translation>%1 klassen uit de kaart gelezen. Controleer de namen en druk dan op 'Controleren en opslaan'.</translation>
+        <source>%1 classes read from the dataset. Check the names, then press Check and save.</source>
+        <translation>%1 klassen uit de dataset gelezen. Controleer de namen en druk dan op 'Controleren en opslaan'.</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="19"/>
@@ -1720,8 +1720,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="20"/>
-        <source>a map of classes</source>
-        <translation>een kaart van klassen</translation>
+        <source>a dataset of classes</source>
+        <translation>een dataset van klassen</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="21"/>
@@ -1730,8 +1730,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="47"/>
-        <source>What map are you checking?</source>
-        <translation>Welke kaart controleert u?</translation>
+        <source>What dataset are you checking?</source>
+        <translation>Welke dataset controleert u?</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="74"/>
@@ -1750,8 +1750,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="117"/>
-        <source>Advanced: random seed, map sources, cores</source>
-        <translation>Geavanceerd: willekeurige seed, kaartbronnen, kernen</translation>
+        <source>Advanced: random seed, dataset sources, cores</source>
+        <translation>Geavanceerd: willekeurige seed, datasetbronnen, kernen</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="130"/>
@@ -1770,13 +1770,13 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="252"/>
-        <source>Advanced: random seed, map sources</source>
-        <translation>Geavanceerd: willekeurige seed, kaartbronnen</translation>
+        <source>Advanced: random seed, dataset sources</source>
+        <translation>Geavanceerd: willekeurige seed, datasetbronnen</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="139"/>
-        <source>What was this map made from? (only if not in the list)</source>
-        <translation>Waarvan is deze kaart gemaakt? (alleen als ze niet in de lijst staat)</translation>
+        <source>What was this dataset made from? (only if not in the list)</source>
+        <translation>Waarvan is deze dataset gemaakt? (alleen als ze niet in de lijst staat)</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="156"/>
@@ -1790,8 +1790,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="207"/>
-        <source>What kind of map are the samples for?</source>
-        <translation>Voor wat voor kaart zijn de steekproeven?</translation>
+        <source>What kind of dataset are the samples for?</source>
+        <translation>Voor wat voor dataset zijn de steekproeven?</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="210"/>
@@ -1895,8 +1895,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="244"/>
-        <source>Does the map work equally well for every group?</source>
-        <translation>Werkt de kaart even goed voor elke groep?</translation>
+        <source>Does the dataset work equally well for every group?</source>
+        <translation>Werkt de dataset even goed voor elke groep?</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="17"/>
@@ -2005,8 +2005,8 @@
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="149"/>
-        <source>How accurate do you expect the map to be? (a guess)</source>
-        <translation>Hoe nauwkeurig verwacht u dat de kaart is? (een gok)</translation>
+        <source>How accurate do you expect the dataset to be? (a guess)</source>
+        <translation>Hoe nauwkeurig verwacht u dat de dataset is? (een gok)</translation>
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="242"/>

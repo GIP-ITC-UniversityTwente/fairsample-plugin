@@ -8,7 +8,7 @@ from . import fresh_thread
 
 class MapReferenceTask(QgsTask):
     def __init__(self, study_path, mr, on_done):
-        super().__init__("FairSample: checking map and reference")
+        super().__init__("FairSample: checking dataset and reference")
         self.args = (study_path, mr)
         self.on_done = on_done  # callable(ApplyResult), UI thread
         self.result = None

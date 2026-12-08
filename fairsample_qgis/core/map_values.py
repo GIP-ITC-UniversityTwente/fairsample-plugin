@@ -74,7 +74,7 @@ def read_source(study_path) -> MapSource:
 
 def save_source(study_path, src: MapSource) -> None:
     if src.assign not in ASSIGN_RULES:
-        raise FieldLabelError(tr("Choose how the map's class of a place is "
+        raise FieldLabelError(tr("Choose how the dataset's class of a place is "
                                  "read."))
     p = source_path(study_path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -134,25 +134,25 @@ def _inputs(study_path, src: MapSource):
     """(sample, ctx, map path, kwargs for the library) or a plain refusal."""
     path = map_path(study_path)
     if not path:
-        raise FieldLabelError(tr("Choose the map you want to check first "
-                                 "(under 'Map and reference')."))
+        raise FieldLabelError(tr("Choose the dataset you want to check first "
+                                 "(under 'Dataset and reference')."))
     if not os.path.exists(path):
-        raise FieldLabelError(tr("The map file could not be found: %1")
+        raise FieldLabelError(tr("The dataset file could not be found: %1")
                               .replace("%1", path))
     codes = _codes(study_path)
     kw = {"codes": codes}
     if is_raster(path):
         if not codes:
             raise FieldLabelError(tr(
-                "The map is a raster: give the map value of each class "
+                "The dataset is a raster: give the dataset value of each class "
                 "under 'Classes' on the Product step first."))
     else:
         if not src.field:
-            raise FieldLabelError(tr("Choose the field with the map's "
+            raise FieldLabelError(tr("Choose the field with the dataset's "
                                      "class under 'Classes' on the Product "
                                      "step."))
         if src.field not in map_fields(path):
-            raise FieldLabelError(tr("The map has no field '%1'. Choose the "
+            raise FieldLabelError(tr("The dataset has no field '%1'. Choose the "
                                      "field that holds its class.")
                                   .replace("%1", src.field))
         kw["field"] = src.field
@@ -180,13 +180,13 @@ def _plain(exc) -> str:
     if m:   # the map does not reach these places (library wording)
         ids = (m.group(2) or "").replace("'", "").strip()
         return tr(
-            "Places with no map data: %1 (for example unit_id %2). The map "
-            "does not reach them. Use a map that covers the whole study "
-            "area, then run the design again. If the map leaves this ground "
-            "empty on purpose, choose what 'Ground the map leaves empty "
+            "Places with no value in the dataset: %1 (for example unit_id %2). The dataset "
+            "does not reach them. Use a dataset that covers the whole study "
+            "area, then run the design again. If the dataset leaves this ground "
+            "empty on purpose, choose what 'Ground the dataset leaves empty "
             "counts as' on the Label step.").replace(
                 "%1", m.group(1)).replace("%2", ids or "?")
-    return tr("The map's classes could not be read: %1").replace(
+    return tr("The dataset's classes could not be read: %1").replace(
         "%1", text)
 
 

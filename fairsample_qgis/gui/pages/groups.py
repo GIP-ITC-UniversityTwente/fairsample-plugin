@@ -187,7 +187,7 @@ class _OwnCard(QFrame):
         row = QHBoxLayout()
         row.addWidget(QLabel(tr("What was this layer made from?")))
         self.inputs = QLineEdit()
-        self.inputs.setPlaceholderText(tr("only if it came from another map"))
+        self.inputs.setPlaceholderText(tr("only if it came from another dataset"))
         row.addWidget(self.inputs, 1)
         av.addLayout(row)
         hint = QLabel(tr(gr.OWN_INPUTS_HINT))

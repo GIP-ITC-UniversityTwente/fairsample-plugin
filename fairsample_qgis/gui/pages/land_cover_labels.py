@@ -125,7 +125,7 @@ class LandCoverLabelPage(QWidget):
                 "click the point, then a class button or the class's "
                 "number key. A place is finished when all its points have "
                 "a class; if you cannot tell, press \"Can't tell\" for the "
-                "whole place. Only the image is shown, not the map's own "
+                "whole place. Only the image is shown, not the dataset's own "
                 "answer."))
             try:
                 self.session = pg.open_session(self.study_path)
@@ -513,7 +513,7 @@ class LandCoverLabelPage(QWidget):
             "marked \"Can't tell\" or not finished are not in the file."
         ).replace("%1", str(n)).replace("%2", path)
         if maps is None:
-            text += " " + tr("The map's shares are NOT in the file, so the "
+            text += " " + tr("The dataset's shares are NOT in the file, so the "
                              "check cannot use it yet: %1").replace("%1", why)
         else:
             r = pg.use_labels(self.study_path, path)

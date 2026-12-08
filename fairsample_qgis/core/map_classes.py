@@ -65,8 +65,8 @@ def _raster_values(path) -> list:
             seen.update(vals.tolist())
             if len(seen) > MAX_CLASSES:
                 raise FieldLabelError(tr(
-                    "The map has more than %1 different values, so it does "
-                    "not look like a map of classes.")
+                    "The dataset has more than %1 different values, so it does "
+                    "not look like a dataset of classes.")
                     .replace("%1", str(MAX_CLASSES)))
     return sorted(_number(v) for v in seen)
 
@@ -94,14 +94,14 @@ def needs_values(path, field="") -> bool:
 def read_from_map(path, field="") -> list:
     """The classes the map holds, as ``MapClass`` rows, names suggested."""
     if not path or not os.path.exists(path):
-        raise FieldLabelError(tr("Choose the map you want to check first."))
+        raise FieldLabelError(tr("Choose the dataset you want to check first."))
     try:
         if mv.is_raster(path):
             values = _raster_values(path)
             return [MapClass(n, v) for n, v in
                     zip(_names_for(values), values)]
         if not field:
-            raise FieldLabelError(tr("Choose the field with the map's "
+            raise FieldLabelError(tr("Choose the field with the dataset's "
                                      "class first."))
         import pyogrio
         df = pyogrio.read_dataframe(path, columns=[field],
@@ -127,15 +127,15 @@ def read_from_map(path, field="") -> list:
     except FieldLabelError:
         raise
     except Exception as exc:  # noqa: BLE001 - shown plainly
-        raise FieldLabelError(tr("The map's classes could not be read: %1")
+        raise FieldLabelError(tr("The dataset's classes could not be read: %1")
                               .replace("%1", str(exc).strip())) from None
 
 
 def check(classes, values_needed) -> str:
     """'' when the class list can be saved, else the plain reason."""
     if not classes:
-        return tr("List the map's classes (press 'Read classes from the "
-                  "map').")
+        return tr("List the dataset's classes (press 'Read classes from the "
+                  "dataset').")
     names = [c.name.strip() for c in classes]
     if any(not n for n in names):
         return tr("Every class needs a name.")
@@ -145,11 +145,11 @@ def check(classes, values_needed) -> str:
             "%1", ", ".join(dup))
     if values_needed:
         if any(c.value is None for c in classes):
-            return tr("Every class needs the map's value (a number).")
+            return tr("Every class needs the dataset's value (a number).")
         vals = [c.value for c in classes]
         dupv = sorted({v for v in vals if vals.count(v) > 1})
         if dupv:
-            return tr("Each map value may be used once: %1").replace(
+            return tr("Each dataset value may be used once: %1").replace(
                 "%1", ", ".join(f"{v:g}" for v in dupv))
     return ""
 
@@ -236,8 +236,8 @@ def coverage_note(map_path, aoi_path) -> str:
     if gap <= GAP_WARN:
         return ""
     pct = f"{gap * 100:.0f}" if gap >= 0.01 else "less than 1"
-    return tr("The map does not cover the whole study area (%1% of it is "
-              "outside the map). Places drawn there have no map class, so "
-              "the check will refuse them. Use a map that covers the whole "
+    return tr("The dataset does not cover the whole study area (%1% of it is "
+              "outside the dataset). Places drawn there have no dataset class, so "
+              "the check will refuse them. Use a dataset that covers the whole "
               "study area, or a smaller study area, before you run the "
               "design.").replace("%1", pct)

@@ -72,7 +72,7 @@ def _product(data) -> Item:
     target = d.get("audit_target")
     if not (isinstance(target, str) and target.strip()):
         return Item("Product", False,
-                    "The map you are checking has no name yet.", "2")
+                    "The dataset you are checking has no name yet.", "2")
     task = {"instance": "buildings", "semantic": "land cover",
             "classification": "damage"}.get(d.get("task"), d.get("task") or "")
     text = target.strip() + (f" ({task})" if task else "")

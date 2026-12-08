@@ -10,13 +10,13 @@
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="42"/>
-        <source>Names of the two columns in your labels file that hold the map's class and the checked class of each place. Change them only if your file does not use the standard names (map_label, ref_label).</source>
-        <translation>Nombres de las dos columnas de su archivo de etiquetas que contienen la clase del mapa y la clase verificada de cada lugar. Cámbielos solo si su archivo no usa los nombres estándar (map_label, ref_label).</translation>
+        <source>Names of the two columns in your labels file that hold the dataset's class and the checked class of each place. Change them only if your file does not use the standard names (map_label, ref_label).</source>
+        <translation>Nombres de las dos columnas de su archivo de etiquetas que contienen la clase del conjunto de datos y la clase verificada de cada lugar. Cámbielos solo si su archivo no usa los nombres estándar (map_label, ref_label).</translation>
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="46"/>
-        <source>Choose 'around the sample' if the PC runs out of memory: only the parts of the map and the reference near the sampled places are read.</source>
-        <translation>Elija «alrededor de la muestra» si el PC se queda sin memoria: solo se leen las partes del mapa y de la referencia cercanas a los lugares muestreados.</translation>
+        <source>Choose 'around the sample' if the PC runs out of memory: only the parts of the dataset and the reference near the sampled places are read.</source>
+        <translation>Elija «alrededor de la muestra» si el PC se queda sin memoria: solo se leen las partes del conjunto de datos y de la referencia cercanas a los lugares muestreados.</translation>
     </message>
     <message>
         <location filename="../core/audit_fields.py" line="49"/>
@@ -80,8 +80,8 @@
     </message>
     <message>
         <location filename="../core/design_fields.py" line="49"/>
-        <source>Only fill this in if your map is not in the list. Say what it was made from (for example vhr_imagery or google_open_buildings_v3). FairSample then warns if a group layer was made from the same source. This can only add warnings, never remove one.</source>
-        <translation>Rellénelo solo si su mapa no está en la lista. Indique a partir de qué se hizo (por ejemplo vhr_imagery o google_open_buildings_v3). FairSample avisa entonces si una capa de grupo se hizo a partir de la misma fuente. Solo puede añadir avisos, nunca quitar ninguno.</translation>
+        <source>Only fill this in if your dataset is not in the list. Say what it was made from (for example vhr_imagery or google_open_buildings_v3). FairSample then warns if a group layer was made from the same source. This can only add warnings, never remove one.</source>
+        <translation>Rellénelo solo si su conjunto de datos no está en la lista. Indique a partir de qué se hizo (por ejemplo vhr_imagery o google_open_buildings_v3). FairSample avisa entonces si una capa de grupo se hizo a partir de la misma fuente. Solo puede añadir avisos, nunca quitar ninguno.</translation>
     </message>
     <message>
         <location filename="../core/design_fields.py" line="26"/>
@@ -220,8 +220,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="264"/>
-        <source>Give the list of classes first (at least two) under 'Map and reference', then come back to label.</source>
-        <translation>Indique primero la lista de clases (al menos dos) en «Mapa y referencia» y luego vuelva a etiquetar.</translation>
+        <source>Give the list of classes first (at least two) under 'Dataset and reference', then come back to label.</source>
+        <translation>Indique primero la lista de clases (al menos dos) en «Conjunto de datos y referencia» y luego vuelva a etiquetar.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="419"/>
@@ -285,8 +285,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="395"/>
-        <source>The map's class of the sampled places could not be read: %1</source>
-        <translation>No se pudo leer la clase del mapa de los lugares de la muestra: %1</translation>
+        <source>The dataset's class of the sampled places could not be read: %1</source>
+        <translation>No se pudo leer la clase del conjunto de datos de los lugares de la muestra: %1</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="151"/>
@@ -300,8 +300,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="428"/>
-        <source>Labelled places with no map class: %1. The map has nothing there (a map of building outlines, for example, leaves most ground empty). Choose what 'Ground the map leaves empty counts as', then save again.</source>
-        <translation>Lugares etiquetados sin clase del mapa: %1. El mapa no tiene nada allí (un mapa de contornos de edificios, por ejemplo, deja vacía la mayor parte del terreno). Elija «El terreno que el mapa deja vacío cuenta como» y guarde de nuevo.</translation>
+        <source>Labelled places with no dataset class: %1. The dataset has nothing there (a dataset of building outlines, for example, leaves most ground empty). Choose what 'Ground the dataset leaves empty counts as', then save again.</source>
+        <translation>Lugares etiquetados sin clase del conjunto de datos: %1. El conjunto de datos no tiene nada allí (un conjunto de datos de contornos de edificios, por ejemplo, deja vacía la mayor parte del terreno). Elija «El terreno que el conjunto de datos deja vacío cuenta como» y guarde de nuevo.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
@@ -325,8 +325,8 @@
     </message>
     <message>
         <location filename="../core/groups.py" line="301"/>
-        <source>Only if the layer was made from another map or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the map you check. This can only add warnings.</source>
-        <translation>Solo si la capa se hizo a partir de otro mapa o modelo (por ejemplo google_open_buildings_v3). FairSample avisa entonces si está demasiado cerca del mapa que usted comprueba. Solo puede añadir avisos.</translation>
+        <source>Only if the layer was made from another dataset or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the dataset you check. This can only add warnings.</source>
+        <translation>Solo si la capa se hizo a partir de otro conjunto de datos o modelo (por ejemplo google_open_buildings_v3). FairSample avisa entonces si está demasiado cerca del conjunto de datos que usted comprueba. Solo puede añadir avisos.</translation>
     </message>
     <message>
         <location filename="../core/groups.py" line="305"/>
@@ -395,8 +395,8 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="137"/>
-        <source>List the map's classes (press 'Read classes from the map').</source>
-        <translation>Indique las clases del mapa (pulse «Leer las clases del mapa»).</translation>
+        <source>List the dataset's classes (press 'Read classes from the dataset').</source>
+        <translation>Indique las clases del conjunto de datos (pulse «Leer las clases del conjunto de datos»).</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="141"/>
@@ -405,23 +405,23 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="97"/>
-        <source>Choose the map you want to check first.</source>
-        <translation>Elija primero el mapa que quiere comprobar.</translation>
+        <source>Choose the dataset you want to check first.</source>
+        <translation>Elija primero el conjunto de datos que quiere comprobar.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="148"/>
-        <source>Every class needs the map's value (a number).</source>
-        <translation>Cada clase necesita el valor del mapa (un número).</translation>
+        <source>Every class needs the dataset's value (a number).</source>
+        <translation>Cada clase necesita el valor del conjunto de datos (un número).</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="239"/>
-        <source>The map does not cover the whole study area (%1% of it is outside the map). Places drawn there have no map class, so the check will refuse them. Use a map that covers the whole study area, or a smaller study area, before you run the design.</source>
-        <translation>El mapa no cubre toda la zona de estudio (el %1 % queda fuera del mapa). Los lugares tomados allí no tienen clase del mapa, así que la comprobación los rechazará. Use un mapa que cubra toda la zona de estudio, o una zona de estudio más pequeña, antes de ejecutar el diseño.</translation>
+        <source>The dataset does not cover the whole study area (%1% of it is outside the dataset). Places drawn there have no dataset class, so the check will refuse them. Use a dataset that covers the whole study area, or a smaller study area, before you run the design.</source>
+        <translation>El conjunto de datos no cubre toda la zona de estudio (el %1 % queda fuera del conjunto de datos). Los lugares tomados allí no tienen clase del conjunto de datos, así que la comprobación los rechazará. Use un conjunto de datos que cubra toda la zona de estudio, o una zona de estudio más pequeña, antes de ejecutar el diseño.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="104"/>
-        <source>Choose the field with the map's class first.</source>
-        <translation>Elija primero el campo con la clase del mapa.</translation>
+        <source>Choose the field with the dataset's class first.</source>
+        <translation>Elija primero el campo con la clase del conjunto de datos.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="144"/>
@@ -430,8 +430,8 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="152"/>
-        <source>Each map value may be used once: %1</source>
-        <translation>Cada valor del mapa solo puede usarse una vez: %1</translation>
+        <source>Each dataset value may be used once: %1</source>
+        <translation>Cada valor del conjunto de datos solo puede usarse una vez: %1</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="122"/>
@@ -440,23 +440,23 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="130"/>
-        <source>The map's classes could not be read: %1</source>
-        <translation>No se pudieron leer las clases del mapa: %1</translation>
+        <source>The dataset's classes could not be read: %1</source>
+        <translation>No se pudieron leer las clases del conjunto de datos: %1</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="67"/>
-        <source>The map has more than %1 different values, so it does not look like a map of classes.</source>
-        <translation>El mapa tiene más de %1 valores distintos, así que no parece un mapa de clases.</translation>
+        <source>The dataset has more than %1 different values, so it does not look like a dataset of classes.</source>
+        <translation>El conjunto de datos tiene más de %1 valores distintos, así que no parece un conjunto de datos de clases.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="77"/>
-        <source>Choose how the map's class of a place is read.</source>
-        <translation>Elija cómo se lee la clase del mapa en un lugar.</translation>
+        <source>Choose how the dataset's class of a place is read.</source>
+        <translation>Elija cómo se lee la clase del conjunto de datos en un lugar.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="137"/>
-        <source>Choose the map you want to check first (under 'Map and reference').</source>
-        <translation>Elija primero el mapa que quiere comprobar (en «Mapa y referencia»).</translation>
+        <source>Choose the dataset you want to check first (under 'Dataset and reference').</source>
+        <translation>Elija primero el conjunto de datos que quiere comprobar (en «Conjunto de datos y referencia»).</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="161"/>
@@ -470,28 +470,28 @@
     </message>
     <message>
         <location filename="../core/map_values.py" line="146"/>
-        <source>The map is a raster: give the map value of each class under 'Classes' on the Product step first.</source>
-        <translation>El mapa es un ráster: indique primero el valor del mapa de cada clase en «Clases» en el paso «Producto».</translation>
+        <source>The dataset is a raster: give the dataset value of each class under 'Classes' on the Product step first.</source>
+        <translation>El conjunto de datos es un ráster: indique primero el valor del conjunto de datos de cada clase en «Clases» en el paso «Producto».</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="151"/>
-        <source>Choose the field with the map's class under 'Classes' on the Product step.</source>
-        <translation>Elija el campo con la clase del mapa en «Clases» en el paso «Producto».</translation>
+        <source>Choose the field with the dataset's class under 'Classes' on the Product step.</source>
+        <translation>Elija el campo con la clase del conjunto de datos en «Clases» en el paso «Producto».</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="140"/>
-        <source>The map file could not be found: %1</source>
-        <translation>No se encontró el archivo del mapa: %1</translation>
+        <source>The dataset file could not be found: %1</source>
+        <translation>No se encontró el archivo del conjunto de datos: %1</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="155"/>
-        <source>The map has no field '%1'. Choose the field that holds its class.</source>
-        <translation>El mapa no tiene el campo «%1». Elija el campo que contiene su clase.</translation>
+        <source>The dataset has no field '%1'. Choose the field that holds its class.</source>
+        <translation>El conjunto de datos no tiene el campo «%1». Elija el campo que contiene su clase.</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="182"/>
-        <source>Places with no map data: %1 (for example unit_id %2). The map does not reach them. Use a map that covers the whole study area, then run the design again. If the map leaves this ground empty on purpose, choose what 'Ground the map leaves empty counts as' on the Label step.</source>
-        <translation>Lugares sin datos del mapa: %1 (por ejemplo unit_id %2). El mapa no llega hasta ellos. Use un mapa que cubra toda la zona de estudio y vuelva a ejecutar el diseño. Si el mapa deja ese terreno vacío a propósito, elija «El terreno que el mapa deja vacío cuenta como» en el paso «Etiquetas».</translation>
+        <source>Places with no value in the dataset: %1 (for example unit_id %2). The dataset does not reach them. Use a dataset that covers the whole study area, then run the design again. If the dataset leaves this ground empty on purpose, choose what 'Ground the dataset leaves empty counts as' on the Label step.</source>
+        <translation>Lugares sin valor en el conjunto de datos: %1 (por ejemplo unit_id %2). El conjunto de datos no llega hasta ellos. Use un conjunto de datos que cubra toda la zona de estudio y vuelva a ejecutar el diseño. Si el conjunto de datos deja ese terreno vacío a propósito, elija «El terreno que el conjunto de datos deja vacío cuenta como» en el paso «Etiquetas».</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="115"/>
@@ -525,8 +525,8 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="335"/>
-        <source>%1 finished places have no map shares.</source>
-        <translation>%1 lugares terminados no tienen proporciones del mapa.</translation>
+        <source>%1 finished places have no dataset shares.</source>
+        <translation>%1 lugares terminados no tienen proporciones del conjunto de datos.</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="405"/>
@@ -660,8 +660,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="26"/>
-        <source>FairSample: download the map</source>
-        <translation>FairSample: descargar el mapa</translation>
+        <source>FairSample: download the dataset</source>
+        <translation>FairSample: descargar el conjunto de datos</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="29"/>
@@ -670,8 +670,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="39"/>
-        <source>Map</source>
-        <translation>Mapa</translation>
+        <source>Dataset</source>
+        <translation>Conjunto de datos</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/map_download_dialog.py" line="57"/>
@@ -745,18 +745,18 @@
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="51"/>
-        <source>Name of the map the samples are for *</source>
-        <translation>Nombre del mapa para el que son las muestras *</translation>
+        <source>Name of the dataset the samples are for *</source>
+        <translation>Nombre del conjunto de datos para el que son las muestras *</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="52"/>
-        <source>Name of the map being checked *</source>
-        <translation>Nombre del mapa que se comprueba *</translation>
+        <source>Name of the dataset being checked *</source>
+        <translation>Nombre del conjunto de datos que se comprueba *</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="55"/>
-        <source>The samples will be used to check (or train) this map. FairSample uses its name to warn you when the map and the groups come from the same data.</source>
-        <translation>Las muestras servirán para comprobar (o entrenar) este mapa. FairSample usa su nombre para avisarle cuando el mapa y los grupos provienen de los mismos datos.</translation>
+        <source>The samples will be used to check (or train) this dataset. FairSample uses its name to warn you when the dataset and the groups come from the same data.</source>
+        <translation>Las muestras servirán para comprobar (o entrenar) este conjunto de datos. FairSample usa su nombre para avisarle cuando el conjunto de datos y los grupos provienen de los mismos datos.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/notes_dialog.py" line="22"/>
@@ -910,8 +910,8 @@
     </message>
     <message>
         <location filename="../gui/dock.py" line="274"/>
-        <source>Measure the map against the reference (runs in the background; Cancel in the task list)</source>
-        <translation>Medir el mapa frente a la referencia (se ejecuta en segundo plano; Cancelar en la lista de tareas)</translation>
+        <source>Measure the dataset against the reference (runs in the background; Cancel in the task list)</source>
+        <translation>Medir el conjunto de datos frente a la referencia (se ejecuta en segundo plano; Cancelar en la lista de tareas)</translation>
     </message>
     <message>
         <location filename="../gui/dock.py" line="278"/>
@@ -940,8 +940,8 @@
     </message>
     <message>
         <location filename="../gui/dock.py" line="494"/>
-        <source>Your drawn outlines are filled in as the reference. Choose the map you are checking, then save.</source>
-        <translation>Sus contornos dibujados se han indicado como referencia. Elija el mapa que está comprobando y luego guarde.</translation>
+        <source>Your drawn outlines are filled in as the reference. Choose the dataset you are checking, then save.</source>
+        <translation>Sus contornos dibujados se han indicado como referencia. Elija el conjunto de datos que está comprobando y luego guarde.</translation>
     </message>
     <message>
         <location filename="../gui/dock.py" line="571"/>
@@ -1040,8 +1040,8 @@
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="46"/>
-        <source>Where do you want to check the map? Choose the area your team will cover.</source>
-        <translation>¿Dónde quiere comprobar el mapa? Elija el área que cubrirá su equipo.</translation>
+        <source>Where do you want to check the dataset? Choose the area your team will cover.</source>
+        <translation>¿Dónde quiere comprobar el conjunto de datos? Elija el área que cubrirá su equipo.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="51"/>
@@ -1150,8 +1150,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="86"/>
-        <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to check a map trained on them.</source>
-        <translation>Estos contornos son datos de entrenamiento: están guardados en la carpeta del estudio (inputs/reference_buildings.gpkg). Nunca los use para comprobar un mapa entrenado con ellos.</translation>
+        <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to check a dataset trained on them.</source>
+        <translation>Estos contornos son datos de entrenamiento: están guardados en la carpeta del estudio (inputs/reference_buildings.gpkg). Nunca los use para comprobar un conjunto de datos entrenado con ellos.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="296"/>
@@ -1175,13 +1175,13 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="108"/>
-        <source>Check a map against these outlines</source>
-        <translation>Comprobar un mapa con estos contornos</translation>
+        <source>Check a dataset against these outlines</source>
+        <translation>Comprobar un conjunto de datos con estos contornos</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="109"/>
-        <source>Your outlines are saved in the study folder. This opens the study in Check mode with them as the reference; you then choose the map you are checking.</source>
-        <translation>Sus contornos están guardados en la carpeta del estudio. Esto abre el estudio en modo Comprobar con ellos como referencia; después elige el mapa que está comprobando.</translation>
+        <source>Your outlines are saved in the study folder. This opens the study in Check mode with them as the reference; you then choose the dataset you are checking.</source>
+        <translation>Sus contornos están guardados en la carpeta del estudio. Esto abre el estudio en modo Comprobar con ellos como referencia; después elige el conjunto de datos que está comprobando.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="173"/>
@@ -1200,8 +1200,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="363"/>
-        <source>Choose the map you are checking under 'Map and reference' on the Product step first, then use your outlines as the reference.</source>
-        <translation>Elija primero el mapa que está comprobando en «Mapa y referencia» en el paso «Producto» y luego use sus contornos como referencia.</translation>
+        <source>Choose the dataset you are checking under 'Dataset and reference' on the Product step first, then use your outlines as the reference.</source>
+        <translation>Elija primero el conjunto de datos que está comprobando en «Conjunto de datos y referencia» en el paso «Producto» y luego use sus contornos como referencia.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="368"/>
@@ -1210,8 +1210,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="132"/>
-        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the map's own buildings hidden while you draw. </source>
-        <translation>Dibuje el contorno de cada edificio que vea en cada lugar y luego pulse «Marcar el lugar como terminado». Si no hay ninguno, pulse «Aquí no hay edificios». Añada una capa de imágenes debajo de «Buildings you draw» para ver los edificios y mantenga ocultos los edificios del propio mapa mientras dibuja. </translation>
+        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the dataset's own buildings hidden while you draw. </source>
+        <translation>Dibuje el contorno de cada edificio que vea en cada lugar y luego pulse «Marcar el lugar como terminado». Si no hay ninguno, pulse «Aquí no hay edificios». Añada una capa de imágenes debajo de «Buildings you draw» para ver los edificios y mantenga ocultos los edificios del propio conjunto de datos mientras dibuja. </translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="258"/>
@@ -1260,8 +1260,8 @@
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="116"/>
-        <source>Label each sampled place. Look only at the image; the map's own answer is not shown.</source>
-        <translation>Etiquete cada lugar muestreado. Mire solo la imagen; la respuesta del propio mapa no se muestra.</translation>
+        <source>Label each sampled place. Look only at the image; the dataset's own answer is not shown.</source>
+        <translation>Etiquete cada lugar muestreado. Mire solo la imagen; la respuesta del propio conjunto de datos no se muestra.</translation>
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="290"/>
@@ -1280,8 +1280,8 @@
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="322"/>
-        <source>The map's class is NOT in the file: %1</source>
-        <translation>La clase del mapa NO está en el archivo: %1</translation>
+        <source>The dataset's class is NOT in the file: %1</source>
+        <translation>La clase del conjunto de datos NO está en el archivo: %1</translation>
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="195"/>
@@ -1315,8 +1315,8 @@
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="190"/>
-        <source>only if it came from another map</source>
-        <translation>solo si procede de otro mapa</translation>
+        <source>only if it came from another dataset</source>
+        <translation>solo si procede de otro conjunto de datos</translation>
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="310"/>
@@ -1390,8 +1390,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="87"/>
-        <source>Column with the map's class</source>
-        <translation>Columna con la clase del mapa</translation>
+        <source>Column with the dataset's class</source>
+        <translation>Columna con la clase del conjunto de datos</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="88"/>
@@ -1465,8 +1465,8 @@
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="123"/>
-        <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the map's own answer.</source>
-        <translation>Mire cada punto en la imagen y asígnele una clase: haga clic en el punto y luego en un botón de clase o en la tecla numérica de la clase. Un lugar está terminado cuando todos sus puntos tienen clase; si no puede decidirlo, pulse «No se puede saber» para todo el lugar. Solo se muestra la imagen, no la respuesta del propio mapa.</translation>
+        <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the dataset's own answer.</source>
+        <translation>Mire cada punto en la imagen y asígnele una clase: haga clic en el punto y luego en un botón de clase o en la tecla numérica de la clase. Un lugar está terminado cuando todos sus puntos tienen clase; si no puede decidirlo, pulse «No se puede saber» para todo el lugar. Solo se muestra la imagen, no la respuesta del propio conjunto de datos.</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="168"/>
@@ -1485,8 +1485,8 @@
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="516"/>
-        <source>The map's shares are NOT in the file, so the check cannot use it yet: %1</source>
-        <translation>Las proporciones del mapa NO están en el archivo, así que la comprobación aún no puede usarlo: %1</translation>
+        <source>The dataset's shares are NOT in the file, so the check cannot use it yet: %1</source>
+        <translation>Las proporciones del conjunto de datos NO están en el archivo, así que la comprobación aún no puede usarlo: %1</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="140"/>
@@ -1505,13 +1505,13 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="21"/>
-        <source>The map's class (read when you run the check)</source>
-        <translation>La clase del mapa (se lee al ejecutar la comprobación)</translation>
+        <source>The dataset's class (read when you run the check)</source>
+        <translation>La clase del conjunto de datos (se lee al ejecutar la comprobación)</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="31"/>
-        <source>Field with the map's class</source>
-        <translation>Campo con la clase del mapa</translation>
+        <source>Field with the dataset's class</source>
+        <translation>Campo con la clase del conjunto de datos</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="34"/>
@@ -1525,13 +1525,13 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="36"/>
-        <source>The map's class of a place is</source>
-        <translation>La clase del mapa de un lugar es</translation>
+        <source>The dataset's class of a place is</source>
+        <translation>La clase del conjunto de datos de un lugar es</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="41"/>
-        <source>Ground the map leaves empty counts as</source>
-        <translation>El terreno que el mapa deja vacío cuenta como</translation>
+        <source>Ground the dataset leaves empty counts as</source>
+        <translation>El terreno que el conjunto de datos deja vacío cuenta como</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="71"/>
@@ -1545,18 +1545,18 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="79"/>
-        <source>Choose the map under 'Map and reference' first.</source>
-        <translation>Elija primero el mapa en «Mapa y referencia».</translation>
+        <source>Choose the dataset under 'Dataset and reference' first.</source>
+        <translation>Elija primero el conjunto de datos en «Conjunto de datos y referencia».</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="82"/>
-        <source>The map is a raster: the map value of each class is set under 'Classes' on the Product step.</source>
-        <translation>El mapa es un ráster: el valor del mapa de cada clase se indica en «Clases» en el paso «Producto».</translation>
+        <source>The dataset is a raster: the dataset value of each class is set under 'Classes' on the Product step.</source>
+        <translation>El conjunto de datos es un ráster: el valor del conjunto de datos de cada clase se indica en «Clases» en el paso «Producto».</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="86"/>
-        <source>Only read when you run the check, so the map's answer is never shown while you label.</source>
-        <translation>Solo se lee al ejecutar la comprobación, así que la respuesta del mapa nunca se muestra mientras etiqueta.</translation>
+        <source>Only read when you run the check, so the dataset's answer is never shown while you label.</source>
+        <translation>Solo se lee al ejecutar la comprobación, así que la respuesta del conjunto de datos nunca se muestra mientras etiqueta.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="153"/>
@@ -1565,8 +1565,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="54"/>
-        <source>I don't have this map: download it for my area</source>
-        <translation>No tengo este mapa: descargarlo para mi área</translation>
+        <source>I don't have this dataset: download it for my area</source>
+        <translation>No tengo este conjunto de datos: descargarlo para mi área</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="61"/>
@@ -1615,8 +1615,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="147"/>
-        <source>Read classes from the map</source>
-        <translation>Leer las clases del mapa</translation>
+        <source>Read classes from the dataset</source>
+        <translation>Leer las clases del conjunto de datos</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="149"/>
@@ -1635,8 +1635,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="207"/>
-        <source>Choose the map first, then press 'Read classes from the map'.</source>
-        <translation>Elija primero el mapa y luego pulse «Leer las clases del mapa».</translation>
+        <source>Choose the dataset first, then press 'Read classes from the dataset'.</source>
+        <translation>Elija primero el conjunto de datos y luego pulse «Leer las clases del conjunto de datos».</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="294"/>
@@ -1665,13 +1665,13 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="47"/>
-        <source>&lt;b&gt;Map and reference&lt;/b&gt;&lt;br&gt;Which map are you checking, and what is it checked against?</source>
-        <translation>&lt;b&gt;Mapa y referencia&lt;/b&gt;&lt;br&gt;¿Qué mapa está comprobando y frente a qué?</translation>
+        <source>&lt;b&gt;Dataset and reference&lt;/b&gt;&lt;br&gt;Which dataset are you checking, and what is it checked against?</source>
+        <translation>&lt;b&gt;Conjunto de datos y referencia&lt;/b&gt;&lt;br&gt;¿Qué conjunto de datos está comprobando y frente a qué?</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="126"/>
-        <source>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;The classes the map uses. You give each sampled place one of them on the Label step.</source>
-        <translation>&lt;b&gt;Clases&lt;/b&gt;&lt;br&gt;Las clases que usa el mapa. En el paso «Etiquetas» da una de ellas a cada lugar de la muestra.</translation>
+        <source>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;The classes the dataset uses. You give each sampled place one of them on the Label step.</source>
+        <translation>&lt;b&gt;Clases&lt;/b&gt;&lt;br&gt;Las clases que usa el conjunto de datos. En el paso «Etiquetas» da una de ellas a cada lugar de la muestra.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="138"/>
@@ -1680,18 +1680,18 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="138"/>
-        <source>Map value</source>
-        <translation>Valor del mapa</translation>
+        <source>Dataset value</source>
+        <translation>Valor del conjunto de datos</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="210"/>
-        <source>The map stores each class as a number (its map value). Rename a class if you like; keep its value.</source>
-        <translation>El mapa guarda cada clase como un número (su valor del mapa). Puede renombrar una clase; mantenga su valor.</translation>
+        <source>The dataset stores each class as a number (its dataset value). Rename a class if you like; keep its value.</source>
+        <translation>El conjunto de datos guarda cada clase como un número (su valor del conjunto de datos). Puede renombrar una clase; mantenga su valor.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="213"/>
-        <source>The map stores the class names in this field. Keep the names as the map writes them.</source>
-        <translation>El mapa guarda los nombres de las clases en este campo. Mantenga los nombres tal como los escribe el mapa.</translation>
+        <source>The dataset stores the class names in this field. Keep the names as the dataset writes them.</source>
+        <translation>El conjunto de datos guarda los nombres de las clases en este campo. Mantenga los nombres tal como los escribe el conjunto de datos.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="310"/>
@@ -1700,8 +1700,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="322"/>
-        <source>Where to read the map and the reference</source>
-        <translation>Dónde leer el mapa y la referencia</translation>
+        <source>Where to read the dataset and the reference</source>
+        <translation>Dónde leer el conjunto de datos y la referencia</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="422"/>
@@ -1710,8 +1710,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="280"/>
-        <source>%1 classes read from the map. Check the names, then press Check and save.</source>
-        <translation>%1 clases leídas del mapa. Revise los nombres y luego pulse «Comprobar y guardar».</translation>
+        <source>%1 classes read from the dataset. Check the names, then press Check and save.</source>
+        <translation>%1 clases leídas del conjunto de datos. Revise los nombres y luego pulse «Comprobar y guardar».</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="19"/>
@@ -1720,8 +1720,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="20"/>
-        <source>a map of classes</source>
-        <translation>un mapa de clases</translation>
+        <source>a dataset of classes</source>
+        <translation>un conjunto de datos de clases</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="21"/>
@@ -1730,8 +1730,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="47"/>
-        <source>What map are you checking?</source>
-        <translation>¿Qué mapa está comprobando?</translation>
+        <source>What dataset are you checking?</source>
+        <translation>¿Qué conjunto de datos está comprobando?</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="74"/>
@@ -1750,8 +1750,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="117"/>
-        <source>Advanced: random seed, map sources, cores</source>
-        <translation>Avanzado: semilla aleatoria, fuentes del mapa, núcleos</translation>
+        <source>Advanced: random seed, dataset sources, cores</source>
+        <translation>Avanzado: semilla aleatoria, fuentes del conjunto de datos, núcleos</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="130"/>
@@ -1770,13 +1770,13 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="252"/>
-        <source>Advanced: random seed, map sources</source>
-        <translation>Avanzado: semilla aleatoria, fuentes del mapa</translation>
+        <source>Advanced: random seed, dataset sources</source>
+        <translation>Avanzado: semilla aleatoria, fuentes del conjunto de datos</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="139"/>
-        <source>What was this map made from? (only if not in the list)</source>
-        <translation>¿A partir de qué se hizo este mapa? (solo si no está en la lista)</translation>
+        <source>What was this dataset made from? (only if not in the list)</source>
+        <translation>¿A partir de qué se hizo este conjunto de datos? (solo si no está en la lista)</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="156"/>
@@ -1790,8 +1790,8 @@
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="207"/>
-        <source>What kind of map are the samples for?</source>
-        <translation>¿Para qué tipo de mapa son las muestras?</translation>
+        <source>What kind of dataset are the samples for?</source>
+        <translation>¿Para qué tipo de conjunto de datos son las muestras?</translation>
     </message>
     <message>
         <location filename="../gui/pages/product.py" line="210"/>
@@ -1895,8 +1895,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="244"/>
-        <source>Does the map work equally well for every group?</source>
-        <translation>¿Funciona el mapa igual de bien para cada grupo?</translation>
+        <source>Does the dataset work equally well for every group?</source>
+        <translation>¿Funciona el conjunto de datos igual de bien para cada grupo?</translation>
     </message>
     <message>
         <location filename="../gui/pages/sample.py" line="17"/>
@@ -2005,8 +2005,8 @@
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="149"/>
-        <source>How accurate do you expect the map to be? (a guess)</source>
-        <translation>¿Qué exactitud espera del mapa? (una suposición)</translation>
+        <source>How accurate do you expect the dataset to be? (a guess)</source>
+        <translation>¿Qué exactitud espera del conjunto de datos? (una suposición)</translation>
     </message>
     <message>
         <location filename="../gui/pages/size.py" line="242"/>

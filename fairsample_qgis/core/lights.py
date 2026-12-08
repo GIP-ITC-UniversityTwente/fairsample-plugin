@@ -145,12 +145,12 @@ def _noun(report: dict) -> str:
 
 # "Overall" line: the level, before the lights compare the groups.
 _OVERALL = {
-    "omission": "the map misses about {v} % of the {noun}",
-    "commission": "about {v} % of the {noun} on the map are extra",
+    "omission": "the dataset misses about {v} % of the {noun}",
+    "commission": "about {v} % of the {noun} in the dataset are extra",
 }
 # "too few places to tell ..." per metric.
-_TELL = {"omission": "how many {noun} the map misses",
-         "commission": "how many {noun} on the map are extra"}
+_TELL = {"omission": "how many {noun} the dataset misses",
+         "commission": "how many {noun} in the dataset are extra"}
 
 
 def overall(report: dict) -> str:
@@ -172,8 +172,8 @@ def overall(report: dict) -> str:
 
 
 _WHAT = {
-    "omission": "the map misses about {v} % of the {noun} (±{hw})",
-    "commission": "about {v} % of the {noun} on the map are extra (±{hw})",
+    "omission": "the dataset misses about {v} % of the {noun} (±{hw})",
+    "commission": "about {v} % of the {noun} in the dataset are extra (±{hw})",
 }
 
 
@@ -278,7 +278,7 @@ def next_steps(report: dict, axis: str) -> list[str]:
     out = []
     for group, state in worst.items():
         if state == RED:
-            out.append(f"Before relying on this map in {_g(group)}, check it "
+            out.append(f"Before relying on this dataset in {_g(group)}, check it "
                        "there by hand or add reference data.")
         elif state == AMBER:
             out.append(f"To find out whether the gap in {_g(group)} is real, "

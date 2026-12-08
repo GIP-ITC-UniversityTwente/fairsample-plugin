@@ -263,7 +263,7 @@ def open_session(study_path, design_csv) -> FieldLabels:
     if len(classes) < 2:
         raise FieldLabelError(tr(
             "Give the list of classes first (at least two) under "
-            "'Map and reference', then come back to label."))
+            "'Dataset and reference', then come back to label."))
     fl = FieldLabels(visiting_order(design_csv), classes,
                      labelling_path(study_path))
     fl.load()
@@ -392,7 +392,7 @@ def write_for_check(study_path, map_labels=None) -> str:
     except FieldLabelError as exc:
         return str(exc)
     except Exception as exc:  # noqa: BLE001 - never run on an old file
-        return tr("The map's class of the sampled places could not be "
+        return tr("The dataset's class of the sampled places could not be "
                   "read: %1").replace("%1", str(exc) or type(exc).__name__)
     try:
         export_csv(sess, study_path, labels_path(study_path),
@@ -426,9 +426,9 @@ def export_csv(fl: FieldLabels, study_path, out_path, map_labels=None) -> int:
         miss = [u for u, _ in rows if u not in norm]
         if miss:
             raise FieldLabelError(tr(
-                "Labelled places with no map class: %1. The map has nothing "
-                "there (a map of building outlines, for example, leaves most "
-                "ground empty). Choose what 'Ground the map leaves empty "
+                "Labelled places with no dataset class: %1. The dataset has nothing "
+                "there (a dataset of building outlines, for example, leaves most "
+                "ground empty). Choose what 'Ground the dataset leaves empty "
                 "counts as', then save again.")
                 .replace("%1", str(len(miss))))
         header.append(map_col)

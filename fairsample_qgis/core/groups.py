@@ -298,9 +298,9 @@ class OwnLayer:
 ASSIGN_TEXT = {"centroid": "the area under its centre",
                "majority": "the area covering most of it"}
 ASSIGN_LABEL = tr_noop("A place belongs to")
-OWN_INPUTS_HINT = (tr_noop("Only if the layer was made from another map or model "
+OWN_INPUTS_HINT = (tr_noop("Only if the layer was made from another dataset or model "
                    "(for example google_open_buildings_v3). FairSample then "
-                           "warns if it is too close to the map you check. This can "
+                           "warns if it is too close to the dataset you check. This can "
                            "only add warnings."))
 MIN_LOCKED = (tr_noop("Your settings file sets strata.min_units to {n}. That number "
               "decides which groups are merged and overrides this one. "
