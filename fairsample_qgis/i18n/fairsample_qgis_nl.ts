@@ -135,8 +135,8 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="246"/>
-        <source>Drawing outlines is for the Buildings check only.</source>
-        <translation>Omtrekken tekenen is alleen voor de controle van Gebouwen.</translation>
+        <source>Drawing outlines is for the Buildings audit only.</source>
+        <translation>Omtrekken tekenen is alleen voor de audit van Gebouwen.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="250"/>
@@ -145,8 +145,8 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="260"/>
-        <source>The saved labelling is for another kind of check. Move inputs/labelling.json out of the study folder to start again.</source>
-        <translation>Het opgeslagen labelwerk hoort bij een ander soort controle. Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
+        <source>The saved labelling is for another kind of audit. Move inputs/labelling.json out of the study folder to start again.</source>
+        <translation>Het opgeslagen labelwerk hoort bij een ander soort audit. Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="111"/>
@@ -180,8 +180,8 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="346"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
-        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing, dus de controle kan nog niet worden uitgevoerd. Teken ze, of markeer 'Hier geen gebouwen' als u dat nu kunt.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the audit cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
+        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing, dus de audit kan nog niet worden uitgevoerd. Teken ze, of markeer 'Hier geen gebouwen' als u dat nu kunt.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="227"/>
@@ -190,8 +190,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="77"/>
-        <source>This kind of check has no place-by-place labels.</source>
-        <translation>Dit soort controle heeft geen labels per plek.</translation>
+        <source>This kind of audit has no place-by-place labels.</source>
+        <translation>Dit soort audit heeft geen labels per plek.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="70"/>
@@ -305,8 +305,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
-        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision, so the check cannot run yet. Give them a class on the Label step if you can now.</source>
-        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1 (plek %2). Hoe die worden behandeld hangt af van de methodebeslissing, dus de controle kan nog niet worden uitgevoerd. Geef ze een klasse bij de stap 'Labels' als dat nu kan.</translation>
+        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision, so the audit cannot run yet. Give them a class on the Label step if you can now.</source>
+        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1 (plek %2). Hoe die worden behandeld hangt af van de methodebeslissing, dus de audit kan nog niet worden uitgevoerd. Geef ze een klasse bij de stap 'Labels' als dat nu kan.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -325,8 +325,8 @@
     </message>
     <message>
         <location filename="../core/groups.py" line="301"/>
-        <source>Only if the layer was made from another dataset or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the dataset you check. This can only add warnings.</source>
-        <translation>Alleen als de laag is gemaakt van een andere dataset of een ander model (bijvoorbeeld google_open_buildings_v3). FairSample waarschuwt dan als ze te dicht bij de dataset ligt die u controleert. Dit kan alleen waarschuwingen toevoegen.</translation>
+        <source>Only if the layer was made from another dataset or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the dataset you audit. This can only add warnings.</source>
+        <translation>Alleen als de laag is gemaakt van een andere dataset of een ander model (bijvoorbeeld google_open_buildings_v3). FairSample waarschuwt dan als ze te dicht bij de dataset ligt die u auditeert. Dit kan alleen waarschuwingen toevoegen.</translation>
     </message>
     <message>
         <location filename="../core/groups.py" line="305"/>
@@ -405,8 +405,8 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="97"/>
-        <source>Choose the dataset you want to check first.</source>
-        <translation>Kies eerst de dataset die u wilt controleren.</translation>
+        <source>Choose the dataset you want to audit first.</source>
+        <translation>Kies eerst de dataset die u wilt auditen.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="148"/>
@@ -415,8 +415,8 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="239"/>
-        <source>The dataset does not cover the whole study area (%1% of it is outside the dataset). Places drawn there have no dataset class, so the check will refuse them. Use a dataset that covers the whole study area, or a smaller study area, before you run the design.</source>
-        <translation>De dataset dekt niet het hele studiegebied (%1% ervan ligt buiten de dataset). Plekken die daar getrokken worden hebben geen klasse van de dataset, dus de controle weigert ze. Gebruik een dataset die het hele studiegebied dekt, of een kleiner studiegebied, voordat u het ontwerp uitvoert.</translation>
+        <source>The dataset does not cover the whole study area (%1% of it is outside the dataset). Places drawn there have no dataset class, so the audit will refuse them. Use a dataset that covers the whole study area, or a smaller study area, before you run the design.</source>
+        <translation>De dataset dekt niet het hele studiegebied (%1% ervan ligt buiten de dataset). Plekken die daar getrokken worden hebben geen klasse van de dataset, dus de audit weigert ze. Gebruik een dataset die het hele studiegebied dekt, of een kleiner studiegebied, voordat u het ontwerp uitvoert.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="104"/>
@@ -455,8 +455,8 @@
     </message>
     <message>
         <location filename="../core/map_values.py" line="137"/>
-        <source>Choose the dataset you want to check first (under 'Dataset and reference').</source>
-        <translation>Kies eerst de dataset die u wilt controleren (onder 'Dataset en referentie').</translation>
+        <source>Choose the dataset you want to audit first (under 'Dataset and reference').</source>
+        <translation>Kies eerst de dataset die u wilt auditen (onder 'Dataset en referentie').</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="161"/>
@@ -505,8 +505,8 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="280"/>
-        <source>The point grid is for the Land cover check only.</source>
-        <translation>Het puntenraster is alleen voor de controle van Landbedekking.</translation>
+        <source>The point grid is for the Land cover audit only.</source>
+        <translation>Het puntenraster is alleen voor de audit van Landbedekking.</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="329"/>
@@ -535,8 +535,8 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="409"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the check cannot run yet. Label their points if you can now.</source>
-        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing, dus de controle kan nog niet worden uitgevoerd. Label hun punten als u dat nu kunt.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the audit cannot run yet. Label their points if you can now.</source>
+        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing, dus de audit kan nog niet worden uitgevoerd. Label hun punten als u dat nu kunt.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="39"/>
@@ -740,8 +740,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="31"/>
-        <source>New study: check an existing dataset</source>
-        <translation>Nieuwe studie: een bestaande dataset controleren</translation>
+        <source>New study: audit an existing dataset</source>
+        <translation>Nieuwe studie: een bestaande dataset auditen</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="51"/>
@@ -750,13 +750,13 @@
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="52"/>
-        <source>Name of the dataset being checked *</source>
-        <translation>Naam van de gecontroleerde dataset *</translation>
+        <source>Name of the dataset being audited *</source>
+        <translation>Naam van de geauditeerde dataset *</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="55"/>
-        <source>The samples will be used to check (or train) this dataset. FairSample uses its name to warn you when the dataset and the groups come from the same data.</source>
-        <translation>De steekproeven worden gebruikt om deze dataset te controleren (of te trainen). FairSample gebruikt de naam om u te waarschuwen als de dataset en de groepen uit dezelfde gegevens komen.</translation>
+        <source>The samples will be used to audit (or train) this dataset. FairSample uses its name to warn you when the dataset and the groups come from the same data.</source>
+        <translation>De steekproeven worden gebruikt om deze dataset te auditen (of te trainen). FairSample gebruikt de naam om u te waarschuwen als de dataset en de groepen uit dezelfde gegevens komen.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/notes_dialog.py" line="22"/>
@@ -869,122 +869,132 @@
         <translation>Tonen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="251"/>
+        <location filename="../gui/dock.py" line="259"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Valideren controleert de instellingen; Budget toont hoeveel plekken u moet labelen.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="256"/>
+        <location filename="../gui/dock.py" line="264"/>
         <source>Validate</source>
         <translation>Valideren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="257"/>
+        <location filename="../gui/dock.py" line="265"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Controleer het instellingenbestand. Weigeringen kunnen niet worden overschreven.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="260"/>
+        <location filename="../gui/dock.py" line="268"/>
         <source>Budget</source>
         <translation>Budget</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="262"/>
+        <location filename="../gui/dock.py" line="270"/>
         <source>How many places you will need to label</source>
         <translation>Hoeveel plekken u moet labelen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="269"/>
+        <location filename="../gui/dock.py" line="277"/>
         <source>Back</source>
         <translation>Terug</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="270"/>
+        <location filename="../gui/dock.py" line="278"/>
         <source>Next</source>
         <translation>Volgende</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="273"/>
-        <source>Run check</source>
-        <translation>Controle uitvoeren</translation>
+        <location filename="../gui/dock.py" line="281"/>
+        <source>Run audit</source>
+        <translation>Audit uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="274"/>
+        <location filename="../gui/dock.py" line="282"/>
         <source>Measure the dataset against the reference (runs in the background; Cancel in the task list)</source>
         <translation>De dataset meten tegen de referentie (draait op de achtergrond; Annuleren in de takenlijst)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="278"/>
+        <location filename="../gui/dock.py" line="286"/>
         <source>Run design</source>
         <translation>Ontwerp uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="279"/>
+        <location filename="../gui/dock.py" line="287"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>De steekproef trekken (draait op de achtergrond; Annuleren in de takenlijst)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="365"/>
+        <location filename="../gui/dock.py" line="373"/>
         <source>Working...</source>
         <translation>Bezig...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="418"/>
+        <location filename="../gui/dock.py" line="426"/>
         <source>Restart QGIS</source>
         <translation>QGIS opnieuw starten</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="420"/>
+        <location filename="../gui/dock.py" line="428"/>
         <source>Run anyway</source>
         <translation>Toch uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="494"/>
-        <source>Your drawn outlines are filled in as the reference. Choose the dataset you are checking, then save.</source>
-        <translation>Uw getekende omtrekken zijn ingevuld als referentie. Kies de dataset die u controleert en sla daarna op.</translation>
+        <location filename="../gui/dock.py" line="504"/>
+        <source>Your drawn outlines are filled in as the reference. Choose the dataset you are auditing, then save.</source>
+        <translation>Uw getekende omtrekken zijn ingevuld als referentie. Kies de dataset die u auditeert en sla daarna op.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="571"/>
+        <location filename="../gui/dock.py" line="581"/>
         <source>Open study</source>
         <translation>Studie openen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="586"/>
+        <location filename="../gui/dock.py" line="596"/>
         <source>How do you want to work with this study?</source>
         <translation>Hoe wilt u met deze studie werken?</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="587"/>
-        <source>Check an existing dataset</source>
-        <translation>Een bestaande kaart controleren</translation>
+        <location filename="../gui/dock.py" line="597"/>
+        <source>Audit an existing dataset</source>
+        <translation>Een bestaande kaart auditen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="589"/>
+        <location filename="../gui/dock.py" line="599"/>
         <source>Plan where to collect samples</source>
         <translation>Plannen waar steekproefgegevens worden verzameld</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="362"/>
+        <location filename="../gui/dock.py" line="370"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="362"/>
+        <location filename="../gui/dock.py" line="370"/>
         <source>Open a study settings file first.</source>
         <translation>Open eerst een instellingenbestand van een studie.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="469"/>
-        <source>Check</source>
-        <translation>Controleren</translation>
+        <location filename="../gui/dock.py" line="477"/>
+        <source>Audit</source>
+        <translation>Auditen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="469"/>
+        <location filename="../gui/dock.py" line="477"/>
         <source>Plan</source>
         <translation>Plannen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="238"/>
+        <location filename="../gui/dock.py" line="480"/>
+        <source>Switch to Plan mode</source>
+        <translation>Overschakelen naar Plannen</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="481"/>
+        <source>Switch to Audit mode</source>
+        <translation>Overschakelen naar Auditen</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="246"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Stap {n}: {name}&lt;/b&gt;&lt;br&gt;Nog niet gebouwd.</translation>
     </message>
@@ -994,44 +1004,44 @@
         <translation>Het bestand kon niet worden geopend: {error}</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="73"/>
+        <location filename="../gui/header.py" line="76"/>
         <source>STUDY</source>
         <translation>STUDIE</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="76"/>
+        <location filename="../gui/header.py" line="79"/>
         <source>No study open</source>
         <translation>Geen studie geopend</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="89"/>
+        <location filename="../gui/header.py" line="92"/>
         <source>Studies</source>
         <translation>Studies</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="95"/>
+        <location filename="../gui/header.py" line="98"/>
         <source>Back to the start screen: open or create another study</source>
         <translation>Terug naar het startscherm: een andere studie openen of maken</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="113"/>
+        <location filename="../gui/header.py" line="122"/>
         <source>Settings: check installation</source>
         <translation>Instellingen: installatie controleren</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="222"/>
+        <location filename="../gui/header.py" line="233"/>
         <source>Step {n} of {total}</source>
         <translation>Stap {n} van {total}</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="242"/>
+        <location filename="../gui/header.py" line="253"/>
         <source>{step}: create a sample first.</source>
         <translation>{step}: maak eerst een steekproef.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="25"/>
-        <source>&lt;b&gt;Only check inside these areas (optional)&lt;/b&gt;. Add one row per area, with the reason. With several rows, places inside any of them are kept.</source>
-        <translation>&lt;b&gt;Alleen binnen deze gebieden controleren (optioneel)&lt;/b&gt;. Voeg één rij per gebied toe, met de reden. Bij meerdere rijen blijven plekken binnen één van die gebieden behouden.</translation>
+        <source>&lt;b&gt;Only audit inside these areas (optional)&lt;/b&gt;. Add one row per area, with the reason. With several rows, places inside any of them are kept.</source>
+        <translation>&lt;b&gt;Alleen binnen deze gebieden auditen (optioneel)&lt;/b&gt;. Voeg één rij per gebied toe, met de reden. Bij meerdere rijen blijven plekken binnen één van die gebieden behouden.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="28"/>
@@ -1094,6 +1104,11 @@
         <translation>Gebied kiezen</translation>
     </message>
     <message>
+        <location filename="../gui/pages/area.py" line="100"/>
+        <source>Where do you want to audit the dataset? Choose the area your team will cover.</source>
+        <translation>Waar wilt u de dataset auditen? Kies het gebied dat uw team gaat bestrijken.</translation>
+    </message>
+    <message>
         <location filename="../gui/pages/area.py" line="102"/>
         <source>Where do you want to collect samples? Choose the area your team will cover.</source>
         <translation>Waar wilt u steekproeven verzamelen? Kies het gebied dat uw team bestrijkt.</translation>
@@ -1150,8 +1165,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="86"/>
-        <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to check a dataset trained on them.</source>
-        <translation>Deze omtrekken zijn trainingsdata: ze zijn opgeslagen in de studiemap (inputs/reference_buildings.gpkg). Gebruik ze nooit om een dataset te controleren die ermee getraind is.</translation>
+        <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to audit a dataset trained on them.</source>
+        <translation>Deze omtrekken zijn trainingsdata: ze zijn opgeslagen in de studiemap (inputs/reference_buildings.gpkg). Gebruik ze nooit om een dataset te auditen die ermee getraind is.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="296"/>
@@ -1175,13 +1190,13 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="108"/>
-        <source>Check a dataset against these outlines</source>
-        <translation>Een dataset controleren met deze omtrekken</translation>
+        <source>Audit a dataset against these outlines</source>
+        <translation>Een dataset auditen met deze omtrekken</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="109"/>
-        <source>Your outlines are saved in the study folder. This opens the study in Check mode with them as the reference; you then choose the dataset you are checking.</source>
-        <translation>Uw omtrekken zijn opgeslagen in de studiemap. Dit opent de studie in de modus Controleren met deze als referentie; daarna kiest u de dataset die u controleert.</translation>
+        <source>Your outlines are saved in the study folder. This opens the study in Audit mode with them as the reference; you then choose the dataset you are auditing.</source>
+        <translation>Uw omtrekken zijn opgeslagen in de studiemap. Dit opent de studie in de modus Auditen met deze als referentie; daarna kiest u de dataset die u auditeert.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="173"/>
@@ -1200,13 +1215,13 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="363"/>
-        <source>Choose the dataset you are checking under 'Dataset and reference' on the Product step first, then use your outlines as the reference.</source>
-        <translation>Kies eerst de dataset die u controleert onder 'Dataset en referentie' bij de stap 'Product' en gebruik daarna uw omtrekken als referentie.</translation>
+        <source>Choose the dataset you are auditing under 'Dataset and reference' on the Product step first, then use your outlines as the reference.</source>
+        <translation>Kies eerst de dataset die u auditeert onder 'Dataset en referentie' bij de stap 'Product' en gebruik daarna uw omtrekken als referentie.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="368"/>
-        <source>Saved: the check now uses your outlines as the reference.</source>
-        <translation>Opgeslagen: de controle gebruikt nu uw omtrekken als referentie.</translation>
+        <source>Saved: the audit now uses your outlines as the reference.</source>
+        <translation>Opgeslagen: de audit gebruikt nu uw omtrekken als referentie.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="132"/>
@@ -1255,8 +1270,8 @@
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="78"/>
-        <source>Optional. Run check writes the labels file itself from your labelling.</source>
-        <translation>Optioneel. "Controle uitvoeren" schrijft het labelbestand zelf op basis van uw labels.</translation>
+        <source>Optional. Run audit writes the labels file itself from your labelling.</source>
+        <translation>Optioneel. "Audit uitvoeren" schrijft het labelbestand zelf op basis van uw labels.</translation>
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="116"/>
@@ -1350,8 +1365,8 @@
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="292"/>
-        <source>Which communities do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
-        <translation>Welke gemeenschappen wilt u vergelijken?&lt;br&gt;De steekproef bestrijkt elke groep eerlijk en de resultaten worden per groep gerapporteerd.</translation>
+        <source>Which socio-economic or geographic areas do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
+        <translation>Welke sociaal-economische of geografische gebieden wilt u vergelijken?&lt;br&gt;De steekproef bestrijkt elke groep eerlijk en de resultaten worden per groep gerapporteerd.</translation>
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="318"/>
@@ -1370,8 +1385,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="32"/>
-        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on the Product step, go straight to Run check.</source>
-        <translation>Alleen nodig als u geen referentie hebt voor de steekproefplekken. Met een referentiebestand gekozen bij de stap 'Product' gaat u meteen naar "Controle uitvoeren".</translation>
+        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on the Product step, go straight to Run audit.</source>
+        <translation>Alleen nodig als u geen referentie hebt voor de steekproefplekken. Met een referentiebestand gekozen bij de stap 'Product' gaat u meteen naar "Audit uitvoeren".</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="41"/>
@@ -1415,8 +1430,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="265"/>
-        <source>The check will use this file.</source>
-        <translation>De controle gebruikt dit bestand.</translation>
+        <source>The audit will use this file.</source>
+        <translation>De audit gebruikt dit bestand.</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="70"/>
@@ -1485,8 +1500,8 @@
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="516"/>
-        <source>The dataset's shares are NOT in the file, so the check cannot use it yet: %1</source>
-        <translation>De aandelen van de dataset staan NIET in het bestand, dus de controle kan het nog niet gebruiken: %1</translation>
+        <source>The dataset's shares are NOT in the file, so the audit cannot use it yet: %1</source>
+        <translation>De aandelen van de dataset staan NIET in het bestand, dus de audit kan het nog niet gebruiken: %1</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="140"/>
@@ -1505,8 +1520,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="21"/>
-        <source>The dataset's class (read when you run the check)</source>
-        <translation>De klasse van de dataset (gelezen bij het uitvoeren van de controle)</translation>
+        <source>The dataset's class (read when you run the audit)</source>
+        <translation>De klasse van de dataset (gelezen bij het uitvoeren van de audit)</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="31"/>
@@ -1555,8 +1570,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="86"/>
-        <source>Only read when you run the check, so the dataset's answer is never shown while you label.</source>
-        <translation>Alleen gelezen bij het uitvoeren van de controle, dus het antwoord van de dataset wordt nooit getoond terwijl u labelt.</translation>
+        <source>Only read when you run the audit, so the dataset's answer is never shown while you label.</source>
+        <translation>Alleen gelezen bij het uitvoeren van de audit, dus het antwoord van de dataset wordt nooit getoond terwijl u labelt.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="153"/>
@@ -1665,8 +1680,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="47"/>
-        <source>&lt;b&gt;Dataset and reference&lt;/b&gt;&lt;br&gt;Which dataset are you checking, and what is it checked against?</source>
-        <translation>&lt;b&gt;Dataset en referentie&lt;/b&gt;&lt;br&gt;Welke dataset controleert u, en waartegen?</translation>
+        <source>&lt;b&gt;Dataset and reference&lt;/b&gt;&lt;br&gt;Which dataset are you auditing, and what is it compared with?</source>
+        <translation>&lt;b&gt;Dataset en referentie&lt;/b&gt;&lt;br&gt;Welke dataset auditeert u, en waartegen?</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="126"/>
@@ -1789,6 +1804,11 @@
         <translation>kernen</translation>
     </message>
     <message>
+        <location filename="../gui/pages/product.py" line="205"/>
+        <source>What dataset are you auditing?</source>
+        <translation>Welke dataset auditeert u?</translation>
+    </message>
+    <message>
         <location filename="../gui/pages/product.py" line="207"/>
         <source>What kind of dataset are the samples for?</source>
         <translation>Voor wat voor dataset zijn de steekproeven?</translation>
@@ -1810,8 +1830,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="62"/>
-        <source>No results yet. Run the check first, or open a results folder.</source>
-        <translation>Nog geen resultaten. Voer eerst de controle uit, of open een resultatenmap.</translation>
+        <source>No results yet. Run the audit first, or open a results folder.</source>
+        <translation>Nog geen resultaten. Voer eerst de audit uit, of open een resultatenmap.</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="68"/>
@@ -1885,8 +1905,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="199"/>
-        <source>Next: on the Label step, label the sampled places, then press Run check.</source>
-        <translation>Volgende: label bij de stap 'Labels' de getrokken plekken en klik dan op "Controle uitvoeren".</translation>
+        <source>Next: on the Label step, label the sampled places, then press Run audit.</source>
+        <translation>Volgende: label bij de stap 'Labels' de getrokken plekken en klik dan op "Audit uitvoeren".</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="274"/>
@@ -2020,18 +2040,18 @@
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="19"/>
-        <source>Find out whether a dataset (for example building footprints from AI) works equally well for different communities.</source>
-        <translation>Ga na of een dataset (bijvoorbeeld gebouwcontouren uit AI) even goed werkt voor verschillende gemeenschappen.</translation>
+        <source>Find out whether a dataset (for example building footprints from AI) works equally well for different socio-economic or geographic areas.</source>
+        <translation>Ga na of een dataset (bijvoorbeeld gebouwcontouren uit AI) even goed werkt voor verschillende sociaal-economische of geografische gebieden.</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="21"/>
-        <source>New check</source>
-        <translation>Nieuwe controle</translation>
+        <source>New audit</source>
+        <translation>Nieuwe audit</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="23"/>
-        <source>Get a list of places to label so every community is covered fairly.</source>
-        <translation>Krijg een lijst met te labelen plekken zodat elke gemeenschap eerlijk wordt bestreken.</translation>
+        <source>Get a list of places to label so every socio-economic or geographic area is covered fairly.</source>
+        <translation>Krijg een lijst met te labelen plekken zodat elk sociaal-economisch of geografisch gebied eerlijk wordt bestreken.</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="24"/>
@@ -2054,17 +2074,17 @@
         <translation>Recent: nog geen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="81"/>
-        <source>check</source>
-        <translation>controle</translation>
+        <location filename="../gui/pages/start.py" line="82"/>
+        <source>audit</source>
+        <translation>audit</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="81"/>
+        <location filename="../gui/pages/start.py" line="82"/>
         <source>plan</source>
         <translation>planning</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="84"/>
+        <location filename="../gui/pages/start.py" line="87"/>
         <source>Recent:</source>
         <translation>Recent:</translation>
     </message>

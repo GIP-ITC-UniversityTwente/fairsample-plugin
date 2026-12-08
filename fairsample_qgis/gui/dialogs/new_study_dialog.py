@@ -28,7 +28,7 @@ class NewStudyDialog(QDialog):
         self.plan = plan
         self.setWindowTitle(tr("New study: plan where to collect samples")
                             if plan else
-                            tr("New study: check an existing dataset"))
+                            tr("New study: audit an existing dataset"))
         self.result_study = None   # core.new_study.Result on success
         self.study_name = ""
         self._folder_edited = False
@@ -49,10 +49,10 @@ class NewStudyDialog(QDialog):
         form.addRow(tr("Study name *"), self.name)
         form.addRow(tr("Folder *"), row)
         form.addRow(tr("Name of the dataset the samples are for *") if plan
-                    else tr("Name of the dataset being checked *"), self.target)
+                    else tr("Name of the dataset being audited *"), self.target)
         lay.addLayout(form)
         if plan:
-            hint = QLabel(tr("The samples will be used to check (or train) "
+            hint = QLabel(tr("The samples will be used to audit (or train) "
                              "this dataset. FairSample uses its name to warn you "
                              "when the dataset and the groups come from the "
                              "same data."))

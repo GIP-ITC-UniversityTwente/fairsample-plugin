@@ -59,7 +59,7 @@ class ResultsPage(QWidget):
         top.addWidget(open_btn)
         lay.addLayout(top)
 
-        self.message = QLabel(tr("No results yet. Run the check first, or open "
+        self.message = QLabel(tr("No results yet. Run the audit first, or open "
                               "a results folder."))
         self.message.setWordWrap(True)
         lay.addWidget(self.message)
@@ -198,7 +198,7 @@ class ResultsPage(QWidget):
         self.headline.setText(head)
         nxt = ("<p><b>" + _esc(tr(
             "Next: on the Label step, label the sampled places, then "
-            "press Run check.")) + "</b></p>") if check else ""
+            "press Run audit.")) + "</b></p>") if check else ""
         self.design_note.setText(_bullets(summary.notes) + nxt)
         self.map_btn.setEnabled(res.design_gpkg is not None)
         self.export_menu.clear()

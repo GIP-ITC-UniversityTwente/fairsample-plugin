@@ -94,7 +94,7 @@ def needs_values(path, field="") -> bool:
 def read_from_map(path, field="") -> list:
     """The classes the map holds, as ``MapClass`` rows, names suggested."""
     if not path or not os.path.exists(path):
-        raise FieldLabelError(tr("Choose the dataset you want to check first."))
+        raise FieldLabelError(tr("Choose the dataset you want to audit first."))
     try:
         if mv.is_raster(path):
             values = _raster_values(path)
@@ -238,6 +238,6 @@ def coverage_note(map_path, aoi_path) -> str:
     pct = f"{gap * 100:.0f}" if gap >= 0.01 else "less than 1"
     return tr("The dataset does not cover the whole study area (%1% of it is "
               "outside the dataset). Places drawn there have no dataset class, so "
-              "the check will refuse them. Use a dataset that covers the whole "
+              "the audit will refuse them. Use a dataset that covers the whole "
               "study area, or a smaller study area, before you run the "
               "design.").replace("%1", pct)

@@ -72,7 +72,7 @@ def _product(data) -> Item:
     target = d.get("audit_target")
     if not (isinstance(target, str) and target.strip()):
         return Item("Product", False,
-                    "The dataset you are checking has no name yet.", "2")
+                    "The dataset you are auditing has no name yet.", "2")
     task = {"instance": "buildings", "semantic": "land cover",
             "classification": "damage"}.get(d.get("task"), d.get("task") or "")
     text = target.strip() + (f" ({task})" if task else "")
@@ -225,7 +225,7 @@ def existing_design(study_path) -> Existing:
 
 
 DRAW_CHANGED = ("The settings that decide which places are drawn changed "
-                "since the sample was drawn, so the check would use other "
+                "since the sample was drawn, so the audit would use other "
                 "places than the ones labelled. Change them back, or open "
                 "the study in Plan mode, draw the new sample (Run design) "
                 "and label it.")

@@ -23,7 +23,7 @@ _FLT = "Areas (*.gpkg *.geojson *.json *.shp)"
 # The labels name the mode (Check an existing dataset / Plan where to collect
 # samples) so the two are never confused.
 KEEP_CHECK = tr_noop(
-    "<b>Only check inside these areas (optional)</b>. Add one row per area, "
+    "<b>Only audit inside these areas (optional)</b>. Add one row per area, "
     "with the reason. With several rows, places inside any of them are kept.")
 KEEP_PLAN = tr_noop(
     "<b>Only sample inside these areas (optional)</b>. Add one row per area, "
@@ -97,7 +97,7 @@ class AreaPage(QWidget):
 
     def set_mode(self, check):
         self.header.setText(
-            tr("Where do you want to check the dataset? "
+            tr("Where do you want to audit the dataset? "
                "Choose the area your team will cover.") if check else
             tr("Where do you want to collect samples? "
                "Choose the area your team will cover."))

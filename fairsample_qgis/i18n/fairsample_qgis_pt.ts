@@ -135,8 +135,8 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="246"/>
-        <source>Drawing outlines is for the Buildings check only.</source>
-        <translation>Desenhar contornos serve apenas para a verificação de Edifícios.</translation>
+        <source>Drawing outlines is for the Buildings audit only.</source>
+        <translation>Desenhar contornos serve apenas para a auditoria de Edifícios.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="250"/>
@@ -145,8 +145,8 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="260"/>
-        <source>The saved labelling is for another kind of check. Move inputs/labelling.json out of the study folder to start again.</source>
-        <translation>A etiquetagem guardada é de outro tipo de verificação. Mova inputs/labelling.json para fora da pasta do estudo para recomeçar.</translation>
+        <source>The saved labelling is for another kind of audit. Move inputs/labelling.json out of the study folder to start again.</source>
+        <translation>A etiquetagem guardada é de outro tipo de auditoria. Mova inputs/labelling.json para fora da pasta do estudo para recomeçar.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="111"/>
@@ -180,8 +180,8 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="346"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
-        <translation>Locais marcados como «Não é possível dizer»: %1. A forma de os tratar depende da decisão de método, pelo que a verificação ainda não pode ser executada. Desenhe-os ou marque «Aqui não há edifícios» se já puder.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the audit cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
+        <translation>Locais marcados como «Não é possível dizer»: %1. A forma de os tratar depende da decisão de método, pelo que a auditoria ainda não pode ser executada. Desenhe-os ou marque «Aqui não há edifícios» se já puder.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="227"/>
@@ -190,8 +190,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="77"/>
-        <source>This kind of check has no place-by-place labels.</source>
-        <translation>Este tipo de verificação não tem etiquetas local a local.</translation>
+        <source>This kind of audit has no place-by-place labels.</source>
+        <translation>Este tipo de auditoria não tem etiquetas local a local.</translation>
     </message>
     <message>
         <location filename="../core/field_labels.py" line="70"/>
@@ -305,8 +305,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
-        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision, so the check cannot run yet. Give them a class on the Label step if you can now.</source>
-        <translation>Locais marcados como «Não é possível dizer»: %1 (local %2). A forma de os tratar depende da decisão de método, pelo que a verificação ainda não pode ser executada. Dê-lhes uma classe no passo «Etiquetas», se puder agora.</translation>
+        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision, so the audit cannot run yet. Give them a class on the Label step if you can now.</source>
+        <translation>Locais marcados como «Não é possível dizer»: %1 (local %2). A forma de os tratar depende da decisão de método, pelo que a auditoria ainda não pode ser executada. Dê-lhes uma classe no passo «Etiquetas», se puder agora.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -325,8 +325,8 @@
     </message>
     <message>
         <location filename="../core/groups.py" line="301"/>
-        <source>Only if the layer was made from another dataset or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the dataset you check. This can only add warnings.</source>
-        <translation>Apenas se a camada foi feita a partir de outro conjunto de dados ou modelo (por exemplo google_open_buildings_v3). O FairSample avisa então se estiver demasiado próxima do conjunto de dados que verifica. Só pode acrescentar avisos.</translation>
+        <source>Only if the layer was made from another dataset or model (for example google_open_buildings_v3). FairSample then warns if it is too close to the dataset you audit. This can only add warnings.</source>
+        <translation>Apenas se a camada foi feita a partir de outro conjunto de dados ou modelo (por exemplo google_open_buildings_v3). O FairSample avisa então se estiver demasiado próxima do conjunto de dados que audita. Só pode acrescentar avisos.</translation>
     </message>
     <message>
         <location filename="../core/groups.py" line="305"/>
@@ -405,8 +405,8 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="97"/>
-        <source>Choose the dataset you want to check first.</source>
-        <translation>Escolha primeiro o conjunto de dados que quer verificar.</translation>
+        <source>Choose the dataset you want to audit first.</source>
+        <translation>Escolha primeiro o conjunto de dados que quer auditar.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="148"/>
@@ -415,8 +415,8 @@
     </message>
     <message>
         <location filename="../core/map_classes.py" line="239"/>
-        <source>The dataset does not cover the whole study area (%1% of it is outside the dataset). Places drawn there have no dataset class, so the check will refuse them. Use a dataset that covers the whole study area, or a smaller study area, before you run the design.</source>
-        <translation>O conjunto de dados não cobre toda a área de estudo (%1 % dela fica fora do conjunto de dados). Os locais sorteados aí não têm classe do conjunto de dados, por isso a verificação vai recusá-los. Use um conjunto de dados que cubra toda a área de estudo, ou uma área de estudo menor, antes de executar o desenho.</translation>
+        <source>The dataset does not cover the whole study area (%1% of it is outside the dataset). Places drawn there have no dataset class, so the audit will refuse them. Use a dataset that covers the whole study area, or a smaller study area, before you run the design.</source>
+        <translation>O conjunto de dados não cobre toda a área de estudo (%1 % dela fica fora do conjunto de dados). Os locais sorteados aí não têm classe do conjunto de dados, por isso a auditoria vai recusá-los. Use um conjunto de dados que cubra toda a área de estudo, ou uma área de estudo menor, antes de executar o desenho.</translation>
     </message>
     <message>
         <location filename="../core/map_classes.py" line="104"/>
@@ -455,8 +455,8 @@
     </message>
     <message>
         <location filename="../core/map_values.py" line="137"/>
-        <source>Choose the dataset you want to check first (under 'Dataset and reference').</source>
-        <translation>Escolha primeiro o conjunto de dados que quer verificar (em «Conjunto de dados e referência»).</translation>
+        <source>Choose the dataset you want to audit first (under 'Dataset and reference').</source>
+        <translation>Escolha primeiro o conjunto de dados que quer auditar (em «Conjunto de dados e referência»).</translation>
     </message>
     <message>
         <location filename="../core/map_values.py" line="161"/>
@@ -505,8 +505,8 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="280"/>
-        <source>The point grid is for the Land cover check only.</source>
-        <translation>A grelha de pontos serve apenas para a verificação de Ocupação do solo.</translation>
+        <source>The point grid is for the Land cover audit only.</source>
+        <translation>A grelha de pontos serve apenas para a auditoria de Ocupação do solo.</translation>
     </message>
     <message>
         <location filename="../core/point_grid.py" line="329"/>
@@ -535,8 +535,8 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="409"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the check cannot run yet. Label their points if you can now.</source>
-        <translation>Locais marcados como «Não é possível dizer»: %1. A forma de os tratar depende da decisão de método, pelo que a verificação ainda não pode ser executada. Etiquete os seus pontos se já puder.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the audit cannot run yet. Label their points if you can now.</source>
+        <translation>Locais marcados como «Não é possível dizer»: %1. A forma de os tratar depende da decisão de método, pelo que a auditoria ainda não pode ser executada. Etiquete os seus pontos se já puder.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="39"/>
@@ -740,8 +740,8 @@
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="31"/>
-        <source>New study: check an existing dataset</source>
-        <translation>Novo estudo: verificar um conjunto de dados existente</translation>
+        <source>New study: audit an existing dataset</source>
+        <translation>Novo estudo: auditar um conjunto de dados existente</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="51"/>
@@ -750,13 +750,13 @@
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="52"/>
-        <source>Name of the dataset being checked *</source>
-        <translation>Nome do conjunto de dados verificado *</translation>
+        <source>Name of the dataset being audited *</source>
+        <translation>Nome do conjunto de dados auditado *</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/new_study_dialog.py" line="55"/>
-        <source>The samples will be used to check (or train) this dataset. FairSample uses its name to warn you when the dataset and the groups come from the same data.</source>
-        <translation>As amostras vão servir para verificar (ou treinar) este conjunto de dados. O FairSample usa o seu nome para o avisar quando o conjunto de dados e os grupos vêm dos mesmos dados.</translation>
+        <source>The samples will be used to audit (or train) this dataset. FairSample uses its name to warn you when the dataset and the groups come from the same data.</source>
+        <translation>As amostras vão servir para auditar (ou treinar) este conjunto de dados. O FairSample usa o seu nome para o avisar quando o conjunto de dados e os grupos vêm dos mesmos dados.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/notes_dialog.py" line="22"/>
@@ -869,122 +869,132 @@
         <translation>Mostrar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="251"/>
+        <location filename="../gui/dock.py" line="259"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Validar verifica as definições; Orçamento mostra quantos locais há a etiquetar.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="256"/>
+        <location filename="../gui/dock.py" line="264"/>
         <source>Validate</source>
         <translation>Validar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="257"/>
+        <location filename="../gui/dock.py" line="265"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Verificar o ficheiro de definições. As recusas não podem ser contornadas.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="260"/>
+        <location filename="../gui/dock.py" line="268"/>
         <source>Budget</source>
         <translation>Orçamento</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="262"/>
+        <location filename="../gui/dock.py" line="270"/>
         <source>How many places you will need to label</source>
         <translation>Quantos locais terá de etiquetar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="269"/>
+        <location filename="../gui/dock.py" line="277"/>
         <source>Back</source>
         <translation>Anterior</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="270"/>
+        <location filename="../gui/dock.py" line="278"/>
         <source>Next</source>
         <translation>Seguinte</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="273"/>
-        <source>Run check</source>
-        <translation>Executar a verificação</translation>
+        <location filename="../gui/dock.py" line="281"/>
+        <source>Run audit</source>
+        <translation>Executar a auditoria</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="274"/>
+        <location filename="../gui/dock.py" line="282"/>
         <source>Measure the dataset against the reference (runs in the background; Cancel in the task list)</source>
         <translation>Medir o conjunto de dados em relação à referência (executa em segundo plano; Cancelar na lista de tarefas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="278"/>
+        <location filename="../gui/dock.py" line="286"/>
         <source>Run design</source>
         <translation>Executar o desenho</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="279"/>
+        <location filename="../gui/dock.py" line="287"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>Sortear a amostra (executa em segundo plano; Cancelar na lista de tarefas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="365"/>
+        <location filename="../gui/dock.py" line="373"/>
         <source>Working...</source>
         <translation>A trabalhar...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="418"/>
+        <location filename="../gui/dock.py" line="426"/>
         <source>Restart QGIS</source>
         <translation>Reiniciar o QGIS</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="420"/>
+        <location filename="../gui/dock.py" line="428"/>
         <source>Run anyway</source>
         <translation>Executar mesmo assim</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="494"/>
-        <source>Your drawn outlines are filled in as the reference. Choose the dataset you are checking, then save.</source>
-        <translation>Os seus contornos desenhados foram indicados como referência. Escolha o conjunto de dados que está a verificar e depois guarde.</translation>
+        <location filename="../gui/dock.py" line="504"/>
+        <source>Your drawn outlines are filled in as the reference. Choose the dataset you are auditing, then save.</source>
+        <translation>Os seus contornos desenhados foram indicados como referência. Escolha o conjunto de dados que está a auditar e depois guarde.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="571"/>
+        <location filename="../gui/dock.py" line="581"/>
         <source>Open study</source>
         <translation>Abrir um estudo</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="586"/>
+        <location filename="../gui/dock.py" line="596"/>
         <source>How do you want to work with this study?</source>
         <translation>Como pretende trabalhar com este estudo?</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="587"/>
-        <source>Check an existing dataset</source>
-        <translation>Verificar um conjunto de dados existente</translation>
+        <location filename="../gui/dock.py" line="597"/>
+        <source>Audit an existing dataset</source>
+        <translation>Auditar um conjunto de dados existente</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="589"/>
+        <location filename="../gui/dock.py" line="599"/>
         <source>Plan where to collect samples</source>
         <translation>Planear onde recolher amostras</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="362"/>
+        <location filename="../gui/dock.py" line="370"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="362"/>
+        <location filename="../gui/dock.py" line="370"/>
         <source>Open a study settings file first.</source>
         <translation>Abra primeiro um ficheiro de definições de estudo.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="469"/>
-        <source>Check</source>
-        <translation>Verificar</translation>
+        <location filename="../gui/dock.py" line="477"/>
+        <source>Audit</source>
+        <translation>Auditar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="469"/>
+        <location filename="../gui/dock.py" line="477"/>
         <source>Plan</source>
         <translation>Planear</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="238"/>
+        <location filename="../gui/dock.py" line="480"/>
+        <source>Switch to Plan mode</source>
+        <translation>Mudar para o modo Planear</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="481"/>
+        <source>Switch to Audit mode</source>
+        <translation>Mudar para o modo Auditar</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="246"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Passo {n}: {name}&lt;/b&gt;&lt;br&gt;Ainda não está feito.</translation>
     </message>
@@ -994,44 +1004,44 @@
         <translation>Não foi possível abrir o ficheiro: {error}</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="73"/>
+        <location filename="../gui/header.py" line="76"/>
         <source>STUDY</source>
         <translation>ESTUDO</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="76"/>
+        <location filename="../gui/header.py" line="79"/>
         <source>No study open</source>
         <translation>Nenhum estudo aberto</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="89"/>
+        <location filename="../gui/header.py" line="92"/>
         <source>Studies</source>
         <translation>Estudos</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="95"/>
+        <location filename="../gui/header.py" line="98"/>
         <source>Back to the start screen: open or create another study</source>
         <translation>Voltar ao ecrã inicial: abrir ou criar outro estudo</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="113"/>
+        <location filename="../gui/header.py" line="122"/>
         <source>Settings: check installation</source>
         <translation>Definições: verificar a instalação</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="222"/>
+        <location filename="../gui/header.py" line="233"/>
         <source>Step {n} of {total}</source>
         <translation>Passo {n} de {total}</translation>
     </message>
     <message>
-        <location filename="../gui/header.py" line="242"/>
+        <location filename="../gui/header.py" line="253"/>
         <source>{step}: create a sample first.</source>
         <translation>{step}: crie primeiro uma amostra.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="25"/>
-        <source>&lt;b&gt;Only check inside these areas (optional)&lt;/b&gt;. Add one row per area, with the reason. With several rows, places inside any of them are kept.</source>
-        <translation>&lt;b&gt;Verificar apenas dentro destas áreas (opcional)&lt;/b&gt;. Adicione uma linha por área, com o motivo. Com várias linhas, os locais dentro de qualquer uma delas são mantidos.</translation>
+        <source>&lt;b&gt;Only audit inside these areas (optional)&lt;/b&gt;. Add one row per area, with the reason. With several rows, places inside any of them are kept.</source>
+        <translation>&lt;b&gt;Auditar apenas dentro destas áreas (opcional)&lt;/b&gt;. Adicione uma linha por área, com o motivo. Com várias linhas, os locais dentro de qualquer uma delas são mantidos.</translation>
     </message>
     <message>
         <location filename="../gui/pages/area.py" line="28"/>
@@ -1094,6 +1104,11 @@
         <translation>Escolher a área</translation>
     </message>
     <message>
+        <location filename="../gui/pages/area.py" line="100"/>
+        <source>Where do you want to audit the dataset? Choose the area your team will cover.</source>
+        <translation>Onde quer auditar o conjunto de dados? Escolha a área que a sua equipa vai cobrir.</translation>
+    </message>
+    <message>
         <location filename="../gui/pages/area.py" line="102"/>
         <source>Where do you want to collect samples? Choose the area your team will cover.</source>
         <translation>Onde quer recolher amostras? Escolha a área que a sua equipa vai cobrir.</translation>
@@ -1150,8 +1165,8 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="86"/>
-        <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to check a dataset trained on them.</source>
-        <translation>Estes contornos são dados de treino: estão guardados na pasta do estudo (inputs/reference_buildings.gpkg). Nunca os use para verificar um conjunto de dados treinado com eles.</translation>
+        <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to audit a dataset trained on them.</source>
+        <translation>Estes contornos são dados de treino: estão guardados na pasta do estudo (inputs/reference_buildings.gpkg). Nunca os use para auditar um conjunto de dados treinado com eles.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="296"/>
@@ -1175,13 +1190,13 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="108"/>
-        <source>Check a dataset against these outlines</source>
-        <translation>Verificar um conjunto de dados com estes contornos</translation>
+        <source>Audit a dataset against these outlines</source>
+        <translation>Auditar um conjunto de dados com estes contornos</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="109"/>
-        <source>Your outlines are saved in the study folder. This opens the study in Check mode with them as the reference; you then choose the dataset you are checking.</source>
-        <translation>Os seus contornos estão guardados na pasta do estudo. Isto abre o estudo no modo Verificar com eles como referência; depois escolhe o conjunto de dados que está a verificar.</translation>
+        <source>Your outlines are saved in the study folder. This opens the study in Audit mode with them as the reference; you then choose the dataset you are auditing.</source>
+        <translation>Os seus contornos estão guardados na pasta do estudo. Isto abre o estudo no modo Auditar com eles como referência; depois escolhe o conjunto de dados que está a auditar.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="173"/>
@@ -1200,13 +1215,13 @@
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="363"/>
-        <source>Choose the dataset you are checking under 'Dataset and reference' on the Product step first, then use your outlines as the reference.</source>
-        <translation>Escolha primeiro o conjunto de dados que está a verificar em «Conjunto de dados e referência» no passo «Produto» e depois use os seus contornos como referência.</translation>
+        <source>Choose the dataset you are auditing under 'Dataset and reference' on the Product step first, then use your outlines as the reference.</source>
+        <translation>Escolha primeiro o conjunto de dados que está a auditar em «Conjunto de dados e referência» no passo «Produto» e depois use os seus contornos como referência.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="368"/>
-        <source>Saved: the check now uses your outlines as the reference.</source>
-        <translation>Guardado: a verificação passa agora a usar os seus contornos como referência.</translation>
+        <source>Saved: the audit now uses your outlines as the reference.</source>
+        <translation>Guardado: a auditoria passa agora a usar os seus contornos como referência.</translation>
     </message>
     <message>
         <location filename="../gui/pages/building_labels.py" line="132"/>
@@ -1255,8 +1270,8 @@
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="78"/>
-        <source>Optional. Run check writes the labels file itself from your labelling.</source>
-        <translation>Opcional. "Executar a verificação" escreve o próprio ficheiro de etiquetas a partir da sua etiquetagem.</translation>
+        <source>Optional. Run audit writes the labels file itself from your labelling.</source>
+        <translation>Opcional. "Executar a auditoria" escreve o próprio ficheiro de etiquetas a partir da sua etiquetagem.</translation>
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="116"/>
@@ -1350,8 +1365,8 @@
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="292"/>
-        <source>Which communities do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
-        <translation>Que comunidades quer comparar?&lt;br&gt;A amostra cobrirá cada grupo de forma justa e os resultados são comunicados por grupo.</translation>
+        <source>Which socio-economic or geographic areas do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
+        <translation>Que zonas socioeconómicas ou geográficas quer comparar?&lt;br&gt;A amostra cobrirá cada grupo de forma justa e os resultados são comunicados por grupo.</translation>
     </message>
     <message>
         <location filename="../gui/pages/groups.py" line="318"/>
@@ -1370,8 +1385,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="32"/>
-        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on the Product step, go straight to Run check.</source>
-        <translation>Só é necessário se não tiver referência para os locais da amostra. Com um ficheiro de referência escolhido no passo «Produto», avance diretamente para "Executar a verificação".</translation>
+        <source>Only needed if you have no reference for the sampled places. With a reference file chosen on the Product step, go straight to Run audit.</source>
+        <translation>Só é necessário se não tiver referência para os locais da amostra. Com um ficheiro de referência escolhido no passo «Produto», avance diretamente para "Executar a auditoria".</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="41"/>
@@ -1415,8 +1430,8 @@
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="265"/>
-        <source>The check will use this file.</source>
-        <translation>A verificação vai usar este ficheiro.</translation>
+        <source>The audit will use this file.</source>
+        <translation>A auditoria vai usar este ficheiro.</translation>
     </message>
     <message>
         <location filename="../gui/pages/labels.py" line="70"/>
@@ -1485,8 +1500,8 @@
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="516"/>
-        <source>The dataset's shares are NOT in the file, so the check cannot use it yet: %1</source>
-        <translation>As proporções do conjunto de dados NÃO estão no ficheiro, por isso a verificação ainda não o pode usar: %1</translation>
+        <source>The dataset's shares are NOT in the file, so the audit cannot use it yet: %1</source>
+        <translation>As proporções do conjunto de dados NÃO estão no ficheiro, por isso a auditoria ainda não o pode usar: %1</translation>
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="140"/>
@@ -1505,8 +1520,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="21"/>
-        <source>The dataset's class (read when you run the check)</source>
-        <translation>A classe do conjunto de dados (lida ao executar a verificação)</translation>
+        <source>The dataset's class (read when you run the audit)</source>
+        <translation>A classe do conjunto de dados (lida ao executar a auditoria)</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="31"/>
@@ -1555,8 +1570,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_class_box.py" line="86"/>
-        <source>Only read when you run the check, so the dataset's answer is never shown while you label.</source>
-        <translation>Só é lida ao executar a verificação, por isso a resposta do conjunto de dados nunca é mostrada enquanto etiqueta.</translation>
+        <source>Only read when you run the audit, so the dataset's answer is never shown while you label.</source>
+        <translation>Só é lida ao executar a auditoria, por isso a resposta do conjunto de dados nunca é mostrada enquanto etiqueta.</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="153"/>
@@ -1665,8 +1680,8 @@
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="47"/>
-        <source>&lt;b&gt;Dataset and reference&lt;/b&gt;&lt;br&gt;Which dataset are you checking, and what is it checked against?</source>
-        <translation>&lt;b&gt;Conjunto de dados e referência&lt;/b&gt;&lt;br&gt;Que conjunto de dados está a verificar e em relação a quê?</translation>
+        <source>&lt;b&gt;Dataset and reference&lt;/b&gt;&lt;br&gt;Which dataset are you auditing, and what is it compared with?</source>
+        <translation>&lt;b&gt;Conjunto de dados e referência&lt;/b&gt;&lt;br&gt;Que conjunto de dados está a auditar e em relação a quê?</translation>
     </message>
     <message>
         <location filename="../gui/pages/map_reference.py" line="126"/>
@@ -1789,6 +1804,11 @@
         <translation>núcleos</translation>
     </message>
     <message>
+        <location filename="../gui/pages/product.py" line="205"/>
+        <source>What dataset are you auditing?</source>
+        <translation>Que conjunto de dados está a auditar?</translation>
+    </message>
+    <message>
         <location filename="../gui/pages/product.py" line="207"/>
         <source>What kind of dataset are the samples for?</source>
         <translation>A que tipo de conjunto de dados se destinam as amostras?</translation>
@@ -1810,8 +1830,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="62"/>
-        <source>No results yet. Run the check first, or open a results folder.</source>
-        <translation>Ainda não há resultados. Execute primeiro a verificação ou abra uma pasta de resultados.</translation>
+        <source>No results yet. Run the audit first, or open a results folder.</source>
+        <translation>Ainda não há resultados. Execute primeiro a auditoria ou abra uma pasta de resultados.</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="68"/>
@@ -1885,8 +1905,8 @@
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="199"/>
-        <source>Next: on the Label step, label the sampled places, then press Run check.</source>
-        <translation>A seguir: no passo «Etiquetas», etiquete os locais da amostra e depois clique em "Executar a verificação".</translation>
+        <source>Next: on the Label step, label the sampled places, then press Run audit.</source>
+        <translation>A seguir: no passo «Etiquetas», etiquete os locais da amostra e depois clique em "Executar a auditoria".</translation>
     </message>
     <message>
         <location filename="../gui/pages/results.py" line="274"/>
@@ -2020,18 +2040,18 @@
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="19"/>
-        <source>Find out whether a dataset (for example building footprints from AI) works equally well for different communities.</source>
-        <translation>Verifique se um conjunto de dados (por exemplo, contornos de edifícios obtidos com IA) funciona igualmente bem para as diferentes comunidades.</translation>
+        <source>Find out whether a dataset (for example building footprints from AI) works equally well for different socio-economic or geographic areas.</source>
+        <translation>Verifique se um conjunto de dados (por exemplo, contornos de edifícios obtidos com IA) funciona igualmente bem para as diferentes zonas socioeconómicas ou geográficas.</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="21"/>
-        <source>New check</source>
-        <translation>Nova verificação</translation>
+        <source>New audit</source>
+        <translation>Nova auditoria</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="23"/>
-        <source>Get a list of places to label so every community is covered fairly.</source>
-        <translation>Obtenha uma lista de locais a etiquetar para que cada comunidade fique coberta de forma justa.</translation>
+        <source>Get a list of places to label so every socio-economic or geographic area is covered fairly.</source>
+        <translation>Obtenha uma lista de locais a etiquetar para que cada zona socioeconómica ou geográfica fique coberta de forma justa.</translation>
     </message>
     <message>
         <location filename="../gui/pages/start.py" line="24"/>
@@ -2054,17 +2074,17 @@
         <translation>Recente: nenhum ainda</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="81"/>
-        <source>check</source>
-        <translation>verificação</translation>
+        <location filename="../gui/pages/start.py" line="82"/>
+        <source>audit</source>
+        <translation>auditoria</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="81"/>
+        <location filename="../gui/pages/start.py" line="82"/>
         <source>plan</source>
         <translation>planeamento</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="84"/>
+        <location filename="../gui/pages/start.py" line="87"/>
         <source>Recent:</source>
         <translation>Recentes:</translation>
     </message>

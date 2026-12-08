@@ -22,14 +22,14 @@ _NO_LABELS_FILE = re.compile(r"audit\.labels: no file at (?P<path>.+?) yet")
 # What the check needs from the Label step, per task (shown before the draw).
 _AFTER_DRAW_TEXT = {
     "classification": "After the draw, give the checked class of every "
-                      "sampled place on the Label step. Run check needs "
+                      "sampled place on the Label step. Run audit needs "
                       "it; drawing the sample does not.",
     "semantic": "After the draw, label the points of every sampled place "
-                "on the Label step. Run check needs them; drawing the "
+                "on the Label step. Run audit needs them; drawing the "
                 "sample does not.",
     "instance": "After the draw, draw the buildings of every sampled place "
                 "on the Label step, or choose a reference file on the "
-                "Product step. Run check needs them; drawing the sample does not.",
+                "Product step. Run audit needs them; drawing the sample does not.",
 }
 
 
@@ -52,7 +52,7 @@ def plain_notes(notes):
         m = _NO_LABELS_FILE.search(n)
         if m:
             n = (f"The labels file {m['path']} does not exist yet. Save the "
-                 "labels on the Label step before Run check.")
+                 "labels on the Label step before Run audit.")
         out.append(n)
     return out
 

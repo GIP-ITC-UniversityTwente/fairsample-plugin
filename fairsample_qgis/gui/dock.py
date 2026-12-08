@@ -120,6 +120,7 @@ class FairSampleDock(QDockWidget):
         self.study_bar = StudyBar()
         self.study_bar.settingsClicked.connect(self.open_health_dialog)
         self.study_bar.homeClicked.connect(self.leave_study)
+        self.study_bar.switchModeClicked.connect(self._switch_mode)
         self.save_state = self.study_bar.save_state
         lay.addWidget(self.study_bar)
 
@@ -182,6 +183,13 @@ class FairSampleDock(QDockWidget):
         self.sample_page.set_fixed(on)
         if on and STEPS[self.step] in FIXED_STEPS:
             self.go_to(STEPS.index("Product"))
+
+    def _switch_mode(self):
+        """Header chip: reopen the same study in the other mode. Same study
+        file, sample and labels; Recent remembers the new mode."""
+        if self.study_path:
+            self._enter_study(MODE_PLAN if self.mode == MODE_CHECK else MODE_CHECK,
+                              self.study_path, self.study_bar.name.text())
 
     def _open_in_plan(self):
         """Sample step, Check mode: change the sample in Plan mode."""
@@ -270,7 +278,7 @@ class FairSampleDock(QDockWidget):
         self.next_btn = QPushButton(tr("Next"))
         self.back_btn.clicked.connect(lambda: self.go_to(self.step - 1))
         self.next_btn.clicked.connect(lambda: self.go_to(self.step + 1))
-        self.check_btn = QPushButton(tr("Run check"))
+        self.check_btn = QPushButton(tr("Run audit"))
         self.check_btn.setToolTip(tr("Measure the dataset against the reference "
                                   "(runs in the background; Cancel in the "
                                      "task list)"))
@@ -466,9 +474,11 @@ class FairSampleDock(QDockWidget):
         self.sample_page.set_study(path)
         self.label_page.set_study(path)
         self.study_bar.set_study(
-            name, tr("Check") if mode == MODE_CHECK else tr("Plan"),
-            tr("Check an existing dataset") if mode == MODE_CHECK
-            else tr("Plan where to collect samples"))
+            name, tr("Audit") if mode == MODE_CHECK else tr("Plan"),
+            tr("Audit an existing dataset") if mode == MODE_CHECK
+            else tr("Plan where to collect samples"),
+            tr("Switch to Plan mode") if mode == MODE_CHECK
+            else tr("Switch to Audit mode"))
         self.drawer.show_file(path)
         check = mode == MODE_CHECK
         self.check_btn.setVisible(check)
@@ -493,7 +503,7 @@ class FairSampleDock(QDockWidget):
         self.go_to(STEPS.index("Product"))
         self.map_page.status.setText(tr(
             "Your drawn outlines are filled in as the reference. Choose the "
-            "dataset you are checking, then save."))
+            "dataset you are auditing, then save."))
 
     def leave_study(self):
         """Back to the start screen. Outlines being drawn are saved first
@@ -584,7 +594,7 @@ class FairSampleDock(QDockWidget):
         box = QMessageBox(self)
         box.setWindowTitle(tr("Open study"))
         box.setText(tr("How do you want to work with this study?"))
-        check = box.addButton(tr("Check an existing dataset"),
+        check = box.addButton(tr("Audit an existing dataset"),
                               QMessageBox.ButtonRole.AcceptRole)
         plan = box.addButton(tr("Plan where to collect samples"),
                              QMessageBox.ButtonRole.AcceptRole)

@@ -76,7 +76,7 @@ class FieldLabelPage(QWidget):
         lay.addWidget(self.map_box)
         self.save_btn = QPushButton(tr("Save a copy of the labels..."))
         self.save_btn.setToolTip(tr(
-            "Optional. Run check writes the labels file itself from your "
+            "Optional. Run audit writes the labels file itself from your "
             "labelling."))
         self.save_btn.clicked.connect(self.save_file)
         lay.addWidget(self.save_btn)

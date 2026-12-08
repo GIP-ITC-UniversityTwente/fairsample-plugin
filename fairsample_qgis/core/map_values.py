@@ -134,7 +134,7 @@ def _inputs(study_path, src: MapSource):
     """(sample, ctx, map path, kwargs for the library) or a plain refusal."""
     path = map_path(study_path)
     if not path:
-        raise FieldLabelError(tr("Choose the dataset you want to check first "
+        raise FieldLabelError(tr("Choose the dataset you want to audit first "
                                  "(under 'Dataset and reference')."))
     if not os.path.exists(path):
         raise FieldLabelError(tr("The dataset file could not be found: %1")

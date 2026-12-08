@@ -45,8 +45,8 @@ class MapReferencePage(QWidget):
         self.after_map = None
         lay = QVBoxLayout(self)
         lay.addWidget(QLabel(tr("<b>Dataset and reference</b><br>Which dataset "
-                             "are you checking, and what is it checked "
-                                "against?")))
+                             "are you auditing, and what is it compared "
+                                "with?")))
         form = QFormLayout()
         self.pred = self._file_row(form, "Dataset being checked *")
         # Only for map types FairSample can download (set_task).

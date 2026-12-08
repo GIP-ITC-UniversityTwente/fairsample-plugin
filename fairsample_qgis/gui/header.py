@@ -5,7 +5,7 @@ below). Colours come from the QGIS palette, so light and dark themes both
 work; no traffic-light colours (they mean results elsewhere)."""
 from qgis.PyQt.QtCore import QPointF, QRectF, Qt, pyqtSignal
 from qgis.PyQt.QtGui import QPainter, QPainterPath, QPalette, QPen
-from qgis.PyQt.QtWidgets import (QFrame, QHBoxLayout, QLabel, QSizePolicy,
+from qgis.PyQt.QtWidgets import (QFrame, QHBoxLayout, QLabel, QMenu, QSizePolicy,
                                  QToolButton, QVBoxLayout, QWidget)
 
 from .i18n import tr
@@ -43,13 +43,14 @@ QFrame#fsLink {
 """
 
 CHIP_CSS = """
-QLabel#fsChip {
+QToolButton#fsChip {
     border: 1px solid palette(highlight);
     border-radius: 9px;
     padding: 1px 8px;
     color: palette(highlight);
     font-weight: 600;
 }
+QToolButton#fsChip::menu-indicator { subcontrol-position: right center; }
 """
 
 
@@ -60,9 +61,11 @@ def _muted(widget):
 
 class StudyBar(QWidget):
     """'STUDY' caption, the study name, a 'Studies' button back to the start
-    screen, a mode chip and the settings cog."""
+    screen, a mode chip (a menu to switch the study to the other mode) and
+    the settings cog."""
     settingsClicked = pyqtSignal()
     homeClicked = pyqtSignal()
+    switchModeClicked = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -97,9 +100,15 @@ class StudyBar(QWidget):
         self.home.clicked.connect(self.homeClicked)
         self.home.setVisible(False)
         lay.addWidget(self.home, 0, Qt.AlignmentFlag.AlignVCenter)
-        self.chip = QLabel("")
+        self.chip = QToolButton()
         self.chip.setObjectName("fsChip")
         self.chip.setStyleSheet(CHIP_CSS)
+        self.chip.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.chip.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        menu = QMenu(self.chip)
+        self.switch_action = menu.addAction("")
+        self.switch_action.triggered.connect(self.switchModeClicked)
+        self.chip.setMenu(menu)
         self.chip.setVisible(False)
         lay.addWidget(self.chip, 0, Qt.AlignmentFlag.AlignVCenter)
         self.save_state = QLabel("")
@@ -114,8 +123,9 @@ class StudyBar(QWidget):
         self.cog.clicked.connect(self.settingsClicked)
         lay.addWidget(self.cog, 0, Qt.AlignmentFlag.AlignVCenter)
 
-    def set_study(self, name, mode_text, mode_tip):
-        """``name`` None = no study open."""
+    def set_study(self, name, mode_text, mode_tip, switch_text=""):
+        """``name`` None = no study open. ``switch_text`` names the chip's
+        menu entry that reopens the study in the other mode."""
         if name is None:
             self.caption.setVisible(False)
             self.name.setText(tr("No study open"))
@@ -128,6 +138,7 @@ class StudyBar(QWidget):
         self.name.setToolTip(name)
         self.chip.setText(mode_text)
         self.chip.setToolTip(mode_tip)
+        self.switch_action.setText(switch_text)
         self.chip.setVisible(True)
         self.home.setVisible(True)
 

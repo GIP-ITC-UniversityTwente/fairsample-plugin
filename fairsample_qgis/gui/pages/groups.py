@@ -289,7 +289,7 @@ class GroupsPage(QWidget):
         self.on_saved = None
         lay = QVBoxLayout(self)
         lay.addWidget(QLabel(
-            tr("Which communities do you want to "
+            tr("Which socio-economic or geographic areas do you want to "
                "compare?<br>The sample will cover each group fairly, and "
                "results are reported per group.")))
         inner = QWidget()

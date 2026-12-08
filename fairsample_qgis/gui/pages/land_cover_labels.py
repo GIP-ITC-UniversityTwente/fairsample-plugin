@@ -514,10 +514,10 @@ class LandCoverLabelPage(QWidget):
         ).replace("%1", str(n)).replace("%2", path)
         if maps is None:
             text += " " + tr("The dataset's shares are NOT in the file, so the "
-                             "check cannot use it yet: %1").replace("%1", why)
+                             "audit cannot use it yet: %1").replace("%1", why)
         else:
             r = pg.use_labels(self.study_path, path)
-            text += " " + (tr("The check will use this file.") if r.ok
+            text += " " + (tr("The audit will use this file.") if r.ok
                            else r.message)
         self.status.setText(text)
         return True

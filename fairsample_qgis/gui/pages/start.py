@@ -15,12 +15,13 @@ MODE_PLAN = "plan"
 
 # mode, card title, one-sentence description, New button
 MODES = [
-    (MODE_CHECK, tr_noop("Check an existing dataset"),
+    (MODE_CHECK, tr_noop("Audit an existing dataset"),
      tr_noop("Find out whether a dataset (for example building footprints from AI) "
-             "works equally well for different communities."),
-     tr_noop("New check")),
+             "works equally well for different socio-economic or geographic areas."),
+     tr_noop("New audit")),
     (MODE_PLAN, tr_noop("Plan where to collect samples"),
-     tr_noop("Get a list of places to label so every community is covered fairly."),
+     tr_noop("Get a list of places to label so every socio-economic or geographic area is "
+             "covered fairly."),
      tr_noop("New plan")),
 ]
 
@@ -69,18 +70,21 @@ class StartPage(QWidget):
         self._recent_items = []
 
     def set_recent(self, items):
-        """``items``: [{path, mode, name}], newest first (core.recent). Each
-        row is a link that reopens the study in the mode it was used in; the
-        full path shows on hover."""
+        """``items``: [{path, mode, name}], newest first (core.recent). The
+        name reopens the study in the mode it was last used in (shown in bold);
+        'check' and 'plan' open it in that mode. The full path shows on hover."""
         self._recent_items = list(items)
         if not items:
             self.recent.setText(tr("Recent: none yet"))
             return
         rows = []
         for i, it in enumerate(items):
-            mode = tr("check") if it["mode"] == MODE_CHECK else tr("plan")
+            modes = []
+            for m, word in ((MODE_CHECK, tr("audit")), (MODE_PLAN, tr("plan"))):
+                link = f"<a href='{i}:{m}'>{_esc(word)}</a>"
+                modes.append(f"<b>{link}</b>" if it["mode"] == m else link)
             rows.append(f"<tr><td><a href='{i}'>{_esc(it['name'] or it['path'])}</a>"
-                        f"</td><td style='padding-left:16px'>{_esc(mode)}</td></tr>")
+                        f"</td><td style='padding-left:16px'>{' '.join(modes)}</td></tr>")
         self.recent.setText("<b>" + _esc(tr("Recent:")) + "</b>"
                             "<table cellspacing='2'>" + "".join(rows) + "</table>")
 
@@ -94,14 +98,17 @@ class StartPage(QWidget):
 
     def _item(self, href):
         try:
-            return self._recent_items[int(href)]
+            return self._recent_items[int(str(href).split(":")[0])]
         except (ValueError, IndexError):
             return None
 
     def _recent_clicked(self, href):
         it = self._item(href)
-        if it:
-            self.openRecent.emit(it["path"], it["mode"])
+        if not it:
+            return
+        mode = str(href).partition(":")[2]
+        self.openRecent.emit(it["path"], mode if mode in (MODE_CHECK, MODE_PLAN)
+                             else it["mode"])
 
     def _recent_hovered(self, href):
         it = self._item(href)

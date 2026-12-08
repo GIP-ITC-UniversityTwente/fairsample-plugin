@@ -18,7 +18,7 @@ NONE_DATA = ""
 
 class MapClassBox(QGroupBox):
     def __init__(self, damage=True, parent=None):
-        super().__init__(tr("The dataset's class (read when you run the check)"),
+        super().__init__(tr("The dataset's class (read when you run the audit)"),
                          parent)
         self.damage = damage
         self.study_path = None
@@ -83,7 +83,7 @@ class MapClassBox(QGroupBox):
                                      "of each class is set under 'Classes' "
                                      "on the Product step."))
             else:
-                self.hint.setText(tr("Only read when you run the check, so "
+                self.hint.setText(tr("Only read when you run the audit, so "
                                      "the dataset's answer is never shown while "
                                      "you label."))
         finally:

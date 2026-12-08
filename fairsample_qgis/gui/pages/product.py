@@ -202,7 +202,7 @@ class ProductPage(QWidget):
     def set_mode(self, check):
         self.check_mode = check
         self.header.setText(
-            tr("What dataset are you checking?")
+            tr("What dataset are you auditing?")
             if check else
             tr("What kind of dataset are the samples "
                "for?"))

@@ -74,7 +74,7 @@ def unsupported_reason(task) -> str:
         return tr("For Land cover you give a class to each of the points "
                   "in every place (the point grid), not one class per "
                   "place. Place-by-place class buttons do not apply.")
-    return tr("This kind of check has no place-by-place labels.")
+    return tr("This kind of audit has no place-by-place labels.")
 
 
 def study_classes(study_path) -> list:
@@ -349,7 +349,7 @@ def check_ready(study_path) -> str:
         msgs.append(tr(
             "Places marked \"Can't tell\": %1 (place %2). How "
             "they are treated waits on the method decision, "
-            "so the check cannot run yet. Give them a class on the "
+            "so the audit cannot run yet. Give them a class on the "
             "Label step if you can now.")
             .replace("%1", str(k.skipped))
             .replace("%2", sess.places_marked()))

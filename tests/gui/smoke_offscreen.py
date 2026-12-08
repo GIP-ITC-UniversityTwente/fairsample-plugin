@@ -221,9 +221,9 @@ def dock_walk(mode):
     ensure(d.mode == mode)
     # labels name the mode (check the map / collect samples), never mixed
     check = mode == MODE_CHECK
-    ensure(("check the dataset" in d.area_page.header.text()) == check,
+    ensure(("audit the dataset" in d.area_page.header.text()) == check,
            "Area header does not follow the mode")
-    ensure(("check inside" in d.area_page.keep_title.text()) == check,
+    ensure(("audit inside" in d.area_page.keep_title.text()) == check,
            "Area 'only ... inside' does not follow the mode")
     ensure(("place to check" in d.product_page.size_label.text()) == check,
            "Product size question does not follow the mode")
@@ -304,6 +304,15 @@ def dock_start_screen():
     d._enter_study(MODE_PLAN, STUDY, "study")
     ensure(d.views.currentIndex() == 1 and not d.study_bar.home.isHidden(),
            "Studies button missing in a study")
+    # the mode chip switches the same study to the other mode and back
+    ensure(d.study_bar.switch_action.text() == "Switch to Audit mode",
+           d.study_bar.switch_action.text())
+    d.study_bar.switch_action.trigger()
+    ensure(d.mode == MODE_CHECK and d.study_path == STUDY
+           and d.study_bar.switch_action.text() == "Switch to Plan mode",
+           "chip did not switch to Check mode")
+    d.study_bar.switch_action.trigger()
+    ensure(d.mode == MODE_PLAN, "chip did not switch back to Plan mode")
     d.study_bar.home.click()
     ensure(d.views.currentIndex() == 0, "Studies did not go back to start")
     ensure(d.study_bar.chip.isHidden(), "mode chip left on the start screen")
@@ -404,7 +413,7 @@ def dock_design_run_loads_label():
     ensure(d.label_page.elsewhere.isHidden(), "labels-elsewhere not closed")
     # plan mode: the outlines lead to a check of a map, in Check mode
     from fairsample_qgis.core import digitise as dg
-    ensure(bp.use_btn.text() == "Check a dataset against these outlines",
+    ensure(bp.use_btn.text() == "Audit a dataset against these outlines",
            "plan-mode button: " + bp.use_btn.text())
     bp.use_reference()
     ensure(d.mode == MODE_CHECK, "study not reopened in Check mode")
@@ -858,7 +867,7 @@ def field_labels_page():
     ensure(os.path.exists(fl.labelling_path(dmg)), "progress not saved")
     out = os.path.join(WORK, "fl_labels.csv")
     ensure("copy" in f.save_btn.text()
-           and "run the check" in f.map_box.title(),
+           and "run the audit" in f.map_box.title(),
            "Damage: Run check writes the labels file, saving is a copy")
     ensure(f.export_to(out), f.status.text())
     ensure(open(out, encoding="utf-8").readline().strip()
@@ -1071,7 +1080,7 @@ def results_page():
     ensure(p.table.rowCount() > 0, "headline table empty")
     ensure(p.show_design_only(OUT, "testburg"), "design-only failed")
     ensure(p.table.rowCount() > 0, "design table empty")
-    ensure("Run check" not in p.design_note.text(),
+    ensure("Run audit" not in p.design_note.text(),
            "plan mode design table names Run check")
     ensure(p.show_design_only(OUT, "testburg", check=True)
            and "Label step" in p.design_note.text(),
@@ -1267,6 +1276,15 @@ def start_page():
     ensure("<a href='1'>Y</a>" in p.recent.text(), p.recent.text())
     ensure(p.mode_of("C:/a/x.yaml") == MODE_PLAN and p.mode_of("C:/b.yaml") is None,
            "mode_of")
+    # each row offers both modes; the last one used is bold
+    ensure("<b><a href='0:plan'>" in p.recent.text()
+           and "<a href='0:check'>" in p.recent.text(), p.recent.text())
+    opened = []
+    p.openRecent.connect(lambda path, mode: opened.append(mode))
+    p._recent_clicked("0")
+    p._recent_clicked("0:check")
+    p._recent_clicked("1:plan")
+    ensure(opened == [MODE_PLAN, MODE_CHECK, MODE_PLAN], f"Recent opened {opened}")
     p.deleteLater()
 
 

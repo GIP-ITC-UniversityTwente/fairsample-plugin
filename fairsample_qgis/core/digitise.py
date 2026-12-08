@@ -244,7 +244,7 @@ def open_session(study_path, reader=None) -> BuildingLabels:
     words. Does not create the outlines file (see :func:`ensure_layer`)."""
     if _task(study_path) != TASK:
         raise FieldLabelError(tr("Drawing outlines is for the Buildings "
-                                 "check only."))
+                                 "audit only."))
     csv_path, side = design_paths(study_path)
     if not csv_path or not os.path.exists(csv_path):
         raise FieldLabelError(tr("Run the design first to get the places "
@@ -258,7 +258,7 @@ def open_session(study_path, reader=None) -> BuildingLabels:
     bad = sorted({v for v in s.labels.values() if v not in (DONE, NONE)})
     if bad:
         raise FieldLabelError(tr(
-            "The saved labelling is for another kind of check. Move "
+            "The saved labelling is for another kind of audit. Move "
             "inputs/labelling.json out of the study folder to start "
             "again."))
     return s
@@ -345,7 +345,7 @@ def check_ready(study_path, reader=None) -> str:
     if cant:
         msgs.append(tr(
             "Places marked \"Can't tell\": %1. How they are treated "
-            "waits on the method decision, so the check cannot run "
+            "waits on the method decision, so the audit cannot run "
             "yet. Draw them, or mark 'No buildings here' if you can now.")
             .replace("%1", str(len(cant))))
     return " ".join(msgs)

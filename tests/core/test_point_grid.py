@@ -179,10 +179,10 @@ def test_reload_by_labels_load():
     assert s2.status(a) == "done" and s2.status(b) == "skipped"
     assert s2.status(c) == "open" and s2.order == s.order
     assert s2.kind(a) == "complete"
-    # a file from another kind of check is refused
+    # a file from another kind of audit is refused
     s.labels[c] = "forest"
     s.save()
-    assert "another kind of check" in _raises(pg.open_session, p)
+    assert "another kind of audit" in _raises(pg.open_session, p)
 
 
 def test_export_has_ref_columns_that_sum_to_one_and_skips_the_rest():

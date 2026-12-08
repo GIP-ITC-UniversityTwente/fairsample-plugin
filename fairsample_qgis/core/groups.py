@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Step 3 Groups: which communities to compare. No Qt.
+"""Step 3 Groups: which socio-economic or geographic areas to compare. No Qt.
 
 The layer catalogue is DATA (``catalogue()``, a list of entries). Which layers
 exist is read from the library: ``fairsample.strata.fetch.GHSL_PRODUCTS`` (the
@@ -300,7 +300,7 @@ ASSIGN_TEXT = {"centroid": "the area under its centre",
 ASSIGN_LABEL = tr_noop("A place belongs to")
 OWN_INPUTS_HINT = (tr_noop("Only if the layer was made from another dataset or model "
                    "(for example google_open_buildings_v3). FairSample then "
-                           "warns if it is too close to the dataset you check. This can "
+                           "warns if it is too close to the dataset you audit. This can "
                            "only add warnings."))
 MIN_LOCKED = (tr_noop("Your settings file sets strata.min_units to {n}. That number "
               "decides which groups are merged and overrides this one. "

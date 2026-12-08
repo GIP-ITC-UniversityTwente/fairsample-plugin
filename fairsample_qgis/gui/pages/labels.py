@@ -32,7 +32,7 @@ class LabelPage(QWidget):
         self.check_note = QLabel(tr(
             "Only needed if you have no reference for the sampled places. "
             "With a reference file chosen on the Product step, go straight to Run "
-            "check."))
+            "audit."))
         self.check_note.setWordWrap(True)
         self.check_note.setVisible(False)
         lay.addWidget(self.check_note)
@@ -262,7 +262,7 @@ class LabelPage(QWidget):
             return []
         r = point_grid.use_labels(self.study_path,
                                   getattr(self, "_loading", ""))
-        text = tr("The check will use this file.") if r.ok else r.message
+        text = tr("The audit will use this file.") if r.ok else r.message
         return ["<br>" + _esc(text)]
 
 

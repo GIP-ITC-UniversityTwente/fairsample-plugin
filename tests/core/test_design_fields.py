@@ -3,6 +3,7 @@
 
 Run: python tests/core/test_design_fields.py (or pytest).
 """
+import re
 import os
 import random
 import sys
@@ -196,7 +197,7 @@ def test_reference_after_draw_notes_in_plain_words():
     }
     for task, raw in raws.items():
         out = library.plain_notes([raw])[0]
-        assert "audit." not in out and "the Label step" in out, (task, out)
+        assert not re.search(r"audit\.\w", out) and "the Label step" in out, (task, out)
     out = library.plain_notes(["audit.labels: no file at labels/x.csv yet; "
                                "it is needed before the report can run"])[0]
-    assert "labels/x.csv" in out and "audit." not in out
+    assert "labels/x.csv" in out and not re.search(r"audit\.\w", out)

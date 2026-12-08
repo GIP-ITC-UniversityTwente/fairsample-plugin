@@ -86,7 +86,7 @@ class BuildingLabelPage(QWidget):
         self.training_note = QLabel(tr(
             "These outlines are training data: they are saved in the study "
             "folder (inputs/reference_buildings.gpkg). Never use them to "
-            "check a dataset trained on them."))
+            "audit a dataset trained on them."))
         self.training_note.setWordWrap(True)
         self.training_note.setVisible(False)
         lay.addWidget(self.training_note)
@@ -105,11 +105,11 @@ class BuildingLabelPage(QWidget):
             self.use_btn.setText(tr("Use my outlines as the reference"))
             self.use_btn.setToolTip("")
         else:
-            self.use_btn.setText(tr("Check a dataset against these outlines"))
+            self.use_btn.setText(tr("Audit a dataset against these outlines"))
             self.use_btn.setToolTip(tr(
                 "Your outlines are saved in the study folder. This opens "
-                "the study in Check mode with them as the reference; you "
-                "then choose the dataset you are checking."))
+                "the study in Audit mode with them as the reference; you "
+                "then choose the dataset you are auditing."))
 
     def set_study(self, path):
         self.study_path = path
@@ -361,11 +361,11 @@ class BuildingLabelPage(QWidget):
             return
         if not dg.map_chosen(self.study_path):
             self.status.setText(tr(
-                "Choose the dataset you are checking under 'Dataset and reference' "
+                "Choose the dataset you are auditing under 'Dataset and reference' "
                 "on the Product step first, then use your outlines as the reference."))
             return
         res = dg.apply_reference(self.study_path)
-        self.status.setText(tr("Saved: the check now uses your outlines "
+        self.status.setText(tr("Saved: the audit now uses your outlines "
                                "as the reference.") if res.ok
                             else res.message)
         self._refresh()

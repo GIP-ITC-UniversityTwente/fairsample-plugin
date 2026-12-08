@@ -54,7 +54,7 @@ class ApplyResult:
 def check_inputs(mr: MapReference) -> str:
     """First missing input in plain words, or '' if complete."""
     if not mr.predicted:
-        return "Choose the dataset you want to check."
+        return "Choose the dataset you want to audit."
     if not mr.reference and not mr.label_here:
         return "Choose your checked reference data."
     files = [("dataset", mr.predicted)]

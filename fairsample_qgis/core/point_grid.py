@@ -278,7 +278,7 @@ def open_session(study_path, reader=None) -> PointLabels:
     words. Does not create the points file (see :func:`ensure_points`)."""
     if digitise._task(study_path) != TASK:
         raise FieldLabelError(tr("The point grid is for the Land cover "
-                                 "check only."))
+                                 "audit only."))
     csv_path, side = digitise.design_paths(study_path)
     if not csv_path or not os.path.exists(csv_path):
         raise FieldLabelError(tr("Run the design first to get the places "
@@ -296,7 +296,7 @@ def open_session(study_path, reader=None) -> PointLabels:
     s.load()
     if any(v != DONE for v in s.labels.values()):
         raise FieldLabelError(tr(
-            "The saved labelling is for another kind of check. Move "
+            "The saved labelling is for another kind of audit. Move "
             "inputs/labelling.json out of the study folder to start "
             "again."))
     return s
@@ -408,7 +408,7 @@ def check_ready(study_path, reader=None) -> str:
         if k["cant_tell"]:
             msgs.append(tr(
                 "Places marked \"Can't tell\": %1. How they are treated "
-                "waits on the method decision, so the check cannot run "
+                "waits on the method decision, so the audit cannot run "
                 "yet. Label their points if you can now.")
                 .replace("%1", str(k["cant_tell"])))
     if not LIBRARY_RUNS_SEMANTIC:
