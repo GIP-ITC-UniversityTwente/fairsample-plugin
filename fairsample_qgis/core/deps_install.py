@@ -34,7 +34,7 @@ FAIRSAMPLE_URL = os.environ.get(
     "FAIRSAMPLE_PIP_URL",
     f"git+https://github.com/{FAIRSAMPLE_REPO}.git@{FAIRSAMPLE_REQUIRED}")
 
-# What the plugin installs, all with --no-deps (M0.2 install plan).
+# What the plugin installs, all with --no-deps.
 RASTERIO_PACKAGES = ["rasterio", "affine", "attrs", "certifi", "click",
                      "click-plugins", "cligj", "pyparsing"]
 INSTALLABLE = {"rasterio": RASTERIO_PACKAGES, "fairsample": [FAIRSAMPLE_URL]}
@@ -45,8 +45,8 @@ INSTALLABLE = {"rasterio": RASTERIO_PACKAGES, "fairsample": [FAIRSAMPLE_URL]}
 # builds in such a folder and MOVES the result into the deps folder, so every
 # installed package keeps that permission. When QGIS ran elevated, the owner
 # is the Administrators group and a normal QGIS session can then not read
-# them: ``import fairsample`` finds an empty namespace package (seen
-# 2026-11-30: "No module named 'fairsample.strata'"). The launcher turns
+# them: ``import fairsample`` finds an empty namespace package (error seen:
+# "No module named 'fairsample.strata'"). The launcher turns
 # os.mkdir's 0o700 into the default mode, so pip's folders inherit the
 # normal permissions of %TEMP%.
 PIP_LAUNCHER = "\n".join([

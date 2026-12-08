@@ -7,7 +7,7 @@ feature per building, in ``audit.reference``. The plugin makes that layer
 local CRS, no attribute fields: the library reads geometry only) and the
 person draws the outlines in it, one sampled place at a time.
 
-What the library does with it (read 2026-11-25, io.per_tile_instance_metrics):
+What the library does with it (io.per_tile_instance_metrics):
 
 * A building belongs to the tile holding its CENTROID (in the design CRS);
   matching runs inside that tile. :func:`count_outlines` uses the same rule

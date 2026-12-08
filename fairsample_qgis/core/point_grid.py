@@ -2,7 +2,7 @@
 """Land cover (``semantic``) labelling by a point grid, place by place.
 No Qt.
 
-What the library reads for Land cover (checked 2026-11-25):
+What the library reads for Land cover:
 per-place class SHARES, one column per class, rows
 summing to 1 (``multiclass.estimate_multiclass(map_cols=, ref_cols=)``).
 The library's ``config.run`` reads them from the table in

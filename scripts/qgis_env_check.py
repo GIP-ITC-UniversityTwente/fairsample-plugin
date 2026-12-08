@@ -1,4 +1,4 @@
-"""FairSample - QGIS Python environment check (milestone M0.2).
+"""FairSample - QGIS Python environment check.
 
 Run INSIDE QGIS 4 (Plugins > Python Console > Show Editor > Open this file > Run),
 or paste into the console:

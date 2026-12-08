@@ -2,7 +2,7 @@
 """Dependency check (read-only). No Qt, no qgis.
 
 QGIS 4.0 ships numpy, scipy, pandas, PyYAML, matplotlib, shapely, pyproj and
-geopandas (M0.2). Only rasterio (+ small pure-Python dependencies) and the
+geopandas. Only rasterio (+ small pure-Python dependencies) and the
 fairsample library itself are missing. They are installed with QGIS's own
 python by a separate installer module that the official build leaves out. The deps folder
 is *appended* to ``sys.path``: anything QGIS ships takes precedence.

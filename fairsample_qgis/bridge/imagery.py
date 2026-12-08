@@ -3,7 +3,7 @@
 
 Labelling needs something to look at. The Label step offers to add Esri
 World Imagery as XYZ tiles at the bottom of the layer list, once. Viewing
-only, with Esri's credit (the service's copyrightText, checked 2026-12-04)
+only, with Esri's credit (the service's copyrightText)
 kept in the layer and shown on the Label step; the person may use their
 own imagery layer instead (then the button is not shown).
 """
