@@ -20,7 +20,7 @@ from ..i18n import tr, tr_noop
 
 _FLT = "Areas (*.gpkg *.geojson *.json *.shp)"
 
-# The labels name the mode (Check an existing map / Plan where to collect
+# The labels name the mode (Check an existing dataset / Plan where to collect
 # samples) so the two are never confused.
 KEEP_CHECK = tr_noop(
     "<b>Only check inside these areas (optional)</b>. Add one row per area, "

@@ -1257,7 +1257,16 @@ def real_design_task():
 def start_page():
     from fairsample_qgis.gui.pages.start import StartPage
     p = StartPage()
-    ensure(p.mode() in (MODE_CHECK, MODE_PLAN), "mode()")
+    got = []
+    p.newStudy.connect(got.append)
+    p.new_buttons[MODE_PLAN].click()
+    p.new_buttons[MODE_CHECK].click()
+    ensure(got == [MODE_PLAN, MODE_CHECK], f"New buttons emit {got}")
+    p.set_recent([{"path": "C:/a/x.yaml", "mode": MODE_PLAN, "name": "X"},
+                  {"path": "C:/a/y.yaml", "mode": MODE_CHECK, "name": "Y"}])
+    ensure("<a href='1'>Y</a>" in p.recent.text(), p.recent.text())
+    ensure(p.mode_of("C:/a/x.yaml") == MODE_PLAN and p.mode_of("C:/b.yaml") is None,
+           "mode_of")
     p.deleteLater()
 
 

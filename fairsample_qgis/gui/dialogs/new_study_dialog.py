@@ -28,7 +28,7 @@ class NewStudyDialog(QDialog):
         self.plan = plan
         self.setWindowTitle(tr("New study: plan where to collect samples")
                             if plan else
-                            tr("New study: check an existing map"))
+                            tr("New study: check an existing dataset"))
         self.result_study = None   # core.new_study.Result on success
         self.study_name = ""
         self._folder_edited = False

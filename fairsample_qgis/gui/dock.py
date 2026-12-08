@@ -467,7 +467,7 @@ class FairSampleDock(QDockWidget):
         self.label_page.set_study(path)
         self.study_bar.set_study(
             name, tr("Check") if mode == MODE_CHECK else tr("Plan"),
-            tr("Check an existing map") if mode == MODE_CHECK
+            tr("Check an existing dataset") if mode == MODE_CHECK
             else tr("Plan where to collect samples"))
         self.drawer.show_file(path)
         check = mode == MODE_CHECK
@@ -565,7 +565,7 @@ class FairSampleDock(QDockWidget):
                                os.path.dirname(path))
         self._enter_study(mode, path, dlg.study_name)
 
-    def _open_study(self, mode):
+    def _open_study(self):
         s = QgsSettings()
         last = s.value(SETTINGS_PREFIX + "last_dir", "")
         path, _ = QFileDialog.getOpenFileName(self, tr("Open study"), last,
@@ -573,8 +573,26 @@ class FairSampleDock(QDockWidget):
         if not path:
             return
         s.setValue(SETTINGS_PREFIX + "last_dir", os.path.dirname(path))
+        mode = self.start.mode_of(path) or self._ask_mode()
+        if not mode:
+            return
         log.info(f"Open study {path}, mode={mode}")
         self._enter_study(mode, path, new_study.study_name(path))
+
+    def _ask_mode(self):
+        """A study file does not record its mode: ask when it is not in Recent."""
+        box = QMessageBox(self)
+        box.setWindowTitle(tr("Open study"))
+        box.setText(tr("How do you want to work with this study?"))
+        check = box.addButton(tr("Check an existing dataset"),
+                              QMessageBox.ButtonRole.AcceptRole)
+        plan = box.addButton(tr("Plan where to collect samples"),
+                             QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(QMessageBox.StandardButton.Cancel)
+        box.exec()
+        clicked = box.clickedButton()
+        return (MODE_CHECK if clicked is check
+                else MODE_PLAN if clicked is plan else None)
 
     def open_health_dialog(self):
         from .dialogs.health_dialog import HealthDialog
