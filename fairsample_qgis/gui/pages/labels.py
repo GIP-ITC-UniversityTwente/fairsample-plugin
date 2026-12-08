@@ -13,6 +13,8 @@ from qgis.PyQt.QtWidgets import (QComboBox, QFileDialog, QFormLayout,
                                  QHBoxLayout, QLabel, QLineEdit, QPushButton,
                                  QToolButton, QVBoxLayout, QWidget)
 
+from qgis.core import QgsProject
+
 from ...bridge import label_task
 from ...core import audit_fields, point_grid
 from .building_labels import BuildingLabelPage
@@ -36,20 +38,41 @@ class LabelPage(QWidget):
         self.check_note.setWordWrap(True)
         self.check_note.setVisible(False)
         lay.addWidget(self.check_note)
-        # Something to look at under the places: offered once, hidden when
-        # the project already has an imagery layer.
-        self.imagery_btn = QPushButton(tr("Add satellite imagery"))
-        self.imagery_btn.setToolTip(tr(
-            "Adds Esri World Imagery under the places (needs internet). "
-            "You can use your own imagery layer instead."))
-        self.imagery_btn.clicked.connect(self.add_imagery)
-        self.imagery_btn.setVisible(False)
-        lay.addWidget(self.imagery_btn)
-        # Esri's terms ask for its credit wherever the imagery is shown
+        # Something to look at under the places: one Background list with
+        # the built-in backgrounds and the person's own layers.
+        brow = QHBoxLayout()
+        brow.addWidget(QLabel(tr("Background:")))
+        self.background = QComboBox()
+        self.background.setToolTip(tr(
+            "What to show under the places while you label. Choosing one "
+            "hides the other backgrounds in the list."))
+        self.background.activated.connect(self._background_chosen)
+        brow.addWidget(self.background, 1)
+        lay.addLayout(brow)
+        self.background_hint = QLabel(tr(
+            "For satellite imagery, add it to the project as an XYZ layer "
+            "(Browser panel: XYZ Tiles, New Connection), then choose it "
+            "here. Use only imagery whose terms allow your use."))
+        self.background_hint.setWordWrap(True)
+        lay.addWidget(self.background_hint)
+        # the source's credit, wherever the background is shown
         self.imagery_credit = QLabel("")
         self.imagery_credit.setWordWrap(True)
         self.imagery_credit.setVisible(False)
         lay.addWidget(self.imagery_credit)
+        self.osm_note = QLabel(tr(
+            "OpenStreetMap is for finding your way. Draw what you see on the "
+            "imagery, not the OpenStreetMap outlines. If the dataset you "
+            "audit comes from OpenStreetMap, do not use it here."))
+        self.osm_note.setWordWrap(True)
+        self.osm_note.setVisible(False)
+        lay.addWidget(self.osm_note)
+        try:
+            prj = QgsProject.instance()
+            prj.layersAdded.connect(self._layers_changed)
+            prj.layersRemoved.connect(self._layers_changed)
+        except Exception:  # noqa: BLE001 - outside QGIS (tests)
+            pass
         self.field_page = FieldLabelPage(iface)
         lay.addWidget(self.field_page)
         self.building_page = BuildingLabelPage(iface)
@@ -148,36 +171,70 @@ class LabelPage(QWidget):
 
     def enter(self):
         """The Label step is shown: the places as outlines (the points and
-        imagery below must show) and the imagery button when needed. A
+        the background below must show) and the Background list. A
         convenience that never raises."""
         try:
-            from ...bridge import design_layers, imagery
+            from ...bridge import design_layers
             design_layers.label_view()
-            self.imagery_btn.setVisible(not imagery.has_imagery())
-            self._show_credit()
         except Exception:  # noqa: BLE001
             pass
+        self.fill_backgrounds()
 
-    def _show_credit(self):
-        from ...bridge import imagery
-        on = imagery.ours_in_project()
-        self.imagery_credit.setText(tr(
-            "Imagery: %1. Keep this credit on screenshots or maps you "
-            "share.").replace("%1", imagery.ATTRIBUTION) if on else "")
-        self.imagery_credit.setVisible(on)
+    def _excluded(self):
+        """The dataset being audited is never a background (blind
+        labelling)."""
+        if not self.study_path:
+            return ()
+        try:
+            from ...core import map_reference
+            return (map_reference.read_saved(self.study_path).predicted,)
+        except Exception:  # noqa: BLE001
+            return ()
 
-    def add_imagery(self):
-        from ...bridge import imagery
-        layer = imagery.add_imagery()
-        if layer is None:
-            self.imagery_btn.setToolTip(tr(
-                "The imagery could not be added. Check the internet "
-                "connection, or add your own imagery layer."))
+    def fill_backgrounds(self):
+        """Fill the Background list and select what is shown now."""
+        try:
+            from ...bridge import imagery
+            items = imagery.choices(exclude=self._excluded())
+            now = imagery.current(exclude=self._excluded())
+        except Exception:  # noqa: BLE001
             return
-        self.imagery_btn.setVisible(False)
-        self._show_credit()
-        if self.iface:
-            self.iface.mapCanvas().refresh()
+        self.background.blockSignals(True)
+        self.background.clear()
+        self.background.addItem(tr("None"), imagery.NONE)
+        for key, title in items:
+            self.background.addItem(title, key)
+        self.background.setCurrentIndex(max(0, self.background.findData(now)))
+        self.background.blockSignals(False)
+        self._show_credit(now)
+
+    def _layers_changed(self, *_):
+        if self.isVisible():
+            self.fill_backgrounds()
+
+    def _background_chosen(self, index):
+        from ...bridge import imagery
+        key = self.background.itemData(index)
+        layer = imagery.show(key, exclude=self._excluded())
+        if layer is False:
+            self.background_hint.setText(tr(
+                "The background could not be added. Check the internet "
+                "connection, or add your own imagery layer."))
+        self.fill_backgrounds()
+        canvas = self.iface.mapCanvas() if self.iface else None
+        if canvas is not None:
+            canvas.refresh()
+
+    def _show_credit(self, key):
+        from ...bridge import imagery
+        text = imagery.credit(key) if key else ""
+        self.imagery_credit.setText(tr(
+            "Credit: %1. Keep this credit on screenshots or maps you "
+            "share.").replace("%1", text) if text else "")
+        self.imagery_credit.setVisible(bool(text))
+        task = (audit_fields.read_task(self.study_path)
+                if self.study_path else None)
+        self.osm_note.setVisible(imagery.is_map(key) and task == "instance")
 
     def set_mode(self, check):
         self._check = bool(check)

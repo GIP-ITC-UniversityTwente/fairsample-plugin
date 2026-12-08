@@ -1384,72 +1384,87 @@
         <translation>Hoe is deze groep gemaakt en wat zijn de beperkingen?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="32"/>
+        <location filename="../gui/pages/labels.py" line="34"/>
         <source>Only needed if you have no reference for the sampled places. With a reference file chosen on the Product step, go straight to Run audit.</source>
         <translation>Alleen nodig als u geen referentie hebt voor de steekproefplekken. Met een referentiebestand gekozen bij de stap 'Product' gaat u meteen naar "Audit uitvoeren".</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="41"/>
-        <source>Add satellite imagery</source>
-        <translation>Satellietbeelden toevoegen</translation>
+        <location filename="../gui/pages/labels.py" line="46"/>
+        <source>What to show under the places while you label. Choosing one hides the other backgrounds in the list.</source>
+        <translation>Wat onder de plekken wordt getoond terwijl u labelt. Als u er een kiest, worden de andere achtergronden in de lijst verborgen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="42"/>
-        <source>Adds Esri World Imagery under the places (needs internet). You can use your own imagery layer instead.</source>
-        <translation>Voegt Esri World Imagery toe onder de plekken (internet nodig). U kunt ook uw eigen beeldlaag gebruiken.</translation>
+        <location filename="../gui/pages/labels.py" line="52"/>
+        <source>For satellite imagery, add it to the project as an XYZ layer (Browser panel: XYZ Tiles, New Connection), then choose it here. Use only imagery whose terms allow your use.</source>
+        <translation>Voeg satellietbeelden toe aan het project als XYZ-laag (Browserpaneel: XYZ Tiles, Nieuwe verbinding) en kies ze hier. Gebruik alleen beelden waarvan de voorwaarden uw gebruik toestaan.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="62"/>
+        <location filename="../gui/pages/labels.py" line="63"/>
+        <source>OpenStreetMap is for finding your way. Draw what you see on the imagery, not the OpenStreetMap outlines. If the dataset you audit comes from OpenStreetMap, do not use it here.</source>
+        <translation>OpenStreetMap is om de weg te vinden. Teken wat u op de beelden ziet, niet de contouren van OpenStreetMap. Als de dataset die u audit uit OpenStreetMap komt, gebruik het hier dan niet.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="85"/>
         <source>Labels made elsewhere</source>
         <translation>Elders gemaakte labels</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="87"/>
+        <location filename="../gui/pages/labels.py" line="110"/>
         <source>Column with the dataset's class</source>
         <translation>Kolom met de klasse van de dataset</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="88"/>
+        <location filename="../gui/pages/labels.py" line="111"/>
         <source>Column with the checked class</source>
         <translation>Kolom met de gecontroleerde klasse</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="94"/>
+        <location filename="../gui/pages/labels.py" line="117"/>
         <source>Load labels</source>
         <translation>Labels laden</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="117"/>
+        <location filename="../gui/pages/labels.py" line="140"/>
         <source>Choose file</source>
         <translation>Bestand kiezen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="236"/>
+        <location filename="../gui/pages/labels.py" line="204"/>
+        <source>None</source>
+        <translation>Geen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="292"/>
         <source>Loading...</source>
         <translation>Laden...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="265"/>
+        <location filename="../gui/pages/labels.py" line="321"/>
         <source>The audit will use this file.</source>
         <translation>De audit gebruikt dit bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="70"/>
+        <location filename="../gui/pages/labels.py" line="44"/>
+        <source>Background:</source>
+        <translation>Achtergrond:</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/labels.py" line="93"/>
         <source>Load the labels you interpreted for the sample tiles. Each row must keep the &lt;i&gt;unit_id&lt;/i&gt; from the sample file.</source>
         <translation>Laad de labels die u voor de steekproefplekken hebt geïnterpreteerd. Elke rij moet de &lt;i&gt;unit_id&lt;/i&gt; uit het steekproefbestand behouden.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="173"/>
-        <source>The imagery could not be added. Check the internet connection, or add your own imagery layer.</source>
-        <translation>De beelden konden niet worden toegevoegd. Controleer de internetverbinding of voeg uw eigen beeldlaag toe.</translation>
+        <location filename="../gui/pages/labels.py" line="220"/>
+        <source>The background could not be added. Check the internet connection, or add your own imagery layer.</source>
+        <translation>De achtergrond kon niet worden toegevoegd. Controleer de internetverbinding of voeg uw eigen beeldlaag toe.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="164"/>
-        <source>Imagery: %1. Keep this credit on screenshots or maps you share.</source>
-        <translation>Beelden: %1. Laat deze bronvermelding staan op schermafbeeldingen of kaarten die u deelt.</translation>
+        <location filename="../gui/pages/labels.py" line="230"/>
+        <source>Credit: %1. Keep this credit on screenshots or maps you share.</source>
+        <translation>Bron: %1. Houd deze bronvermelding op schermafbeeldingen of kaarten die u deelt.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="232"/>
+        <location filename="../gui/pages/labels.py" line="288"/>
         <source>Not loaded.</source>
         <translation>Niet geladen.</translation>
     </message>
@@ -2054,37 +2069,37 @@
         <translation>Krijg een lijst met te labelen plekken zodat elk sociaal-economisch of geografisch gebied eerlijk wordt bestreken.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="24"/>
+        <location filename="../gui/pages/start.py" line="25"/>
         <source>New plan</source>
         <translation>Nieuw plan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="37"/>
+        <location filename="../gui/pages/start.py" line="38"/>
         <source>&lt;h3&gt;Welcome to FairSample&lt;/h3&gt;What do you want to do?</source>
         <translation>&lt;h3&gt;Welkom bij FairSample&lt;/h3&gt;Wat wilt u doen?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="57"/>
+        <location filename="../gui/pages/start.py" line="58"/>
         <source>Open study...</source>
         <translation>Studie openen...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="63"/>
+        <location filename="../gui/pages/start.py" line="64"/>
         <source>Recent: none yet</source>
         <translation>Recent: nog geen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="82"/>
+        <location filename="../gui/pages/start.py" line="83"/>
         <source>audit</source>
         <translation>audit</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="82"/>
+        <location filename="../gui/pages/start.py" line="83"/>
         <source>plan</source>
         <translation>planning</translation>
     </message>
     <message>
-        <location filename="../gui/pages/start.py" line="87"/>
+        <location filename="../gui/pages/start.py" line="88"/>
         <source>Recent:</source>
         <translation>Recent:</translation>
     </message>

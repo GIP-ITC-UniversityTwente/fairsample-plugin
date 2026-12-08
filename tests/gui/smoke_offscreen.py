@@ -691,8 +691,8 @@ def map_classes_on_step_2():
 
 def label_step_view():
     """The Label step shows the places as outlines with the frame off (the
-    points and imagery below must show); the imagery button adds Esri World
-    Imagery once, at the bottom; class buttons wrap onto rows."""
+    points and background below must show); the Background list adds
+    OpenStreetMap at the bottom and switches to the person's own layer; class buttons wrap onto rows."""
     from qgis.core import QgsProject, QgsSingleSymbolRenderer
     from qgis.PyQt.QtCore import Qt
     from fairsample_qgis.bridge import design_layers, imagery
@@ -711,22 +711,38 @@ def label_step_view():
     ensure(isinstance(sample.renderer(), QgsSingleSymbolRenderer)
            and sample.renderer().symbol().symbolLayer(0).brushStyle()
            == Qt.BrushStyle.NoBrush, "sampled places still filled")
-    if imagery.has_imagery():
-        raise Skip("the project already has an imagery layer")
-    ensure(not pg.imagery_btn.isHidden(), "imagery button hidden")
-    lyr = imagery.add_imagery()
-    if lyr is None:
+    # the Background list: None first, then OpenStreetMap
+    ensure(pg.background.itemData(0) == imagery.NONE
+           and pg.background.findData("osm") == 1, "Background list")
+    pg._background_chosen(pg.background.findData("osm"))
+    osm = imagery._layer_for("osm", proj)
+    if osm is None:
         raise Skip("no XYZ provider in this QGIS")
-    ensure(root.children()[-1].layerId() == lyr.id(), "imagery not last")
-    pg.enter()
-    ensure(pg.imagery_btn.isHidden(), "button shown with imagery there")
+    ensure(root.children()[-1].layerId() == osm.id(), "background not last")
+    ensure(imagery.current() == "osm"
+           and pg.background.currentData() == "osm", "OSM not chosen")
     ensure(not pg.imagery_credit.isHidden()
-           and "Source: Esri, Vantor" in pg.imagery_credit.text(),
-           "imagery credit: " + pg.imagery_credit.text())
-    ensure(imagery.ATTRIBUTION in lyr.metadata().rights(), "credit in metadata")
-    proj.removeMapLayer(lyr.id())
+           and "OpenStreetMap contributors" in pg.imagery_credit.text(),
+           "credit: " + pg.imagery_credit.text())
+    ensure("OpenStreetMap contributors" in "".join(osm.metadata().rights()),
+           "credit in metadata")
+    # the person's own XYZ layer is listed; choosing it hides OpenStreetMap
+    from qgis.core import QgsRasterLayer
+    own = QgsRasterLayer("type=xyz&url=https://example.invalid/{z}/{x}/{y}.png"
+                         "&zmin=0&zmax=19", "My imagery", "wms")
+    proj.addMapLayer(own)
     pg.enter()
-    ensure(pg.imagery_credit.isHidden(), "credit shown without the imagery")
+    i = pg.background.findData(own.id())
+    ensure(i > 1, "own layer not listed")
+    pg._background_chosen(i)
+    ensure(root.findLayer(own.id()).isVisible()
+           and not root.findLayer(osm.id()).isVisible(), "own layer not shown alone")
+    ensure(pg.imagery_credit.isHidden(), "credit shown for a layer without one")
+    pg._background_chosen(0)
+    ensure(not root.findLayer(own.id()).isVisible()
+           and not root.findLayer(osm.id()).isVisible(), "None left a background on")
+    proj.removeMapLayer(own.id())
+    proj.removeMapLayer(osm.id())
     design_layers.release(os.path.join(OUT, "testburg_design.gpkg"))
     ensure(CLASS_COLS == 4, "class rows")
     pg.deleteLater()
