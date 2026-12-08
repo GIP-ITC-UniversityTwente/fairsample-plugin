@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Notes on a group or a place (ADR-17 route 4, UR-14).
+"""Notes on a group or a place.
 
 A note is text only. It never changes a number and cannot add or edit a
-place (invariant #18): a place note is accepted only for a place that is
+place: a place note is accepted only for a place that is
 already in the design. All checking is in ``core.notes``.
 """
 from qgis.PyQt.QtCore import Qt
@@ -69,7 +69,8 @@ class NotesDialog(QDialog):
         try:
             self._groups = notes.groups(res)
         except Exception as exc:  # unreadable sidecar: say so, stay usable
-            self._say(tr("Could not read the groups: {error}").format(error=exc), error=True)
+            self._say(tr("Could not read the groups: {error}").format(
+                error=exc), error=True)
         self._fill_keys()
         self._refresh()
 
@@ -121,7 +122,8 @@ class NotesDialog(QDialog):
         except notes.NotesError as exc:
             self._say(str(exc), error=True)
             return False
-        self._say(tr("Saved the note on {kind} {key}.").format(kind=note.kind, key=note.key))
+        self._say(tr("Saved the note on {kind} {key}.").format(
+            kind=note.kind, key=note.key))
         self._refresh()
         return True
 

@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Installation health check (ADR-18, risks R1 and R5). No Qt, no qgis.
+"""Installation health check. No Qt, no qgis.
 
 ``run_health`` returns plain-language ``Line`` objects. Every probe is isolated:
 an exception in one becomes a failed line and the others still run. Anything
 that loads native DLLs (rasterio, pyproj, geopandas next to QGIS's GDAL/PROJ)
-runs in a subprocess, so a DLL clash cannot take QGIS down (ADR-07, R1).
+runs in a subprocess, so a DLL clash cannot take QGIS down.
 Reports are redacted: the home folder becomes ``~``.
 """
 import json
@@ -253,7 +253,7 @@ def _foreign(path, own_roots):
 
 
 def probe_proj_env(env=None, own_roots=None):
-    """R5: a PROJ_LIB / PROJ_DATA from another program (e.g. PostGIS)."""
+    """A PROJ_LIB / PROJ_DATA from another program (e.g. PostGIS)."""
     env = os.environ if env is None else env
     roots = own_roots if own_roots is not None else [
         sys.prefix, sys.base_prefix, env.get("QGIS_PREFIX_PATH", ""),

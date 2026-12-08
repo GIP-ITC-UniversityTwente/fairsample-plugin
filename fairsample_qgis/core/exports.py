@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Copies of a run's output files for "Save as..." (ADR-16). No Qt.
+"""Copies of a run's output files for "Save as...". No Qt.
 
 Nothing is recomputed: each export is a byte copy of a file the library wrote.
-PDF is not offered yet (QGIS print layout, milestone M4).
+PDF is not offered yet (QGIS print layout).
 """
 from __future__ import annotations
 

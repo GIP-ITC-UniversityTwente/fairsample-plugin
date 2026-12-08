@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Dependency dialog: status per package and a one-click install (ADR-03/18)."""
+"""Dependency dialog: status per package and a one-click install."""
 from qgis.core import QgsApplication, QgsTask
 from qgis.PyQt.QtCore import pyqtSignal
 from qgis.PyQt.QtWidgets import (QDialog, QDialogButtonBox, QFileDialog,
@@ -25,7 +25,8 @@ class InstallTask(QgsTask):
                 self.code = deps_install.install_from_pack(self.target, self.pack,
                                                            log=self.line.emit)
             else:
-                self.code = deps_install.install(self.target, self.packages, log=self.line.emit)
+                self.code = deps_install.install(
+                    self.target, self.packages, log=self.line.emit)
         except Exception as e:  # noqa: BLE001 (shown to the user, traceback to log)
             self.exc = e
             return False

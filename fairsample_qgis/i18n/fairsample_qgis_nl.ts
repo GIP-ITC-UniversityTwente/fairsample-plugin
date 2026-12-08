@@ -180,8 +180,8 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="346"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
-        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Teken ze, of markeer 'Hier geen gebouwen' als u dat nu kunt.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
+        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing, dus de controle kan nog niet worden uitgevoerd. Teken ze, of markeer 'Hier geen gebouwen' als u dat nu kunt.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="227"/>
@@ -305,8 +305,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
-        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
-        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1 (plek %2). Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Geef ze een klasse bij de stap 'Labels' als dat nu kan.</translation>
+        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision, so the check cannot run yet. Give them a class on the Label step if you can now.</source>
+        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1 (plek %2). Hoe die worden behandeld hangt af van de methodebeslissing, dus de controle kan nog niet worden uitgevoerd. Geef ze een klasse bij de stap 'Labels' als dat nu kan.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -535,8 +535,8 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="409"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
-        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing (D5), dus de controle kan nog niet worden uitgevoerd. Label hun punten als u dat nu kunt.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the check cannot run yet. Label their points if you can now.</source>
+        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing, dus de controle kan nog niet worden uitgevoerd. Label hun punten als u dat nu kunt.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="38"/>

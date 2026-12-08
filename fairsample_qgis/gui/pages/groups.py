@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Step 3: Groups. One card per catalogue entry (``core.groups``): tick it to
 use it, choose "Sampling and results" or "Results only". All logic is in the
-core module. Groups are shown one by one, never combined into a score (#12).
+core module. Groups are shown one by one, never combined into a score.
 """
 import os
 
@@ -112,7 +112,7 @@ class _Card(QFrame):
 
 
 class _OwnCard(QFrame):
-    """'Your own layer' (ADR-17): a polygon layer + a field + a role. The
+    """'Your own layer': a polygon layer + a field + a role. The
     library reads the polygons (backend: vector); a text field keeps its
     values as the groups, a number field is split into 2 to 4 groups."""
 

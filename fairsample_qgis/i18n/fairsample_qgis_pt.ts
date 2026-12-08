@@ -180,8 +180,8 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="346"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
-        <translation>Locais marcados como «Não é possível dizer»: %1. A forma de os tratar depende da decisão de método (D5), pelo que a verificação ainda não pode ser executada. Desenhe-os ou marque «Aqui não há edifícios» se já puder.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
+        <translation>Locais marcados como «Não é possível dizer»: %1. A forma de os tratar depende da decisão de método, pelo que a verificação ainda não pode ser executada. Desenhe-os ou marque «Aqui não há edifícios» se já puder.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="227"/>
@@ -305,8 +305,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
-        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
-        <translation>Locais marcados como «Não é possível dizer»: %1 (local %2). A forma de os tratar depende da decisão de método (D5), pelo que a verificação ainda não pode ser executada. Dê-lhes uma classe no passo «Etiquetas», se puder agora.</translation>
+        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision, so the check cannot run yet. Give them a class on the Label step if you can now.</source>
+        <translation>Locais marcados como «Não é possível dizer»: %1 (local %2). A forma de os tratar depende da decisão de método, pelo que a verificação ainda não pode ser executada. Dê-lhes uma classe no passo «Etiquetas», se puder agora.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -535,8 +535,8 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="409"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
-        <translation>Locais marcados como «Não é possível dizer»: %1. A forma de os tratar depende da decisão de método (D5), pelo que a verificação ainda não pode ser executada. Etiquete os seus pontos se já puder.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the check cannot run yet. Label their points if you can now.</source>
+        <translation>Locais marcados como «Não é possível dizer»: %1. A forma de os tratar depende da decisão de método, pelo que a verificação ainda não pode ser executada. Etiquete os seus pontos se já puder.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="38"/>

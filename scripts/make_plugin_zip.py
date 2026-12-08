@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Build the plugin zip (M5), in one of two flavours from one code base.
+"""Build the plugin zip, in one of two flavours from one code base.
 
     plugin/venv/Scripts/python scripts/make_plugin_zip.py [--flavour official|field]
                                                           [--out DIR] [--allow-dirty]

@@ -5,7 +5,7 @@ or paste into the console:
 
     exec(open(r"B:\\Projects\\FairSample\\plugin\\scripts\\qgis_env_check.py", encoding="utf-8").read())
 
-It answers the questions behind ADR-03 / risks R1 and R5 (docs/Architecture.md):
+It answers these questions:
   1. Which Python, Qt and GDAL/PROJ does this QGIS ship?
   2. Which of fairsample's dependencies are already importable?
   3. Does a foreign PROJ_LIB / PROJ_DATA (e.g. from PostGIS) leak into QGIS?
@@ -106,7 +106,7 @@ for v in ("PROJ_LIB", "PROJ_DATA", "GDAL_DATA", "PYTHONHOME", "PYTHONPATH"):
 qgis_root = os.path.normcase(os.path.dirname(os.path.dirname(sys.prefix)))
 foreign = [f"{v}={os.environ[v]}" for v in ("PROJ_LIB", "PROJ_DATA")
            if os.environ.get(v) and not os.path.normcase(os.environ[v]).startswith(qgis_root)]
-geo["foreign_proj_env (R5)"] = foreign or "none detected"
+geo["foreign_proj_env"] = foreign or "none detected"
 for k, v in geo.items():
     out(f"{k:24} {v}")
 report["sections"]["gdal_proj"] = geo
@@ -198,7 +198,7 @@ else:
         print('PROBE_JSON=' + json.dumps(res))
     """)
     run = subprocess.run([python_exe, "-c", probe], capture_output=True, text=True, timeout=600)
-    out(f"probe exit code: {run.returncode} (a crash with no output here means a DLL clash, R1)")
+    out(f"probe exit code: {run.returncode} (a crash with no output here means a DLL clash)")
     probe_res = {}
     for line in run.stdout.splitlines():
         if line.startswith("PROBE_JSON="):

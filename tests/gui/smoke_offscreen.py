@@ -1106,7 +1106,7 @@ def map_download_button():
     from fairsample_qgis.gui.dialogs import map_download_dialog as mdd
     from fairsample_qgis.gui.pages.product import ProductPage
     if not md.products_for("instance"):
-        raise Skip("library in QGIS is older than PR (s)")
+        raise Skip("library in QGIS has no map download")
     p = ProductPage(IFACE)
     p.set_study(fresh_study("map_download.yaml"))
     for b in p.cards.buttons():

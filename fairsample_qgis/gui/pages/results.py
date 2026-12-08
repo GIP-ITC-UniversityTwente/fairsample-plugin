@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Step 7b: results as per-group traffic lights (UI_Design §Step 7, ADR-15).
+"""Step 7b: results as per-group traffic lights.
 
 Everything shown comes from the run's files via ``core.results`` and
 ``core.lights``; nothing is computed here. Omission and commission sit side
-by side with equal weight (#9); there is no combined light or score (#12);
-"not enough data" is grey hatched, never amber (#20).
+by side with equal weight; there is no combined light or score.
+ "not enough data" is grey hatched, never amber.
 """
 from qgis.PyQt.QtCore import Qt, QUrl
 from qgis.PyQt.QtGui import QBrush, QColor, QDesktopServices
@@ -78,8 +78,10 @@ class ResultsPage(QWidget):
         lay.addWidget(self.headline)
 
         self.table = QTableWidget()
-        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+        self.table.setEditTriggers(
+            QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.table.setSelectionMode(
+            QAbstractItemView.SelectionMode.NoSelection)
         self.table.verticalHeader().setVisible(False)
         lay.addWidget(self.table, 1)
 
@@ -174,7 +176,8 @@ class ResultsPage(QWidget):
             self._set_visible(False)
             return False
         self.res, self.report = res, None
-        self.title.setText(tr("<b>Design: {name}</b>").format(name=_esc(res.name)))
+        self.title.setText(
+            tr("<b>Design: {name}</b>").format(name=_esc(res.name)))
         self.message.setText("")
         self.table.clear()
         self.table.setColumnCount(len(design_view.COLUMNS))
@@ -267,13 +270,15 @@ class ResultsPage(QWidget):
         item.setData(Qt.ItemDataRole.DecorationRole, colour)  # swatch
         if light.state == lights.UNINFORMATIVE:
             item.setBackground(QBrush(colour, Qt.BrushStyle.BDiagPattern))
-        n = "" if light.n is None else " · " + tr("{n} places").format(n=light.n)
+        n = "" if light.n is None else " · " + \
+            tr("{n} places").format(n=light.n)
         item.setToolTip(f"{tr(lights.SHORT[light.state])}{n}")
         return item
 
     # ------------------------------------------------------------ actions
     def _choose_folder(self):
-        folder = QFileDialog.getExistingDirectory(self, tr("Open results folder"))
+        folder = QFileDialog.getExistingDirectory(
+            self, tr("Open results folder"))
         if folder:
             self.show_folder(folder)
 

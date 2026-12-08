@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Build the offline pack: fairsample-deps-win64-<plugin version>-<short sha>.zip (ADR-18, UR-30).
+"""Build the offline pack: fairsample-deps-win64-<plugin version>-<short sha>.zip.
 
 Needs internet and (for the pinned fairsample) git, once, on the build PC. The zip
 holds rasterio + its small dependencies (Windows, Python 3.12 wheels, what QGIS 4

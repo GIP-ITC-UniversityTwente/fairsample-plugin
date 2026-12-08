@@ -4,9 +4,9 @@
 
 Allowed values for task and purpose are read from the library's own schema
 (``fairsample.config.schema()``); the cards only choose among them. Nothing
-here offers a non-probability selector (#19): purpose ``validation`` is the
+here offers a non-probability selector: purpose ``validation`` is the
 default and the core-set selector is not reachable from the plugin.
-``design.audit_target`` is required (#7) and is only touched when a name is
+``design.audit_target`` is required and is only touched when a name is
 passed (plan mode); in Check mode the map name belongs to Map & reference.
 Saved through ``new_study._write_validated`` (UTF-8, library-validated).
 """
@@ -22,7 +22,7 @@ import yaml
 from . import map_reference, new_study, study_file
 from .i18n import tr_noop
 
-# Card label -> library task value (UI_Design Step 2).
+# Card label -> library task value.
 CARDS = ((tr_noop("Buildings"), "instance"), (tr_noop("Land cover"), "semantic"),
          (tr_noop("Damage"), "classification"))
 PURPOSES = ((tr_noop("To check accuracy"), "validation"),

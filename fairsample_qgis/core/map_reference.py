@@ -3,9 +3,9 @@
 audit_target fields into the study file and validate it with the library.
 No Qt.
 
-Field mapping (docs/UI_Design.md): map -> ``audit.predicted``,
+Field mapping: map -> ``audit.predicted``,
 reference -> ``audit.reference``, report name -> ``design.audit_target``
-(required, invariant #7). The optional confidence filter saves a subset of
+(required). The optional confidence filter saves a subset of
 the map layer under ``inputs/`` next to the study file. Nothing is computed
 here; the library validates. The file is rewritten as UTF-8 (comments in
 the old file are not kept).

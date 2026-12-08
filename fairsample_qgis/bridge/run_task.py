@@ -98,7 +98,7 @@ def start_check(dock, study_path):
 
 def start_design(dock, study_path):
     """Queue a design run; on success draw it on the canvas (frame by
-    stratum, sampled places on top). Read-only: no tile editing (#18)."""
+    stratum, sampled places on top). Read-only: no tile editing."""
     restore = _release(study_path)
 
     def done(res):

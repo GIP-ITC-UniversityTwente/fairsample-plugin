@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""What the MAP says at each sampled place, read by the library (M4). No Qt.
+"""What the MAP says at each sampled place, read by the library. No Qt.
 
 The labelled sample needs the map's value beside the labeller's:
 

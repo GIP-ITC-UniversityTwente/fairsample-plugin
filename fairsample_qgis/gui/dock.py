@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""The FairSample dock (UI_Design §2): header, start screen, stepper, step
+"""The FairSample dock: header, start screen, stepper, step
 pages, problems bar, Back/Next and the settings-file drawer.
 
 Skeleton: the step pages are placeholders; later milestones fill them in.
@@ -51,7 +51,8 @@ class Drawer(QWidget):
         self.toggle.setText(tr("Settings file"))
         self.toggle.setCheckable(True)
         self.toggle.setArrowType(Qt.ArrowType.RightArrow)
-        self.toggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.toggle.setToolButtonStyle(
+            Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.toggle.setAutoRaise(True)
         self.toggle.toggled.connect(self._expand)
         self.text = QPlainTextEdit(readOnly=True)
@@ -60,7 +61,8 @@ class Drawer(QWidget):
         lay.addWidget(self.text)
 
     def _expand(self, on):
-        self.toggle.setArrowType(Qt.ArrowType.DownArrow if on else Qt.ArrowType.RightArrow)
+        self.toggle.setArrowType(
+            Qt.ArrowType.DownArrow if on else Qt.ArrowType.RightArrow)
         self.text.setVisible(on)
 
     def show_file(self, path):
@@ -72,7 +74,8 @@ class Drawer(QWidget):
         try:
             text, problem = study_file.read_text(path)
         except OSError as e:
-            self.text.setPlainText(tr("Could not open the file: {error}").format(error=e.strerror or e))
+            self.text.setPlainText(
+                tr("Could not open the file: {error}").format(error=e.strerror or e))
             return
         if problem:
             log.warning(f"{path}: {problem}")
@@ -231,8 +234,10 @@ class FairSampleDock(QDockWidget):
                 self.sample_page.on_plan = self._open_in_plan
                 self._add_page(self.sample_page)
                 continue
-            page = QLabel(tr("<b>Step {n}: {name}</b><br>Not built yet.").format(n=i + 1, name=tr(name)))
-            page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+            page = QLabel(
+                tr("<b>Step {n}: {name}</b><br>Not built yet.").format(n=i + 1, name=tr(name)))
+            page.setAlignment(Qt.AlignmentFlag.AlignTop |
+                              Qt.AlignmentFlag.AlignLeft)
             page.setWordWrap(True)
             self._add_page(page)
         lay.addWidget(self.pages, 1)
@@ -253,7 +258,8 @@ class FairSampleDock(QDockWidget):
                                      "cannot be overridden."))
         self.validate_btn.clicked.connect(lambda: self.run_notes("validate"))
         self.budget_btn = QPushButton(tr("Budget"))
-        self.budget_btn.setToolTip(tr("How many places you will need to label"))
+        self.budget_btn.setToolTip(
+            tr("How many places you will need to label"))
         self.budget_btn.clicked.connect(lambda: self.run_notes("budget"))
         tools.addWidget(self.validate_btn)
         tools.addWidget(self.budget_btn)

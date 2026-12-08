@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Settings -> Check installation (ADR-18): the health report and repair buttons.
+"""Settings -> Check installation: the health report and repair buttons.
 
 Install buttons come from a separate module (field build); the official build has none
 and shows plain instructions (core/install_help.py) instead.
@@ -72,7 +72,8 @@ class HealthDialog(InstallMixin, QDialog):
         self.howto = QLabel()
         self.howto.setWordWrap(True)
         self.howto.setOpenExternalLinks(True)
-        self.howto.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+        self.howto.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextBrowserInteraction)
         self.howto.hide()
         lay.addWidget(self.howto)
         self.build_install_output(lay)
@@ -108,16 +109,19 @@ class HealthDialog(InstallMixin, QDialog):
         bad = health.failed(lines)
         actions = health.repair_actions(lines)
         if not lines:
-            self.summary.setText(tr("The check did not finish. Use Check again."))
+            self.summary.setText(
+                tr("The check did not finish. Use Check again."))
         elif bad:
             self.summary.setText(tr("{n} problem(s) found. Suggested: {actions}.").format(
                 n=len(bad), actions=", ".join(actions)))
         else:
-            self.summary.setText(tr("Everything FairSample needs is installed and working."))
+            self.summary.setText(
+                tr("Everything FairSample needs is installed and working."))
         self.update_install_buttons(actions)
         if health.HOWTO in actions:
             names = [s.pip_name for s in deps.missing()]
-            self.howto.setText(install_help.instructions_html(names, self.target))
+            self.howto.setText(
+                install_help.instructions_html(names, self.target))
             self.howto.show()
         else:
             self.howto.hide()

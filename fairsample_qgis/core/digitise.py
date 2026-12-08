@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Buildings reference by digitising, place by place (M4). No Qt.
+"""Buildings reference by digitising, place by place. No Qt.
 
 For Buildings (``instance``) the checked reference is a polygon layer, one
 feature per building, in ``audit.reference``. The plugin makes that layer
@@ -18,7 +18,7 @@ What the library does with it (read 2026-11-25, io.per_tile_instance_metrics):
   plugin therefore REFUSES to run the check until every place is either
   drawn or marked 'No buildings here' (:func:`check_ready`). It never drops
   tiles itself. Places marked "Can't tell" block the run too: their
-  treatment waits on D5 / library PR-9 / O-1 (Caroline).
+  treatment waits on a method decision.
 
 Per-place progress is ``inputs/labelling.json`` in the same file format as
 ``core.field_labels`` (and re-uses :class:`field_labels.FieldLabels`: same
@@ -345,7 +345,7 @@ def check_ready(study_path, reader=None) -> str:
     if cant:
         msgs.append(tr(
             "Places marked \"Can't tell\": %1. How they are treated "
-            "waits on the method decision (D5), so the check cannot run "
+            "waits on the method decision, so the check cannot run "
             "yet. Draw them, or mark 'No buildings here' if you can now.")
             .replace("%1", str(len(cant))))
     return " ".join(msgs)

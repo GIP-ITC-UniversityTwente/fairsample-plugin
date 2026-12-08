@@ -2,7 +2,7 @@
 """Strata/allocation table of a design run, from the sidecar. No Qt.
 
 Read from ``<name>_design.json`` (via ``core.results.read_design``); nothing
-is recomputed (ADR-15). The sidecar does not carry a design effect, so none
+is recomputed. The sidecar does not carry a design effect, so none
 is shown (``DesignSummary.design_effect`` stays ``None``, without a note: it
 is nothing the user can act on). If a future library version writes one
 (``design_effect`` at the top level), it is passed through as written.

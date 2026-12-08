@@ -3,7 +3,7 @@
 for a GIS specialist. No Qt, no statistics of our own.
 
 Validation notes come from ``validate_config``. There is deliberately no
-option to override a refusal (a non-probability design is refused, #19).
+option to override a refusal (a non-probability design is refused).
 """
 from __future__ import annotations
 

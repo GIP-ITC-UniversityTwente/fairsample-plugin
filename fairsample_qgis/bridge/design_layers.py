@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Put a run's design GeoPackage on the canvas (M1).
+"""Put a run's design GeoPackage on the canvas.
 
 Thin QGIS adapter over ``core.design_map``: the layers keep the CRS stored
-in the GeoPackage (invariant #1) -- it is never set or guessed here; QGIS
+in the GeoPackage -- it is never set or guessed here; QGIS
 reprojects on the fly for display only. ``frame_tiles`` is coloured by
 stratum (pale), ``sample_tiles`` on top in the same colours at full
 strength with a dark outline.

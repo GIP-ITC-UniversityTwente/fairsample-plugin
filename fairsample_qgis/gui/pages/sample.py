@@ -2,8 +2,8 @@
 """Step 5: Sample (plan mode). Reads the study file and lists, in plain words,
 what is set and what is missing, then offers the existing "Run design" action
 (``bridge.run_task``, started by the dock). There is no tool to add places
-after the draw (#18), no way around a validation refusal (#19) and no single
-fairness score (#12).
+after the draw, no way around a validation refusal and no single
+fairness score.
 """
 from qgis.PyQt.QtWidgets import (QCheckBox, QLabel, QMessageBox,
                                  QPushButton, QToolButton, QVBoxLayout,
@@ -192,7 +192,8 @@ class SamplePage(QWidget):
         box.setInformativeText("Create new keeps the old sample and report "
                                "files with a version number (for example "
                                f"{ex.name}_v1).")
-        create = box.addButton(tr("Create new"), QMessageBox.ButtonRole.AcceptRole)
+        create = box.addButton(
+            tr("Create new"), QMessageBox.ButtonRole.AcceptRole)
         box.addButton(tr("Cancel"), QMessageBox.ButtonRole.RejectRole)
         self.confirm_box = box
         self._ask(box)

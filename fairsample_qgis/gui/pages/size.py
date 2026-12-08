@@ -2,7 +2,7 @@
 """Step 4: Size (plan mode). How many places can your team label, and how are
 they shared between groups. Logic in ``core.budget_fields``; the table of
 expected numbers is the library's budget (marked as an estimate). No fairness
-score is shown and no non-probability option exists (#12, #19).
+score is shown and no non-probability option exists.
 """
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
@@ -57,7 +57,8 @@ class SizePage(QWidget):
         self.time_label.setWordWrap(True)
         lay.addWidget(self.time_label)
 
-        lay.addWidget(QLabel(tr("How should places be shared between groups?")))
+        lay.addWidget(
+            QLabel(tr("How should places be shared between groups?")))
         self.methods = QButtonGroup(self)
         self.method_box = QWidget()
         vb = QVBoxLayout(self.method_box)
@@ -234,7 +235,8 @@ class SizePage(QWidget):
     def _update_time(self):
         if self.own_rb.isChecked():
             t = bf.hours_text(self.own_n.value(), self.minutes.value())
-            self.time_label.setText(tr("Your own number: {n}").format(n=t) if t else "")
+            self.time_label.setText(
+                tr("Your own number: {n}").format(n=t) if t else "")
         else:
             self.time_label.setText(
                 tr("Choose your own number to see the time it needs, or use "

@@ -1,20 +1,20 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Labelling the sampled places one by one (M4). No Qt.
+"""Labelling the sampled places one by one. No Qt.
 
 Only what the library consumes as a per-place class is handled here: the
 Damage (``classification``) task reads ONE reference class per place from a
 labels file. Buildings (``instance``) needs digitised building outlines and
 Land cover (``semantic``) needs per-class area shares per place, so a one
-class button list is the wrong model for them (UI_Design, "Field labelling").
+class button list is the wrong model for them.
 
 Rules kept here:
 * The visiting order is fixed: the design CSV sorted by ``unit_id``. Never
   random, never ordered by a result.
-* Places cannot be added (#18): an unknown ``unit_id`` is refused.
+* Places cannot be added: an unknown ``unit_id`` is refused.
 * The class list is the study's own (``audit.classes``); never free text.
 * "Can't tell" is not a class. The place is recorded as not labelled with the
   reason "can't tell", left out of the export and counted as 'skipped'. How
-  the estimators treat such places waits on decision D5 / library PR-9.
+  the estimators treat such places waits on a method decision.
 * The map's own prediction is never read or shown here (blind labelling).
 """
 from __future__ import annotations
@@ -348,7 +348,7 @@ def check_ready(study_path) -> str:
     if k.skipped:
         msgs.append(tr(
             "Places marked \"Can't tell\": %1 (place %2). How "
-            "they are treated waits on the method decision (D5), "
+            "they are treated waits on the method decision, "
             "so the check cannot run yet. Give them a class on the "
             "Label step if you can now.")
             .replace("%1", str(k.skipped))

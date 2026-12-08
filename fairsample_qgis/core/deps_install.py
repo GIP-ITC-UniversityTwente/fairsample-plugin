@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Dependency INSTALLER (ADR-03, ADR-18): pip runs, git lookup, offline pack. No Qt, no qgis.
+"""Dependency INSTALLER: pip runs, git lookup, offline pack. No Qt, no qgis.
 
 This module is the only place that downloads or installs anything. The "official"
 plugin build (for plugins.qgis.org) leaves it out of the zip, together with
@@ -227,7 +227,7 @@ def install(target, packages, log=print, python=None, runner=None):
     return code
 
 
-# -- offline pack (ADR-18, UR-30): a folder or .zip of wheels, no internet needed
+# -- offline pack: a folder or .zip of wheels, no internet needed
 
 class PackError(RuntimeError):
     """A problem with the offline pack, worded for the user."""

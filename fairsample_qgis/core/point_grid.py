@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Land cover (``semantic``) labelling by a point grid, place by place (M4).
+"""Land cover (``semantic``) labelling by a point grid, place by place.
 No Qt.
 
-What the library reads for Land cover (checked 2026-11-25, see UI_Design
-'Field labelling'): per-place class SHARES, one column per class, rows
+What the library reads for Land cover (checked 2026-11-25):
+per-place class SHARES, one column per class, rows
 summing to 1 (``multiclass.estimate_multiclass(map_cols=, ref_cols=)``).
-Since library PR (p) ``config.run`` reads them from the table in
+The library's ``config.run`` reads them from the table in
 ``audit.labels`` (``ref_<class>`` and ``map_<class>`` columns by default);
 :func:`use_labels` points the study at the exported file.
 
@@ -19,14 +19,14 @@ The labelling built here:
   fields ``unit_id``, ``point_id``, ``class``; ``class`` empty until set).
 * ONE class per point, from ``audit.classes``. There is no 'unknown' class: a
   point that cannot be told makes the whole place "Can't tell" (skipped, as
-  for Damage; its treatment waits on D5 / library PR-9).
+  for Damage; its treatment waits on a method decision).
 * The share of class c in a place = points of class c / points in the place.
   Plain counting, no estimation; rows sum to exactly 1 (:func:`shares`).
 * A place is COMPLETE only when every one of its points has a class.
   :func:`check_ready` refuses the check until every place is complete, in the
-  words of ``digitise.check_ready``. Places cannot be added (#18).
+  words of ``digitise.check_ready``. Places cannot be added.
 * The grid gives the REFERENCE share. The map's share of each place comes
-  from the library (``map_labels.map_shares``, PR (o)) through
+  from the library (``map_labels.map_shares``) through
   :mod:`map_values` at export time and is written as ``map_<class>``.
 * The map's own classes are never shown while labelling (blind labelling).
 
@@ -51,7 +51,7 @@ LAYER = "points"
 GRID_N = 5
 DONE = "points"            # the stored value of a complete place
 DECIMALS = 6
-#: True since the pin includes library PR (p) (config.run passes the
+#: True since the pinned library runs Land cover (config.run passes the
 #: semantic columns); False would refuse the check with NEEDS_LIBRARY.
 LIBRARY_RUNS_SEMANTIC = True
 
@@ -387,7 +387,7 @@ def check_ready(study_path, reader=None) -> str:
 
     Applies only to a Land cover study. First the completeness rule (every
     place has every point classed; a "Can't tell" place also blocks, its
-    treatment waits on D5 / PR-9). While ``LIBRARY_RUNS_SEMANTIC`` is False
+    treatment waits on a method decision). While ``LIBRARY_RUNS_SEMANTIC`` is False
     the check is also refused with NEEDS_LIBRARY."""
     if digitise._task(study_path) != TASK:
         return ""
@@ -408,7 +408,7 @@ def check_ready(study_path, reader=None) -> str:
         if k["cant_tell"]:
             msgs.append(tr(
                 "Places marked \"Can't tell\": %1. How they are treated "
-                "waits on the method decision (D5), so the check cannot run "
+                "waits on the method decision, so the check cannot run "
                 "yet. Label their points if you can now.")
                 .replace("%1", str(k["cant_tell"])))
     if not LIBRARY_RUNS_SEMANTIC:

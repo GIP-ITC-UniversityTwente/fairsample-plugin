@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""What to put on the map for a design (M1). No Qt, stdlib only.
+"""What to put on the map for a design. No Qt, stdlib only.
 
 Builds a plain description of the two design layers -- where they are, which
 CRS the file stores, and the stratum categories with fixed colours -- that the
 QGIS adapter (``gui/design_layers.py``) turns into styled layers.
 
-The CRS always comes from the GeoPackage (invariant #1). A layer without a
+The CRS always comes from the GeoPackage. A layer without a
 stored CRS is refused, never given a guessed one; QGIS reprojects for display
 only.
 """

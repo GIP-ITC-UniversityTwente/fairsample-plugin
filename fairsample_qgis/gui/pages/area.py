@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Step 1: Area. Pick the area as a layer of the project or a file, and
-optionally keep only some areas (local knowledge, ADR-17). The library KEEPS
+optionally keep only some areas (local knowledge). The library KEEPS
 only places inside the mask; leaving places out is not available yet. It is a
-mask applied *before* the draw with a required reason (invariant #18); no
+mask applied *before* the draw with a required reason; no
 tiles are added afterwards. All logic is in ``core.new_study``; a QGIS layer
 is written to a file by ``bridge.layer_export``.
 """
@@ -55,7 +55,8 @@ class AreaPage(QWidget):
         self.group.addButton(self.rb_file)
         self.layer_box = _combo()
         self.file_edit = QLineEdit()
-        self.file_edit.setPlaceholderText(tr("Shapefile, GeoPackage or GeoJSON"))
+        self.file_edit.setPlaceholderText(
+            tr("Shapefile, GeoPackage or GeoJSON"))
         browse = QPushButton("...")
         browse.clicked.connect(self._browse)
         lay.addWidget(self.rb_layer)

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Check mode step 2: the map being checked, the reference, and the name
-for the report (required). The coverage question waits on O-1. All logic is
+for the report (required). All logic is
 in ``core.map_reference``; the library runs in a QgsTask.
 """
 import os
@@ -309,7 +309,7 @@ class MapReferencePage(QWidget):
         iw.setContentsMargins(0, 0, 0, 0)
         iw.addWidget(QLabel(tr("How much overlap counts as a match")))
         self.iou = QComboBox()
-        for v in audit_fields.IOU_CHOICES:   # TEMPORARY until library PR (m)
+        for v in audit_fields.IOU_CHOICES:   # TEMPORARY until the library gives a range
             self.iou.addItem(f"{v * 100:g} %", v)
         iw.addWidget(self.iou)
         self.iou_hint = QLabel(tr(audit_fields.IOU_HINT))
@@ -426,7 +426,7 @@ class MapReferencePage(QWidget):
             return
         res = dlg.result
         self.pred.setText(res.path)
-        # the product id is the report name: the circularity check runs (#7)
+        # the product id is the report name: the circularity check runs
         self.name.setText(res.product)
         self._show(res.message, True)
         for n in res.notes:

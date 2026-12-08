@@ -71,7 +71,7 @@ def test_translations_are_finished_and_placeholders_match():
 
 def test_invariant_wording_is_kept():
     # "not enough data" has its own wording (never merged with the amber text),
-    # and the colour legend has four distinct explanations (invariant #20).
+    # and the colour legend has four distinct explanations.
     for lang in mt.LANGS:
         tr = {s: t for s, t, _ in entries(lang)}
         keys = ("no clear gap", "possible gap", "clear gap", "not enough data")

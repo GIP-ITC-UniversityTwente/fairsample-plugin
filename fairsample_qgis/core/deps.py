@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Dependency check (read-only; ADR-03, ADR-18). No Qt, no qgis.
+"""Dependency check (read-only). No Qt, no qgis.
 
 QGIS 4.0 ships numpy, scipy, pandas, PyYAML, matplotlib, shapely, pyproj and
 geopandas (M0.2). Only rasterio (+ small pure-Python dependencies) and the

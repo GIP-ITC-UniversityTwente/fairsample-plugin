@@ -55,8 +55,10 @@ class InstallMixin:
             return
         self.install_task = InstallTask(self.target, plan)
         self.install_task.line.connect(self._on_line)
-        self.install_task.taskCompleted.connect(lambda: self._reinstalled(True))
-        self.install_task.taskTerminated.connect(lambda: self._reinstalled(False))
+        self.install_task.taskCompleted.connect(
+            lambda: self._reinstalled(True))
+        self.install_task.taskTerminated.connect(
+            lambda: self._reinstalled(False))
         self.out.show()
         self.reinstall_btn.setEnabled(False)
         QgsApplication.taskManager().addTask(self.install_task)
@@ -67,8 +69,10 @@ class InstallMixin:
             return
         self.install_task = InstallTask(self.target, [], pack=path)
         self.install_task.line.connect(self._on_line)
-        self.install_task.taskCompleted.connect(lambda: self._reinstalled(True))
-        self.install_task.taskTerminated.connect(lambda: self._reinstalled(False))
+        self.install_task.taskCompleted.connect(
+            lambda: self._reinstalled(True))
+        self.install_task.taskTerminated.connect(
+            lambda: self._reinstalled(False))
         self.out.show()
         self.reinstall_btn.setEnabled(False)
         self.file_btn.setEnabled(False)

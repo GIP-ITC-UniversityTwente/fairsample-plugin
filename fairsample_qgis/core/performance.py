@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""'Use up to N cores' (ADR-19): ``audit.n_jobs``. No Qt.
+"""'Use up to N cores': ``audit.n_jobs``. No Qt.
 
 In the library ``audit.n_jobs`` is the number of threads that match tiles at
 once (default 1, a whole number >= 1; ``run`` passes it to the measure stage

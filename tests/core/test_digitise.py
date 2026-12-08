@@ -165,7 +165,7 @@ def test_check_refused_until_every_place_is_finished():
     s.cant_tell(s.order[-1])
     s.save()
     msg = dg.check_ready(p)
-    assert "Can't tell" in msg and "D5" in msg and "not finished" not in msg
+    assert "Can't tell" in msg and "method decision" in msg and "not finished" not in msg
     assert not dg.outlines_finished(p)
     # everything finished: allowed, and step 6 is done
     s.mark_none(s.order[-1], 0)

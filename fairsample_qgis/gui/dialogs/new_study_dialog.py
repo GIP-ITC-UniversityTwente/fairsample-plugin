@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """New study: study name, folder and the name of the map (being checked, or
-the samples are for; required, invariant #7). Labels follow the mode.
+the samples are for; required). Labels follow the mode.
 Creates the folder via ``core.new_study``."""
 import os
 

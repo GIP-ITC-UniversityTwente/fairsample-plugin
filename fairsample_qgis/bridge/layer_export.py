@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Turn a QGIS layer into a file the library can read (UI_Design section 5).
+"""Turn a QGIS layer into a file the library can read.
 
 A layer backed by a plain file is used as it is (core.new_study then copies
 or links it). Memory, temporary, web or filtered layers, and layers with a

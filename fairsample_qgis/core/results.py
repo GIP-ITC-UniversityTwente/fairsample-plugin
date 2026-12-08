@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Locate and read a finished run from disk (ADR-10). No Qt, stdlib only.
+"""Locate and read a finished run from disk. No Qt, stdlib only.
 
 Everything shown after a run comes from these files, never from memory:
 ``<name>_design.gpkg|.json|.csv`` and ``<name>_report.json|.html``.
-The CRS is taken from the GeoPackage itself (invariant #1); a CSV is never
+The CRS is taken from the GeoPackage itself; a CSV is never
 given a guessed CRS. Numbers are passed through as the library wrote them;
-nothing is recomputed (ADR-15).
+nothing is recomputed.
 """
 from __future__ import annotations
 

@@ -2,7 +2,7 @@
 """Step 5 (Sample): what is set in the study file and what is still missing,
 in plain words. No Qt; reads the settings file only (no library call, no
 statistics). Whether the library accepts the file is decided by Validate and
-by the run itself; nothing here overrides a refusal (#19).
+by the run itself; nothing here overrides a refusal.
 """
 from __future__ import annotations
 

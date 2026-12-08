@@ -3,7 +3,7 @@
 one place is, and the random seed (Advanced, dice button). All logic is in
 ``core.design_fields``. Plan mode also asks for the map name; in Check mode
 the name stays on the Map & reference page below. There is no control for a
-non-probability selector (#19) whatever the purpose is.
+non-probability selector whatever the purpose is.
 """
 from qgis.PyQt.QtWidgets import (QButtonGroup, QDoubleSpinBox, QHBoxLayout,
                                  QLabel, QLineEdit, QPushButton,

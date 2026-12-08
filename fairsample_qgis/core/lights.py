@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Traffic lights and plain-language sentences from ``report.json`` (ADR-15).
+"""Traffic lights and plain-language sentences from ``report.json``.
 
 No Qt. The library decides every verdict (``headline.by_axis``); this module
 only maps a verdict to a light and fills fixed sentence templates with the
 library's numbers. Nothing is recomputed.
 
 - One light per group *and* per metric; there is no combined light, score or
-  ranking across metrics (invariant #12).
+  ranking across metrics.
 - Omission and commission are handled the same way, in the library's order,
-  with neither promoted (invariant #9).
-- UNINFORMATIVE is its own state, never amber (invariant #20).
+  with neither promoted.
+- UNINFORMATIVE is its own state, never amber.
 """
 from __future__ import annotations
 
@@ -126,7 +126,7 @@ def table(report: dict, axis: str) -> list[tuple[str, dict[str, Light]]]:
 
 
 # ---------------------------------------------------------------- sentences
-# Fixed templates only; every number comes from the report (ADR-15).
+# Fixed templates only; every number comes from the report.
 
 _NOUN = {"instance": "buildings"}
 # The headline per metric: what is too high in a red group.

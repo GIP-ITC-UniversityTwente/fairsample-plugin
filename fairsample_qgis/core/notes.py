@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Notes on groups and places (ADR-17 route 4, UR-14). No Qt.
+"""Notes on groups and places. No Qt.
 
 A note is free text attached to a group (a stratum label from the design
 sidecar) or to a place (a ``unit_id`` from the design CSV). Notes are kept
 in ``inputs/notes.json`` and never enter a computation: nothing here touches
-the design, the sample or any number (invariant #18). A note cannot add or
+the design, the sample or any number. A note cannot add or
 edit a place; a place note is refused unless that place is already in the
 design.
 """

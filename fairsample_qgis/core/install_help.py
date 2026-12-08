@@ -7,7 +7,7 @@ user guide and the offline pack have a public home (nothing here is invented).
 """
 from html import escape
 
-USER_GUIDE_URL = ""       # TODO(owner): where docs/User_Guide.md is published (install section)
+USER_GUIDE_URL = ""       # TODO(owner): where the user guide is published (install section)
 OFFLINE_PACK_URL = ""     # TODO(owner): where the offline pack zip is hosted
 
 NOT_PUBLISHED = "address not published yet: ask your FairSample contact"

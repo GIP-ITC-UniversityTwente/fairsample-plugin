@@ -13,10 +13,10 @@ A ticked card writes ``strata.layers.<id>`` with the ``ghsl`` backend; "Results
 only" writes ``role: report`` and adds the layer's axis column to
 ``output.report_axes`` (the library groups on columns, not layer ids). Saved
 through ``new_study._write_validated`` (UTF-8, library-validated first).
-Groups are never combined into one score (#12); reporting stays per group.
+Groups are never combined into one score; reporting stays per group.
 
-Own layer as a group (ADR-17, amended): the library now reads a polygon layer
-itself (``backend: vector``, PR-7, in the pinned commit), so the plugin does
+Own layer as a group: the library now reads a polygon layer
+itself (``backend: vector``, in the pinned commit), so the plugin does
 NOT rasterise. It brings the file into ``inputs/`` and writes
 ``strata.layers.<name> {backend: vector, path, layer?, field, bins?, role?}``;
 the library assigns tiles to polygons and bins numbers. A text field keeps its
@@ -141,7 +141,7 @@ class Entry:
         return [plain_class(c) for c in cats]
 
     def info(self) -> str:
-        """The (i) tip: source, resolution, year, known limits (UR-16)."""
+        """The (i) tip: source, resolution, year, known limits."""
         res = f"{self.resolution_m:g} m" if self.resolution_m else ""
         text = ", ".join(b for b in (self.source, self.version, res) if b)
         return f"{text}. {self.caveat}" if self.caveat else text
@@ -286,7 +286,7 @@ class OwnLayer:
     labels: list = field(default_factory=list)
     source_name: str = ""          # the QGIS layer name, for display
     # Advanced: None = the library default (centroid); inputs = what the
-    # layer was made from (add-only circularity declaration, #7).
+    # layer was made from (add-only circularity declaration).
     assign: str | None = None
     inputs: list = field(default_factory=list)
 

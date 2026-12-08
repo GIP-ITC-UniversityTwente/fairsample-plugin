@@ -2,13 +2,13 @@
 """Check mode, step 2: download the map being checked for the study's area.
 No Qt.
 
-Wraps ``fairsample.strata.products`` (library PR (s)): ``plan_map_download``
+Wraps ``fairsample.strata.products``: ``plan_map_download``
 says which tiles are needed and how big they are, ``fetch_map`` streams them
 and keeps the buildings touching the area. The map is written to
 ``inputs/<product>.gpkg`` next to the study file, with the library's
 ``<product>.source.json`` beside it (release, tiles, licence; the report
 reads it). The product id becomes ``design.audit_target`` so the
-circularity check runs (invariant #7). Nothing is computed here.
+circularity check runs. Nothing is computed here.
 """
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ def products_for(task) -> list:
     try:
         from fairsample.strata.products import (MAP_PRODUCTS,
                                                 downloadable_products)
-    except ImportError:          # library missing or older than PR (s)
+    except ImportError:          # library missing or too old
         return []
     out = []
     for pid in downloadable_products():

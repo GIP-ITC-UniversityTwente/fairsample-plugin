@@ -180,8 +180,8 @@
     </message>
     <message>
         <location filename="../core/digitise.py" line="346"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
-        <translation>Emplacements marqués « Impossible à dire » : %1. La façon de les traiter dépend de la décision de méthode (D5), donc le contrôle ne peut pas encore être lancé. Dessinez-les, ou marquez « Aucun bâtiment ici » si vous le pouvez maintenant.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the check cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
+        <translation>Emplacements marqués « Impossible à dire » : %1. La façon de les traiter dépend de la décision de méthode, donc le contrôle ne peut pas encore être lancé. Dessinez-les, ou marquez « Aucun bâtiment ici » si vous le pouvez maintenant.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="227"/>
@@ -305,8 +305,8 @@
     </message>
     <message>
         <location filename="../core/field_labels.py" line="349"/>
-        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision (D5), so the check cannot run yet. Give them a class on the Label step if you can now.</source>
-        <translation>Emplacements marqués « Impossible à dire » : %1 (emplacement %2). La façon de les traiter dépend de la décision de méthode (D5), donc le contrôle ne peut pas encore être lancé. Donnez-leur une classe à l'étape « Étiquettes » si vous le pouvez maintenant.</translation>
+        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision, so the check cannot run yet. Give them a class on the Label step if you can now.</source>
+        <translation>Emplacements marqués « Impossible à dire » : %1 (emplacement %2). La façon de les traiter dépend de la décision de méthode, donc le contrôle ne peut pas encore être lancé. Donnez-leur une classe à l'étape « Étiquettes » si vous le pouvez maintenant.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -535,8 +535,8 @@
     </message>
     <message>
         <location filename="../core/point_grid.py" line="409"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision (D5), so the check cannot run yet. Label their points if you can now.</source>
-        <translation>Emplacements marqués « Impossible à dire » : %1. La façon de les traiter dépend de la décision de méthode (D5), donc le contrôle ne peut pas encore être lancé. Étiquetez leurs points si vous le pouvez maintenant.</translation>
+        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the check cannot run yet. Label their points if you can now.</source>
+        <translation>Emplacements marqués « Impossible à dire » : %1. La façon de les traiter dépend de la décision de méthode, donc le contrôle ne peut pas encore être lancé. Étiquetez leurs points si vous le pouvez maintenant.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="38"/>

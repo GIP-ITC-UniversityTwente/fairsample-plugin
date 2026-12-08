@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Step 0: start screen with the two modes (UI_Design §3, ADR-14)."""
+"""Step 0: start screen with the two modes."""
 from qgis.PyQt.QtCore import pyqtSignal
 from qgis.PyQt.QtWidgets import (QButtonGroup, QFrame, QHBoxLayout, QLabel,
                                  QPushButton, QRadioButton, QVBoxLayout, QWidget)
@@ -25,14 +25,16 @@ class StartPage(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         lay = QVBoxLayout(self)
-        title = QLabel(tr("<h3>Welcome to FairSample</h3>What do you want to do?"))
+        title = QLabel(
+            tr("<h3>Welcome to FairSample</h3>What do you want to do?"))
         lay.addWidget(title)
         self.group = QButtonGroup(self)
         for i, (mode, label, text) in enumerate(MODES):
             card = QFrame()
             card.setFrameShape(QFrame.Shape.StyledPanel)
             cl = QVBoxLayout(card)
-            rb = QRadioButton(tr(label) + ("   " + tr("(default)") if i == 0 else ""))
+            rb = QRadioButton(
+                tr(label) + ("   " + tr("(default)") if i == 0 else ""))
             rb.setProperty("mode", mode)
             rb.setChecked(i == 0)
             self.group.addButton(rb)

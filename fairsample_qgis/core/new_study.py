@@ -5,12 +5,12 @@ then validate with the library. No Qt.
 Defaults (design, budget) are read from the library's own template
 (``fairsample.config.EXAMPLE``, what ``fairsample init`` prints), not copied
 here. Only what the plugin asks for is written on top: the study name, the
-map name (``design.audit_target``, required, invariant #7), a random seed and
+map name (``design.audit_target``, required), a random seed and
 the area. Strata and audit are left to the library defaults / later steps.
 
 Local knowledge goes in before the draw as ``aoi.mask`` (the library KEEPS only
 places inside it; several rows = inside any of them) with a required
-reason (#18); nothing here adds tiles after the draw. The settings file is
+reason; nothing here adds tiles after the draw. The settings file is
 rewritten as UTF-8 only after the library accepts it.
 """
 from __future__ import annotations

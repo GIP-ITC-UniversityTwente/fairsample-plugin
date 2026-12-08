@@ -3,7 +3,7 @@
 ``audit.map_label_col`` / ``audit.ref_label_col`` and ``audit.read_extent``.
 No Qt.
 
-Library facts (read 2026-11-25, see docs/UI_Design.md 10.5):
+Library facts:
 
 * ``iou_threshold`` is used by the buildings (``instance``) task only. It is
   the PRIMARY threshold: the headline FNR / FDR / NOC and so the traffic lights
@@ -30,8 +30,8 @@ import yaml
 from . import map_reference, new_study, study_file
 from .i18n import tr_noop
 
-# TEMPORARY until library PR (m) gives audit.iou_threshold a range: the three
-# levels the library's own sensitivity sweep uses (invariant #5).
+# TEMPORARY until the library gives audit.iou_threshold a range: the three
+# levels the library's own sensitivity sweep uses.
 IOU_CHOICES = (0.25, 0.5, 0.75)
 IOU_HINT = (tr_noop("How much a drawn shape must overlap the checked shape to count "
             "as the same building. A looser overlap (25 %) counts more "

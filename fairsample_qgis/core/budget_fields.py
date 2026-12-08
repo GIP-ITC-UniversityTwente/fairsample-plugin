@@ -3,7 +3,7 @@
 they are shared between groups (``budget.method``). No Qt.
 
 Allowed methods are read from ``fairsample.config.schema()``; the schema has
-no non-probability choice here (#19) and none is added. ``budget.priority``
+no non-probability choice and none is added. ``budget.priority``
 (the per-group weights table) is not edited by the plugin yet: a study that
 already uses method ``priority`` keeps it and its weights untouched.
 The expected numbers come from ``core.checks.budget`` (the library), marked as
@@ -20,7 +20,7 @@ from . import checks, map_reference, new_study, study_file
 from .i18n import tr_noop
 
 AUTO = "auto"
-# Method value -> plain label (UI_Design Step 4). Only values the schema
+# Method value -> plain label. Only values the schema
 # allows are offered; "priority" is shown only when the file already has it.
 METHOD_LABELS = (("equal", tr_noop("Same number for every group")),
                  ("proportional", tr_noop("In proportion to their size")),
@@ -33,13 +33,13 @@ NEEDS_N = (tr_noop("Give the number of places as a whole number above 0, or choo
            "Recommended."))
 
 
-# Advanced (UI_Design 10.3): design.target_halfwidth, design.assumed_accuracy.
+# Advanced: design.target_halfwidth, design.assumed_accuracy.
 # The library schema gives no range for either (the only library rule is
 # 0 < halfwidth < 1; assumed_accuracy is checked in DesignContext at run
 # time, not by validate_config). These bounds are the plugin's own choice.
-# TEMPORARY until library PR (m) puts min/max in config.schema().
-HALFWIDTH_MIN_PCT, HALFWIDTH_MAX_PCT = 5, 20      # TEMPORARY (PR m)
-ACCURACY_MIN_PCT, ACCURACY_MAX_PCT = 50, 99       # TEMPORARY (PR m)
+# TEMPORARY until the library puts min/max in config.schema().
+HALFWIDTH_MIN_PCT, HALFWIDTH_MAX_PCT = 5, 20      # TEMPORARY
+ACCURACY_MIN_PCT, ACCURACY_MAX_PCT = 50, 99       # TEMPORARY
 HALFWIDTH_HINT = (tr_noop("How narrow the margin of error should be for each group. "
                   "It sets how many places the Recommended size asks for. "
                           "It also decides when the results call a group 'too few "
