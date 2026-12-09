@@ -179,6 +179,17 @@ def test_full_plan_has_rasterio_and_library():
     assert "rasterio" in plan and plan[-1] == di.FAIRSAMPLE_URL
 
 
+def test_pin_says_when_the_library_is_bundled():
+    pin = FAIRSAMPLE_REQUIRED
+    inside = os.path.join(h.deps.bundle_dir(), "fairsample", "__init__.py")
+    ok = h.probe_pin(lambda: ("git", pin), origin=inside)
+    assert ok.status == h.OK and ok.detail.endswith(h.BUNDLED_NOTE)
+    assert not h.probe_pin(lambda: ("git", pin), origin="/x/fairsample/__init__.py"
+                           ).detail.endswith(h.BUNDLED_NOTE)
+    bad = h.probe_pin(lambda: ("git", "0" * 40), origin=inside)
+    assert bad.status == h.FAIL and bad.repair != h.REINSTALL
+
+
 if __name__ == "__main__":
     n = 0
     for name, fn in sorted(globals().items()):

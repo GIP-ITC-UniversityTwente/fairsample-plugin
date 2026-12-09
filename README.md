@@ -59,8 +59,8 @@ Needs **QGIS 4.0 or later** (Qt6) on Windows. Other platforms are untested.
 
 1. Get the plugin zip from the project team, or build it yourself (see Build below).
 2. In QGIS: **Plugins > Manage and Install Plugins > Install from ZIP**, choose the zip, then **Install Plugin**.
-3. Open the **FairSample** panel. The plugin also needs `rasterio` and the `fairsample` library, which are not
-   part of QGIS. The cog in the panel (**Settings: check installation**) shows what is missing and how to add it:
+3. Open the **FairSample** panel. The `fairsample` library is included in the zip (in `fairsample_qgis/ext/`,
+   the pinned commit, unchanged). The plugin also needs `rasterio`, which is not part of QGIS. The cog in the panel (**Settings: check installation**) shows what is missing and how to add it:
    - the **field build** (for ITC and 510 users) has **Reinstall** and **Install from file...** buttons. Install
      from file takes the offline pack, a zip of wheels, so no internet is needed on the target PC;
    - the **official build** downloads nothing: it shows the steps to install the packages by hand.
@@ -130,7 +130,13 @@ Some checks are skipped when `rasterio` is not installed in QGIS's Python.
 | `venv\Scripts\python scripts\make_offline_pack.py` | `fairsample-deps-win64-<version>-<sha>.zip`: rasterio and the pinned fairsample as wheels. |
 
 The zip is built from git-tracked files only, and the build refuses uncommitted changes unless `--allow-dirty`
-is given.
+is given. Both builds copy the `fairsample` library at the pinned commit (`core/version.py`, same as
+`requirements.txt`) from the library clone (`--library-repo`, default `../package`) into `fairsample_qgis/ext/`,
+with its MIT licence and a `dist-info` naming the commit. Never edit that copy: change the library and bump the pin.
+At start-up the bundled copy goes first on `sys.path`, so the plugin always runs the library it was built with; a
+source checkout has no `ext/` and uses your own (editable) install. The official build's scan allows, inside `ext/`
+only, the library's data downloads (GHSL layers, building footprints) and its "pip" wording; real pip calls,
+wheels, `git+` and binaries stay forbidden everywhere.
 
 ### Translations
 

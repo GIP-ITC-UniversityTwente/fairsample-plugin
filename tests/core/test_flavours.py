@@ -82,6 +82,23 @@ def test_scan_catches_each_forbidden_thing():
     assert zipper.scan_entries({"ok.py": b"import urllib.parse\nx = 'pipeline'\n"}) == []
 
 
+def test_bundle_lifts_only_data_download_and_pip_wording():
+    lib = zipper.BUNDLE + "/fairsample/strata/fetch.py"
+    assert zipper.scan_entries({lib: b"import urllib.request\n"
+                                     b"msg = 'pip install -e .[cli]'\n"}) == []
+    # the same lines outside ext/ are still flagged
+    assert zipper.scan_entries({PKG + "/core/x.py": b"import urllib.request\n"})
+    # a real pip call, a wheel, git+ or a binary is refused in ext/ too
+    for data, rule in ((b"subprocess.run(['python', '-m', 'pip', 'install', 'x'])\n",
+                        "pip call"),
+                       (b"import ensurepip\n", "pip call"),
+                       (b"u = 'git+https://x/y.git'\n", "git+"),
+                       (b"see x-1-py3-none-any.whl\n", "wheel")):
+        got = [f[2] for f in zipper.scan_entries({lib: data})]
+        assert rule in got, (data, got)
+    assert zipper.scan_entries({zipper.BUNDLE + "/x.pyd": b"MZ"})
+
+
 def test_allow_list_is_narrow():
     path = PKG + "/core/health.py"
     ok = b'x = "development install (pip -e); the pin is not checked"\n'

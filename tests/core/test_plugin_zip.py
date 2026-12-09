@@ -45,7 +45,47 @@ def test_metadata_validation():
     assert errors == [], errors
 
 
+def test_library_is_bundled_and_loads_first():
+    """The zip carries the pinned library in ext/, unchanged, with its licence and
+    a dist-info naming the commit; with ext/ first on sys.path, Python loads it and
+    the library's own provenance reports the pinned commit."""
+    import subprocess
+    import sys
+    mod = load()
+    _, commit = mod.read_pin()
+    with tempfile.TemporaryDirectory() as tmp:
+        assert mod.main(["--out", tmp, "--allow-dirty"]) == 0
+        path = [os.path.join(tmp, n) for n in os.listdir(tmp) if n.endswith(".zip")][0]
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+            meta = z.read("fairsample_qgis/metadata.txt").decode()
+            init = z.read("fairsample_qgis/ext/fairsample/__init__.py")
+            z.extractall(tmp)
+        lib = os.path.join(HERE, "..", "..", "..", "package")
+        orig = subprocess.run(["git", "-C", lib, "show", commit + ":fairsample/__init__.py"],
+                              capture_output=True).stdout
+        assert init == orig, "the bundled library must be an unchanged copy"
+        dist = [n for n in names if n.startswith("fairsample_qgis/ext/fairsample-")
+                and n.endswith(".dist-info/direct_url.json")]
+        assert len(dist) == 1, dist
+        assert any(n.endswith(".dist-info/LICENSE") for n in names)
+        assert "fairsampleLibrary=" in meta and commit[:7] in meta
+        assert not [n for n in names if "__pycache__" in n]
+        ext = os.path.join(tmp, "fairsample_qgis", "ext")
+        code = ("import sys; sys.path.insert(0, sys.argv[1]); import fairsample, json; "
+                "from fairsample._provenance import software_info; "
+                "print(json.dumps([fairsample.__file__, software_info()]))")
+        r = subprocess.run([sys.executable, "-I", "-c", code, ext],
+                           capture_output=True, text=True, cwd=tmp)
+        assert r.returncode == 0, r.stderr
+        import json
+        where, info = json.loads(r.stdout.strip().splitlines()[-1])
+        assert os.path.abspath(where).startswith(os.path.abspath(ext)), where
+        assert info.get("git_sha") == commit, info
+
+
 if __name__ == "__main__":
     test_zip_contents()
     test_metadata_validation()
+    test_library_is_bundled_and_loads_first()
     print("ok")

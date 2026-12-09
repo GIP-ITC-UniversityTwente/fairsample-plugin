@@ -291,6 +291,42 @@ def test_unreadable_folders_are_named_with_the_fix():
         os.path.isdir = isdir
 
 
+def _fake_bundle():
+    import tempfile
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "fairsample"))
+    open(os.path.join(d, "fairsample", "__init__.py"), "w").close()
+    return d
+
+
+def test_bundle_goes_first_and_is_recognised():
+    import tempfile
+    assert not deps.bundled(tempfile.mkdtemp())
+    d = _fake_bundle()
+    assert deps.bundled(d)
+    deps.add_bundle(d)
+    try:
+        assert sys.path[0] == os.path.abspath(d)
+        assert deps.from_bundle(os.path.join(d, "fairsample", "__init__.py"), d)
+        assert not deps.from_bundle(os.path.join(d + "x", "fairsample", "__init__.py"), d)
+        assert not deps.from_bundle("", d)
+    finally:
+        sys.path.remove(os.path.abspath(d))
+
+
+def test_bundled_build_never_installs_the_library():
+    assert set(di.installable(is_bundled=False)) == {"rasterio", "fairsample"}
+    assert set(di.installable(is_bundled=True)) == {"rasterio"}
+    real = di.bundled
+    di.bundled = lambda: True
+    try:
+        assert di.FAIRSAMPLE_URL not in di.full_plan()
+        rows = [S(m, m != "rasterio") for m in deps.REQUIRED_MODULES]
+        assert di.FAIRSAMPLE_URL not in di.install_plan(rows)
+    finally:
+        di.bundled = real
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):

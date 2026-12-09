@@ -34,6 +34,8 @@ TEST_EPSG = 32736
 PROBE = r'''
 import json, sys
 sys.path.append(sys.argv[1])
+if len(sys.argv) > 2 and sys.argv[2]:
+    sys.path.insert(0, sys.argv[2])
 res = {}
 def step(name, fn):
     try:
@@ -152,7 +154,9 @@ def probe_dependencies(import_results=None):
     lines = []
     for status in deps.check():
         label = f"Package {status.pip_name}"
-        repair = REINSTALL if status.module in deps.INSTALLABLE_MODULES else COPY_REPORT
+        in_bundle = deps.from_bundle(status.location)
+        repair = (REINSTALL if status.module in deps.INSTALLABLE_MODULES and not in_bundle
+                  else COPY_REPORT)
         if not status.found:
             lines.append(Line(label, FAIL, "not installed", repair))
             continue
@@ -162,7 +166,7 @@ def probe_dependencies(import_results=None):
                               repair))
         else:
             ver = _dist_version(status.pip_name) or (imp or {}).get("value") or "version unknown"
-            lines.append(Line(label, OK, ver))
+            lines.append(Line(label, OK, ver + (BUNDLED_NOTE if in_bundle else "")))
     return lines
 
 
@@ -199,9 +203,20 @@ def installed_commit(dist_name="fairsample"):
     return "unknown", ""
 
 
-def probe_pin(reader=installed_commit, importable=None):
+BUNDLED_NOTE = ", included in the plugin"
+
+
+def _fairsample_origin():
+    for status in deps.check():
+        if status.module == "fairsample":
+            return status.location
+    return ""
+
+
+def probe_pin(reader=installed_commit, importable=None, origin=None):
     label = "Library version (fairsample)"
     kind, commit = reader()
+    in_bundle = deps.from_bundle(_fairsample_origin() if origin is None else origin)
     if kind == "none" and importable is None:
         importable = any(s.module == "fairsample" and s.found for s in deps.check())
     if kind == "none" and importable:
@@ -216,18 +231,26 @@ def probe_pin(reader=installed_commit, importable=None):
         return Line(label, WARN, "cannot tell which version is installed; "
                     f"the plugin needs {pin}", REINSTALL)
     if len(commit) >= 7 and FAIRSAMPLE_REQUIRED.lower().startswith(commit.lower()):
-        return Line(label, OK, f"matches the plugin's pin ({pin})")
+        return Line(label, OK, f"matches the plugin's pin ({pin})"
+                    + (BUNDLED_NOTE if in_bundle else ""))
+    if in_bundle:  # a broken build: Reinstall cannot replace the bundled copy
+        return Line(label, FAIL, f"the copy included in the plugin is {commit[:7]}, "
+                    f"the plugin needs {pin}; install the plugin zip again", COPY_REPORT)
     return Line(label, FAIL, f"installed {commit[:7]}, the plugin needs {pin}", REINSTALL)
 
 
-def run_probe(deps_folder, python=None, runner=subprocess.run):
-    """Run the DLL-risky probe in a subprocess. Returns (results dict, problem text)."""
+def run_probe(deps_folder, python=None, runner=subprocess.run, bundle=None):
+    """Run the DLL-risky probe in a subprocess, with the same path order as the
+    plugin (bundled library first, deps folder last). Returns (results dict,
+    problem text)."""
+    if bundle is None:
+        bundle = deps.bundle_dir() if deps.bundled() else ""
     code = PROBE.replace("MODULES", repr(list(deps.REQUIRED_MODULES))).replace(
         "EPSG", str(TEST_EPSG))
     try:
         exe = python or deps.python_executable()
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        proc = runner([exe, "-c", code, deps_folder], capture_output=True, text=True,
+        proc = runner([exe, "-c", code, deps_folder, bundle], capture_output=True, text=True,
                       timeout=PROBE_TIMEOUT_S, creationflags=flags)
     except subprocess.TimeoutExpired:
         return None, f"the test took longer than {PROBE_TIMEOUT_S} seconds"

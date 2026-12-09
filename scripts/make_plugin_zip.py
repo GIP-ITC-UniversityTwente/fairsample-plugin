@@ -13,11 +13,17 @@ field: dist/fairsample_qgis-<version>-field.zip (ITC / 510), with Reinstall / In
 The zip has one top-level folder ``fairsample_qgis/`` and holds only git-tracked files
 of that folder plus LICENSE (copied from plugin/LICENSE), and a generated flavour.py
 saying which flavour it is. No Qt or QGIS needed.
+Both flavours carry the fairsample library at the pinned commit (core/version.py) in
+``fairsample_qgis/ext/``: read with git from the library clone (--library-repo, default
+../package), never edited, with its MIT LICENSE and a small dist-info that names the
+commit (the health check, the restart warning and the library's own provenance read it).
 Refuses to build if the folder has uncommitted changes (unless --allow-dirty) or if
-plugin/LICENSE or required metadata is missing. Placeholders in metadata only warn.
+plugin/LICENSE, required metadata or the pinned library commit is missing. Placeholders
+in metadata only warn.
 """
 import argparse
 import configparser
+import json
 import os
 import re
 import subprocess
@@ -59,6 +65,8 @@ MAGIC = ((b"MZ", "Windows executable/DLL"), (b"\x7fELF", "ELF binary"),
          (b"PK\x03\x04", "nested zip/wheel"))
 # Text rules, matched line by line in every file of the zip: (rule name, regex).
 TEXT_RULES = (
+    ("pip call", re.compile(r"ensurepip|pip\._internal|\bpip\.main\b|-m\s+pip\b|"
+                            r"""['"]-m['"]\s*,\s*['"]pip['"]""", re.IGNORECASE)),
     ("pip", re.compile(r"\bpip\b|ensurepip|pip\._internal", re.IGNORECASE)),
     ("--target", re.compile(r"--target\b")),
     ("git+", re.compile(r"git\+")),
@@ -87,7 +95,21 @@ ALLOW = (
      "read-only support text: tells a support person what was found"),
     (PKG + "/core/health.py", "pip", "development install (pip -e)",
      "read-only support text: an editable install is not checked against the pin"),
+    (PKG + "/ext/fairsample/_provenance.py", "git+", "pip install git+https://...",
+     "bundled library docstring: explains where pip records a commit; no install code"),
 )
+
+
+# The bundled library (ext/) downloads public data layers (GHSL, building footprints),
+# never code, and its messages mention pip for people installing it by hand. Only these
+# two rules are lifted there; binaries, wheels, git+, --target and any real pip call
+# ("pip call") stay forbidden in ext/ too.
+BUNDLE = PKG + "/ext"
+BUNDLE_LIFTED = {
+    "network download": "the library downloads public data (GHSL layers, building "
+                        "footprints) for the user's area, never code",
+    "pip": "wording in the library's messages for people installing it by hand",
+}
 
 
 def scan_entries(entries, allow=ALLOW):
@@ -103,9 +125,12 @@ def scan_entries(entries, allow=ALLOW):
         if any(path == m for m in INSTALL_MODULES):
             found.append((path, 0, "install module present", path))
         text = data.decode("utf-8", errors="replace")
+        in_bundle = path.startswith(BUNDLE + "/")
         for n, line in enumerate(text.splitlines(), 1):
             for rule, rx in TEXT_RULES:
                 if not rx.search(line):
+                    continue
+                if in_bundle and rule in BUNDLE_LIFTED:
                     continue
                 if any(p == path and r == rule and sub in line for p, r, sub, _ in allow):
                     continue
@@ -162,6 +187,97 @@ def wanted(rel, flavour="field"):
     return not rel.lower().endswith(BAD_SUFFIXES)
 
 
+LIBRARY_REPO_DEFAULT = os.path.normpath(os.path.join(ROOT, "..", "package"))
+VERSION_FILE = os.path.join(ROOT, PKG, "core", "version.py")
+REQUIREMENTS = os.path.join(ROOT, "requirements.txt")
+
+
+class BuildError(Exception):
+    """A plain reason the zip cannot be built."""
+
+
+def read_pin():
+    """(repo, commit) from core/version.py; requirements.txt must name the same commit."""
+    with open(VERSION_FILE, encoding="utf-8") as f:
+        text = f.read()
+    found = dict(re.findall(r'^(FAIRSAMPLE_REPO|FAIRSAMPLE_REQUIRED)\s*=\s*"([^"]+)"',
+                            text, re.MULTILINE))
+    repo, commit = found.get("FAIRSAMPLE_REPO"), found.get("FAIRSAMPLE_REQUIRED")
+    if not repo or not commit:
+        raise BuildError("core/version.py has no FAIRSAMPLE_REPO / FAIRSAMPLE_REQUIRED")
+    with open(REQUIREMENTS, encoding="utf-8") as f:
+        if commit not in f.read():
+            raise BuildError("requirements.txt does not pin %s (core/version.py does); "
+                             "keep them in sync" % commit[:7])
+    return repo, commit
+
+
+def lib_git(repo, *args):
+    r = subprocess.run(["git", "-C", repo] + list(args), capture_output=True)
+    if r.returncode != 0:
+        raise BuildError("git %s in %s failed: %s"
+                         % (" ".join(args), repo, r.stderr.decode(errors="replace").strip()))
+    return r.stdout
+
+
+def bundle_entries(lib_repo, repo_name, commit):
+    """{zip path: bytes} for ext/: the library's ``fairsample/`` package exactly as in
+    ``commit``, its LICENSE, and a dist-info naming the commit. Returns (entries, version)."""
+    if not os.path.isdir(lib_repo):
+        raise BuildError("the library clone %s does not exist (use --library-repo)" % lib_repo)
+    try:
+        lib_git(lib_repo, "cat-file", "-e", commit + "^{commit}")
+    except BuildError:
+        raise BuildError("the pinned library commit %s is not in %s; run 'git fetch' there"
+                         % (commit[:7], lib_repo))
+    pyproject = lib_git(lib_repo, "show", commit + ":pyproject.toml")
+    m = re.search(rb'^version\s*=\s*"([^"]+)"', pyproject, re.MULTILINE)
+    if not m:
+        raise BuildError("no version in the library's pyproject.toml at %s" % commit[:7])
+    version = m.group(1).decode()
+    names = lib_git(lib_repo, "ls-tree", "-r", "--name-only", commit, "--",
+                    "fairsample").decode().splitlines()
+    entries = {}
+    for name in names:
+        if "__pycache__" in name.split("/"):
+            continue
+        entries[BUNDLE + "/" + name] = lib_git(lib_repo, "show", commit + ":" + name)
+    if BUNDLE + "/fairsample/__init__.py" not in entries:
+        raise BuildError("no fairsample/__init__.py in the library at %s" % commit[:7])
+    licence = lib_git(lib_repo, "show", commit + ":LICENSE")
+    dist = "%s/fairsample-%s.dist-info/" % (BUNDLE, version)
+    url = "https://github.com/%s.git" % repo_name
+    entries[dist + "METADATA"] = (
+        "Metadata-Version: 2.1\nName: fairsample\nVersion: %s\n"
+        "Summary: Fairness-aware sampling design and bias auditing for GeoAI\n"
+        "License: MIT\nHome-page: https://github.com/%s\n" % (version, repo_name)).encode()
+    entries[dist + "direct_url.json"] = json.dumps(
+        {"url": url, "vcs_info": {"vcs": "git", "commit_id": commit}}).encode()
+    entries[dist + "INSTALLER"] = b"fairsample_qgis (bundled in the plugin zip)\n"
+    entries[dist + "LICENSE"] = licence
+    entries[BUNDLE + "/README.txt"] = (
+        "The fairsample library %s (MIT licence, see fairsample-%s.dist-info/LICENSE),\n"
+        "copied unchanged from %s at commit %s by scripts/make_plugin_zip.py.\n"
+        "Do not edit: change the library upstream and bump the pin.\n"
+        % (version, version, url, commit)).encode()
+    return entries, version
+
+
+def stamp_metadata(data, version, commit):
+    """Add ``fairsampleLibrary=<version> (<short sha>)`` after the version line."""
+    line = "fairsampleLibrary=%s (%s)" % (version, commit[:7])
+    text = data.decode("utf-8")
+    out, done = [], False
+    for row in text.splitlines():
+        out.append(row)
+        if not done and row.startswith("version="):
+            out.append(line)
+            done = True
+    if not done:
+        raise BuildError("metadata.txt has no version= line")
+    return ("\n".join(out) + "\n").encode("utf-8")
+
+
 def zip_name(version, flavour):
     return "%s-%s%s.zip" % (PKG, version, "" if flavour == "official" else "-field")
 
@@ -184,6 +300,8 @@ def main(argv=None):
     ap.add_argument("--out", default=os.path.join(ROOT, "dist"))
     ap.add_argument("--allow-dirty", action="store_true",
                     help="build even if %s/ has uncommitted changes" % PKG)
+    ap.add_argument("--library-repo", default=LIBRARY_REPO_DEFAULT,
+                    help="git clone of the fairsample library (default: ../package)")
     args = ap.parse_args(argv)
 
     license_path = os.path.join(ROOT, "LICENSE")
@@ -211,6 +329,15 @@ def main(argv=None):
         return 1
 
     entries = collect(args.flavour, files)
+    try:
+        repo_name, commit = read_pin()
+        bundle, lib_version = bundle_entries(args.library_repo, repo_name, commit)
+        entries[PKG + "/metadata.txt"] = stamp_metadata(entries[PKG + "/metadata.txt"],
+                                                        lib_version, commit)
+    except BuildError as e:
+        print("Cannot build: %s" % e)
+        return 1
+    entries.update(bundle)
     if args.flavour == "official":
         bad = scan_entries(entries)
         if bad:
@@ -224,8 +351,8 @@ def main(argv=None):
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for name in sorted(entries):
             z.writestr(name, entries[name])
-    print("Built %s [%s] (%d files, %d bytes)" % (out, args.flavour, len(entries),
-                                                  os.path.getsize(out)))
+    print("Built %s [%s] (%d files, %d bytes; fairsample %s at %s bundled)"
+          % (out, args.flavour, len(entries), os.path.getsize(out), lib_version, commit[:7]))
     return 0
 
 

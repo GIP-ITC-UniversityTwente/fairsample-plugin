@@ -19,7 +19,7 @@ import sysconfig
 import tempfile
 import zipfile
 
-from .deps import PIN_MARKER, add_to_path, missing, python_executable
+from .deps import PIN_MARKER, add_to_path, bundled, missing, python_executable
 from .version import FAIRSAMPLE_REPO, FAIRSAMPLE_REQUIRED, PLUGIN_VERSION
 
 PACK_MANIFEST = "pack.json"
@@ -38,6 +38,15 @@ FAIRSAMPLE_URL = os.environ.get(
 RASTERIO_PACKAGES = ["rasterio", "affine", "attrs", "certifi", "click",
                      "click-plugins", "cligj", "pyparsing"]
 INSTALLABLE = {"rasterio": RASTERIO_PACKAGES, "fairsample": [FAIRSAMPLE_URL]}
+
+
+def installable(is_bundled=None):
+    """What this build installs: the library only when the zip does not carry
+    it (a source tree); a bundled copy is always loaded first anyway."""
+    is_bundled = bundled() if is_bundled is None else is_bundled
+    return {k: v for k, v in INSTALLABLE.items()
+            if not (k == "fairsample" and is_bundled)}
+
 
 # pip runs through this launcher, not ``-m pip``. Since Python 3.12.4, on
 # Windows ``tempfile.mkdtemp()`` (mode 0o700) makes a folder that only its
@@ -109,21 +118,22 @@ def install_plan(statuses=None):
     plugin: a missing one means an unusual QGIS build, and the user is told.
     """
     gone = [s.module for s in missing(statuses)]
-    not_ours = [m for m in gone if m not in INSTALLABLE]
+    ours = installable()
+    not_ours = [m for m in gone if m not in ours]
     if not_ours:
         raise RuntimeError(
             "These packages should come with QGIS but are missing: "
             + ", ".join(not_ours) + ". Install a full QGIS 4 build.")
     plan = []
     for module in gone:
-        plan.extend(INSTALLABLE[module])
+        plan.extend(ours[module])
     return plan
 
 
 def full_plan():
     """pip arguments to (re)install everything the plugin installs itself."""
     plan = []
-    for packages in INSTALLABLE.values():
+    for packages in installable().values():
         plan.extend(packages)
     return plan
 
@@ -149,9 +159,10 @@ def repair_plan(lines):
     if not want:
         return full_plan()
     plan = []
+    ours = installable()
     for key in ("rasterio", "fairsample"):
-        if key in want:
-            plan.extend(INSTALLABLE[key])
+        if key in want and key in ours:
+            plan.extend(ours[key])
     return plan
 
 

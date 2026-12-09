@@ -3,9 +3,12 @@
 
 QGIS 4.0 ships numpy, scipy, pandas, PyYAML, matplotlib, shapely, pyproj and
 geopandas. Only rasterio (+ small pure-Python dependencies) and the
-fairsample library itself are missing. They are installed with QGIS's own
-python by a separate installer module that the official build leaves out. The deps folder
-is *appended* to ``sys.path``: anything QGIS ships takes precedence.
+fairsample library itself are missing. The plugin zip carries the library at
+the pinned commit in ``ext/`` (``bundle_dir``), which goes FIRST on ``sys.path``,
+so QGIS always runs the library the plugin was tested with. rasterio is installed
+with QGIS's own python by a separate installer module that the official build
+leaves out. The deps folder is *appended* to ``sys.path``: anything QGIS ships
+takes precedence. A source tree has no ``ext/``; a developer's own install is used.
 """
 import importlib
 import importlib.util
@@ -30,6 +33,8 @@ REQUIRED_MODULES = {
     "fairsample": "fairsample",
 }
 
+BUNDLE_FOLDER = "ext"
+
 # Modules the plugin's installer can supply (the rest should come with QGIS).
 INSTALLABLE_MODULES = ("rasterio", "fairsample")
 
@@ -45,6 +50,33 @@ class DepStatus:
 def deps_dir(profile_dir):
     """``<profile>/python/fairsample_deps`` (profile from QgsApplication)."""
     return os.path.normpath(os.path.join(profile_dir, "python", DEPS_FOLDER_NAME))
+
+
+def bundle_dir():
+    """``fairsample_qgis/ext``: the library copied in by the zip build."""
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        BUNDLE_FOLDER)
+
+
+def bundled(folder=None):
+    """True when this build carries the library (a zip, not the source tree)."""
+    return os.path.isfile(os.path.join(folder or bundle_dir(), "fairsample", "__init__.py"))
+
+
+def add_bundle(folder=None):
+    """Put the bundled library FIRST on sys.path (before any installed copy)."""
+    folder = os.path.abspath(folder or bundle_dir())
+    if bundled(folder) and folder not in sys.path:
+        sys.path.insert(0, folder)
+        importlib.invalidate_caches()
+
+
+def from_bundle(origin, folder=None):
+    """True when a module file ``origin`` lies in the bundle folder."""
+    if not origin:
+        return False
+    root = os.path.normcase(os.path.abspath(folder or bundle_dir())) + os.sep
+    return os.path.normcase(os.path.abspath(origin)).startswith(root)
 
 
 def add_to_path(folder):

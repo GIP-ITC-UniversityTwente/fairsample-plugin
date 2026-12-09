@@ -22,7 +22,9 @@ class FairSamplePlugin:
         self.translator = None
         self._install_translator()
         self.deps_folder = deps.deps_dir(QgsApplication.qgisSettingsDirPath())
-        # Must happen before anything imports fairsample or rasterio.
+        # Must happen before anything imports fairsample or rasterio. The
+        # bundled library goes first, the deps folder (rasterio) last.
+        deps.add_bundle()
         deps.add_to_path(self.deps_folder)
         # Notes which fairsample QGIS loads, for the restart warning.
         freshness.add_hook()
