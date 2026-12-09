@@ -9,12 +9,12 @@ is written to a file by ``bridge.layer_export``.
 import os
 
 from qgis.core import QgsMapLayerProxyModel
-from qgis.gui import QgsMapLayerComboBox
 from qgis.PyQt.QtWidgets import (QButtonGroup, QCheckBox, QFileDialog,
                                  QHBoxLayout, QLabel, QLineEdit, QPushButton,
                                  QRadioButton, QVBoxLayout, QWidget)
 
 from ...bridge import layer_export
+from ...bridge.working_layers import InputLayerComboBox
 from ...core import new_study
 from ..i18n import tr, tr_noop
 
@@ -31,7 +31,7 @@ KEEP_PLAN = tr_noop(
 
 
 def _combo():
-    box = QgsMapLayerComboBox()
+    box = InputLayerComboBox()
     box.setFilters(QgsMapLayerProxyModel.Filter.PolygonLayer)
     return box
 

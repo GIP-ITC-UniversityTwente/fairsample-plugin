@@ -6,7 +6,7 @@ core module. Groups are shown one by one, never combined into a score.
 import os
 
 from qgis.core import QgsMapLayerProxyModel, QgsProject
-from qgis.gui import QgsFieldComboBox, QgsMapLayerComboBox
+from qgis.gui import QgsFieldComboBox
 from qgis.PyQt.QtWidgets import (QButtonGroup, QCheckBox, QComboBox,
                                  QFrame, QHBoxLayout, QLabel, QLineEdit,
                                  QPushButton, QRadioButton,
@@ -14,6 +14,7 @@ from qgis.PyQt.QtWidgets import (QButtonGroup, QCheckBox, QComboBox,
                                  QWidget)
 
 from ...bridge import layer_export
+from ...bridge.working_layers import InputLayerComboBox
 from ...core import design_fields as _df
 from ...core import groups as gr
 from ..i18n import tr
@@ -130,7 +131,7 @@ class _OwnCard(QFrame):
         b.setContentsMargins(0, 0, 0, 0)
         row = QHBoxLayout()
         row.addWidget(QLabel(tr("Layer:")))
-        self.layer_box = QgsMapLayerComboBox()
+        self.layer_box = InputLayerComboBox()
         self.layer_box.setFilters(QgsMapLayerProxyModel.Filter.PolygonLayer)
         row.addWidget(self.layer_box, 1)
         b.addLayout(row)

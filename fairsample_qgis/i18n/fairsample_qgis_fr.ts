@@ -1124,117 +1124,117 @@
         <translation>Remarque : {note}</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="46"/>
+        <location filename="../gui/pages/building_labels.py" line="47"/>
         <source>Zoom to place</source>
         <translation>Zoom sur l'emplacement</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="51"/>
+        <location filename="../gui/pages/building_labels.py" line="52"/>
         <source>Start drawing</source>
         <translation>Commencer à dessiner</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="55"/>
+        <location filename="../gui/pages/building_labels.py" line="56"/>
         <source>Mark place done</source>
         <translation>Marquer l'emplacement comme terminé</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="56"/>
+        <location filename="../gui/pages/building_labels.py" line="57"/>
         <source>No buildings here</source>
         <translation>Aucun bâtiment ici</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="57"/>
+        <location filename="../gui/pages/building_labels.py" line="58"/>
         <source>Can't tell</source>
         <translation>Impossible à dire</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="63"/>
+        <location filename="../gui/pages/building_labels.py" line="64"/>
         <source>Use my outlines as the reference</source>
         <translation>Utiliser mes contours comme référence</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="66"/>
+        <location filename="../gui/pages/building_labels.py" line="67"/>
         <source>Show my outlines on the map</source>
         <translation>Afficher mes contours sur la carte</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="67"/>
+        <location filename="../gui/pages/building_labels.py" line="68"/>
         <source>Adds the layer 'Buildings you draw' again if it was removed, turns it on and zooms to your outlines</source>
         <translation>Ajoute de nouveau la couche « Buildings you draw » si elle a été retirée, l'active et zoome sur vos contours</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="86"/>
+        <location filename="../gui/pages/building_labels.py" line="87"/>
         <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to audit a dataset trained on them.</source>
         <translation>Ces contours sont des données d'entraînement : ils sont enregistrés dans le dossier de l'étude (inputs/reference_buildings.gpkg). Ne les utilisez jamais pour auditer un jeu de données entraîné avec eux.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="296"/>
+        <location filename="../gui/pages/building_labels.py" line="298"/>
         <source>done</source>
         <translation>terminé</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="296"/>
+        <location filename="../gui/pages/building_labels.py" line="298"/>
         <source>no buildings here</source>
         <translation>aucun bâtiment ici</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="297"/>
+        <location filename="../gui/pages/building_labels.py" line="299"/>
         <source>can't tell</source>
         <translation>impossible à dire</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="297"/>
+        <location filename="../gui/pages/building_labels.py" line="299"/>
         <source>not yet</source>
         <translation>pas encore</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="108"/>
+        <location filename="../gui/pages/building_labels.py" line="109"/>
         <source>Audit a dataset against these outlines</source>
         <translation>Auditer un jeu de données avec ces contours</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="109"/>
+        <location filename="../gui/pages/building_labels.py" line="110"/>
         <source>Your outlines are saved in the study folder. This opens the study in Audit mode with them as the reference; you then choose the dataset you are auditing.</source>
         <translation>Vos contours sont enregistrés dans le dossier de l'étude. Ceci ouvre l'étude en mode Audit avec eux comme référence ; vous choisissez ensuite le jeu de données que vous auditez.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="173"/>
+        <location filename="../gui/pages/building_labels.py" line="175"/>
         <source>The outlines file could not be opened.</source>
         <translation>Le fichier de contours n'a pas pu être ouvert.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="230"/>
+        <location filename="../gui/pages/building_labels.py" line="232"/>
         <source>No outlines drawn yet. The layer 'Buildings you draw' is on the map, ready for drawing.</source>
         <translation>Aucun contour dessiné pour l'instant. La couche « Buildings you draw » est sur la carte, prête pour le dessin.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="246"/>
+        <location filename="../gui/pages/building_labels.py" line="248"/>
         <source>Stop drawing</source>
         <translation>Arrêter le dessin</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="363"/>
+        <location filename="../gui/pages/building_labels.py" line="365"/>
         <source>Choose the dataset you are auditing under 'Dataset and reference' on the Product step first, then use your outlines as the reference.</source>
         <translation>Choisissez d'abord le jeu de données que vous auditez sous « Jeu de données et référence » à l'étape « Produit », puis utilisez vos contours comme référence.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="368"/>
+        <location filename="../gui/pages/building_labels.py" line="370"/>
         <source>Saved: the audit now uses your outlines as the reference.</source>
         <translation>Enregistré : l'audit utilise désormais vos contours comme référence.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="132"/>
-        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the dataset's own buildings hidden while you draw. </source>
-        <translation>Dessinez le contour de chaque bâtiment que vous voyez dans chaque emplacement, puis appuyez sur « Marquer l'emplacement comme terminé ». S'il n'y en a aucun, appuyez sur « Aucun bâtiment ici ». Ajoutez une couche d'imagerie sous « Buildings you draw » pour voir les bâtiments, et gardez masqués les bâtiments du jeu de données lui-même pendant que vous dessinez. </translation>
+        <location filename="../gui/pages/building_labels.py" line="133"/>
+        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Keep the dataset's own buildings hidden while you draw. </source>
+        <translation>Dessinez le contour de chaque bâtiment que vous voyez dans chaque emplacement, puis appuyez sur « Marquer l'emplacement comme terminé ». S'il n'y en a aucun, appuyez sur « Aucun bâtiment ici ». Gardez masqués les bâtiments du jeu de données lui-même pendant que vous dessinez. </translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="258"/>
+        <location filename="../gui/pages/building_labels.py" line="260"/>
         <source>The outlines could not be saved. Is the file open in another program?</source>
         <translation>Les contours n'ont pas pu être enregistrés. Le fichier est-il ouvert dans un autre programme ?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="228"/>
+        <location filename="../gui/pages/building_labels.py" line="230"/>
         <source>Your outlines are on the map in the layer 'Buildings you draw': %1 drawn.</source>
         <translation>Vos contours sont sur la carte dans la couche « Buildings you draw » : %1 dessinés.</translation>
     </message>
@@ -1244,12 +1244,12 @@
         <translation>Le dessin de contours n'est pas disponible : %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="298"/>
+        <location filename="../gui/pages/building_labels.py" line="300"/>
         <source>Place %1 of %2 (unit_id %3): %4</source>
         <translation>Emplacement %1 sur %2 (unit_id %3) : %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="305"/>
+        <location filename="../gui/pages/building_labels.py" line="307"/>
         <source>drawn %1, no buildings %2, can't tell %3, not yet %4 of %5</source>
         <translation>dessinés %1, aucun bâtiment %2, impossible à dire %3, pas encore %4 sur %5</translation>
     </message>
@@ -1314,72 +1314,72 @@
         <translation>Emplacement %1 sur %2 (unit_id %3)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="123"/>
+        <location filename="../gui/pages/groups.py" line="124"/>
         <source>Your own layer</source>
         <translation>Votre propre couche</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="147"/>
+        <location filename="../gui/pages/groups.py" line="148"/>
         <source>Split the numbers into:</source>
         <translation>Répartir les nombres selon :</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="170"/>
+        <location filename="../gui/pages/groups.py" line="171"/>
         <source>Advanced</source>
         <translation>Avancé</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="190"/>
+        <location filename="../gui/pages/groups.py" line="191"/>
         <source>only if it came from another dataset</source>
         <translation>seulement si elle provient d'un autre jeu de données</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="310"/>
+        <location filename="../gui/pages/groups.py" line="311"/>
         <source>Advanced: smallest group size</source>
         <translation>Avancé : taille minimale d'un groupe</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="60"/>
+        <location filename="../gui/pages/groups.py" line="61"/>
         <source>Use for:</source>
         <translation>Utiliser pour :</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="126"/>
+        <location filename="../gui/pages/groups.py" line="127"/>
         <source>Any polygon layer: districts, remoteness, damage, assistance received.</source>
         <translation>Toute couche de polygones : districts, éloignement, dégâts, aide reçue.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="132"/>
+        <location filename="../gui/pages/groups.py" line="133"/>
         <source>Layer:</source>
         <translation>Couche :</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="138"/>
+        <location filename="../gui/pages/groups.py" line="139"/>
         <source>Field:</source>
         <translation>Champ :</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="188"/>
+        <location filename="../gui/pages/groups.py" line="189"/>
         <source>What was this layer made from?</source>
         <translation>De quoi cette couche a-t-elle été produite ?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="292"/>
+        <location filename="../gui/pages/groups.py" line="293"/>
         <source>Which socio-economic or geographic areas do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
         <translation>Quelles zones socio-économiques ou géographiques voulez-vous comparer ?&lt;br&gt;L'échantillon couvrira chaque groupe équitablement, et les résultats sont rapportés par groupe.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="318"/>
+        <location filename="../gui/pages/groups.py" line="319"/>
         <source>Smallest group size (places); smaller groups are merged</source>
         <translation>Taille minimale d'un groupe (emplacements) ; les groupes plus petits sont fusionnés</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="72"/>
+        <location filename="../gui/pages/groups.py" line="73"/>
         <source>Detail:</source>
         <translation>Détail :</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="52"/>
+        <location filename="../gui/pages/groups.py" line="53"/>
         <source>How is this group made, and what are its limits?</source>
         <translation>Comment ce groupe est-il constitué, et quelles sont ses limites ?</translation>
     </message>
@@ -1434,12 +1434,12 @@
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="292"/>
+        <location filename="../gui/pages/labels.py" line="293"/>
         <source>Loading...</source>
         <translation>Chargement...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="321"/>
+        <location filename="../gui/pages/labels.py" line="322"/>
         <source>The audit will use this file.</source>
         <translation>L'audit utilisera ce fichier.</translation>
     </message>
@@ -1459,77 +1459,77 @@
         <translation>Le fond n'a pas pu être ajouté. Vérifiez la connexion internet, ou ajoutez votre propre couche d'imagerie.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="230"/>
+        <location filename="../gui/pages/labels.py" line="231"/>
         <source>Credit: %1. Keep this credit on screenshots or maps you share.</source>
         <translation>Crédit : %1. Gardez ce crédit sur les captures d'écran ou les cartes que vous partagez.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="288"/>
+        <location filename="../gui/pages/labels.py" line="289"/>
         <source>Not loaded.</source>
         <translation>Non chargé.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="81"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="82"/>
         <source>Click a point on the map</source>
         <translation>Cliquez sur un point de la carte</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="89"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="90"/>
         <source>Save labels file...</source>
         <translation>Enregistrer le fichier d'étiquettes...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="334"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="337"/>
         <source>in progress</source>
         <translation>en cours</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="386"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="389"/>
         <source>The class could not be saved. Is the points file open in another program?</source>
         <translation>La classe n'a pas pu être enregistrée. Le fichier de points est-il ouvert dans un autre programme ?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="485"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="488"/>
         <source>Save labels file</source>
         <translation>Enregistrer le fichier d'étiquettes</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="123"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="124"/>
         <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the dataset's own answer.</source>
         <translation>Regardez chaque point sur l'image et donnez-lui une classe : cliquez sur le point, puis sur un bouton de classe ou sur la touche numérique de la classe. Un emplacement est terminé quand tous ses points ont une classe ; si vous ne pouvez pas trancher, appuyez sur « Impossible à dire » pour tout l'emplacement. Seule l'image est affichée, pas la réponse du jeu de données lui-même.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="168"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="171"/>
         <source>The points file could not be opened.</source>
         <translation>Le fichier de points n'a pas pu être ouvert.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="188"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="191"/>
         <source>not set</source>
         <translation>non défini</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="511"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="514"/>
         <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" or not finished are not in the file.</source>
         <translation>Parts de classes de %1 lieux terminés enregistrées dans %2. Les lieux marqués « Impossible à dire » ou non terminés ne sont pas dans le fichier.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="516"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="519"/>
         <source>The dataset's shares are NOT in the file, so the audit cannot use it yet: %1</source>
         <translation>Les parts du jeu de données ne sont PAS dans le fichier, l'audit ne peut donc pas encore l'utiliser : %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="140"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="141"/>
         <source>The point grid is not available: %1</source>
         <translation>La grille de points n'est pas disponible : %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="340"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="343"/>
         <source>Point %1 of %2: %3 (points with a class: %4)</source>
         <translation>Point %1 sur %2 : %3 (points avec une classe : %4)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="353"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="356"/>
         <source>done %1, can't tell %2, remaining %3 of %4</source>
         <translation>terminés %1, impossible à dire %2, restants %3 sur %4</translation>
     </message>

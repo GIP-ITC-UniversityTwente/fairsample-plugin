@@ -13,6 +13,7 @@ from qgis.PyQt.QtGui import QKeySequence, QShortcut
 from qgis.PyQt.QtWidgets import (QFileDialog, QGridLayout, QHBoxLayout, QLabel,
                                  QPushButton, QVBoxLayout, QWidget)
 
+from ...bridge import working_layers
 from ...core import field_labels
 from ...core import map_values as mv
 from ...core import point_grid as pg
@@ -157,10 +158,12 @@ class LandCoverLabelPage(QWidget):
             if lyr.name() == LAYER_TITLE and lyr.source().startswith(
                     uri.split("|")[0]):
                 self.layer = lyr
+                working_layers.mark(lyr)
                 break
         else:
             self.layer = QgsVectorLayer(uri, LAYER_TITLE, "ogr")
             if self.layer.isValid():
+                working_layers.mark(self.layer)
                 self.layer.setCrs(QgsCoordinateReferenceSystem.fromProj(
                     self.session.crs))
                 proj.addMapLayer(self.layer)

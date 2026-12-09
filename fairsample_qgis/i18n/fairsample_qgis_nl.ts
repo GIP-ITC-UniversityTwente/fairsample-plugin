@@ -1124,117 +1124,117 @@
         <translation>Opmerking: {note}</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="46"/>
+        <location filename="../gui/pages/building_labels.py" line="47"/>
         <source>Zoom to place</source>
         <translation>Inzoomen op plek</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="51"/>
+        <location filename="../gui/pages/building_labels.py" line="52"/>
         <source>Start drawing</source>
         <translation>Beginnen met tekenen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="55"/>
+        <location filename="../gui/pages/building_labels.py" line="56"/>
         <source>Mark place done</source>
         <translation>Plek als klaar markeren</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="56"/>
+        <location filename="../gui/pages/building_labels.py" line="57"/>
         <source>No buildings here</source>
         <translation>Hier geen gebouwen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="57"/>
+        <location filename="../gui/pages/building_labels.py" line="58"/>
         <source>Can't tell</source>
         <translation>Kan ik niet zeggen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="63"/>
+        <location filename="../gui/pages/building_labels.py" line="64"/>
         <source>Use my outlines as the reference</source>
         <translation>Mijn omtrekken als referentie gebruiken</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="66"/>
+        <location filename="../gui/pages/building_labels.py" line="67"/>
         <source>Show my outlines on the map</source>
         <translation>Mijn omtrekken op de kaart tonen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="67"/>
+        <location filename="../gui/pages/building_labels.py" line="68"/>
         <source>Adds the layer 'Buildings you draw' again if it was removed, turns it on and zooms to your outlines</source>
         <translation>Voegt de laag 'Buildings you draw' opnieuw toe als die verwijderd is, zet hem aan en zoomt naar uw omtrekken</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="86"/>
+        <location filename="../gui/pages/building_labels.py" line="87"/>
         <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to audit a dataset trained on them.</source>
         <translation>Deze omtrekken zijn trainingsdata: ze zijn opgeslagen in de studiemap (inputs/reference_buildings.gpkg). Gebruik ze nooit om een dataset te auditen die ermee getraind is.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="296"/>
+        <location filename="../gui/pages/building_labels.py" line="298"/>
         <source>done</source>
         <translation>klaar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="296"/>
+        <location filename="../gui/pages/building_labels.py" line="298"/>
         <source>no buildings here</source>
         <translation>hier geen gebouwen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="297"/>
+        <location filename="../gui/pages/building_labels.py" line="299"/>
         <source>can't tell</source>
         <translation>kan ik niet zeggen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="297"/>
+        <location filename="../gui/pages/building_labels.py" line="299"/>
         <source>not yet</source>
         <translation>nog niet</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="108"/>
+        <location filename="../gui/pages/building_labels.py" line="109"/>
         <source>Audit a dataset against these outlines</source>
         <translation>Een dataset auditen met deze omtrekken</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="109"/>
+        <location filename="../gui/pages/building_labels.py" line="110"/>
         <source>Your outlines are saved in the study folder. This opens the study in Audit mode with them as the reference; you then choose the dataset you are auditing.</source>
         <translation>Uw omtrekken zijn opgeslagen in de studiemap. Dit opent de studie in de modus Auditen met deze als referentie; daarna kiest u de dataset die u auditeert.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="173"/>
+        <location filename="../gui/pages/building_labels.py" line="175"/>
         <source>The outlines file could not be opened.</source>
         <translation>Het omtrekkenbestand kon niet worden geopend.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="230"/>
+        <location filename="../gui/pages/building_labels.py" line="232"/>
         <source>No outlines drawn yet. The layer 'Buildings you draw' is on the map, ready for drawing.</source>
         <translation>Nog geen omtrekken getekend. De laag 'Buildings you draw' staat op de kaart, klaar om te tekenen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="246"/>
+        <location filename="../gui/pages/building_labels.py" line="248"/>
         <source>Stop drawing</source>
         <translation>Stoppen met tekenen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="363"/>
+        <location filename="../gui/pages/building_labels.py" line="365"/>
         <source>Choose the dataset you are auditing under 'Dataset and reference' on the Product step first, then use your outlines as the reference.</source>
         <translation>Kies eerst de dataset die u auditeert onder 'Dataset en referentie' bij de stap 'Product' en gebruik daarna uw omtrekken als referentie.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="368"/>
+        <location filename="../gui/pages/building_labels.py" line="370"/>
         <source>Saved: the audit now uses your outlines as the reference.</source>
         <translation>Opgeslagen: de audit gebruikt nu uw omtrekken als referentie.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="132"/>
-        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Add an imagery layer below 'Buildings you draw' to see the buildings, and keep the dataset's own buildings hidden while you draw. </source>
-        <translation>Teken de omtrek van elk gebouw dat u in elke plek ziet en druk dan op 'Plek als klaar markeren'. Zijn er geen, druk dan op 'Hier geen gebouwen'. Voeg een beeldlaag toe onder 'Buildings you draw' om de gebouwen te zien, en houd de gebouwen van de dataset zelf verborgen terwijl u tekent. </translation>
+        <location filename="../gui/pages/building_labels.py" line="133"/>
+        <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Keep the dataset's own buildings hidden while you draw. </source>
+        <translation>Teken de omtrek van elk gebouw dat u in elke plek ziet en druk dan op 'Plek als klaar markeren'. Zijn er geen, druk dan op 'Hier geen gebouwen'. Houd de gebouwen van de dataset zelf verborgen terwijl u tekent. </translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="258"/>
+        <location filename="../gui/pages/building_labels.py" line="260"/>
         <source>The outlines could not be saved. Is the file open in another program?</source>
         <translation>De omtrekken konden niet worden opgeslagen. Is het bestand geopend in een ander programma?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="228"/>
+        <location filename="../gui/pages/building_labels.py" line="230"/>
         <source>Your outlines are on the map in the layer 'Buildings you draw': %1 drawn.</source>
         <translation>Uw omtrekken staan op de kaart in de laag 'Buildings you draw': %1 getekend.</translation>
     </message>
@@ -1244,12 +1244,12 @@
         <translation>Omtrekken tekenen is niet beschikbaar: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="298"/>
+        <location filename="../gui/pages/building_labels.py" line="300"/>
         <source>Place %1 of %2 (unit_id %3): %4</source>
         <translation>Plek %1 van %2 (unit_id %3): %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="305"/>
+        <location filename="../gui/pages/building_labels.py" line="307"/>
         <source>drawn %1, no buildings %2, can't tell %3, not yet %4 of %5</source>
         <translation>getekend %1, geen gebouwen %2, kan ik niet zeggen %3, nog niet %4 van %5</translation>
     </message>
@@ -1314,72 +1314,72 @@
         <translation>Plek %1 van %2 (unit_id %3)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="123"/>
+        <location filename="../gui/pages/groups.py" line="124"/>
         <source>Your own layer</source>
         <translation>Uw eigen laag</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="147"/>
+        <location filename="../gui/pages/groups.py" line="148"/>
         <source>Split the numbers into:</source>
         <translation>De cijfers verdelen naar:</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="170"/>
+        <location filename="../gui/pages/groups.py" line="171"/>
         <source>Advanced</source>
         <translation>Geavanceerd</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="190"/>
+        <location filename="../gui/pages/groups.py" line="191"/>
         <source>only if it came from another dataset</source>
         <translation>alleen als ze van een andere dataset komt</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="310"/>
+        <location filename="../gui/pages/groups.py" line="311"/>
         <source>Advanced: smallest group size</source>
         <translation>Geavanceerd: kleinste groepsgrootte</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="60"/>
+        <location filename="../gui/pages/groups.py" line="61"/>
         <source>Use for:</source>
         <translation>Gebruiken voor:</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="126"/>
+        <location filename="../gui/pages/groups.py" line="127"/>
         <source>Any polygon layer: districts, remoteness, damage, assistance received.</source>
         <translation>Elke polygonenlaag: districten, afgelegenheid, schade, ontvangen hulp.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="132"/>
+        <location filename="../gui/pages/groups.py" line="133"/>
         <source>Layer:</source>
         <translation>Laag:</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="138"/>
+        <location filename="../gui/pages/groups.py" line="139"/>
         <source>Field:</source>
         <translation>Veld:</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="188"/>
+        <location filename="../gui/pages/groups.py" line="189"/>
         <source>What was this layer made from?</source>
         <translation>Waarvan is deze laag gemaakt?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="292"/>
+        <location filename="../gui/pages/groups.py" line="293"/>
         <source>Which socio-economic or geographic areas do you want to compare?&lt;br&gt;The sample will cover each group fairly, and results are reported per group.</source>
         <translation>Welke sociaal-economische of geografische gebieden wilt u vergelijken?&lt;br&gt;De steekproef bestrijkt elke groep eerlijk en de resultaten worden per groep gerapporteerd.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="318"/>
+        <location filename="../gui/pages/groups.py" line="319"/>
         <source>Smallest group size (places); smaller groups are merged</source>
         <translation>Kleinste groepsgrootte (plekken); kleinere groepen worden samengevoegd</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="72"/>
+        <location filename="../gui/pages/groups.py" line="73"/>
         <source>Detail:</source>
         <translation>Detail:</translation>
     </message>
     <message>
-        <location filename="../gui/pages/groups.py" line="52"/>
+        <location filename="../gui/pages/groups.py" line="53"/>
         <source>How is this group made, and what are its limits?</source>
         <translation>Hoe is deze groep gemaakt en wat zijn de beperkingen?</translation>
     </message>
@@ -1434,12 +1434,12 @@
         <translation>Geen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="292"/>
+        <location filename="../gui/pages/labels.py" line="293"/>
         <source>Loading...</source>
         <translation>Laden...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="321"/>
+        <location filename="../gui/pages/labels.py" line="322"/>
         <source>The audit will use this file.</source>
         <translation>De audit gebruikt dit bestand.</translation>
     </message>
@@ -1459,77 +1459,77 @@
         <translation>De achtergrond kon niet worden toegevoegd. Controleer de internetverbinding of voeg uw eigen beeldlaag toe.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="230"/>
+        <location filename="../gui/pages/labels.py" line="231"/>
         <source>Credit: %1. Keep this credit on screenshots or maps you share.</source>
         <translation>Bron: %1. Houd deze bronvermelding op schermafbeeldingen of kaarten die u deelt.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/labels.py" line="288"/>
+        <location filename="../gui/pages/labels.py" line="289"/>
         <source>Not loaded.</source>
         <translation>Niet geladen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="81"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="82"/>
         <source>Click a point on the map</source>
         <translation>Klik op een punt op de kaart</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="89"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="90"/>
         <source>Save labels file...</source>
         <translation>Labelbestand opslaan...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="334"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="337"/>
         <source>in progress</source>
         <translation>bezig</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="386"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="389"/>
         <source>The class could not be saved. Is the points file open in another program?</source>
         <translation>De klasse kon niet worden opgeslagen. Is het puntenbestand geopend in een ander programma?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="485"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="488"/>
         <source>Save labels file</source>
         <translation>Labelbestand opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="123"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="124"/>
         <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the dataset's own answer.</source>
         <translation>Bekijk elk punt op het beeld en geef het één klasse: klik op het punt en dan op een klassenknop of op de cijfertoets van de klasse. Een plek is klaar als al haar punten een klasse hebben; als u het niet kunt zeggen, druk dan op 'Kan ik niet zeggen' voor de hele plek. Alleen het beeld wordt getoond, niet het eigen antwoord van de dataset.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="168"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="171"/>
         <source>The points file could not be opened.</source>
         <translation>Het puntenbestand kon niet worden geopend.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="188"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="191"/>
         <source>not set</source>
         <translation>niet ingesteld</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="511"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="514"/>
         <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" or not finished are not in the file.</source>
         <translation>De klasseaandelen van %1 afgeronde plekken zijn opgeslagen in %2. Plekken gemarkeerd als 'Niet te zien' of niet afgerond staan niet in het bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="516"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="519"/>
         <source>The dataset's shares are NOT in the file, so the audit cannot use it yet: %1</source>
         <translation>De aandelen van de dataset staan NIET in het bestand, dus de audit kan het nog niet gebruiken: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="140"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="141"/>
         <source>The point grid is not available: %1</source>
         <translation>Het puntenraster is niet beschikbaar: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="340"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="343"/>
         <source>Point %1 of %2: %3 (points with a class: %4)</source>
         <translation>Punt %1 van %2: %3 (punten met een klasse: %4)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="353"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="356"/>
         <source>done %1, can't tell %2, remaining %3 of %4</source>
         <translation>klaar %1, kan ik niet zeggen %2, resterend %3 van %4</translation>
     </message>

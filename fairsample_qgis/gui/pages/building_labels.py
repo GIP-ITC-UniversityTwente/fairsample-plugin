@@ -12,6 +12,7 @@ from qgis.PyQt.QtCore import QCoreApplication
 from qgis.PyQt.QtWidgets import (QHBoxLayout, QLabel, QPushButton,
                                  QVBoxLayout, QWidget)
 
+from ...bridge import working_layers
 from ...core import digitise as dg
 from ...core.field_labels import FieldLabelError
 
@@ -132,9 +133,8 @@ class BuildingLabelPage(QWidget):
             self.intro.setText(tr(
                 "Draw the outline of every building you see in each "
                 "place, then press 'Mark place done'. If there are none, "
-                "press 'No buildings here'. Add an imagery layer below "
-                "'Buildings you draw' to see the buildings, and keep the "
-                "dataset's own buildings hidden while you draw. ")
+                "press 'No buildings here'. Keep the dataset's own buildings "
+                "hidden while you draw. ")
                 + tr(dg.EDGE_HINT))
             try:
                 self.session = dg.open_session(self.study_path)
@@ -162,10 +162,12 @@ class BuildingLabelPage(QWidget):
         for lyr in proj.mapLayers().values():
             if lyr.name() == LAYER_TITLE and lyr.source() == uri:
                 self.layer = lyr
+                working_layers.mark(lyr)
                 break
         else:
             self.layer = QgsVectorLayer(uri, LAYER_TITLE, "ogr")
             if self.layer.isValid():
+                working_layers.mark(self.layer)
                 self.layer.setCrs(QgsCoordinateReferenceSystem.fromProj(
                     self.session.crs))
                 proj.addMapLayer(self.layer)
