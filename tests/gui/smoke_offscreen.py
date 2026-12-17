@@ -864,6 +864,48 @@ budget: {n_total: 100, method: equal}
 """
 
 
+def reserve_places_labels():
+    """'Could not reach this place' (library PR-10): shown only with
+    reserves; opens the group's next reserve and says so."""
+    from fairsample_qgis.gui.pages.labels import LabelPage
+    from fairsample_qgis.gui.pages.size import SizePage
+    dmg = fresh_study("fl_res.yaml", COMPLETE_STUDY.replace(
+        "task: instance", "task: classification") +
+        "audit: {classes: [none, minor, major]}\n")
+    pg = LabelPage(IFACE)
+    pg.set_study(dmg)
+    pg.set_sample(OUT, "testburg")
+    f = pg.field_page
+    s = f.session
+    ensure(s is not None and f.away_btn.isHidden(), "no reserves: hidden")
+    first = f.current()
+    here = f.index
+    # the session given reserves as read_reserves would (no file written)
+    s.set_reserves({u: "g" for u in s.order}, {"g": ["999001"]})
+    f._refresh()
+    ensure(not f.away_btn.isHidden(), "with reserves: button hidden")
+    f.away_btn.click()
+    ensure(s.is_inaccessible(first) and s.order[-1] == "999001",
+           "reserve not opened")
+    ensure("Reserve place 1 of its group was added as place" in
+           f.status.text(), f.status.text())
+    ensure("Reserve places in use: 1" in f.counter.text(), f.counter.text())
+    f.index = len(s.order) - 1
+    f._refresh()
+    ensure("(reserve 1 of group" in f.place.text(), f.place.text())
+    f.index = here
+    f._refresh()
+    ensure("could not reach" in f.place.text(), f.place.text())
+    # Size step: the share sits in a closed Advanced drawer
+    sp = SizePage(IFACE)
+    sp.set_study(dmg)
+    ensure(sp.res_box.isHidden() and sp.reserve.value() == 0,
+           "reserve drawer")
+    ensure(sp.fields().reserve is None, "untouched share must not be written")
+    sp.reserve.setValue(20)
+    ensure(abs(sp.fields().reserve - 0.2) < 1e-9, "share not read")
+
+
 def field_labels_page():
     from fairsample_qgis.core import field_labels as fl
     from fairsample_qgis.gui.pages.labels import LabelPage
@@ -891,6 +933,7 @@ def field_labels_page():
     pg.map_col.setEditText("map_label")
     pg.ref_col.setEditText("ref_label")
     pg._save_cols()
+    ensure(f.away_btn.isHidden(), "no reserves: 'Could not reach' shown")
     total = len(f.session.order)
     ensure(f.counter.text().startswith(
         "done 0, skipped 0, remaining %d of %d" % (total, total)),
@@ -1339,6 +1382,46 @@ def health_dialog_official():
                 sys.modules[k] = v
 
 
+def reserve_layer_on_the_map():
+    """A design with reserve places (library PR-10): the layer 'Reserve
+    places' sits between the sampled places and the frame, dashed and
+    labelled R1, R2...; the labelling view keeps it."""
+    from osgeo import ogr
+    from qgis.core import QgsProject
+    from fairsample_qgis.bridge import design_layers
+    from fairsample_qgis.core import design_map, results
+    # the fixture's design plus a 'reserve_tiles' layer as the library
+    # writes it (a copy of a few tiles with 'reserve_rank'), made with OGR
+    work = os.path.join(TMP, "reserve_layer")
+    shutil.copytree(os.path.join(FIXTURES, "out"), work)
+    ds = ogr.Open(os.path.join(work, "testburg_design.gpkg"), 1)
+    src = ds.GetLayerByName("sample_tiles")
+    lyr = ds.CopyLayer(src, "reserve_tiles")
+    lyr.CreateField(ogr.FieldDefn("reserve_rank", ogr.OFTInteger))
+    for i, feat in enumerate(list(lyr)):
+        if i >= 3:
+            lyr.DeleteFeature(feat.GetFID())
+            continue
+        feat.SetField("reserve_rank", i + 1)
+        lyr.SetFeature(feat)
+    ds = None
+    res = results.locate(work, "testburg")
+    proj = QgsProject.instance()
+    design_layers.show(res, proj)
+    dm = design_map.design_map(res)
+    group = proj.layerTreeRoot().findGroup(dm.group)
+    names = [proj.mapLayer(i).name() for i in group.findLayerIds()]
+    ensure(names == ["Sampled places", design_map.RESERVE_TITLE,
+                     "All places (by group)"], names)
+    lyr = proj.mapLayersByName(design_map.RESERVE_TITLE)[0]
+    ensure(lyr.labelsEnabled() and lyr.featureCount() > 0, "reserve labels")
+    design_layers.label_view(proj)
+    ensure(proj.layerTreeRoot().findLayer(lyr.id()).isVisible(),
+           "label view hid the reserves")
+    proj.removeMapLayers(group.findLayerIds())
+    proj.layerTreeRoot().removeChildNode(group)
+
+
 def real_design_task():
     """Start the real DesignTask on the local fixture and wait for it."""
     missing = [m for m in ("fairsample", "rasterio", "geopandas")
@@ -1422,6 +1505,7 @@ def main():
     check("run: lets go of the design file", run_lets_go_of_the_design_file)
     check_discovered()
     check("real DesignTask on the local fixture", real_design_task)
+    check("map: reserve places layer", reserve_layer_on_the_map)
     check("start page: mode", start_page)
     check("product page: sizes select/read back", product_sizes)
     check("size page: own number, minutes", size_page)
@@ -1436,6 +1520,8 @@ def main():
     check("label step: outlines and imagery", label_step_view)
     check("check mode: one Check and save for step 2", check_one_save_button)
     check("label page: place-by-place labelling", field_labels_page)
+    check("label page: could not reach, reserve places",
+          reserve_places_labels)
     check("label page: buildings by digitising", building_labels_page)
     check("label page: land cover point grid", land_cover_labels_page)
     check("sample page: incomplete vs complete", sample_page)

@@ -66,6 +66,22 @@ class BudgetFields:
     # fractions (0.10 = 10 %); None = leave whatever the file has
     halfwidth: object = None
     accuracy: object = None
+    # reserve places per group, a share of its sample (0.2 = 20 %; 0 =
+    # none); None = leave whatever the file has. Library PR-10.
+    reserve: object = None
+
+
+RESERVE_MAX_PCT = 100
+RESERVE_STEP_PCT = 5
+NEEDS_RESERVE = tr_noop("Reserve places are a share of each group's sample "
+                        "between 0 and 100 %.")
+RESERVE_NOTE = tr_noop("With reserve places, each group's places are drawn "
+                       "in a random order instead of being spread out over "
+                       "the area. Use them when field teams may not reach "
+                       "some places (unsafe, private, flooded). A place that "
+                       "cannot be reached is then replaced by the next "
+                       "reserve place of its group, strictly in order. 0 % "
+                       "means no reserve places.")
 
 
 def _design_schema(key) -> dict:
@@ -114,6 +130,8 @@ def check_fields(f: BudgetFields) -> str:
     if f.accuracy is not None and not _pct_ok(
             f.accuracy, ACCURACY_MIN_PCT, ACCURACY_MAX_PCT):
         return NEEDS_ACCURACY
+    if f.reserve is not None and not _pct_ok(f.reserve, 0, RESERVE_MAX_PCT):
+        return NEEDS_RESERVE
     n = f.n_total
     if n == AUTO:
         return ""
@@ -133,6 +151,7 @@ def read_fields(study_path) -> BudgetFields:
         n = int(n)
     f.n_total = n if (n == AUTO or isinstance(n, int)) else AUTO
     f.method = b.get("method", f.method)
+    f.reserve = _num(b.get("reserve"), 0.0)
     d = (yaml.safe_load(text) or {}).get("design") or {}
     f.halfwidth = _num(d.get("target_halfwidth"), halfwidth_default())
     f.accuracy = _num(d.get("assumed_accuracy"), accuracy_default())
@@ -157,6 +176,11 @@ def apply_fields(study_path, f: BudgetFields) -> new_study.Result:
     budget = dict(data.get("budget") or {})
     budget["n_total"] = f.n_total
     budget["method"] = f.method
+    if f.reserve is not None:
+        if f.reserve <= 1e-9:
+            budget.pop("reserve", None)
+        else:
+            budget["reserve"] = round(float(f.reserve), 4)
     data["budget"] = budget
     # Advanced numbers: a key is written only when it differs from the
     # library default; a value equal to the default removes it.

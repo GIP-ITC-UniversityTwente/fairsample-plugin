@@ -137,6 +137,16 @@ def read_tiles(design_csv, size) -> dict:
     return out
 
 
+def with_reserves(session, design_csv, size) -> None:
+    """Give a session the design's reserve places (PR-10) and their tiles
+    (all of them: a reserve opened later needs no new read)."""
+    strata, reserves = field_labels.read_reserves(design_csv)
+    if reserves:
+        session.tiles.update(read_tiles(
+            field_labels.reserves_csv(design_csv), size))
+    session.set_reserves(strata, reserves)
+
+
 def count_outlines(centroids, tiles) -> tuple:
     """({unit_id: n outlines whose centre is in the tile}, n outside every
     sampled tile). ``centroids`` is a list of (x, y) in the design CRS."""
@@ -208,10 +218,11 @@ class BuildingLabels(FieldLabels):
         return Tally(c, out)
 
     def kind(self, uid) -> str:
-        """'outlines', 'none', 'cant_tell' or 'unvisited'."""
+        """'outlines', 'none', 'cant_tell', 'inaccessible' or 'unvisited'."""
         st = self.status(uid)
         if st == "skipped":
-            return "cant_tell"
+            return "inaccessible" if self.is_inaccessible(uid) \
+                else "cant_tell"
         if st == "open":
             return "unvisited"
         return "outlines" if self.labels[str(uid)] == DONE else "none"
@@ -235,7 +246,8 @@ class BuildingLabels(FieldLabels):
         self.skip(uid)
 
     def summary_counts(self) -> dict:
-        k = {"outlines": 0, "none": 0, "cant_tell": 0, "unvisited": 0}
+        k = {"outlines": 0, "none": 0, "cant_tell": 0, "inaccessible": 0,
+             "unvisited": 0}
         for u in self.order:
             k[self.kind(u)] += 1
         return k
@@ -256,6 +268,7 @@ def open_session(study_path, reader=None) -> BuildingLabels:
     order = field_labels.visiting_order(csv_path)
     s = BuildingLabels(order, field_labels.labelling_path(study_path),
                        reference_path(study_path), crs, tiles, reader)
+    with_reserves(s, csv_path, size)
     s.load()
     bad = sorted({v for v in s.labels.values() if v not in (DONE, NONE)})
     if bad:
@@ -333,7 +346,7 @@ def check_ready(study_path, reader=None) -> str:
         n = t.counts.get(u, 0)
         if k == "unvisited":
             unv.append(u)
-        elif k == "cant_tell":
+        elif k in ("cant_tell", "inaccessible"):
             cant.append(u)
         elif k == "outlines" and n == 0:
             wrong.append(u)      # drawn, then deleted
@@ -370,7 +383,8 @@ def write_for_check(study_path) -> str:
     except FieldLabelError as exc:
         return str(exc)
     value = {"outlines": field_labels.STATUS_DONE, "none": "none_present",
-             "cant_tell": field_labels.STATUS_CANT_TELL}
+             "cant_tell": field_labels.STATUS_CANT_TELL,
+             "inaccessible": field_labels.STATUS_INACCESSIBLE}
     try:
         with open(own, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)

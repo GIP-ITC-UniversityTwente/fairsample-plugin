@@ -18,6 +18,13 @@ Rules kept here:
   nonresponse within its stratum (``fairsample.nonresponse``) and the report
   says how many places that was, per group.
 * The map's own prediction is never read or shown here (blind labelling).
+* Reserve places (``budget.reserve``, library PR-10): a place that cannot be
+  reached is marked "inaccessible" (status ``inaccessible``). The next
+  reserve of its group (``<name>_reserves.csv``, in ``reserve_rank`` order)
+  is then added to the end of the visiting order. Per group exactly as many
+  reserves are open as places of the group are marked inaccessible (a
+  reserve that cannot be reached passes its turn on), never more than the
+  group has. This is the library's order rule (``reserves.check_order``).
 """
 from __future__ import annotations
 
@@ -36,6 +43,9 @@ SKIP_REASON = "can't tell"
 #: (``audit.status_col``, default ``status``) and its values.
 STATUS_COL = "status"
 STATUS_DONE, STATUS_CANT_TELL = "done", "cant_tell"
+#: A place that could not be reached: the skip reason and the status.
+INACCESSIBLE = STATUS_INACCESSIBLE = "inaccessible"
+RESERVES_TAIL = "_reserves.csv"
 FILE_NAME = "labelling.json"
 VERSION = 1
 
@@ -148,6 +158,57 @@ def visiting_order(design_csv) -> list:
     return sorted(ids, key=_sort_key)
 
 
+def reserves_csv(design_csv) -> str:
+    """``<name>_reserves.csv`` next to ``<name>_design.csv``."""
+    base = str(design_csv)
+    if base.lower().endswith("_design.csv"):
+        base = base[:-len("_design.csv")]
+    else:
+        base = os.path.splitext(base)[0]
+    return base + RESERVES_TAIL
+
+
+def _sidecar_reserves(design_csv) -> int:
+    """Reserve places the design's sidecar records (0 when none)."""
+    side = os.path.splitext(str(design_csv))[0] + ".json"
+    try:
+        with open(side, encoding="utf-8") as fh:
+            n = ((json.load(fh) or {}).get("reserve") or {}).get("n_reserves")
+    except (OSError, ValueError, AttributeError):
+        return 0
+    return n if isinstance(n, int) and not isinstance(n, bool) else 0
+
+
+def read_reserves(design_csv) -> tuple:
+    """({unit_id: stratum} of the sample's places, {stratum: [reserve
+    unit_id in rank order]}). Both empty when the design has no reserves."""
+    path = reserves_csv(design_csv)
+    if not os.path.isfile(path) or not _sidecar_reserves(design_csv):
+        return {}, {}   # none, or a file left from an earlier draw
+    try:
+        with open(design_csv, newline="", encoding="utf-8-sig") as fh:
+            strata = {(r.get("unit_id") or "").strip():
+                      str(r.get("stratum", "")).strip()
+                      for r in csv.DictReader(fh)}
+        with open(path, newline="", encoding="utf-8-sig") as fh:
+            rows = [((r.get("unit_id") or "").strip(),
+                     str(r.get("stratum", "")).strip(),
+                     int(float(r.get("reserve_rank") or 0)))
+                    for r in csv.DictReader(fh)]
+    except PermissionError:
+        raise FieldLabelError(tr("The reserve places file is open in another "
+                                 "program (often Excel). Close it and try "
+                                 "again.")) from None
+    except (OSError, ValueError):
+        raise FieldLabelError(tr("The reserve places file could not be "
+                                 "read. Run the design again.")) from None
+    reserves = {}
+    for uid, g, _rank in sorted(rows, key=lambda r: (r[1], r[2])):
+        if uid:
+            reserves.setdefault(g, []).append(uid)
+    return strata, reserves
+
+
 # ---- progress --------------------------------------------------------------
 class FieldLabels:
     def __init__(self, order, classes, path=None):
@@ -157,6 +218,125 @@ class FieldLabels:
         self.labels: dict = {}
         self.skipped: dict = {}
         self._known = set(self.order)
+        self._base = list(self.order)
+        #: reserve places: {uid: group} of the sample's places and of the
+        #: reserves, {group: [reserve uid in order]}, the reserves opened so
+        #: far in the order they were opened.
+        self.groups: dict = {}
+        self.reserves: dict = {}
+        self.opened: list = []
+
+    # -- reserve places
+    def set_reserves(self, strata, reserves):
+        """Give the session the design's reserves (``read_reserves``)."""
+        self.reserves = {str(g): [str(u) for u in us]
+                         for g, us in (reserves or {}).items() if us}
+        self.groups = {str(u): str(g) for u, g in (strata or {}).items()}
+        for g, us in self.reserves.items():
+            for u in us:
+                self.groups[u] = g
+        self.opened = []
+        self._refresh()
+
+    @property
+    def has_reserves(self) -> bool:
+        return bool(self.reserves)
+
+    def _refresh(self):
+        self.order = self._base + [u for u in self.opened
+                                   if u not in self._base]
+        self._known = set(self.order)
+
+    def group_of(self, uid) -> str:
+        return self.groups.get(str(uid).strip(), "")
+
+    def reserve_rank(self, uid) -> int:
+        """1, 2... for an opened reserve place, 0 for a sampled place."""
+        uid = str(uid).strip()
+        us = self.reserves.get(self.group_of(uid), [])
+        return us.index(uid) + 1 if uid in us and uid not in self._base \
+            else 0
+
+    def is_inaccessible(self, uid) -> bool:
+        return self.skipped.get(str(uid).strip()) == INACCESSIBLE
+
+    def _wanted(self, skipped=None) -> dict:
+        """{group: number of reserves that must be open}: the places of the
+        group marked inaccessible, at most the group's reserves."""
+        skipped = self.skipped if skipped is None else skipped
+        want = {}
+        for u in self.order:
+            if skipped.get(u) == INACCESSIBLE and self.group_of(u):
+                g = self.group_of(u)
+                want[g] = want.get(g, 0) + 1
+        return {g: min(k, len(self.reserves.get(g, [])))
+                for g, k in want.items()}
+
+    def _open_reserves(self, strict=True) -> list:
+        """Open or close reserves so each group has exactly ``_wanted`` open
+        (repeat: an opened reserve already marked inaccessible opens the
+        next). Returns the reserves newly opened. ``strict``: refuse to close
+        a reserve that has a label; otherwise it is closed and its label
+        dropped (a damaged file)."""
+        new = []
+        while True:
+            want = self._wanted()
+            changed = False
+            for g, us in self.reserves.items():
+                have = [u for u in self.opened if self.group_of(u) == g]
+                k = want.get(g, 0)
+                if len(have) < k:
+                    nxt = us[len(have)]
+                    self.opened.append(nxt)
+                    new.append(nxt)
+                    changed = True
+                elif len(have) > k:
+                    last = have[-1]
+                    if strict and (last in self.labels
+                                   or last in self.skipped):
+                        raise FieldLabelError(tr(
+                            "Reserve place %1 of this group is already "
+                            "labelled. Clear it first, then change this "
+                            "place.").replace("%1", last))
+                    self.opened.remove(last)
+                    self.labels.pop(last, None)
+                    self.skipped.pop(last, None)
+                    if last in new:
+                        new.remove(last)
+                    changed = True
+            self._refresh()
+            if not changed:
+                return new
+
+    def _check_release(self, uid):
+        """Before a place marked inaccessible gets another status: the last
+        reserve opened for its group must not be labelled yet (it would be
+        closed again)."""
+        if not self.is_inaccessible(uid):
+            return
+        g = self.group_of(uid)
+        have = [u for u in self.opened if self.group_of(u) == g]
+        after = dict(self.skipped)
+        after.pop(uid, None)
+        k = self._wanted(after).get(g, 0)
+        for last in have[k:]:
+            if last in self.labels or last in self.skipped:
+                raise FieldLabelError(tr(
+                    "Reserve place %1 of this group is already labelled. "
+                    "Clear it first, then change this place.").replace(
+                    "%1", last))
+
+    def mark_inaccessible(self, uid):
+        """The place could not be reached: mark it so and open the next
+        reserve of its group. Returns the reserve opened, or None when the
+        group has none left (the place then counts as not reached)."""
+        uid = self._check_known(uid)
+        if self.is_inaccessible(uid):
+            return None
+        self.labels.pop(uid, None)
+        self.skipped[uid] = INACCESSIBLE
+        new = self._open_reserves()
+        return new[-1] if new else None
 
     # -- reading
     def _check_known(self, uid) -> str:
@@ -187,11 +367,13 @@ class FieldLabels:
 
     def next_unfinished(self, start=0):
         """Index of the next place after ``start`` with no class yet or
-        marked "Can't tell", wrapping; None when every place has a class."""
+        marked "Can't tell", wrapping; None when every place has a class.
+        A place that could not be reached is done with."""
         n = len(self.order)
         for k in range(1, n + 1):
             i = (start + k) % n
-            if self.order[i] not in self.labels:
+            if self.order[i] not in self.labels \
+                    and not self.is_inaccessible(self.order[i]):
                 return i
         return None
 
@@ -212,18 +394,36 @@ class FieldLabels:
         if cls not in self.classes:
             raise FieldLabelError(tr("'%1' is not one of this study's "
                                      "classes.").replace("%1", str(cls)))
+        self._check_release(uid)
         self.skipped.pop(uid, None)
         self.labels[uid] = cls
+        self._open_reserves()
 
     def skip(self, uid, reason=SKIP_REASON):
         uid = self._check_known(uid)
+        if reason == INACCESSIBLE:
+            self.mark_inaccessible(uid)
+            return
+        self._check_release(uid)
         self.labels.pop(uid, None)
         self.skipped[uid] = reason
+        self._open_reserves()
 
     def clear(self, uid):
         uid = self._check_known(uid)
+        self._check_release(uid)
         self.labels.pop(uid, None)
         self.skipped.pop(uid, None)
+        self._open_reserves()
+
+    def export_status(self, uid) -> str:
+        """The labels file ``status`` of a place not labelled:
+        ``inaccessible`` or ``cant_tell``."""
+        return STATUS_INACCESSIBLE if self.is_inaccessible(uid) \
+            else STATUS_CANT_TELL
+
+    def reserves_used(self) -> int:
+        return len(self.opened)
 
     # -- storage
     def save(self):
@@ -232,6 +432,8 @@ class FieldLabels:
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
         data = {"version": VERSION, "labels": self.labels,
                 "skipped": self.skipped}
+        if self.opened:
+            data["reserves_opened"] = self.opened
         tmp = self.path + ".tmp"
         try:
             with open(tmp, "w", encoding="utf-8") as fh:
@@ -251,11 +453,15 @@ class FieldLabels:
                 data = json.load(fh)
             labels = {str(k): str(v) for k, v in data["labels"].items()}
             skipped = {str(k): str(v) for k, v in data["skipped"].items()}
-        except (OSError, ValueError, KeyError, AttributeError):
+            opened = [str(u) for u in data.get("reserves_opened") or []]
+        except (OSError, ValueError, KeyError, AttributeError, TypeError):
             raise FieldLabelError(tr(
                 "The saved labelling could not be read. Move "
                 "inputs/labelling.json out of the study folder to start "
                 "again.")) from None
+        all_res = {u for us in self.reserves.values() for u in us}
+        self.opened = [u for u in opened if u in all_res]
+        self._refresh()
         unknown = (set(labels) | set(skipped)) - self._known
         if unknown:
             raise FieldLabelError(tr(
@@ -264,6 +470,7 @@ class FieldLabels:
                 "inputs/labelling.json out of the study folder to start "
                 "again."))
         self.labels, self.skipped = labels, skipped
+        self._open_reserves(strict=False)
 
 
 def open_session(study_path, design_csv) -> FieldLabels:
@@ -280,6 +487,7 @@ def open_session(study_path, design_csv) -> FieldLabels:
             "'Dataset and reference', then come back to label."))
     fl = FieldLabels(visiting_order(design_csv), classes,
                      labelling_path(study_path))
+    fl.set_reserves(*read_reserves(design_csv))
     fl.load()
     stale = sorted({c for c in fl.labels.values() if c not in classes})
     if stale:
@@ -420,8 +628,10 @@ def write_for_check(study_path, map_labels=None) -> str:
 def export_csv(fl: FieldLabels, study_path, out_path, map_labels=None) -> int:
     """Write ``unit_id`` plus the study's reference column, one row per
     labelled place, UTF-8, plus a ``status`` column: ``done``, or
-    ``cant_tell`` for a place marked "Can't tell" (written with no class, so
-    the library leaves it out as nonresponse). When ``map_labels``
+    ``cant_tell`` for a place marked "Can't tell" or ``inaccessible`` for a
+    place that could not be reached (written with no class, so the library
+    leaves it out as nonresponse). Used reserve places are rows like the
+    others. When ``map_labels``
     ({unit_id: class}) is given the map's column is written too; the map is
     never read here. Returns the number of labelled rows."""
     cols = audit_fields.read_fields(study_path)
@@ -456,7 +666,7 @@ def export_csv(fl: FieldLabels, study_path, out_path, map_labels=None) -> int:
             for u in skipped:
                 w.writerow([u, ""] + ([norm.get(u, "")]
                                       if map_labels is not None else [])
-                           + [STATUS_CANT_TELL])
+                           + [fl.export_status(u)])
     except PermissionError:
         raise FieldLabelError(tr(
             "The labels file is open in another program (often Excel). "

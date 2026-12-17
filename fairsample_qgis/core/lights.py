@@ -266,18 +266,35 @@ def sentences(report: dict, axis: str, noun: str | None = None) -> list[str]:
 
 
 def response_lines(report: dict, axis: str) -> list[str]:
-    """ "Places that could not be interpreted": from the library's
-    ``response`` block (places marked "Can't tell"). Empty when every place
-    was answered. Counts only; the library did the estimating."""
+    """ "Places that could not be interpreted" or reached: from the
+    library's ``response`` block (places marked "Can't tell", places that
+    could not be reached and the reserve places used for them, PR-10).
+    Empty when every place was answered. Counts only; the library did the
+    estimating."""
     resp = report.get("response") or {}
     k, n = resp.get("n_cant_tell") or 0, resp.get("n_sampled") or 0
-    if not k:
+    i, used = resp.get("n_inaccessible") or 0, resp.get("n_reserves_used") or 0
+    if not (k or i):
         return []
-    out = [f"{k} of {n} places could not be interpreted (\"Can't tell\") and "
-           "are left out. The results assume they are like the answered "
-           "places in the same group. If they are not, for example when "
-           "cloud covers one kind of area more, the results for that group "
-           "are less reliable."]
+    out = []
+    if k:
+        out.append(f"{k} of {n} places could not be interpreted (\"Can't "
+                   "tell\") and are left out. The results assume they are "
+                   "like the answered places in the same group. If they are "
+                   "not, for example when cloud covers one kind of area "
+                   "more, the results for that group are less reliable.")
+    if i:
+        if used == 1:
+            reserves = ("1 reserve place of the same group was labelled "
+                        "instead, strictly in its drawn order. ")
+        elif used:
+            reserves = (f"{used} reserve places of the same groups were "
+                        "labelled instead, strictly in their drawn order. ")
+        else:
+            reserves = "No reserve place was used. "
+        out.append(f"{i} of {n} places could not be reached. " + reserves
+                   + "The results assume the places that could not be "
+                   "reached are like the reachable ones in the same group.")
     gone = resp.get("strata_without_answers") or []
     if gone:
         out.append("No place could be interpreted in "
@@ -287,9 +304,14 @@ def response_lines(report: dict, axis: str) -> list[str]:
     rows = (resp.get("by_stratum") if axis == "stratum"
             else (resp.get("by_axis") or {}).get(axis)) or []
     for r in rows:
-        if r.get("n_cant_tell") and r.get("n_answered"):
+        if (r.get("n_cant_tell") or r.get("n_inaccessible")) \
+                and r.get("n_answered"):
+            extra = ""
+            if r.get("n_inaccessible"):
+                extra = (f" (not reached {r['n_inaccessible']}, reserve "
+                         f"places used {r.get('n_reserves_used') or 0})")
             out.append(f"{_g(r['group'])}: {r['n_answered']} of "
-                       f"{r['n_sampled']} places answered.")
+                       f"{r['n_sampled']} places answered{extra}.")
     return out
 
 

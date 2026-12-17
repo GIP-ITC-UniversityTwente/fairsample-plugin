@@ -59,6 +59,13 @@ class FieldLabelPage(QWidget):
         for b in (self.back_btn, self.zoom_btn, self.next_btn, self.skip_btn):
             nav.addWidget(b)
         lay.addLayout(nav)
+        self.away_btn = QPushButton(tr("Could not reach this place"))
+        self.away_btn.setToolTip(tr(
+            "The place cannot be visited (unsafe, private, flooded). The next "
+            "reserve place of its group is added to the end of the list."))
+        self.away_btn.clicked.connect(self.not_reached)
+        self.away_btn.setVisible(False)
+        lay.addWidget(self.away_btn)
         self.unfinished_btn = QPushButton(tr("Next unfinished"))
         self.unfinished_btn.setToolTip(tr(
             "Go to the next place with no class yet or marked "
@@ -95,11 +102,14 @@ class FieldLabelPage(QWidget):
         p = os.path.join(folder, f"{name}_design.csv")
         self.design_csv = p if name and os.path.exists(p) else None
         self.sample_layer_name = None
+        self.reserve_layer_name = None
         self._design = (folder, name)
         try:
             from ...core import design_map, results
             dm = design_map.design_map(results.locate(folder, name))
             self.sample_layer_name = dm.sample.title
+            if dm.reserves is not None:
+                self.reserve_layer_name = dm.reserves.title
         except Exception:  # noqa: BLE001 - zoom is a convenience only
             pass
         self._open()
@@ -158,10 +168,12 @@ class FieldLabelPage(QWidget):
         s = self.session
         on = s is not None
         for b in (self.back_btn, self.zoom_btn, self.next_btn,
-                  self.skip_btn, self.save_btn, self.unfinished_btn):
+                  self.skip_btn, self.save_btn, self.unfinished_btn,
+                  self.away_btn):
             b.setEnabled(on)
         for b in self.class_buttons:
             b.setEnabled(on)
+        self.away_btn.setVisible(on and s.has_reserves)
         if not on:
             self.place.setText("")
             self.counter.setText("")
@@ -170,17 +182,23 @@ class FieldLabelPage(QWidget):
         st = s.status(uid)
         if st == "done":
             state = _esc(s.labels[uid])
+        elif s.is_inaccessible(uid):
+            state = "<b>%s</b>" % _esc(tr("could not reach"))
         else:
             state = "<span style='color:#ef6c00'><b>%s</b></span>" % _esc(
                 tr("no class yet") if st == "open" else tr("Can't tell"))
         self.place.setText(_esc(tr("Place %1 of %2 (unit_id %3)")
                                 .replace("%1", str(self.index + 1))
                                 .replace("%2", str(len(s.order)))
-                                .replace("%3", uid)) + ": " + state)
+                                .replace("%3", uid))
+                           + _esc(reserve_text(s, uid)) + ": " + state)
         for b in self.class_buttons:
             b.setChecked(st == "done" and s.labels[uid] == b.text())
-        self.skip_btn.setStyleSheet("font-weight: bold;" if st == "skipped"
-                                    else "")
+        self.skip_btn.setStyleSheet(
+            "font-weight: bold;" if st == "skipped"
+            and not s.is_inaccessible(uid) else "")
+        self.away_btn.setStyleSheet(
+            "font-weight: bold;" if s.is_inaccessible(uid) else "")
         self.back_btn.setEnabled(self.index > 0)
         self.next_btn.setEnabled(self.index < len(s.order) - 1)
         c = s.counts()
@@ -189,7 +207,11 @@ class FieldLabelPage(QWidget):
                              .replace("%2", str(c.skipped))
                              .replace("%3", str(c.remaining))
                              .replace("%4", str(c.total)))
-        todo = s.places_marked(("open", "skipped"))
+        if s.has_reserves:
+            self.counter.setText(self.counter.text() + "<br>" + _esc(
+                reserve_counts(s)))
+        todo = ", ".join(str(i + 1) for i, u in enumerate(s.order)
+                         if u not in s.labels and not s.is_inaccessible(u))
         if todo:
             self.counter.setText(self.counter.text() + "<br>" + _esc(
                 tr("Unfinished: place %1").replace("%1", todo)))
@@ -219,8 +241,25 @@ class FieldLabelPage(QWidget):
     def skip(self):
         if not self.session:
             return
-        self.session.skip(self.current())
+        try:
+            self.session.skip(self.current())
+        except fl.FieldLabelError as exc:
+            self.status.setText(str(exc))
+            return
         self._changed()
+
+    def not_reached(self):
+        if not self.session:
+            return
+        uid = self.current()
+        try:
+            new = self.session.mark_inaccessible(uid)
+        except fl.FieldLabelError as exc:
+            self.status.setText(str(exc))
+            return
+        msg = not_reached_text(self.session, uid, new)
+        self._changed()
+        self.status.setText(msg)
 
     def next_unfinished(self):
         if not self.session:
@@ -272,12 +311,18 @@ class FieldLabelPage(QWidget):
             layers = [layer] if layer is not None else []
             if not layers or canvas is None:
                 return
+            from qgis.core import QgsProject
+            if self.reserve_layer_name:
+                layers += QgsProject.instance().mapLayersByName(
+                    self.reserve_layer_name)
             req = QgsFeatureRequest().setFilterExpression(
                 '"unit_id" = %s' % int(uid))
-            ids = [f.id() for f in layers[0].getFeatures(req)]
-            if ids:
-                canvas.zoomToFeatureIds(layers[0], ids)
-                canvas.refresh()
+            for lyr in layers:
+                ids = [f.id() for f in lyr.getFeatures(req)]
+                if ids:
+                    canvas.zoomToFeatureIds(lyr, ids)
+                    canvas.refresh()
+                    return
         except Exception:  # noqa: BLE001
             pass
 
@@ -316,8 +361,8 @@ class FieldLabelPage(QWidget):
             self.status.setText(str(exc))
             return False
         text = tr("Saved %1 labelled places to %2. Places marked \"Can't "
-                  "tell\" are in the file with no class; the audit leaves "
-                  "them out.").replace(
+                  "tell\" or not reached are in the file with no class; the "
+                  "audit leaves them out.").replace(
             "%1", str(n)).replace("%2", path)
         if maps is None:
             text += " " + tr("The dataset's class is NOT in the file: %1")                 .replace("%1", why)
@@ -326,6 +371,34 @@ class FieldLabelPage(QWidget):
         self.status.setText(text)
         self.exported_path = path
         return True
+
+
+def reserve_text(s, uid) -> str:
+    """' (reserve 2 of group X)' for an opened reserve place, else ''."""
+    from ...core import groups
+    r = s.reserve_rank(uid)
+    if not r:
+        return ""
+    return " " + tr("(reserve %1 of group %2)").replace("%1", str(r)).replace(
+        "%2", groups.plain_stratum(s.group_of(uid)))
+
+
+def reserve_counts(s) -> str:
+    n = sum(1 for u in s.order if s.is_inaccessible(u))
+    return tr("Could not reach: %1. Reserve places in use: %2.").replace(
+        "%1", str(n)).replace("%2", str(s.reserves_used()))
+
+
+def not_reached_text(s, uid, new) -> str:
+    """What happened after 'Could not reach this place'."""
+    if new is None:
+        return tr("This place is marked as not reached. Its group has no "
+                  "reserve place left, so the audit counts it as missing in "
+                  "its group.")
+    return tr("This place is marked as not reached. Reserve place %1 of its "
+              "group was added as place %2 of %3.").replace(
+        "%1", str(s.reserve_rank(new))).replace(
+        "%2", str(s.order.index(new) + 1)).replace("%3", str(len(s.order)))
 
 
 def _esc(t):

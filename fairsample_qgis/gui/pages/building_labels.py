@@ -15,6 +15,7 @@ from qgis.PyQt.QtWidgets import (QHBoxLayout, QLabel, QPushButton,
 from ...bridge import working_layers
 from ...core import digitise as dg
 from ...core.field_labels import FieldLabelError
+from .field_labels import not_reached_text, reserve_counts, reserve_text
 
 LAYER_TITLE = "Buildings you draw"
 
@@ -59,6 +60,12 @@ class BuildingLabelPage(QWidget):
         for b in (self.done_btn, self.none_btn, self.skip_btn):
             act.addWidget(b)
         lay.addLayout(act)
+        self.away_btn = QPushButton(tr("Could not reach this place"))
+        self.away_btn.setToolTip(tr(
+            "The place cannot be visited (unsafe, private, flooded). The next "
+            "reserve place of its group is added to the end of the list."))
+        self.away_btn.setVisible(False)
+        lay.addWidget(self.away_btn)
         self.counter = QLabel("")
         lay.addWidget(self.counter)
         self.use_btn = QPushButton(tr("Use my outlines as the reference"))
@@ -83,6 +90,7 @@ class BuildingLabelPage(QWidget):
         self.done_btn.clicked.connect(self.mark_done)
         self.none_btn.clicked.connect(self.mark_none)
         self.skip_btn.clicked.connect(self.cant_tell)
+        self.away_btn.clicked.connect(self.not_reached)
         self.use_btn.clicked.connect(self.use_reference)
         self.training_note = QLabel(tr(
             "These outlines are training data: they are saved in the study "
@@ -282,8 +290,10 @@ class BuildingLabelPage(QWidget):
         on = s is not None
         for b in (self.back_btn, self.zoom_btn, self.next_btn, self.edit_btn,
                   self.show_btn,
-                  self.done_btn, self.none_btn, self.skip_btn):
+                  self.done_btn, self.none_btn, self.skip_btn,
+                  self.away_btn):
             b.setEnabled(on)
+        self.away_btn.setVisible(on and s.has_reserves)
         training = (not self.check_mode and bool(self.study_path)
                     and dg.is_training(self.study_path))
         self.use_btn.setVisible(on and not training and dg.reference_state(
@@ -296,11 +306,13 @@ class BuildingLabelPage(QWidget):
         uid = self.current()
         kind = s.kind(uid)
         words = {"outlines": tr("done"), "none": tr("no buildings here"),
-                 "cant_tell": tr("can't tell"), "unvisited": tr("not yet")}
+                 "cant_tell": tr("can't tell"), "unvisited": tr("not yet"),
+                 "inaccessible": tr("could not reach")}
         self.place.setText(tr("Place %1 of %2 (unit_id %3): %4")
                            .replace("%1", str(self.index + 1))
                            .replace("%2", str(len(s.order)))
-                           .replace("%3", uid).replace("%4", words[kind]))
+                           .replace("%3", uid + reserve_text(s, uid))
+                           .replace("%4", words[kind]))
         self.back_btn.setEnabled(self.index > 0)
         self.next_btn.setEnabled(self.index < len(s.order) - 1)
         k = s.summary_counts()
@@ -311,6 +323,9 @@ class BuildingLabelPage(QWidget):
             .replace("%3", str(k["cant_tell"]))
             .replace("%4", str(k["unvisited"]))
             .replace("%5", str(len(s.order))))
+        if s.has_reserves:
+            self.counter.setText(self.counter.text() + "\n"
+                                 + reserve_counts(s))
 
     def _advance(self):
         try:
@@ -353,6 +368,15 @@ class BuildingLabelPage(QWidget):
 
     def cant_tell(self):
         self._act(lambda n: self.session.cant_tell(self.current()))
+
+    def not_reached(self):
+        if not self.session:
+            return
+        uid = self.current()
+        got = []
+        self._act(lambda n: got.append(self.session.mark_inaccessible(uid)))
+        if got:
+            self.status.setText(not_reached_text(self.session, uid, got[0]))
 
     def use_reference(self):
         if not self.check_mode:

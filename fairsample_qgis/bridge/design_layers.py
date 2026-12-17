@@ -43,6 +43,26 @@ def _layer(spec):
     return layer
 
 
+def _reserve_layer(dm):
+    """The reserve places: dashed outline, no fill, labelled R1, R2... (the
+    order they must be used in, within each group)."""
+    from qgis.core import (QgsPalLayerSettings, QgsSingleSymbolRenderer,
+                           QgsVectorLayerSimpleLabeling)
+    layer = _layer(dm.reserves)
+    sym = QgsFillSymbol.createSimple({
+        "style": "no", "outline_color": design_map.RESERVE_OUTLINE,
+        "outline_style": "dash",
+        "outline_width": str(design_map.RESERVE_OUTLINE_WIDTH)})
+    layer.setRenderer(QgsSingleSymbolRenderer(sym))
+    pal = QgsPalLayerSettings()
+    pal.fieldName = "'R' || \"reserve_rank\""
+    pal.isExpression = True
+    layer.setLabeling(QgsVectorLayerSimpleLabeling(pal))
+    layer.setLabelsEnabled(True)
+    layer.setCustomProperty(PROP, "reserve")
+    return layer
+
+
 def show(res, project=None):
     """Add (or replace) the run's design group. Returns (frame, sample)."""
     project = project or QgsProject.instance()
@@ -50,6 +70,7 @@ def show(res, project=None):
     frame, sample = _layer(dm.frame), _layer(dm.sample)
     frame.setRenderer(_renderer(dm, dm.frame_style))
     sample.setRenderer(_renderer(dm, dm.sample_style))
+    reserve = _reserve_layer(dm) if dm.reserves is not None else None
 
     root = project.layerTreeRoot()
     old = root.findGroup(dm.group)
@@ -59,7 +80,9 @@ def show(res, project=None):
     group = root.insertGroup(0, dm.group)
     frame.setCustomProperty(PROP, "frame")
     sample.setCustomProperty(PROP, "sample")
-    for layer in (sample, frame):  # sample on top
+    for layer in (sample, reserve, frame):  # sample on top
+        if layer is None:
+            continue
         project.addMapLayer(layer, False)
         group.addLayer(layer)
     return frame, sample
@@ -101,7 +124,9 @@ def label_view(project=None):
     for g in root.findGroups():
         if g.name().startswith("FairSample: "):
             ids = g.findLayerIds()
-            for lid, kind in zip(ids, ("sample", "frame")):
+            kinds = ("sample", "reserve", "frame") if len(ids) == 3 \
+                else ("sample", "frame")
+            for lid, kind in zip(ids, kinds):
                 by_group[lid] = kind
     for layer in project.mapLayers().values():
         kind = layer.customProperty(PROP) or by_group.get(layer.id())

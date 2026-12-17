@@ -15,8 +15,8 @@ import dataclasses
 import sqlite3
 
 from . import groups
-from .results import GPKG_LAYERS, Results, ResultsError, gpkg_layers, \
-    read_design
+from .results import GPKG_LAYERS, RESERVE_LAYER, Results, ResultsError, \
+    gpkg_layers, read_design
 
 # Qualitative colours for strata. Deliberately free of the traffic-light
 # green/amber/red/grey so a stratum is never read as a verdict.
@@ -32,6 +32,11 @@ FRAME_OUTLINE_WIDTH = 0.1
 SAMPLE_OPACITY = 1.0
 SAMPLE_OUTLINE = "#1a1a1a"
 SAMPLE_OUTLINE_WIDTH = 0.6
+# Reserve places: no fill and a dashed outline, so they never read as
+# sampled; labelled with their order in the group ("R1", "R2"...).
+RESERVE_OUTLINE = "#1a1a1a"
+RESERVE_OUTLINE_WIDTH = 0.5
+RESERVE_TITLE = "Reserve places (use only in order)"
 
 
 @dataclasses.dataclass
@@ -71,6 +76,8 @@ class DesignMap:
     sample_style: LayerStyle = dataclasses.field(
         default_factory=lambda: LayerStyle(
             SAMPLE_OPACITY, SAMPLE_OUTLINE, SAMPLE_OUTLINE_WIDTH))
+    #: the reserve places (library PR-10), None when the design has none
+    reserves: LayerSpec | None = None
 
 
 def _count(n) -> str:
@@ -144,4 +151,6 @@ def design_map(res: Results) -> DesignMap:
         frame=_spec(res, layers[frame_t], "All places (by group)"),
         sample=_spec(res, layers[sample_t], "Sampled places"),
         field="stratum",
-        categories=categories(res))
+        categories=categories(res),
+        reserves=(_spec(res, layers[RESERVE_LAYER], RESERVE_TITLE)
+                  if RESERVE_LAYER in layers else None))

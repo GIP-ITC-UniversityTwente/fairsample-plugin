@@ -18,6 +18,7 @@ from ...core import field_labels
 from ...core import map_values as mv
 from ...core import point_grid as pg
 from .building_labels import _alive
+from .field_labels import not_reached_text, reserve_counts, reserve_text
 from .map_class_box import MapClassBox
 from ...core.field_labels import FieldLabelError
 
@@ -74,6 +75,12 @@ class LandCoverLabelPage(QWidget):
         for b in (self.back_btn, self.zoom_btn, self.next_btn, self.skip_btn):
             nav.addWidget(b)
         lay.addLayout(nav)
+        self.away_btn = QPushButton(tr("Could not reach this place"))
+        self.away_btn.setToolTip(tr(
+            "The place cannot be visited (unsafe, private, flooded). The next "
+            "reserve place of its group is added to the end of the list."))
+        self.away_btn.setVisible(False)
+        lay.addWidget(self.away_btn)
         self.unfinished_btn = QPushButton(tr("Next unfinished"))
         self.unfinished_btn.setToolTip(tr(
             "Go to the next place with no class yet or marked "
@@ -97,6 +104,7 @@ class LandCoverLabelPage(QWidget):
         self.zoom_btn.clicked.connect(self.zoom)
         self.unfinished_btn.clicked.connect(self.next_unfinished)
         self.skip_btn.clicked.connect(self.cant_tell)
+        self.away_btn.clicked.connect(self.not_reached)
         self.pick_btn.clicked.connect(self.toggle_pick)
         self.save_btn.clicked.connect(self.save_file)
         self.setVisible(False)
@@ -321,10 +329,11 @@ class LandCoverLabelPage(QWidget):
         on = s is not None
         for b in (self.back_btn, self.zoom_btn, self.next_btn,
                   self.skip_btn, self.pick_btn, self.save_btn,
-                  self.unfinished_btn):
+                  self.unfinished_btn, self.away_btn):
             b.setEnabled(on)
         for b in self.class_buttons:
             b.setEnabled(on)
+        self.away_btn.setVisible(on and s.has_reserves)
         if not on:
             self.place.setText("")
             self.point_label.setText("")
@@ -334,12 +343,14 @@ class LandCoverLabelPage(QWidget):
         table = s.read()
         kind = s.kind(uid, table)
         words = {"complete": tr("done"), "cant_tell": tr("can't tell"),
-                 "partial": tr("in progress"), "unvisited": tr("not yet")}
+                 "partial": tr("in progress"), "unvisited": tr("not yet"),
+                 "inaccessible": tr("could not reach")}
         pts = s.place_points(uid, table)
         self.place.setText(tr("Place %1 of %2 (unit_id %3): %4")
                            .replace("%1", str(self.index + 1))
                            .replace("%2", str(len(s.order)))
-                           .replace("%3", uid).replace("%4", words[kind]))
+                           .replace("%3", uid + reserve_text(s, uid))
+                           .replace("%4", words[kind]))
         self.point_label.setText(tr("Point %1 of %2: %3 (points with a "
                                     "class: %4)")
                                  .replace("%1", str(self.point))
@@ -350,6 +361,8 @@ class LandCoverLabelPage(QWidget):
                                                         pts.values() if c))))
         self.skip_btn.setStyleSheet("font-weight: bold;"
                                     if kind == "cant_tell" else "")
+        self.away_btn.setStyleSheet("font-weight: bold;"
+                                    if kind == "inaccessible" else "")
         self.back_btn.setEnabled(self.index > 0)
         self.next_btn.setEnabled(self.index < len(s.order) - 1)
         c = s.counts()
@@ -358,6 +371,9 @@ class LandCoverLabelPage(QWidget):
                              .replace("%2", str(c.skipped))
                              .replace("%3", str(c.remaining))
                              .replace("%4", str(c.total)))
+        if s.has_reserves:
+            self.counter.setText(self.counter.text() + "\n"
+                                 + reserve_counts(s))
         todo = s.unfinished_places(table)
         if todo:
             self.counter.setText(self.counter.text() + "\n" + tr(
@@ -401,7 +417,12 @@ class LandCoverLabelPage(QWidget):
         if not self._set_class(uid, self.point, cls):
             return
         self.status.setText("")
-        kind = self.session.sync(uid)
+        try:
+            kind = self.session.sync(uid)
+        except FieldLabelError as exc:
+            self.status.setText(str(exc))
+            self._refresh()
+            return
         self._save()
         if kind == "complete":
             nxt = self.session.first_open(self.index)
@@ -419,10 +440,31 @@ class LandCoverLabelPage(QWidget):
         if lyr is not None:
             lyr.triggerRepaint()
 
+    def not_reached(self):
+        if not self.session:
+            return
+        uid = self.current()
+        try:
+            new = self.session.mark_inaccessible(uid)
+        except FieldLabelError as exc:
+            self.status.setText(str(exc))
+            return
+        self._save()
+        msg = not_reached_text(self.session, uid, new)
+        if self.index < len(self.session.order) - 1:
+            self.go_to_place(self.index + 1)
+        else:
+            self._refresh()
+        self.status.setText(msg)
+
     def cant_tell(self):
         if not self.session:
             return
-        self.session.cant_tell(self.current())
+        try:
+            self.session.cant_tell(self.current())
+        except FieldLabelError as exc:
+            self.status.setText(str(exc))
+            return
         self._save()
         if self.index < len(self.session.order) - 1:
             self.index += 1

@@ -168,6 +168,16 @@ def _inputs(study_path, src: MapSource):
     except (OSError, ValueError):
         raise FieldLabelError(tr("The sample file could not be read. Run "
                                  "the design again.")) from None
+    res_csv = field_labels.reserves_csv(csv_path)
+    if os.path.isfile(res_csv) and field_labels._sidecar_reserves(csv_path):
+        # reserve places may be labelled too
+        try:
+            res = pd.read_csv(res_csv, encoding="utf-8-sig")
+        except (OSError, ValueError):
+            raise FieldLabelError(tr("The reserve places file could not be "
+                                     "read. Run the design again.")) from None
+        cols = [c for c in sample.columns if c in res.columns]
+        sample = pd.concat([sample, res[cols]], ignore_index=True)
     sample["unit_id"] = sample["unit_id"].astype(str).str.strip()
     ctx = DesignContext(tile_size_m=size, crs=crs)
     return sample, ctx, path, kw

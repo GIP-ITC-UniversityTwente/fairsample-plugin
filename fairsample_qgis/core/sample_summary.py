@@ -149,6 +149,9 @@ DESIGN_SUFFIXES = ("gpkg", "csv", "json", "geojson", "settings.json")
 # design.purpose, audit, output) are left out, so editing them is no reason
 # to warn that the sample would change.
 SETTINGS_TAIL = "design.settings.json"
+# Written next to the design when it has reserve places (library PR-10):
+# <name>_reserves.csv. Kept together with the design files.
+EXTRA_TAILS = ("reserves.csv",)
 _NOT_DRAW = {"aoi": ("name",), "design": ("audit_target", "purpose")}
 # Fallback for a sample drawn before that record existed: the design keys the
 # library writes to the sidecar's ``context``.
@@ -208,6 +211,7 @@ def existing_design(study_path) -> Existing:
         return Existing()
     files = [os.path.join(folder, f"{name}_design.{x}")
              for x in DESIGN_SUFFIXES]
+    files += [os.path.join(folder, f"{name}_{t}") for t in EXTRA_TAILS]
     files = [f for f in files if os.path.isfile(f)]
     reports = [os.path.join(folder, f"{name}_{t}") for t in REPORT_TAILS]
     reports = [f for f in reports if os.path.isfile(f)]
@@ -312,7 +316,13 @@ def _draw_changed(study_path, folder, name) -> bool:
         n = budget.get("n_total")
         if isinstance(n, int) and n != side.get("n_total"):
             return True
-        if budget.get("select") and budget["select"] != side.get("method"):
+        reserve = budget.get("reserve") or 0
+        if reserve != ((side.get("reserve") or {}).get("share") or 0):
+            return True
+        # with reserve places the library draws each group in a random
+        # order whatever ``select`` says; the sidecar method is then "srs"
+        if not reserve and budget.get("select") \
+                and budget["select"] != side.get("method"):
             return True
         versions = side.get("layer_versions") or {}
         if isinstance(layers, dict) and versions and \
@@ -342,6 +352,9 @@ def existing_text(study_path) -> str:
         if strata and n:
             sizes = (f": {len(strata)} group{'s' if len(strata) != 1 else ''}"
                      f", {n:,} places")
+            r = (side.get("reserve") or {}).get("n_reserves")
+            if isinstance(r, int) and r > 0:
+                sizes += f", {r:,} reserve places"
     except (OSError, ValueError, AttributeError, TypeError):
         pass
     text = f"A sample already exists ({ex.name}{sizes})."
@@ -361,7 +374,8 @@ def archive_existing(study_path) -> str:
     if not ex.files:
         raise ArchiveError("There is no existing sample to keep.")
     n = 1
-    tails = [f"design.{x}" for x in DESIGN_SUFFIXES] + list(REPORT_TAILS)
+    tails = ([f"design.{x}" for x in DESIGN_SUFFIXES] + list(EXTRA_TAILS)
+             + list(REPORT_TAILS))
     while any(os.path.exists(os.path.join(ex.folder, f"{ex.name}_v{n}_{t}"))
               for t in tails):
         n += 1

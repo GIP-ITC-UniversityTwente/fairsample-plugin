@@ -16,6 +16,8 @@ import pathlib
 import sqlite3
 
 GPKG_LAYERS = ("frame_tiles", "sample_tiles")
+#: Written only for a design with reserve places (library PR-10).
+RESERVE_LAYER = "reserve_tiles"
 _SUFFIXES = ("design.json", "design.gpkg", "design.csv",
              "report.json", "report.html")
 
@@ -158,7 +160,7 @@ def gpkg_layers(res: Results) -> dict[str, LayerInfo]:
     try:
         out = {row[0]: _layer_info(con, *row)
                for row in con.execute(_LAYER_SQL).fetchall()
-               if row[0] in GPKG_LAYERS}
+               if row[0] in GPKG_LAYERS + (RESERVE_LAYER,)}
     except sqlite3.Error as exc:
         raise ResultsError(
             f"{gpkg.name} is not a valid design GeoPackage: {exc}") from exc

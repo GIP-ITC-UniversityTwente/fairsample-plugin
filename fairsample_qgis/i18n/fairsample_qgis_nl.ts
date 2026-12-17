@@ -54,6 +54,16 @@
         <translation>Met één gok voor alle groepen geeft 'Optimale verdeling (Neyman)' dezelfde verdeling als 'Naar verhouding van hun grootte'; deze gok maakt haar niet beter. Ze bepaalt wel het aanbevolen aantal plekken.</translation>
     </message>
     <message>
+        <location filename="../core/budget_fields.py" line="76"/>
+        <source>Reserve places are a share of each group's sample between 0 and 100 %.</source>
+        <translation>Reserveplekken zijn een aandeel van de steekproef van elke groep, tussen 0 en 100 %.</translation>
+    </message>
+    <message>
+        <location filename="../core/budget_fields.py" line="78"/>
+        <source>With reserve places, each group's places are drawn in a random order instead of being spread out over the area. Use them when field teams may not reach some places (unsafe, private, flooded). A place that cannot be reached is then replaced by the next reserve place of its group, strictly in order. 0 % means no reserve places.</source>
+        <translation>Met reserveplekken worden de plekken van elke groep in een willekeurige volgorde getrokken in plaats van over het gebied gespreid. Gebruik ze als veldteams sommige plekken misschien niet bereiken (onveilig, privé, overstroomd). Een plek die niet bereikbaar is, wordt dan vervangen door de volgende reserveplek van de groep, strikt op volgorde. 0 % betekent geen reserveplekken.</translation>
+    </message>
+    <message>
         <location filename="../core/budget_fields.py" line="25"/>
         <source>Same number for every group</source>
         <translation>Evenveel voor elke groep</translation>
@@ -129,37 +139,37 @@
         <translation>Het instellingenbestand van de steekproef heeft geen CRS of plekgrootte. Voer het ontwerp opnieuw uit.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="177"/>
+        <location filename="../core/digitise.py" line="187"/>
         <source>The outlines file has no CRS.</source>
         <translation>Het omtrekkenbestand heeft geen CRS.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="248"/>
+        <location filename="../core/digitise.py" line="260"/>
         <source>Drawing outlines is for the Buildings audit only.</source>
         <translation>Omtrekken tekenen is alleen voor de audit van Gebouwen.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="252"/>
+        <location filename="../core/digitise.py" line="264"/>
         <source>Run the design first to get the places to draw in.</source>
         <translation>Voer eerst het ontwerp uit om de plekken te krijgen waarin u tekent.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="262"/>
+        <location filename="../core/digitise.py" line="275"/>
         <source>The saved labelling is for another kind of audit. Move inputs/labelling.json out of the study folder to start again.</source>
         <translation>Het opgeslagen labelwerk hoort bij een ander soort audit. Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="381"/>
+        <location filename="../core/digitise.py" line="395"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>Het labelbestand is geopend in een ander programma (vaak Excel). Sluit het en sla opnieuw op.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="417"/>
+        <location filename="../core/digitise.py" line="431"/>
         <source>Your reference file has no CRS.</source>
         <translation>Uw referentiebestand heeft geen CRS.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="515"/>
+        <location filename="../core/digitise.py" line="529"/>
         <source>Your outlines are copied into the study. Draw the buildings in the %1 places still to label on the Label step, then run the audit again.</source>
         <translation>Uw contouren zijn naar de studie gekopieerd. Teken de gebouwen in de %1 plaatsen die nog gelabeld moeten worden bij de stap Labelen en voer de audit daarna opnieuw uit.</translation>
     </message>
@@ -179,169 +189,184 @@
         <translation>Het steekproefbestand kon niet worden gelezen. Voer het ontwerp opnieuw uit.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="167"/>
+        <location filename="../core/digitise.py" line="177"/>
         <source>The outlines file is open in another program. Close it and try again.</source>
         <translation>Het omtrekkenbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="222"/>
+        <location filename="../core/digitise.py" line="233"/>
         <source>No outline is inside this place yet. Draw the buildings, or press 'No buildings here'.</source>
         <translation>Er ligt nog geen omtrek in deze plek. Teken de gebouwen, of druk op 'Hier geen gebouwen'.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="343"/>
+        <location filename="../core/digitise.py" line="356"/>
         <source>Places not finished yet: %1. Finish them, or mark them 'No buildings here'.</source>
         <translation>Plekken nog niet klaar: %1. Rond ze af, of markeer ze als 'Hier geen gebouwen'.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="414"/>
+        <location filename="../core/digitise.py" line="428"/>
         <source>Your reference file could not be read.</source>
         <translation>Uw referentiebestand kon niet worden gelezen.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="460"/>
+        <location filename="../core/digitise.py" line="474"/>
         <source>Drawing the missing places is for the Buildings audit only.</source>
         <translation>De ontbrekende plaatsen tekenen kan alleen bij de audit van Gebouwen.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="468"/>
+        <location filename="../core/digitise.py" line="482"/>
         <source>This study's reference does not cover only some places, so there is nothing to add.</source>
         <translation>De referentie van deze studie dekt niet maar een deel van de plaatsen, dus er is niets toe te voegen.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="475"/>
+        <location filename="../core/digitise.py" line="489"/>
         <source>The groups of this study are counted from your reference, so changing the reference would change the sample. Add the missing buildings to your own reference file instead, then set the reference to 'The whole area'.</source>
         <translation>De groepen van deze studie worden geteld uit uw referentie, dus een andere referentie zou de steekproef veranderen. Voeg de ontbrekende gebouwen liever toe aan uw eigen referentiebestand en zet de referentie daarna op 'Het hele gebied'.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="482"/>
+        <location filename="../core/digitise.py" line="496"/>
         <source>The study already has outlines drawn in FairSample (inputs/reference_buildings.gpkg). Move that file out of the study folder first, so nothing drawn is lost.</source>
         <translation>De studie heeft al contouren die in FairSample zijn getekend (inputs/reference_buildings.gpkg). Verplaats dat bestand eerst uit de studiemap, zodat er niets getekends verloren gaat.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="492"/>
+        <location filename="../core/digitise.py" line="506"/>
         <source>These results are from another sample. Run the audit again first.</source>
         <translation>Deze resultaten horen bij een andere steekproef. Voer eerst de audit opnieuw uit.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="229"/>
+        <location filename="../core/digitise.py" line="240"/>
         <source>This place has %1 outline(s). Delete them first, or press 'Mark place done'.</source>
         <translation>Deze plek heeft %1 omtrek(ken). Verwijder ze eerst, of druk op 'Plek als klaar markeren'.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="46"/>
+        <location filename="../core/field_labels.py" line="56"/>
         <source>Every labelled place is marked "Can't tell", so there is nothing to check. Label at least some places on the Label step, with other imagery if needed.</source>
         <translation>Elke gelabelde plek is gemarkeerd als "Kan ik niet zeggen", dus er valt niets te controleren. Label ten minste enkele plekken bij de stap 'Labels', zo nodig met andere beelden.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="91"/>
+        <location filename="../core/field_labels.py" line="101"/>
         <source>This kind of audit has no place-by-place labels.</source>
         <translation>Dit soort audit heeft geen labels per plek.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="84"/>
+        <location filename="../core/field_labels.py" line="94"/>
         <source>For Buildings the checked reference is the outlines of the buildings you draw in each place, not a class. Place-by-place class labels do not apply.</source>
         <translation>Voor Gebouwen is de gecontroleerde referentie de omtrek van de gebouwen die u in elke plek tekent, geen klasse. Klassenlabels per plek zijn niet van toepassing.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="88"/>
+        <location filename="../core/field_labels.py" line="98"/>
         <source>For Land cover you give a class to each of the points in every place (the point grid), not one class per place. Place-by-place class buttons do not apply.</source>
         <translation>Voor Landbedekking geeft u een klasse aan elk van de punten in elke plek (het puntenraster), niet één klasse per plek. Klassenknoppen per plek zijn niet van toepassing.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="360"/>
+        <location filename="../core/field_labels.py" line="568"/>
         <source>Label the sampled places on the Label step (or load labels made elsewhere) first.</source>
         <translation>Label eerst de getrokken plekken bij de stap 'Labels' (of laad elders gemaakte labels).</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="143"/>
+        <location filename="../core/field_labels.py" line="153"/>
         <source>The sample file has no usable 'unit_id' column.</source>
         <translation>Het steekproefbestand heeft geen bruikbare kolom 'unit_id'.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="146"/>
+        <location filename="../core/field_labels.py" line="156"/>
         <source>The sample file lists a place more than once.</source>
         <translation>Het steekproefbestand vermeldt een plek meer dan één keer.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="278"/>
+        <location filename="../core/field_labels.py" line="485"/>
         <source>Give the list of classes first (at least two) under 'Dataset and reference', then come back to label.</source>
         <translation>Geef eerst de lijst met klassen (minstens twee) onder 'Dataset en referentie', en kom dan terug om te labelen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="431"/>
+        <location filename="../core/field_labels.py" line="641"/>
         <source>Some labels are not in the class list.</source>
         <translation>Sommige labels staan niet in de klassenlijst.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="434"/>
+        <location filename="../core/field_labels.py" line="644"/>
         <source>Nothing is labelled yet.</source>
         <translation>Er is nog niets gelabeld.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="135"/>
+        <location filename="../core/field_labels.py" line="145"/>
         <source>The sample file was not found. Run the design first.</source>
         <translation>Het steekproefbestand is niet gevonden. Voer eerst het ontwerp uit.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="138"/>
+        <location filename="../core/field_labels.py" line="148"/>
         <source>The sample file is open in another program (often Excel). Close it and try again.</source>
         <translation>Het steekproefbestand is geopend in een ander programma (vaak Excel). Sluit het en probeer opnieuw.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="231"/>
+        <location filename="../core/field_labels.py" line="199"/>
+        <source>The reserve places file is open in another program (often Excel). Close it and try again.</source>
+        <translation>Het bestand met reserveplekken is geopend in een ander programma (vaak Excel). Sluit het en probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="203"/>
+        <source>The reserve places file could not be read. Run the design again.</source>
+        <translation>Het bestand met reserveplekken kon niet worden gelezen. Voer het ontwerp opnieuw uit.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="431"/>
         <source>No place to save the labelling.</source>
         <translation>Er is geen plek om het labelwerk op te slaan.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="261"/>
+        <location filename="../core/field_labels.py" line="467"/>
         <source>The saved labelling has places that are not in this sample (the design was probably drawn again). Move inputs/labelling.json out of the study folder to start again.</source>
         <translation>Het opgeslagen labelwerk bevat plekken die niet in deze steekproef zitten (het ontwerp is waarschijnlijk opnieuw getrokken). Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="363"/>
+        <location filename="../core/field_labels.py" line="571"/>
         <source>Places with no class yet: %1. Give every place a class on the Label step.</source>
         <translation>Plekken nog zonder klasse: %1. Geef elke plek een klasse bij de stap 'Labels'.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="242"/>
+        <location filename="../core/field_labels.py" line="444"/>
         <source>The labelling file is open in another program. Close it and try again.</source>
         <translation>Het labelwerkbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="255"/>
+        <location filename="../core/field_labels.py" line="458"/>
         <source>The saved labelling could not be read. Move inputs/labelling.json out of the study folder to start again.</source>
         <translation>Het opgeslagen labelwerk kon niet worden gelezen. Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="286"/>
+        <location filename="../core/field_labels.py" line="494"/>
         <source>Some saved labels use classes that are no longer in the study's list: %1.</source>
         <translation>Sommige opgeslagen labels gebruiken klassen die niet meer in de lijst van de studie staan: %1.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="348"/>
+        <location filename="../core/field_labels.py" line="556"/>
         <source>The labels file could not be found: %1. Load it again under 'Labels made elsewhere'.</source>
         <translation>Het labelbestand is niet gevonden: %1. Laad het opnieuw onder 'Elders gemaakte labels'.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="405"/>
+        <location filename="../core/field_labels.py" line="613"/>
         <source>The dataset's class of the sampled places could not be read: %1</source>
         <translation>De klasse van de dataset voor de getrokken plekken kon niet worden gelezen: %1</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="165"/>
+        <location filename="../core/field_labels.py" line="345"/>
         <source>Place %1 is not in the sample. Places cannot be added after the draw.</source>
         <translation>Plek %1 zit niet in de steekproef. Na de trekking kunnen geen plekken worden toegevoegd.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="213"/>
+        <location filename="../core/field_labels.py" line="395"/>
         <source>'%1' is not one of this study's classes.</source>
         <translation>'%1' is geen van de klassen van deze studie.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="441"/>
+        <location filename="../core/field_labels.py" line="651"/>
         <source>Labelled places with no dataset class: %1. The dataset has nothing there (a dataset of building outlines, for example, leaves most ground empty). Choose what 'Ground the dataset leaves empty counts as', then save again.</source>
         <translation>Gelabelde plekken zonder klasse van de dataset: %1. De dataset heeft daar niets (een dataset met gebouwomtrekken laat bijvoorbeeld de meeste grond leeg). Kies 'Grond die de dataset leeg laat telt als' en sla opnieuw op.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="324"/>
+        <source>Reserve place %1 of this group is already labelled. Clear it first, then change this place.</source>
+        <translation>Reserveplek %1 van deze groep heeft al een label. Wis dat eerst en wijzig daarna deze plek.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -524,7 +549,7 @@
         <translation>De dataset heeft geen veld '%1'. Kies het veld dat de klasse bevat.</translation>
     </message>
     <message>
-        <location filename="../core/map_values.py" line="182"/>
+        <location filename="../core/map_values.py" line="192"/>
         <source>Places with no value in the dataset: %1 (for example unit_id %2). The dataset does not reach them. Use a dataset that covers the whole study area, then run the design again. If the dataset leaves this ground empty on purpose, choose what 'Ground the dataset leaves empty counts as' on the Label step.</source>
         <translation>Plekken zonder waarde in de dataset: %1 (bijvoorbeeld unit_id %2). De dataset reikt niet tot daar. Gebruik een dataset die het hele studiegebied dekt en voer het ontwerp opnieuw uit. Laat de dataset die grond met opzet leeg, kies dan 'Grond die de dataset leeg laat telt als' bij de stap 'Labels'.</translation>
     </message>
@@ -539,12 +564,12 @@
         <translation>Elk punt heeft eerst een van de klassen van de studie nodig.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="281"/>
+        <location filename="../core/point_grid.py" line="285"/>
         <source>The point grid is for the Land cover audit only.</source>
         <translation>Het puntenraster is alleen voor de audit van Landbedekking.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="335"/>
+        <location filename="../core/point_grid.py" line="340"/>
         <source>No place is complete yet.</source>
         <translation>Er is nog geen plek compleet.</translation>
     </message>
@@ -559,12 +584,12 @@
         <translation>Het puntenbestand kon niet worden gelezen.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="341"/>
+        <location filename="../core/point_grid.py" line="346"/>
         <source>%1 finished places have no dataset shares.</source>
         <translation>%1 afgeronde plekken hebben geen datasetaandelen.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="416"/>
+        <location filename="../core/point_grid.py" line="421"/>
         <source>Places not finished yet: %1. Give every point of every place a class.</source>
         <translation>Plekken nog niet klaar: %1. Geef elk punt van elke plek een klasse.</translation>
     </message>
@@ -1154,192 +1179,227 @@
         <translation>Opmerking: {note}</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="47"/>
+        <location filename="../gui/pages/building_labels.py" line="48"/>
         <source>Zoom to place</source>
         <translation>Inzoomen op plek</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="52"/>
+        <location filename="../gui/pages/building_labels.py" line="53"/>
         <source>Start drawing</source>
         <translation>Beginnen met tekenen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="56"/>
+        <location filename="../gui/pages/building_labels.py" line="57"/>
         <source>Mark place done</source>
         <translation>Plek als klaar markeren</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="57"/>
+        <location filename="../gui/pages/building_labels.py" line="58"/>
         <source>No buildings here</source>
         <translation>Hier geen gebouwen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="58"/>
+        <location filename="../gui/pages/building_labels.py" line="59"/>
         <source>Can't tell</source>
         <translation>Kan ik niet zeggen</translation>
     </message>
     <message>
+        <location filename="../gui/pages/building_labels.py" line="63"/>
+        <source>Could not reach this place</source>
+        <translation>Deze plek was niet bereikbaar</translation>
+    </message>
+    <message>
         <location filename="../gui/pages/building_labels.py" line="64"/>
+        <source>The place cannot be visited (unsafe, private, flooded). The next reserve place of its group is added to the end of the list.</source>
+        <translation>De plek kan niet worden bezocht (onveilig, privé, overstroomd). De volgende reserveplek van de groep wordt achteraan de lijst toegevoegd.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="71"/>
         <source>Use my outlines as the reference</source>
         <translation>Mijn omtrekken als referentie gebruiken</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="67"/>
+        <location filename="../gui/pages/building_labels.py" line="74"/>
         <source>Show my outlines on the map</source>
         <translation>Mijn omtrekken op de kaart tonen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="68"/>
+        <location filename="../gui/pages/building_labels.py" line="75"/>
         <source>Adds the layer 'Buildings you draw' again if it was removed, turns it on and zooms to your outlines</source>
         <translation>Voegt de laag 'Buildings you draw' opnieuw toe als die verwijderd is, zet hem aan en zoomt naar uw omtrekken</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="87"/>
+        <location filename="../gui/pages/building_labels.py" line="95"/>
         <source>These outlines are training data: they are saved in the study folder (inputs/reference_buildings.gpkg). Never use them to audit a dataset trained on them.</source>
         <translation>Deze omtrekken zijn trainingsdata: ze zijn opgeslagen in de studiemap (inputs/reference_buildings.gpkg). Gebruik ze nooit om een dataset te auditen die ermee getraind is.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="298"/>
+        <location filename="../gui/pages/building_labels.py" line="308"/>
         <source>done</source>
         <translation>klaar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="298"/>
+        <location filename="../gui/pages/building_labels.py" line="308"/>
         <source>no buildings here</source>
         <translation>hier geen gebouwen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="299"/>
+        <location filename="../gui/pages/building_labels.py" line="309"/>
         <source>can't tell</source>
         <translation>kan ik niet zeggen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="299"/>
+        <location filename="../gui/pages/building_labels.py" line="309"/>
         <source>not yet</source>
         <translation>nog niet</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="109"/>
+        <location filename="../gui/pages/building_labels.py" line="310"/>
+        <source>could not reach</source>
+        <translation>niet bereikbaar</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/building_labels.py" line="117"/>
         <source>Audit a dataset against these outlines</source>
         <translation>Een dataset auditen met deze omtrekken</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="110"/>
+        <location filename="../gui/pages/building_labels.py" line="118"/>
         <source>Your outlines are saved in the study folder. This opens the study in Audit mode with them as the reference; you then choose the dataset you are auditing.</source>
         <translation>Uw omtrekken zijn opgeslagen in de studiemap. Dit opent de studie in de modus Auditen met deze als referentie; daarna kiest u de dataset die u auditeert.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="175"/>
+        <location filename="../gui/pages/building_labels.py" line="183"/>
         <source>The outlines file could not be opened.</source>
         <translation>Het omtrekkenbestand kon niet worden geopend.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="232"/>
+        <location filename="../gui/pages/building_labels.py" line="240"/>
         <source>No outlines drawn yet. The layer 'Buildings you draw' is on the map, ready for drawing.</source>
         <translation>Nog geen omtrekken getekend. De laag 'Buildings you draw' staat op de kaart, klaar om te tekenen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="248"/>
+        <location filename="../gui/pages/building_labels.py" line="256"/>
         <source>Stop drawing</source>
         <translation>Stoppen met tekenen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="365"/>
+        <location filename="../gui/pages/building_labels.py" line="389"/>
         <source>Choose the dataset you are auditing under 'Dataset and reference' on the Product step first, then use your outlines as the reference.</source>
         <translation>Kies eerst de dataset die u auditeert onder 'Dataset en referentie' bij de stap 'Product' en gebruik daarna uw omtrekken als referentie.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="370"/>
+        <location filename="../gui/pages/building_labels.py" line="394"/>
         <source>Saved: the audit now uses your outlines as the reference.</source>
         <translation>Opgeslagen: de audit gebruikt nu uw omtrekken als referentie.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="133"/>
+        <location filename="../gui/pages/building_labels.py" line="141"/>
         <source>Draw the outline of every building you see in each place, then press 'Mark place done'. If there are none, press 'No buildings here'. Keep the dataset's own buildings hidden while you draw. </source>
         <translation>Teken de omtrek van elk gebouw dat u in elke plek ziet en druk dan op 'Plek als klaar markeren'. Zijn er geen, druk dan op 'Hier geen gebouwen'. Houd de gebouwen van de dataset zelf verborgen terwijl u tekent. </translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="260"/>
+        <location filename="../gui/pages/building_labels.py" line="268"/>
         <source>The outlines could not be saved. Is the file open in another program?</source>
         <translation>De omtrekken konden niet worden opgeslagen. Is het bestand geopend in een ander programma?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="230"/>
+        <location filename="../gui/pages/building_labels.py" line="238"/>
         <source>Your outlines are on the map in the layer 'Buildings you draw': %1 drawn.</source>
         <translation>Uw omtrekken staan op de kaart in de laag 'Buildings you draw': %1 getekend.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="148"/>
+        <location filename="../gui/pages/building_labels.py" line="156"/>
         <source>Drawing outlines is not available: %1</source>
         <translation>Omtrekken tekenen is niet beschikbaar: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="300"/>
+        <location filename="../gui/pages/building_labels.py" line="311"/>
         <source>Place %1 of %2 (unit_id %3): %4</source>
         <translation>Plek %1 van %2 (unit_id %3): %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/building_labels.py" line="307"/>
+        <location filename="../gui/pages/building_labels.py" line="319"/>
         <source>drawn %1, no buildings %2, can't tell %3, not yet %4 of %5</source>
         <translation>getekend %1, geen gebouwen %2, kan ik niet zeggen %3, nog niet %4 van %5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="62"/>
+        <location filename="../gui/pages/field_labels.py" line="395"/>
+        <source>This place is marked as not reached. Its group has no reserve place left, so the audit counts it as missing in its group.</source>
+        <translation>Deze plek is gemarkeerd als niet bereikt. De groep heeft geen reserveplek meer, dus de audit telt hem als ontbrekend in zijn groep.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="69"/>
         <source>Next unfinished</source>
         <translation>Volgende onafgemaakte</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="63"/>
+        <location filename="../gui/pages/field_labels.py" line="70"/>
         <source>Go to the next place with no class yet or marked "Can't tell".</source>
         <translation>Ga naar de volgende plek zonder klasse of gemarkeerd als "Kan ik niet zeggen".</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="77"/>
+        <location filename="../gui/pages/field_labels.py" line="84"/>
         <source>Save a copy of the labels...</source>
         <translation>Een kopie van de labels opslaan...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="78"/>
+        <location filename="../gui/pages/field_labels.py" line="85"/>
         <source>Optional. Run audit writes the labels file itself from your labelling.</source>
         <translation>Optioneel. "Audit uitvoeren" schrijft het labelbestand zelf op basis van uw labels.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="116"/>
+        <location filename="../gui/pages/field_labels.py" line="126"/>
         <source>Label each sampled place. Look only at the image; the dataset's own answer is not shown.</source>
         <translation>Label elke bemonsterde plek. Kijk alleen naar het beeld; het eigen antwoord van de dataset wordt niet getoond.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="290"/>
+        <location filename="../gui/pages/field_labels.py" line="335"/>
         <source>Save a copy of the labels</source>
         <translation>Een kopie van de labels opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="175"/>
-        <source>no class yet</source>
-        <translation>nog geen klasse</translation>
+        <location filename="../gui/pages/field_labels.py" line="388"/>
+        <source>Could not reach: %1. Reserve places in use: %2.</source>
+        <translation>Niet bereikt: %1. Reserveplekken in gebruik: %2.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="318"/>
-        <source>Saved %1 labelled places to %2. Places marked "Can't tell" are in the file with no class; the audit leaves them out.</source>
-        <translation>%1 gelabelde plekken opgeslagen in %2. Plekken gemarkeerd als "Kan ik niet zeggen" staan in het bestand zonder klasse; de audit laat ze weg.</translation>
+        <location filename="../gui/pages/field_labels.py" line="363"/>
+        <source>Saved %1 labelled places to %2. Places marked "Can't tell" or not reached are in the file with no class; the audit leaves them out.</source>
+        <translation>%1 gelabelde plekken opgeslagen in %2. Plekken gemarkeerd als "Kan ik niet zeggen" of niet bereikt staan zonder klasse in het bestand; de audit laat ze weg.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="323"/>
+        <location filename="../gui/pages/field_labels.py" line="368"/>
         <source>The dataset's class is NOT in the file: %1</source>
         <translation>De klasse van de dataset staat NIET in het bestand: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="195"/>
+        <location filename="../gui/pages/field_labels.py" line="382"/>
+        <source>(reserve %1 of group %2)</source>
+        <translation>(reserve %1 van groep %2)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="189"/>
+        <source>no class yet</source>
+        <translation>nog geen klasse</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="398"/>
+        <source>This place is marked as not reached. Reserve place %1 of its group was added as place %2 of %3.</source>
+        <translation>Deze plek is gemarkeerd als niet bereikt. Reserveplek %1 van de groep is toegevoegd als plek %2 van %3.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/field_labels.py" line="217"/>
         <source>Unfinished: place %1</source>
         <translation>Onafgemaakt: plek %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="187"/>
+        <location filename="../gui/pages/field_labels.py" line="205"/>
         <source>done %1, skipped %2, remaining %3 of %4</source>
         <translation>klaar %1, overgeslagen %2, resterend %3 van %4</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="176"/>
+        <location filename="../gui/pages/field_labels.py" line="190"/>
         <source>Place %1 of %2 (unit_id %3)</source>
         <translation>Plek %1 van %2 (unit_id %3)</translation>
     </message>
@@ -1499,67 +1559,67 @@
         <translation>Niet geladen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="82"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="89"/>
         <source>Click a point on the map</source>
         <translation>Klik op een punt op de kaart</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="90"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="97"/>
         <source>Save labels file...</source>
         <translation>Labelbestand opslaan...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="337"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="346"/>
         <source>in progress</source>
         <translation>bezig</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="389"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="405"/>
         <source>The class could not be saved. Is the points file open in another program?</source>
         <translation>De klasse kon niet worden opgeslagen. Is het puntenbestand geopend in een ander programma?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="488"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="530"/>
         <source>Save labels file</source>
         <translation>Labelbestand opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="124"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="132"/>
         <source>Look at each point on the image and give it one class: click the point, then a class button or the class's number key. A place is finished when all its points have a class; if you cannot tell, press "Can't tell" for the whole place. Only the image is shown, not the dataset's own answer.</source>
         <translation>Bekijk elk punt op het beeld en geef het één klasse: klik op het punt en dan op een klassenknop of op de cijfertoets van de klasse. Een plek is klaar als al haar punten een klasse hebben; als u het niet kunt zeggen, druk dan op 'Kan ik niet zeggen' voor de hele plek. Alleen het beeld wordt getoond, niet het eigen antwoord van de dataset.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="171"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="179"/>
         <source>The points file could not be opened.</source>
         <translation>Het puntenbestand kon niet worden geopend.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="191"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="199"/>
         <source>not set</source>
         <translation>niet ingesteld</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="514"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="556"/>
         <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" are in the file with no shares; the audit leaves them out. Places not finished are not in the file.</source>
         <translation>Klasse-aandelen van %1 afgeronde plekken opgeslagen in %2. Plekken gemarkeerd als "Kan ik niet zeggen" staan in het bestand zonder aandelen; de audit laat ze weg. Niet afgeronde plekken staan niet in het bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="520"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="562"/>
         <source>The dataset's shares are NOT in the file, so the audit cannot use it yet: %1</source>
         <translation>De aandelen van de dataset staan NIET in het bestand, dus de audit kan het nog niet gebruiken: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="141"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="149"/>
         <source>The point grid is not available: %1</source>
         <translation>Het puntenraster is niet beschikbaar: %1</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="343"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="354"/>
         <source>Point %1 of %2: %3 (points with a class: %4)</source>
         <translation>Punt %1 van %2: %3 (punten met een klasse: %4)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="356"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="369"/>
         <source>done %1, can't tell %2, remaining %3 of %4</source>
         <translation>klaar %1, kan ik niet zeggen %2, resterend %3 van %4</translation>
     </message>
@@ -2164,22 +2224,27 @@
         <translation>Geavanceerd: optimale verdeling</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="103"/>
+        <location filename="../gui/pages/size.py" line="104"/>
         <source>Show expected numbers</source>
         <translation>Verwachte aantallen tonen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="104"/>
+        <location filename="../gui/pages/size.py" line="105"/>
         <source>An estimate from the saved settings</source>
         <translation>Een schatting op basis van de opgeslagen instellingen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="129"/>
+        <location filename="../gui/pages/size.py" line="130"/>
         <source>Advanced: precision and expected accuracy</source>
         <translation>Geavanceerd: precisie en verwachte nauwkeurigheid</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="259"/>
+        <location filename="../gui/pages/size.py" line="181"/>
+        <source>Advanced: reserve places</source>
+        <translation>Geavanceerd: reserveplekken</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="299"/>
         <source>Working it out...</source>
         <translation>Bezig met berekenen...</translation>
     </message>
@@ -2199,22 +2264,27 @@
         <translation>Hoe moeten de plekken over de groepen worden verdeeld?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="138"/>
+        <location filename="../gui/pages/size.py" line="139"/>
         <source>Precision wanted per group (plus or minus)</source>
         <translation>Gewenste precisie per groep (plus of min)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="149"/>
+        <location filename="../gui/pages/size.py" line="150"/>
         <source>How accurate do you expect the dataset to be? (a guess)</source>
         <translation>Hoe nauwkeurig verwacht u dat de dataset is? (een gok)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="242"/>
+        <location filename="../gui/pages/size.py" line="189"/>
+        <source>Reserve places per group (share of its sample)</source>
+        <translation>Reserveplekken per groep (aandeel van de steekproef)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/size.py" line="282"/>
         <source>Choose your own number to see the time it needs, or use Show expected numbers below.</source>
         <translation>Kies uw eigen aantal om de benodigde tijd te zien, of gebruik hieronder Verwachte aantallen tonen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/size.py" line="239"/>
+        <location filename="../gui/pages/size.py" line="279"/>
         <source>Your own number: {n}</source>
         <translation>Uw eigen aantal: {n}</translation>
     </message>

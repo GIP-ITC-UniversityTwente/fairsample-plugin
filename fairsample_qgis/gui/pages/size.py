@@ -96,6 +96,7 @@ class SizePage(QWidget):
         lay.addWidget(self.adv_box)
 
         self._build_precision(lay)
+        self._build_reserve(lay)
 
         self.save_btn = QPushButton(tr("Check and save"))
         self.save_btn.clicked.connect(self.save)
@@ -173,6 +174,41 @@ class SizePage(QWidget):
         lay.addWidget(self.prec_adv)
         lay.addWidget(self.prec_box)
 
+    def _build_reserve(self, lay):
+        """Advanced drawer (closed): reserve places, a share of each
+        group's sample (``budget.reserve``, library PR-10)."""
+        self.res_adv = QToolButton()
+        self.res_adv.setText(tr("Advanced: reserve places"))
+        self.res_adv.setCheckable(True)
+        self.res_adv.setAutoRaise(True)
+        make_drawer(self.res_adv)
+        self.res_box = QWidget()
+        rb = QVBoxLayout(self.res_box)
+        rb.setContentsMargins(0, 0, 0, 0)
+        row = QHBoxLayout()
+        row.addWidget(QLabel(tr("Reserve places per group (share of its "
+                                "sample)")))
+        self.reserve = QSpinBox()
+        self.reserve.setRange(0, bf.RESERVE_MAX_PCT)
+        self.reserve.setSingleStep(bf.RESERVE_STEP_PCT)
+        self.reserve.setSuffix(" %")
+        row.addWidget(self.reserve)
+        row.addStretch(1)
+        rb.addLayout(row)
+        note = QLabel(tr(bf.RESERVE_NOTE))
+        note.setWordWrap(True)
+        rb.addWidget(note)
+        self._res_touched = False
+        self.reserve.valueChanged.connect(self._res_changed)
+        self.res_box.setVisible(False)
+        self.res_adv.toggled.connect(self.res_box.setVisible)
+        lay.addWidget(self.res_adv)
+        lay.addWidget(self.res_box)
+
+    def _res_changed(self, _v):
+        if not self._loading:
+            self._res_touched = True
+
     def _hw_changed(self, v):
         self.hw_value.setText(f"± {v} %")
         if not self._loading:
@@ -205,8 +241,11 @@ class SizePage(QWidget):
         self._loading = True
         self.hw_slider.setValue(round(f.halfwidth * 100))
         self.acc_slider.setValue(round(f.accuracy * 100))
+        self.reserve.setValue(round((f.reserve or 0) * 100))
         self._loading = False
-        self._hw_touched = self._acc_touched = False
+        self._hw_touched = self._acc_touched = self._res_touched = False
+        if f.reserve:
+            self.res_adv.setChecked(True)
         self.priority_rb.setVisible(f.method == "priority")
         self._check_method(f.method)
         if f.method == "neyman":
@@ -229,8 +268,9 @@ class SizePage(QWidget):
         # lie outside the slider range, or be the default).
         hw = self.hw_slider.value() / 100.0 if self._hw_touched else None
         acc = self.acc_slider.value() / 100.0 if self._acc_touched else None
+        res = self.reserve.value() / 100.0 if self._res_touched else None
         return bf.BudgetFields(n_total=n, method=self._method(),
-                               halfwidth=hw, accuracy=acc)
+                               halfwidth=hw, accuracy=acc, reserve=res)
 
     def _update_time(self):
         if self.own_rb.isChecked():

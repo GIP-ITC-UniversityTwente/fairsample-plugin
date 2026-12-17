@@ -213,11 +213,12 @@ class PointLabels(FieldLabels):
         return {p: got.get(p, "") for p in range(1, self.n_points + 1)}
 
     def kind(self, uid, table=None) -> str:
-        """'complete', 'cant_tell', 'partial' (some points set) or
-        'unvisited'."""
+        """'complete', 'cant_tell', 'inaccessible', 'partial' (some points
+        set) or 'unvisited'."""
         uid = self._check_known(uid)
         if uid in self.skipped:
-            return "cant_tell"
+            return "inaccessible" if self.is_inaccessible(uid) \
+                else "cant_tell"
         pts = self.place_points(uid, table)
         set_ = [c for c in pts.values() if c]
         if len(set_) == len(pts) and all(c in self.point_classes
@@ -252,7 +253,8 @@ class PointLabels(FieldLabels):
         n = len(self.order)
         for k in range(1, n + 1):
             i = (start + k) % n
-            if self.kind(self.order[i], table) != "complete":
+            if self.kind(self.order[i], table) not in ("complete",
+                                                       "inaccessible"):
                 return i
         return None
 
@@ -260,11 +262,13 @@ class PointLabels(FieldLabels):
         """Place numbers (as in 'Place n of N') not complete, e.g. '3, 19'."""
         table = self.read() if table is None else table
         return ", ".join(str(i + 1) for i, u in enumerate(self.order)
-                         if self.kind(u, table) != "complete")
+                         if self.kind(u, table) not in ("complete",
+                                                        "inaccessible"))
 
     def summary_counts(self, table=None) -> dict:
         table = self.read() if table is None else table
-        k = {"complete": 0, "cant_tell": 0, "partial": 0, "unvisited": 0}
+        k = {"complete": 0, "cant_tell": 0, "inaccessible": 0, "partial": 0,
+             "unvisited": 0}
         for u in self.order:
             k[self.kind(u, table)] += 1
         return k
@@ -294,6 +298,7 @@ def open_session(study_path, reader=None) -> PointLabels:
     order = field_labels.visiting_order(csv_path)
     s = PointLabels(order, classes, field_labels.labelling_path(study_path),
                     points_path(study_path), crs, tiles, reader=reader)
+    digitise.with_reserves(s, csv_path, size)
     s.load()
     if any(v != DONE for v in s.labels.values()):
         raise FieldLabelError(tr(
@@ -329,7 +334,7 @@ def export_csv(session, out_path, map_shares=None) -> int:
         if kind == "complete":
             sh = session.shares_of(u, table)
             rows.append([u] + [sh[c] for c in classes])
-        elif kind == "cant_tell":
+        elif kind in ("cant_tell", "inaccessible"):
             cant.append([u] + [""] * len(classes))
     if not rows:
         raise FieldLabelError(tr("No place is complete yet."))
@@ -353,7 +358,7 @@ def export_csv(session, out_path, map_shares=None) -> int:
             w = csv.writer(fh)
             w.writerow(header)
             w.writerows(r + [field_labels.STATUS_DONE] for r in rows)
-            w.writerows(r + [field_labels.STATUS_CANT_TELL] for r in cant)
+            w.writerows(r + [session.export_status(r[0])] for r in cant)
     except PermissionError:
         raise FieldLabelError(tr(
             "The labels file is open in another program (often Excel). "
@@ -416,7 +421,7 @@ def check_ready(study_path, reader=None) -> str:
             msgs.append(tr(
                 "Places not finished yet: %1. Give every point of "
                 "every place a class.").replace("%1", str(unfinished)))
-        elif k["cant_tell"] and not k["complete"]:
+        elif (k["cant_tell"] or k["inaccessible"]) and not k["complete"]:
             msgs.append(field_labels.all_cant_tell())
     if not LIBRARY_RUNS_SEMANTIC:
         msgs.append(tr(NEEDS_LIBRARY))
