@@ -22,7 +22,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 
-from fairsample_qgis.core import deps_install as deps  # noqa: E402
+from fairsample_qgis.core import deps_install as di  # noqa: E402
 from fairsample_qgis.core.deps_install import FAIRSAMPLE_URL  # noqa: E402
 from fairsample_qgis.core.version import (FAIRSAMPLE_REPO, FAIRSAMPLE_REQUIRED,  # noqa: E402
                                           PLUGIN_VERSION)
