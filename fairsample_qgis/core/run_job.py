@@ -90,7 +90,10 @@ def execute(path, progress=None, log=None, is_canceled=None,
                         # progress now, so it is never older than it
                         or field_labels.write_for_check(study)
                         # Land cover: the same, from the points
-                        or point_grid.write_for_check(study))
+                        or point_grid.write_for_check(study)
+                        # Buildings drawn here: the status of every place,
+                        # so "Can't tell" places are left out
+                        or digitise.write_for_check(study))
         try:
             why = precheck(path)
         except Exception as exc:  # noqa: BLE001 - never block on a bug here

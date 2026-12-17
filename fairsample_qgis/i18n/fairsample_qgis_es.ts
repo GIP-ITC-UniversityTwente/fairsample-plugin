@@ -124,189 +124,184 @@
         <translation>Grande</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="117"/>
+        <location filename="../core/digitise.py" line="119"/>
         <source>The sample's settings file has no CRS or tile size. Run the design again.</source>
         <translation>El archivo de configuración de la muestra no tiene SRC ni tamaño de lugar. Ejecute de nuevo el diseño.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="175"/>
+        <location filename="../core/digitise.py" line="177"/>
         <source>The outlines file has no CRS.</source>
         <translation>El archivo de contornos no tiene SRC.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="246"/>
+        <location filename="../core/digitise.py" line="248"/>
         <source>Drawing outlines is for the Buildings audit only.</source>
         <translation>Dibujar contornos solo sirve para la auditoría de Edificios.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="250"/>
+        <location filename="../core/digitise.py" line="252"/>
         <source>Run the design first to get the places to draw in.</source>
         <translation>Ejecute primero el diseño para obtener los lugares donde dibujar.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="260"/>
+        <location filename="../core/digitise.py" line="262"/>
         <source>The saved labelling is for another kind of audit. Move inputs/labelling.json out of the study folder to start again.</source>
         <translation>El etiquetado guardado es de otro tipo de auditoría. Mueva inputs/labelling.json fuera de la carpeta del estudio para empezar de nuevo.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="111"/>
-        <source>The sample was not found. Run the design first.</source>
-        <translation>No se encontró la muestra. Ejecute primero el diseño.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="114"/>
-        <source>The sample's settings file could not be read. Run the design again.</source>
-        <translation>No se pudo leer el archivo de configuración de la muestra. Ejecute de nuevo el diseño.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="133"/>
-        <source>The sample file could not be read. Run the design again.</source>
-        <translation>No se pudo leer el archivo de la muestra. Ejecute de nuevo el diseño.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="165"/>
-        <source>The outlines file is open in another program. Close it and try again.</source>
-        <translation>El archivo de contornos está abierto en otro programa. Ciérrelo e inténtelo de nuevo.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="220"/>
-        <source>No outline is inside this place yet. Draw the buildings, or press 'No buildings here'.</source>
-        <translation>Todavía no hay ningún contorno dentro de este lugar. Dibuje los edificios o pulse «Aquí no hay edificios».</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="342"/>
-        <source>Places not finished yet: %1. Finish them, or mark them 'No buildings here'.</source>
-        <translation>Lugares aún sin terminar: %1. Termínelos o márquelos como «Aquí no hay edificios».</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="346"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the audit cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
-        <translation>Lugares marcados como «No se puede saber»: %1. Cómo se tratan depende de la decisión de método, así que la auditoría aún no puede ejecutarse. Dibújelos, o márquelos como «Aquí no hay edificios» si ya puede.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="227"/>
-        <source>This place has %1 outline(s). Delete them first, or press 'Mark place done'.</source>
-        <translation>Este lugar tiene %1 contorno(s). Bórrelos primero o pulse «Marcar el lugar como terminado».</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="77"/>
-        <source>This kind of audit has no place-by-place labels.</source>
-        <translation>Este tipo de auditoría no tiene etiquetas lugar por lugar.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="70"/>
-        <source>For Buildings the checked reference is the outlines of the buildings you draw in each place, not a class. Place-by-place class labels do not apply.</source>
-        <translation>Para Edificios, la referencia comprobada son los contornos de los edificios que usted dibuja en cada lugar, no una clase. Las etiquetas de clase por lugar no se aplican.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="74"/>
-        <source>For Land cover you give a class to each of the points in every place (the point grid), not one class per place. Place-by-place class buttons do not apply.</source>
-        <translation>Para Cobertura del suelo, usted da una clase a cada uno de los puntos de cada lugar (la cuadrícula de puntos), no una clase por lugar. Los botones de clase por lugar no se aplican.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="341"/>
-        <source>Label the sampled places on the Label step (or load labels made elsewhere) first.</source>
-        <translation>Etiquete primero los lugares de la muestra en el paso «Etiquetas» (o cargue etiquetas hechas en otro lugar).</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="129"/>
-        <source>The sample file has no usable 'unit_id' column.</source>
-        <translation>El archivo de la muestra no tiene una columna «unit_id» utilizable.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="132"/>
-        <source>The sample file lists a place more than once.</source>
-        <translation>El archivo de la muestra enumera un lugar más de una vez.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="264"/>
-        <source>Give the list of classes first (at least two) under 'Dataset and reference', then come back to label.</source>
-        <translation>Indique primero la lista de clases (al menos dos) en «Conjunto de datos y referencia» y luego vuelva a etiquetar.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="419"/>
-        <source>Some labels are not in the class list.</source>
-        <translation>Algunas etiquetas no están en la lista de clases.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="422"/>
-        <source>Nothing is labelled yet.</source>
-        <translation>Todavía no hay nada etiquetado.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="121"/>
-        <source>The sample file was not found. Run the design first.</source>
-        <translation>No se encontró el archivo de la muestra. Ejecute primero el diseño.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="124"/>
-        <source>The sample file is open in another program (often Excel). Close it and try again.</source>
-        <translation>El archivo de la muestra está abierto en otro programa (a menudo Excel). Ciérrelo e inténtelo de nuevo.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="217"/>
-        <source>No place to save the labelling.</source>
-        <translation>No hay lugar donde guardar el etiquetado.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="247"/>
-        <source>The saved labelling has places that are not in this sample (the design was probably drawn again). Move inputs/labelling.json out of the study folder to start again.</source>
-        <translation>El etiquetado guardado tiene lugares que no están en esta muestra (probablemente el diseño se volvió a hacer). Mueva inputs/labelling.json fuera de la carpeta del estudio para empezar de nuevo.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="443"/>
+        <location filename="../core/digitise.py" line="381"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>El archivo de etiquetas está abierto en otro programa (a menudo Excel). Ciérrelo y guarde de nuevo.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="228"/>
-        <source>The labelling file is open in another program. Close it and try again.</source>
-        <translation>El archivo de etiquetado está abierto en otro programa. Ciérrelo e inténtelo de nuevo.</translation>
+        <location filename="../core/digitise.py" line="113"/>
+        <source>The sample was not found. Run the design first.</source>
+        <translation>No se encontró la muestra. Ejecute primero el diseño.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="241"/>
-        <source>The saved labelling could not be read. Move inputs/labelling.json out of the study folder to start again.</source>
-        <translation>No se pudo leer el etiquetado guardado. Mueva inputs/labelling.json fuera de la carpeta del estudio para empezar de nuevo.</translation>
+        <location filename="../core/digitise.py" line="116"/>
+        <source>The sample's settings file could not be read. Run the design again.</source>
+        <translation>No se pudo leer el archivo de configuración de la muestra. Ejecute de nuevo el diseño.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="272"/>
-        <source>Some saved labels use classes that are no longer in the study's list: %1.</source>
-        <translation>Algunas etiquetas guardadas usan clases que ya no están en la lista del estudio: %1.</translation>
+        <location filename="../core/digitise.py" line="135"/>
+        <source>The sample file could not be read. Run the design again.</source>
+        <translation>No se pudo leer el archivo de la muestra. Ejecute de nuevo el diseño.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="332"/>
-        <source>The labels file could not be found: %1. Load it again under 'Labels made elsewhere'.</source>
-        <translation>No se encontró el archivo de etiquetas: %1. Cárguelo de nuevo en «Etiquetas hechas en otro lugar».</translation>
+        <location filename="../core/digitise.py" line="167"/>
+        <source>The outlines file is open in another program. Close it and try again.</source>
+        <translation>El archivo de contornos está abierto en otro programa. Ciérrelo e inténtelo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="345"/>
+        <location filename="../core/digitise.py" line="222"/>
+        <source>No outline is inside this place yet. Draw the buildings, or press 'No buildings here'.</source>
+        <translation>Todavía no hay ningún contorno dentro de este lugar. Dibuje los edificios o pulse «Aquí no hay edificios».</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="343"/>
+        <source>Places not finished yet: %1. Finish them, or mark them 'No buildings here'.</source>
+        <translation>Lugares aún sin terminar: %1. Termínelos o márquelos como «Aquí no hay edificios».</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="229"/>
+        <source>This place has %1 outline(s). Delete them first, or press 'Mark place done'.</source>
+        <translation>Este lugar tiene %1 contorno(s). Bórrelos primero o pulse «Marcar el lugar como terminado».</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="46"/>
+        <source>Every labelled place is marked "Can't tell", so there is nothing to check. Label at least some places on the Label step, with other imagery if needed.</source>
+        <translation>Todos los lugares etiquetados están marcados como "No se puede saber", así que no hay nada que comprobar. Etiquete al menos algunos lugares en el paso «Etiquetas», con otras imágenes si es necesario.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="91"/>
+        <source>This kind of audit has no place-by-place labels.</source>
+        <translation>Este tipo de auditoría no tiene etiquetas lugar por lugar.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="84"/>
+        <source>For Buildings the checked reference is the outlines of the buildings you draw in each place, not a class. Place-by-place class labels do not apply.</source>
+        <translation>Para Edificios, la referencia comprobada son los contornos de los edificios que usted dibuja en cada lugar, no una clase. Las etiquetas de clase por lugar no se aplican.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="88"/>
+        <source>For Land cover you give a class to each of the points in every place (the point grid), not one class per place. Place-by-place class buttons do not apply.</source>
+        <translation>Para Cobertura del suelo, usted da una clase a cada uno de los puntos de cada lugar (la cuadrícula de puntos), no una clase por lugar. Los botones de clase por lugar no se aplican.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="360"/>
+        <source>Label the sampled places on the Label step (or load labels made elsewhere) first.</source>
+        <translation>Etiquete primero los lugares de la muestra en el paso «Etiquetas» (o cargue etiquetas hechas en otro lugar).</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="143"/>
+        <source>The sample file has no usable 'unit_id' column.</source>
+        <translation>El archivo de la muestra no tiene una columna «unit_id» utilizable.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="146"/>
+        <source>The sample file lists a place more than once.</source>
+        <translation>El archivo de la muestra enumera un lugar más de una vez.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="278"/>
+        <source>Give the list of classes first (at least two) under 'Dataset and reference', then come back to label.</source>
+        <translation>Indique primero la lista de clases (al menos dos) en «Conjunto de datos y referencia» y luego vuelva a etiquetar.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="431"/>
+        <source>Some labels are not in the class list.</source>
+        <translation>Algunas etiquetas no están en la lista de clases.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="434"/>
+        <source>Nothing is labelled yet.</source>
+        <translation>Todavía no hay nada etiquetado.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="135"/>
+        <source>The sample file was not found. Run the design first.</source>
+        <translation>No se encontró el archivo de la muestra. Ejecute primero el diseño.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="138"/>
+        <source>The sample file is open in another program (often Excel). Close it and try again.</source>
+        <translation>El archivo de la muestra está abierto en otro programa (a menudo Excel). Ciérrelo e inténtelo de nuevo.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="231"/>
+        <source>No place to save the labelling.</source>
+        <translation>No hay lugar donde guardar el etiquetado.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="261"/>
+        <source>The saved labelling has places that are not in this sample (the design was probably drawn again). Move inputs/labelling.json out of the study folder to start again.</source>
+        <translation>El etiquetado guardado tiene lugares que no están en esta muestra (probablemente el diseño se volvió a hacer). Mueva inputs/labelling.json fuera de la carpeta del estudio para empezar de nuevo.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="363"/>
         <source>Places with no class yet: %1. Give every place a class on the Label step.</source>
         <translation>Lugares aún sin clase: %1. Dé una clase a cada lugar en el paso «Etiquetas».</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="395"/>
+        <location filename="../core/field_labels.py" line="242"/>
+        <source>The labelling file is open in another program. Close it and try again.</source>
+        <translation>El archivo de etiquetado está abierto en otro programa. Ciérrelo e inténtelo de nuevo.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="255"/>
+        <source>The saved labelling could not be read. Move inputs/labelling.json out of the study folder to start again.</source>
+        <translation>No se pudo leer el etiquetado guardado. Mueva inputs/labelling.json fuera de la carpeta del estudio para empezar de nuevo.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="286"/>
+        <source>Some saved labels use classes that are no longer in the study's list: %1.</source>
+        <translation>Algunas etiquetas guardadas usan clases que ya no están en la lista del estudio: %1.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="348"/>
+        <source>The labels file could not be found: %1. Load it again under 'Labels made elsewhere'.</source>
+        <translation>No se encontró el archivo de etiquetas: %1. Cárguelo de nuevo en «Etiquetas hechas en otro lugar».</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="405"/>
         <source>The dataset's class of the sampled places could not be read: %1</source>
         <translation>No se pudo leer la clase del conjunto de datos de los lugares de la muestra: %1</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="151"/>
+        <location filename="../core/field_labels.py" line="165"/>
         <source>Place %1 is not in the sample. Places cannot be added after the draw.</source>
         <translation>El lugar %1 no está en la muestra. No se pueden añadir lugares después del sorteo.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="199"/>
+        <location filename="../core/field_labels.py" line="213"/>
         <source>'%1' is not one of this study's classes.</source>
         <translation>«%1» no es una de las clases de este estudio.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="428"/>
+        <location filename="../core/field_labels.py" line="441"/>
         <source>Labelled places with no dataset class: %1. The dataset has nothing there (a dataset of building outlines, for example, leaves most ground empty). Choose what 'Ground the dataset leaves empty counts as', then save again.</source>
         <translation>Lugares etiquetados sin clase del conjunto de datos: %1. El conjunto de datos no tiene nada allí (un conjunto de datos de contornos de edificios, por ejemplo, deja vacía la mayor parte del terreno). Elija «El terreno que el conjunto de datos deja vacío cuenta como» y guarde de nuevo.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="349"/>
-        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision, so the audit cannot run yet. Give them a class on the Label step if you can now.</source>
-        <translation>Lugares marcados como «No se puede saber»: %1 (lugar %2). Cómo se tratan depende de la decisión de método, así que la auditoría aún no puede ejecutarse. Deles una clase en el paso «Etiquetas» si puede ahora.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -494,49 +489,44 @@
         <translation>Lugares sin valor en el conjunto de datos: %1 (por ejemplo unit_id %2). El conjunto de datos no llega hasta ellos. Use un conjunto de datos que cubra toda la zona de estudio y vuelva a ejecutar el diseño. Si el conjunto de datos deja ese terreno vacío a propósito, elija «El terreno que el conjunto de datos deja vacío cuenta como» en el paso «Etiquetas».</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="115"/>
+        <location filename="../core/point_grid.py" line="116"/>
         <source>This place has no points.</source>
         <translation>Este lugar no tiene puntos.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="117"/>
+        <location filename="../core/point_grid.py" line="118"/>
         <source>Every point needs one of the study's classes first.</source>
         <translation>Cada punto necesita primero una de las clases del estudio.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="280"/>
+        <location filename="../core/point_grid.py" line="281"/>
         <source>The point grid is for the Land cover audit only.</source>
         <translation>La cuadrícula de puntos solo sirve para la auditoría de Cobertura del suelo.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="329"/>
+        <location filename="../core/point_grid.py" line="335"/>
         <source>No place is complete yet.</source>
         <translation>Todavía no hay ningún lugar completo.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="142"/>
+        <location filename="../core/point_grid.py" line="143"/>
         <source>The points file is open in another program. Close it and try again.</source>
         <translation>El archivo de puntos está abierto en otro programa. Ciérrelo e inténtelo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="154"/>
+        <location filename="../core/point_grid.py" line="155"/>
         <source>The points file could not be read.</source>
         <translation>No se pudo leer el archivo de puntos.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="335"/>
+        <location filename="../core/point_grid.py" line="341"/>
         <source>%1 finished places have no dataset shares.</source>
         <translation>%1 lugares terminados no tienen proporciones del conjunto de datos.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="405"/>
+        <location filename="../core/point_grid.py" line="416"/>
         <source>Places not finished yet: %1. Give every point of every place a class.</source>
         <translation>Lugares aún sin terminar: %1. Dé una clase a cada punto de cada lugar.</translation>
-    </message>
-    <message>
-        <location filename="../core/point_grid.py" line="409"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the audit cannot run yet. Label their points if you can now.</source>
-        <translation>Lugares marcados como «No se puede saber»: %1. Cómo se tratan depende de la decisión de método, así que la auditoría aún no puede ejecutarse. Etiquete sus puntos si ya puede.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="39"/>
@@ -1290,11 +1280,11 @@
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="318"/>
-        <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
-        <translation>%1 lugares etiquetados guardados en %2. Los lugares marcados como «No se puede saber» no están en el archivo.</translation>
+        <source>Saved %1 labelled places to %2. Places marked "Can't tell" are in the file with no class; the audit leaves them out.</source>
+        <translation>Se guardaron %1 lugares etiquetados en %2. Los lugares marcados como "No se puede saber" están en el archivo sin clase; la auditoría los deja fuera.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="322"/>
+        <location filename="../gui/pages/field_labels.py" line="323"/>
         <source>The dataset's class is NOT in the file: %1</source>
         <translation>La clase del conjunto de datos NO está en el archivo: %1</translation>
     </message>
@@ -1510,11 +1500,11 @@
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="514"/>
-        <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" or not finished are not in the file.</source>
-        <translation>Se guardaron las proporciones de clase de %1 lugares terminados en %2. Los lugares marcados como «No se puede saber» o sin terminar no están en el archivo.</translation>
+        <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" are in the file with no shares; the audit leaves them out. Places not finished are not in the file.</source>
+        <translation>Se guardaron las proporciones de clase de %1 lugares terminados en %2. Los lugares marcados como "No se puede saber" están en el archivo sin proporciones; la auditoría los deja fuera. Los lugares no terminados no están en el archivo.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="519"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="520"/>
         <source>The dataset's shares are NOT in the file, so the audit cannot use it yet: %1</source>
         <translation>Las proporciones del conjunto de datos NO están en el archivo, así que la auditoría aún no puede usarlo: %1</translation>
     </message>
@@ -1894,7 +1884,7 @@
         <translation>Guarde los resultados o el diseño como CSV o GeoJSON. El PDF llegará más adelante.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="281"/>
+        <location filename="../gui/pages/results.py" line="284"/>
         <source>Open results folder</source>
         <translation>Abrir la carpeta de resultados</translation>
     </message>
@@ -1909,12 +1899,12 @@
         <translation>&lt;b&gt;Diseño: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="316"/>
+        <location filename="../gui/pages/results.py" line="319"/>
         <source>Could not save</source>
         <translation>No se pudo guardar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="318"/>
+        <location filename="../gui/pages/results.py" line="321"/>
         <source>Saved {path}</source>
         <translation>Guardado {path}</translation>
     </message>
@@ -1924,7 +1914,7 @@
         <translation>Siguiente: en el paso «Etiquetas», etiquete los lugares de la muestra y pulse "Ejecutar la auditoría".</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="274"/>
+        <location filename="../gui/pages/results.py" line="277"/>
         <source>{n} places</source>
         <translation>{n} lugares</translation>
     </message>

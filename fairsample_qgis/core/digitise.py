@@ -17,8 +17,10 @@ What the library does with it (io.per_tile_instance_metrics):
   would silently be scored as empty and bias omission and commission. The
   plugin therefore REFUSES to run the check until every place is either
   drawn or marked 'No buildings here' (:func:`check_ready`). It never drops
-  tiles itself. Places marked "Can't tell" block the run too: their
-  treatment waits on a method decision.
+  tiles itself. Places marked "Can't tell" do not block: Run check writes
+  ``inputs/labels.csv`` (``unit_id``, ``status``: done, none_present or
+  cant_tell) as ``audit.labels`` (:func:`write_for_check`) and the library
+  leaves the ``cant_tell`` places out as nonresponse within their stratum.
 
 Per-place progress is ``inputs/labelling.json`` in the same file format as
 ``core.field_labels`` (and re-uses :class:`field_labels.FieldLabels`: same
@@ -337,18 +339,62 @@ def check_ready(study_path, reader=None) -> str:
             wrong.append(u)      # drawn, then deleted
         elif k == "none" and n > 0:
             wrong.append(u)      # marked empty, then drawn in
-    msgs = []
     if unv or wrong:
-        msgs.append(tr(
+        return tr(
             "Places not finished yet: %1. Finish them, or mark them "
-            "'No buildings here'.").replace("%1", str(len(unv) + len(wrong))))
-    if cant:
-        msgs.append(tr(
-            "Places marked \"Can't tell\": %1. How they are treated "
-            "waits on the method decision, so the audit cannot run "
-            "yet. Draw them, or mark 'No buildings here' if you can now.")
-            .replace("%1", str(len(cant))))
-    return " ".join(msgs)
+            "'No buildings here'.").replace("%1", str(len(unv) + len(wrong)))
+    if cant and len(cant) == len(s.order):
+        return field_labels.all_cant_tell()
+    return ""
+
+
+def write_for_check(study_path) -> str:
+    """Run check, Buildings drawn here: write ``inputs/labels.csv`` with the
+    status of every sampled place (outlines -> done, 'No buildings here' ->
+    none_present, "Can't tell" -> cant_tell) and point ``audit.labels`` at
+    it, so the library leaves the "Can't tell" places out. When the
+    reference is not the drawn file, a status table written here earlier is
+    unhooked (it would describe someone else's reference). '' when done or
+    not needed, else the plain reason the check cannot run."""
+    from . import point_grid
+    try:
+        if _task(study_path) != TASK or field_labels.labels_made_elsewhere(
+                study_path):
+            return ""
+        own = field_labels.labels_path(study_path)
+        if reference_state(study_path) != "this":
+            if field_labels._audit(study_path).get("labels"):
+                return _unhook_labels(study_path)
+            return ""
+        s = open_session(study_path)
+    except FieldLabelError as exc:
+        return str(exc)
+    value = {"outlines": field_labels.STATUS_DONE, "none": "none_present",
+             "cant_tell": field_labels.STATUS_CANT_TELL}
+    try:
+        with open(own, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["unit_id", field_labels.STATUS_COL])
+            for u in s.order:
+                w.writerow([u, value.get(s.kind(u), "")])
+    except PermissionError:
+        return tr("The labels file is open in another program (often "
+                  "Excel). Close it and save again.")
+    if field_labels._audit(study_path).get("labels"):
+        return ""   # already points at it
+    r = point_grid.use_labels(study_path, own)
+    return "" if r.ok else r.message
+
+
+def _unhook_labels(study_path) -> str:
+    """Remove ``audit.labels`` (validate, then save)."""
+    from . import new_study
+    data = _data(study_path)
+    audit = dict(data.get("audit") or {})
+    audit.pop("labels", None)
+    data["audit"] = audit
+    r = new_study._write_validated(str(study_path), data)
+    return "" if r.ok else r.message
 
 
 def outlines_finished(study_path, reader=None) -> bool:

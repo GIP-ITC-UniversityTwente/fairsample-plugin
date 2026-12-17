@@ -133,7 +133,8 @@ def test_damage_map_label_comes_from_the_library_and_is_exported():
     out = os.path.join(os.path.dirname(p), "labels.csv")
     n = fl.export_csv(s, p, out, map_labels=got)
     rows = list(csv.DictReader(open(out, encoding="utf-8")))
-    assert n == 3 and list(rows[0]) == ["unit_id", "ref_label", "map_label"]
+    assert n == 3 and list(rows[0]) == ["unit_id", "ref_label", "map_label",
+                                        "status"]
     assert all(r["map_label"] == want[r["unit_id"]] for r in rows)
 
 
@@ -172,7 +173,7 @@ def test_land_cover_map_shares_exported_beside_the_reference():
     rows = list(csv.DictReader(open(out, encoding="utf-8")))
     assert n == len(s.order)
     assert list(rows[0]) == ["unit_id", "ref_trees", "ref_water",
-                             "map_trees", "map_water"]
+                             "map_trees", "map_water", "status"]
     for r in rows:
         assert r["map_water"] == "0.250000" and r["ref_trees"] == "1.000000"
         assert sum(Decimal(r[c]) for c in ("map_trees", "map_water")) == 1
@@ -202,6 +203,10 @@ def test_land_cover_check_runs_with_the_library():
     p = _study("semantic", COVER)
     _cover_map(p)
     s = _complete_grid(p)
+    # one place "Can't tell": the library leaves it out as nonresponse
+    cant = s.order[3]
+    s.cant_tell(cant)
+    s.save()
     assert pg.LIBRARY_RUNS_SEMANTIC and pg.check_ready(p) == ""
     out = os.path.join(os.path.dirname(p), "inputs", "labels.csv")
     sh = mv.shares_for(p, mv.MapSource("cls"), COVER)
@@ -219,6 +224,12 @@ def test_land_cover_check_runs_with_the_library():
     j = json.load(open(os.path.join(os.path.dirname(p), "out", rep[0]),
                        encoding="utf-8"))
     assert "trees" in json.dumps(j)
+    resp = j["response"]
+    assert resp["n_cant_tell"] == 1 and resp["cant_tell_unit_ids"] == [int(cant)]
+    assert j["n_tiles"] == len(s.order) - 1
+    from fairsample_qgis.core import lights
+    lines = lights.response_lines(j, "stratum")
+    assert lines and lines[0].startswith(f"1 of {len(s.order)} places")
 
 
 if __name__ == "__main__":

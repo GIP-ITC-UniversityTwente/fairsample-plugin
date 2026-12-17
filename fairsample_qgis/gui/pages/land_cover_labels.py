@@ -513,7 +513,8 @@ class LandCoverLabelPage(QWidget):
             return False
         text = tr(
             "Saved the class shares of %1 finished places to %2. Places "
-            "marked \"Can't tell\" or not finished are not in the file."
+            "marked \"Can't tell\" are in the file with no shares; the audit "
+            "leaves them out. Places not finished are not in the file."
         ).replace("%1", str(n)).replace("%2", path)
         if maps is None:
             text += " " + tr("The dataset's shares are NOT in the file, so the "

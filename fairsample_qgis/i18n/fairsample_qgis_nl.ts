@@ -124,189 +124,184 @@
         <translation>Groot</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="117"/>
+        <location filename="../core/digitise.py" line="119"/>
         <source>The sample's settings file has no CRS or tile size. Run the design again.</source>
         <translation>Het instellingenbestand van de steekproef heeft geen CRS of plekgrootte. Voer het ontwerp opnieuw uit.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="175"/>
+        <location filename="../core/digitise.py" line="177"/>
         <source>The outlines file has no CRS.</source>
         <translation>Het omtrekkenbestand heeft geen CRS.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="246"/>
+        <location filename="../core/digitise.py" line="248"/>
         <source>Drawing outlines is for the Buildings audit only.</source>
         <translation>Omtrekken tekenen is alleen voor de audit van Gebouwen.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="250"/>
+        <location filename="../core/digitise.py" line="252"/>
         <source>Run the design first to get the places to draw in.</source>
         <translation>Voer eerst het ontwerp uit om de plekken te krijgen waarin u tekent.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="260"/>
+        <location filename="../core/digitise.py" line="262"/>
         <source>The saved labelling is for another kind of audit. Move inputs/labelling.json out of the study folder to start again.</source>
         <translation>Het opgeslagen labelwerk hoort bij een ander soort audit. Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
     </message>
     <message>
-        <location filename="../core/digitise.py" line="111"/>
-        <source>The sample was not found. Run the design first.</source>
-        <translation>De steekproef is niet gevonden. Voer eerst het ontwerp uit.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="114"/>
-        <source>The sample's settings file could not be read. Run the design again.</source>
-        <translation>Het instellingenbestand van de steekproef kon niet worden gelezen. Voer het ontwerp opnieuw uit.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="133"/>
-        <source>The sample file could not be read. Run the design again.</source>
-        <translation>Het steekproefbestand kon niet worden gelezen. Voer het ontwerp opnieuw uit.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="165"/>
-        <source>The outlines file is open in another program. Close it and try again.</source>
-        <translation>Het omtrekkenbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="220"/>
-        <source>No outline is inside this place yet. Draw the buildings, or press 'No buildings here'.</source>
-        <translation>Er ligt nog geen omtrek in deze plek. Teken de gebouwen, of druk op 'Hier geen gebouwen'.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="342"/>
-        <source>Places not finished yet: %1. Finish them, or mark them 'No buildings here'.</source>
-        <translation>Plekken nog niet klaar: %1. Rond ze af, of markeer ze als 'Hier geen gebouwen'.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="346"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the audit cannot run yet. Draw them, or mark 'No buildings here' if you can now.</source>
-        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing, dus de audit kan nog niet worden uitgevoerd. Teken ze, of markeer 'Hier geen gebouwen' als u dat nu kunt.</translation>
-    </message>
-    <message>
-        <location filename="../core/digitise.py" line="227"/>
-        <source>This place has %1 outline(s). Delete them first, or press 'Mark place done'.</source>
-        <translation>Deze plek heeft %1 omtrek(ken). Verwijder ze eerst, of druk op 'Plek als klaar markeren'.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="77"/>
-        <source>This kind of audit has no place-by-place labels.</source>
-        <translation>Dit soort audit heeft geen labels per plek.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="70"/>
-        <source>For Buildings the checked reference is the outlines of the buildings you draw in each place, not a class. Place-by-place class labels do not apply.</source>
-        <translation>Voor Gebouwen is de gecontroleerde referentie de omtrek van de gebouwen die u in elke plek tekent, geen klasse. Klassenlabels per plek zijn niet van toepassing.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="74"/>
-        <source>For Land cover you give a class to each of the points in every place (the point grid), not one class per place. Place-by-place class buttons do not apply.</source>
-        <translation>Voor Landbedekking geeft u een klasse aan elk van de punten in elke plek (het puntenraster), niet één klasse per plek. Klassenknoppen per plek zijn niet van toepassing.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="341"/>
-        <source>Label the sampled places on the Label step (or load labels made elsewhere) first.</source>
-        <translation>Label eerst de getrokken plekken bij de stap 'Labels' (of laad elders gemaakte labels).</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="129"/>
-        <source>The sample file has no usable 'unit_id' column.</source>
-        <translation>Het steekproefbestand heeft geen bruikbare kolom 'unit_id'.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="132"/>
-        <source>The sample file lists a place more than once.</source>
-        <translation>Het steekproefbestand vermeldt een plek meer dan één keer.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="264"/>
-        <source>Give the list of classes first (at least two) under 'Dataset and reference', then come back to label.</source>
-        <translation>Geef eerst de lijst met klassen (minstens twee) onder 'Dataset en referentie', en kom dan terug om te labelen.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="419"/>
-        <source>Some labels are not in the class list.</source>
-        <translation>Sommige labels staan niet in de klassenlijst.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="422"/>
-        <source>Nothing is labelled yet.</source>
-        <translation>Er is nog niets gelabeld.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="121"/>
-        <source>The sample file was not found. Run the design first.</source>
-        <translation>Het steekproefbestand is niet gevonden. Voer eerst het ontwerp uit.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="124"/>
-        <source>The sample file is open in another program (often Excel). Close it and try again.</source>
-        <translation>Het steekproefbestand is geopend in een ander programma (vaak Excel). Sluit het en probeer opnieuw.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="217"/>
-        <source>No place to save the labelling.</source>
-        <translation>Er is geen plek om het labelwerk op te slaan.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="247"/>
-        <source>The saved labelling has places that are not in this sample (the design was probably drawn again). Move inputs/labelling.json out of the study folder to start again.</source>
-        <translation>Het opgeslagen labelwerk bevat plekken die niet in deze steekproef zitten (het ontwerp is waarschijnlijk opnieuw getrokken). Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="443"/>
+        <location filename="../core/digitise.py" line="381"/>
         <source>The labels file is open in another program (often Excel). Close it and save again.</source>
         <translation>Het labelbestand is geopend in een ander programma (vaak Excel). Sluit het en sla opnieuw op.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="228"/>
-        <source>The labelling file is open in another program. Close it and try again.</source>
-        <translation>Het labelwerkbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
+        <location filename="../core/digitise.py" line="113"/>
+        <source>The sample was not found. Run the design first.</source>
+        <translation>De steekproef is niet gevonden. Voer eerst het ontwerp uit.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="241"/>
-        <source>The saved labelling could not be read. Move inputs/labelling.json out of the study folder to start again.</source>
-        <translation>Het opgeslagen labelwerk kon niet worden gelezen. Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
+        <location filename="../core/digitise.py" line="116"/>
+        <source>The sample's settings file could not be read. Run the design again.</source>
+        <translation>Het instellingenbestand van de steekproef kon niet worden gelezen. Voer het ontwerp opnieuw uit.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="272"/>
-        <source>Some saved labels use classes that are no longer in the study's list: %1.</source>
-        <translation>Sommige opgeslagen labels gebruiken klassen die niet meer in de lijst van de studie staan: %1.</translation>
+        <location filename="../core/digitise.py" line="135"/>
+        <source>The sample file could not be read. Run the design again.</source>
+        <translation>Het steekproefbestand kon niet worden gelezen. Voer het ontwerp opnieuw uit.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="332"/>
-        <source>The labels file could not be found: %1. Load it again under 'Labels made elsewhere'.</source>
-        <translation>Het labelbestand is niet gevonden: %1. Laad het opnieuw onder 'Elders gemaakte labels'.</translation>
+        <location filename="../core/digitise.py" line="167"/>
+        <source>The outlines file is open in another program. Close it and try again.</source>
+        <translation>Het omtrekkenbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="345"/>
+        <location filename="../core/digitise.py" line="222"/>
+        <source>No outline is inside this place yet. Draw the buildings, or press 'No buildings here'.</source>
+        <translation>Er ligt nog geen omtrek in deze plek. Teken de gebouwen, of druk op 'Hier geen gebouwen'.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="343"/>
+        <source>Places not finished yet: %1. Finish them, or mark them 'No buildings here'.</source>
+        <translation>Plekken nog niet klaar: %1. Rond ze af, of markeer ze als 'Hier geen gebouwen'.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="229"/>
+        <source>This place has %1 outline(s). Delete them first, or press 'Mark place done'.</source>
+        <translation>Deze plek heeft %1 omtrek(ken). Verwijder ze eerst, of druk op 'Plek als klaar markeren'.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="46"/>
+        <source>Every labelled place is marked "Can't tell", so there is nothing to check. Label at least some places on the Label step, with other imagery if needed.</source>
+        <translation>Elke gelabelde plek is gemarkeerd als "Kan ik niet zeggen", dus er valt niets te controleren. Label ten minste enkele plekken bij de stap 'Labels', zo nodig met andere beelden.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="91"/>
+        <source>This kind of audit has no place-by-place labels.</source>
+        <translation>Dit soort audit heeft geen labels per plek.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="84"/>
+        <source>For Buildings the checked reference is the outlines of the buildings you draw in each place, not a class. Place-by-place class labels do not apply.</source>
+        <translation>Voor Gebouwen is de gecontroleerde referentie de omtrek van de gebouwen die u in elke plek tekent, geen klasse. Klassenlabels per plek zijn niet van toepassing.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="88"/>
+        <source>For Land cover you give a class to each of the points in every place (the point grid), not one class per place. Place-by-place class buttons do not apply.</source>
+        <translation>Voor Landbedekking geeft u een klasse aan elk van de punten in elke plek (het puntenraster), niet één klasse per plek. Klassenknoppen per plek zijn niet van toepassing.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="360"/>
+        <source>Label the sampled places on the Label step (or load labels made elsewhere) first.</source>
+        <translation>Label eerst de getrokken plekken bij de stap 'Labels' (of laad elders gemaakte labels).</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="143"/>
+        <source>The sample file has no usable 'unit_id' column.</source>
+        <translation>Het steekproefbestand heeft geen bruikbare kolom 'unit_id'.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="146"/>
+        <source>The sample file lists a place more than once.</source>
+        <translation>Het steekproefbestand vermeldt een plek meer dan één keer.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="278"/>
+        <source>Give the list of classes first (at least two) under 'Dataset and reference', then come back to label.</source>
+        <translation>Geef eerst de lijst met klassen (minstens twee) onder 'Dataset en referentie', en kom dan terug om te labelen.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="431"/>
+        <source>Some labels are not in the class list.</source>
+        <translation>Sommige labels staan niet in de klassenlijst.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="434"/>
+        <source>Nothing is labelled yet.</source>
+        <translation>Er is nog niets gelabeld.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="135"/>
+        <source>The sample file was not found. Run the design first.</source>
+        <translation>Het steekproefbestand is niet gevonden. Voer eerst het ontwerp uit.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="138"/>
+        <source>The sample file is open in another program (often Excel). Close it and try again.</source>
+        <translation>Het steekproefbestand is geopend in een ander programma (vaak Excel). Sluit het en probeer opnieuw.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="231"/>
+        <source>No place to save the labelling.</source>
+        <translation>Er is geen plek om het labelwerk op te slaan.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="261"/>
+        <source>The saved labelling has places that are not in this sample (the design was probably drawn again). Move inputs/labelling.json out of the study folder to start again.</source>
+        <translation>Het opgeslagen labelwerk bevat plekken die niet in deze steekproef zitten (het ontwerp is waarschijnlijk opnieuw getrokken). Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="363"/>
         <source>Places with no class yet: %1. Give every place a class on the Label step.</source>
         <translation>Plekken nog zonder klasse: %1. Geef elke plek een klasse bij de stap 'Labels'.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="395"/>
+        <location filename="../core/field_labels.py" line="242"/>
+        <source>The labelling file is open in another program. Close it and try again.</source>
+        <translation>Het labelwerkbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="255"/>
+        <source>The saved labelling could not be read. Move inputs/labelling.json out of the study folder to start again.</source>
+        <translation>Het opgeslagen labelwerk kon niet worden gelezen. Verplaats inputs/labelling.json uit de studiemap om opnieuw te beginnen.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="286"/>
+        <source>Some saved labels use classes that are no longer in the study's list: %1.</source>
+        <translation>Sommige opgeslagen labels gebruiken klassen die niet meer in de lijst van de studie staan: %1.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="348"/>
+        <source>The labels file could not be found: %1. Load it again under 'Labels made elsewhere'.</source>
+        <translation>Het labelbestand is niet gevonden: %1. Laad het opnieuw onder 'Elders gemaakte labels'.</translation>
+    </message>
+    <message>
+        <location filename="../core/field_labels.py" line="405"/>
         <source>The dataset's class of the sampled places could not be read: %1</source>
         <translation>De klasse van de dataset voor de getrokken plekken kon niet worden gelezen: %1</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="151"/>
+        <location filename="../core/field_labels.py" line="165"/>
         <source>Place %1 is not in the sample. Places cannot be added after the draw.</source>
         <translation>Plek %1 zit niet in de steekproef. Na de trekking kunnen geen plekken worden toegevoegd.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="199"/>
+        <location filename="../core/field_labels.py" line="213"/>
         <source>'%1' is not one of this study's classes.</source>
         <translation>'%1' is geen van de klassen van deze studie.</translation>
     </message>
     <message>
-        <location filename="../core/field_labels.py" line="428"/>
+        <location filename="../core/field_labels.py" line="441"/>
         <source>Labelled places with no dataset class: %1. The dataset has nothing there (a dataset of building outlines, for example, leaves most ground empty). Choose what 'Ground the dataset leaves empty counts as', then save again.</source>
         <translation>Gelabelde plekken zonder klasse van de dataset: %1. De dataset heeft daar niets (een dataset met gebouwomtrekken laat bijvoorbeeld de meeste grond leeg). Kies 'Grond die de dataset leeg laat telt als' en sla opnieuw op.</translation>
-    </message>
-    <message>
-        <location filename="../core/field_labels.py" line="349"/>
-        <source>Places marked "Can't tell": %1 (place %2). How they are treated waits on the method decision, so the audit cannot run yet. Give them a class on the Label step if you can now.</source>
-        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1 (plek %2). Hoe die worden behandeld hangt af van de methodebeslissing, dus de audit kan nog niet worden uitgevoerd. Geef ze een klasse bij de stap 'Labels' als dat nu kan.</translation>
     </message>
     <message>
         <location filename="../core/freshness.py" line="23"/>
@@ -494,49 +489,44 @@
         <translation>Plekken zonder waarde in de dataset: %1 (bijvoorbeeld unit_id %2). De dataset reikt niet tot daar. Gebruik een dataset die het hele studiegebied dekt en voer het ontwerp opnieuw uit. Laat de dataset die grond met opzet leeg, kies dan 'Grond die de dataset leeg laat telt als' bij de stap 'Labels'.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="115"/>
+        <location filename="../core/point_grid.py" line="116"/>
         <source>This place has no points.</source>
         <translation>Deze plek heeft geen punten.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="117"/>
+        <location filename="../core/point_grid.py" line="118"/>
         <source>Every point needs one of the study's classes first.</source>
         <translation>Elk punt heeft eerst een van de klassen van de studie nodig.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="280"/>
+        <location filename="../core/point_grid.py" line="281"/>
         <source>The point grid is for the Land cover audit only.</source>
         <translation>Het puntenraster is alleen voor de audit van Landbedekking.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="329"/>
+        <location filename="../core/point_grid.py" line="335"/>
         <source>No place is complete yet.</source>
         <translation>Er is nog geen plek compleet.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="142"/>
+        <location filename="../core/point_grid.py" line="143"/>
         <source>The points file is open in another program. Close it and try again.</source>
         <translation>Het puntenbestand is geopend in een ander programma. Sluit het en probeer opnieuw.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="154"/>
+        <location filename="../core/point_grid.py" line="155"/>
         <source>The points file could not be read.</source>
         <translation>Het puntenbestand kon niet worden gelezen.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="335"/>
+        <location filename="../core/point_grid.py" line="341"/>
         <source>%1 finished places have no dataset shares.</source>
         <translation>%1 afgeronde plekken hebben geen datasetaandelen.</translation>
     </message>
     <message>
-        <location filename="../core/point_grid.py" line="405"/>
+        <location filename="../core/point_grid.py" line="416"/>
         <source>Places not finished yet: %1. Give every point of every place a class.</source>
         <translation>Plekken nog niet klaar: %1. Geef elk punt van elke plek een klasse.</translation>
-    </message>
-    <message>
-        <location filename="../core/point_grid.py" line="409"/>
-        <source>Places marked "Can't tell": %1. How they are treated waits on the method decision, so the audit cannot run yet. Label their points if you can now.</source>
-        <translation>Plekken gemarkeerd als 'Kan ik niet zeggen': %1. Hoe die worden behandeld hangt af van de methodebeslissing, dus de audit kan nog niet worden uitgevoerd. Label hun punten als u dat nu kunt.</translation>
     </message>
     <message>
         <location filename="../gui/dialogs/deps_dialog.py" line="39"/>
@@ -1290,11 +1280,11 @@
     </message>
     <message>
         <location filename="../gui/pages/field_labels.py" line="318"/>
-        <source>Saved %1 labelled places to %2. Places marked 'Can't tell' are not in the file.</source>
-        <translation>%1 gelabelde plekken opgeslagen in %2. Plekken gemarkeerd als 'Kan ik niet zeggen' staan niet in het bestand.</translation>
+        <source>Saved %1 labelled places to %2. Places marked "Can't tell" are in the file with no class; the audit leaves them out.</source>
+        <translation>%1 gelabelde plekken opgeslagen in %2. Plekken gemarkeerd als "Kan ik niet zeggen" staan in het bestand zonder klasse; de audit laat ze weg.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/field_labels.py" line="322"/>
+        <location filename="../gui/pages/field_labels.py" line="323"/>
         <source>The dataset's class is NOT in the file: %1</source>
         <translation>De klasse van de dataset staat NIET in het bestand: %1</translation>
     </message>
@@ -1510,11 +1500,11 @@
     </message>
     <message>
         <location filename="../gui/pages/land_cover_labels.py" line="514"/>
-        <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" or not finished are not in the file.</source>
-        <translation>De klasseaandelen van %1 afgeronde plekken zijn opgeslagen in %2. Plekken gemarkeerd als 'Niet te zien' of niet afgerond staan niet in het bestand.</translation>
+        <source>Saved the class shares of %1 finished places to %2. Places marked "Can't tell" are in the file with no shares; the audit leaves them out. Places not finished are not in the file.</source>
+        <translation>Klasse-aandelen van %1 afgeronde plekken opgeslagen in %2. Plekken gemarkeerd als "Kan ik niet zeggen" staan in het bestand zonder aandelen; de audit laat ze weg. Niet afgeronde plekken staan niet in het bestand.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/land_cover_labels.py" line="519"/>
+        <location filename="../gui/pages/land_cover_labels.py" line="520"/>
         <source>The dataset's shares are NOT in the file, so the audit cannot use it yet: %1</source>
         <translation>De aandelen van de dataset staan NIET in het bestand, dus de audit kan het nog niet gebruiken: %1</translation>
     </message>
@@ -1894,7 +1884,7 @@
         <translation>Sla de resultaten of het ontwerp op als CSV of GeoJSON. PDF komt later.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="281"/>
+        <location filename="../gui/pages/results.py" line="284"/>
         <source>Open results folder</source>
         <translation>Resultatenmap openen</translation>
     </message>
@@ -1909,12 +1899,12 @@
         <translation>&lt;b&gt;Ontwerp: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="316"/>
+        <location filename="../gui/pages/results.py" line="319"/>
         <source>Could not save</source>
         <translation>Kon niet opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="318"/>
+        <location filename="../gui/pages/results.py" line="321"/>
         <source>Saved {path}</source>
         <translation>{path} opgeslagen</translation>
     </message>
@@ -1924,7 +1914,7 @@
         <translation>Volgende: label bij de stap 'Labels' de getrokken plekken en klik dan op "Audit uitvoeren".</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="274"/>
+        <location filename="../gui/pages/results.py" line="277"/>
         <source>{n} places</source>
         <translation>{n} plekken</translation>
     </message>

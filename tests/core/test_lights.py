@@ -148,6 +148,32 @@ def test_legend():
     assert "not the same as low accuracy" in leg[lights.UNINFORMATIVE]
 
 
+def test_response_lines_from_the_library_block():
+    assert lights.response_lines({}, "stratum") == []
+    assert lights.response_lines({"response": None}, "stratum") == []
+    rep = {"response": {
+        "n_sampled": 30, "n_answered": 25, "n_cant_tell": 5,
+        "strata_without_answers": ["empty"],
+        "by_stratum": [
+            {"group": "low", "n_sampled": 10, "n_answered": 7,
+             "n_cant_tell": 3},
+            {"group": "high", "n_sampled": 10, "n_answered": 10,
+             "n_cant_tell": 0},
+            {"group": "empty", "n_sampled": 10, "n_answered": 0,
+             "n_cant_tell": 10}],
+        "by_axis": {"smod": [{"group": "urban", "n_sampled": 12,
+                              "n_answered": 11, "n_cant_tell": 1}]}}}
+    lines = lights.response_lines(rep, "stratum")
+    assert lines[0].startswith("5 of 30 places could not be interpreted")
+    assert "assume" in lines[0]
+    assert "do not cover" in lines[1] and "empty" in lines[1]
+    # only groups that lost places, and still have answers, get a line
+    assert lines[2:] == ["low: 7 of 10 places answered."], lines
+    assert lights.response_lines(rep, "smod")[2:] == [
+        "urban: 11 of 12 places answered."]
+    assert all("—" not in t and "’" not in t for t in lines)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

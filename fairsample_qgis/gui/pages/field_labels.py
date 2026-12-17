@@ -315,8 +315,9 @@ class FieldLabelPage(QWidget):
         except fl.FieldLabelError as exc:
             self.status.setText(str(exc))
             return False
-        text = tr("Saved %1 labelled places to %2. Places marked 'Can't "
-                  "tell' are not in the file.").replace(
+        text = tr("Saved %1 labelled places to %2. Places marked \"Can't "
+                  "tell\" are in the file with no class; the audit leaves "
+                  "them out.").replace(
             "%1", str(n)).replace("%2", path)
         if maps is None:
             text += " " + tr("The dataset's class is NOT in the file: %1")                 .replace("%1", why)

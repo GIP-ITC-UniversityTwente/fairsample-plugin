@@ -1,2 +1,3 @@
-# fairsample v0.1.0 (upstream tag; commit 58939ea). Keep in sync with fairsample_qgis/core/version.py.
-fairsample[geo,report,cli,dev] @ git+https://github.com/CGevaert/fairsample.git@58939ea66aa000b8dc3fb249d5fe57f0a836fda3
+# fairsample fork main 9ab8c08 (v0.1.0 + PR-9 'can't tell' as nonresponse). Back to an upstream tag after the
+# next upstream batch. Keep in sync with fairsample_qgis/core/version.py.
+fairsample[geo,report,cli,dev] @ git+https://github.com/robertohuru/fairsample.git@9ab8c08cd6e2f61d81a01deba70d2fc0b50d5d40

@@ -887,7 +887,7 @@ def field_labels_page():
            "Damage: Run check writes the labels file, saving is a copy")
     ensure(f.export_to(out), f.status.text())
     ensure(open(out, encoding="utf-8").readline().strip()
-           == "unit_id,ref_label", "export header")
+           == "unit_id,ref_label,status", "export header")
     # a new page picks the saved progress up again
     pg2 = LabelPage(IFACE)
     pg2.set_study(dmg)
@@ -1061,7 +1061,8 @@ def land_cover_labels_page():
     out = os.path.join(WORK, "lc_labels.csv")
     ensure(lc.export_to(out), "export failed: " + lc.status.text())
     ensure(open(out, encoding="utf-8").readline().strip()
-           == "unit_id,ref_trees,ref_crops,ref_built", "export header")
+           == "unit_id,ref_trees,ref_crops,ref_built,status",
+           "export header")
     # a new page reloads the saved progress
     pg2 = LabelPage(IFACE)
     pg2.set_study(st)

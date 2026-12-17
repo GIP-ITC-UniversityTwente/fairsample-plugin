@@ -265,6 +265,34 @@ def sentences(report: dict, axis: str, noun: str | None = None) -> list[str]:
     return out
 
 
+def response_lines(report: dict, axis: str) -> list[str]:
+    """ "Places that could not be interpreted": from the library's
+    ``response`` block (places marked "Can't tell"). Empty when every place
+    was answered. Counts only; the library did the estimating."""
+    resp = report.get("response") or {}
+    k, n = resp.get("n_cant_tell") or 0, resp.get("n_sampled") or 0
+    if not k:
+        return []
+    out = [f"{k} of {n} places could not be interpreted (\"Can't tell\") and "
+           "are left out. The results assume they are like the answered "
+           "places in the same group. If they are not, for example when "
+           "cloud covers one kind of area more, the results for that group "
+           "are less reliable."]
+    gone = resp.get("strata_without_answers") or []
+    if gone:
+        out.append("No place could be interpreted in "
+                   f"{', '.join(_g(g) for g in gone)}, so the results do not "
+                   "cover it. Label more places there, with other imagery if "
+                   "needed.")
+    rows = (resp.get("by_stratum") if axis == "stratum"
+            else (resp.get("by_axis") or {}).get(axis)) or []
+    for r in rows:
+        if r.get("n_cant_tell") and r.get("n_answered"):
+            out.append(f"{_g(r['group'])}: {r['n_answered']} of "
+                       f"{r['n_sampled']} places answered.")
+    return out
+
+
 def next_steps(report: dict, axis: str) -> list[str]:
     """ "What to do next", one line per group, from fixed templates."""
     if _all_thin(report, axis):

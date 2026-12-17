@@ -201,12 +201,16 @@ def test_export_has_ref_columns_that_sum_to_one_and_skips_the_rest():
     with open(out, newline="", encoding="utf-8") as fh:
         rows = list(csv.reader(fh))
     assert rows[0] == ["unit_id", "ref_trees", "ref_crops", "ref_built",
-                       "ref_water"]
-    assert [r[0] for r in rows[1:]] == [a, b]
-    assert rows[1][1:] == ["0.400000", "0.200000", "0.400000", "0.000000"]
-    assert rows[2][1:] == ["0.000000", "0.000000", "0.000000", "1.000000"]
-    for r in rows[1:]:
-        assert sum(Decimal(v) for v in r[1:]) == 1
+                       "ref_water", "status"]
+    assert [r[0] for r in rows[1:]] == [a, b, c]
+    assert rows[1][1:] == ["0.400000", "0.200000", "0.400000", "0.000000",
+                           "done"]
+    assert rows[2][1:] == ["0.000000", "0.000000", "0.000000", "1.000000",
+                           "done"]
+    for r in rows[1:3]:
+        assert sum(Decimal(v) for v in r[1:-1]) == 1
+    # the "Can't tell" place: no shares, status cant_tell
+    assert rows[3][1:] == ["", "", "", "", "cant_tell"]
     # nothing complete -> refusal, no file written
     q = _study()
     s2 = _session(q)
@@ -229,8 +233,8 @@ def test_check_refused_until_every_place_is_complete():
     last = s.order[-1]
     s.cant_tell(last)
     s.save()
-    why = pg.check_ready(p)
-    assert "Can't tell" in why and "not finished" not in why
+    # "Can't tell" does not block: the library leaves it out
+    assert pg.check_ready(p) == ""
     _classify(s, last, _all("water"))
     s.sync(last)
     s.save()

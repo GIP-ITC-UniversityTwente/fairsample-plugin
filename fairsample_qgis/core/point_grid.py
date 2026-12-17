@@ -19,7 +19,8 @@ The labelling built here:
   fields ``unit_id``, ``point_id``, ``class``; ``class`` empty until set).
 * ONE class per point, from ``audit.classes``. There is no 'unknown' class: a
   point that cannot be told makes the whole place "Can't tell" (skipped, as
-  for Damage; its treatment waits on a method decision).
+  for Damage). It is exported with ``status`` ``cant_tell`` and no shares;
+  the library leaves it out as nonresponse within its stratum.
 * The share of class c in a place = points of class c / points in the place.
   Plain counting, no estimation; rows sum to exactly 1 (:func:`shares`).
 * A place is COMPLETE only when every one of its points has a class.
@@ -313,18 +314,23 @@ def ensure_points(session) -> str:
 # ---- export ---------------------------------------------------------------------
 def export_csv(session, out_path, map_shares=None) -> int:
     """Write ``labels.csv``: ``unit_id`` and one ``ref_<class>`` column per
-    class with the share, one row per COMPLETE place (places marked "Can't
-    tell" or not finished are left out), UTF-8. ``map_shares``
+    class with the share, one row per COMPLETE place, UTF-8, plus a
+    ``status`` column: ``done``, or ``cant_tell`` for a place marked "Can't
+    tell" (written with no shares, so the library leaves it out as
+    nonresponse). Unfinished places are left out. ``map_shares``
     ({unit_id: {class: share}}, from :func:`map_values.shares_for`) adds the
-    ``map_<class>`` columns; the map is never read here. Returns the rows
-    written."""
+    ``map_<class>`` columns; the map is never read here. Returns the
+    finished rows written."""
     table = session.read()
     classes = session.point_classes
-    rows = []
+    rows, cant = [], []
     for u in session.order:
-        if session.kind(u, table) == "complete":
+        kind = session.kind(u, table)
+        if kind == "complete":
             sh = session.shares_of(u, table)
             rows.append([u] + [sh[c] for c in classes])
+        elif kind == "cant_tell":
+            cant.append([u] + [""] * len(classes))
     if not rows:
         raise FieldLabelError(tr("No place is complete yet."))
     header = ["unit_id"] + ["ref_" + c for c in classes]
@@ -339,11 +345,15 @@ def export_csv(session, out_path, map_shares=None) -> int:
         for r in rows:
             m = fixed_row(norm[r[0]], classes)
             r.extend(m[c] for c in classes)
+        for r in cant:
+            r.extend([""] * len(classes))
+    header.append(field_labels.STATUS_COL)
     try:
         with open(out_path, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
             w.writerow(header)
-            w.writerows(rows)
+            w.writerows(r + [field_labels.STATUS_DONE] for r in rows)
+            w.writerows(r + [field_labels.STATUS_CANT_TELL] for r in cant)
     except PermissionError:
         raise FieldLabelError(tr(
             "The labels file is open in another program (often Excel). "
@@ -386,8 +396,9 @@ def check_ready(study_path, reader=None) -> str:
     """'' when the check may run, else the plain reason it may not.
 
     Applies only to a Land cover study. First the completeness rule (every
-    place has every point classed; a "Can't tell" place also blocks, its
-    treatment waits on a method decision). While ``LIBRARY_RUNS_SEMANTIC`` is False
+    place has every point classed, or is marked "Can't tell", which the
+    library leaves out as nonresponse; not every place may be "Can't
+    tell"). While ``LIBRARY_RUNS_SEMANTIC`` is False
     the check is also refused with NEEDS_LIBRARY."""
     if digitise._task(study_path) != TASK:
         return ""
@@ -405,12 +416,8 @@ def check_ready(study_path, reader=None) -> str:
             msgs.append(tr(
                 "Places not finished yet: %1. Give every point of "
                 "every place a class.").replace("%1", str(unfinished)))
-        if k["cant_tell"]:
-            msgs.append(tr(
-                "Places marked \"Can't tell\": %1. How they are treated "
-                "waits on the method decision, so the audit cannot run "
-                "yet. Label their points if you can now.")
-                .replace("%1", str(k["cant_tell"])))
+        elif k["cant_tell"] and not k["complete"]:
+            msgs.append(field_labels.all_cant_tell())
     if not LIBRARY_RUNS_SEMANTIC:
         msgs.append(tr(NEEDS_LIBRARY))
     return " ".join(msgs)

@@ -259,8 +259,11 @@ class ResultsPage(QWidget):
         hdr = self.table.horizontalHeader()
         hdr.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self._fit_table()
+        missing = lights.response_lines(rep, axis)
         self.words.setText(
             "<b>In plain words</b>" + _bullets(lights.sentences(rep, axis))
+            + ("<b>Places that could not be interpreted</b>"
+               + _bullets(missing) if missing else "")
             + "<b>What to do next</b>" + _bullets(lights.next_steps(rep, axis)))
 
     @staticmethod

@@ -4,6 +4,7 @@ centroid rule, per-place status (zero outlines vs unvisited) and the
 completeness refusal in front of Run check.
 Run: python tests/core/test_digitise.py
 """
+import csv
 import os
 import pathlib
 import shutil
@@ -13,6 +14,7 @@ import tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
 from fairsample_qgis.core import digitise as dg  # noqa: E402
+from fairsample_qgis.core import field_labels as fl  # noqa: E402
 from fairsample_qgis.core import run_job  # noqa: E402
 from fairsample_qgis.core.field_labels import FieldLabelError  # noqa: E402
 
@@ -161,17 +163,52 @@ def test_check_refused_until_every_place_is_finished():
         s.mark_none(u, 0)
     s.save()
     assert "Places not finished yet: 1." in dg.check_ready(p)
-    # "Can't tell" blocks with its own words
+    # "Can't tell" does not block: the library leaves it out as nonresponse
     s.cant_tell(s.order[-1])
     s.save()
-    msg = dg.check_ready(p)
-    assert "Can't tell" in msg and "method decision" in msg and "not finished" not in msg
-    assert not dg.outlines_finished(p)
+    assert dg.check_ready(p) == ""
+    assert dg.outlines_finished(p)
     # everything finished: allowed, and step 6 is done
     s.mark_none(s.order[-1], 0)
     s.save()
     assert dg.check_ready(p) == ""
     assert dg.outlines_finished(p)
+    # every place "Can't tell": nothing to check, said plainly
+    for u in s.order:
+        s.cant_tell(u)
+    s.save()
+    assert "nothing to check" in dg.check_ready(p)
+
+
+def test_run_check_writes_the_status_of_every_place():
+    p = _study("this")
+    s = dg.open_session(p)
+    a, b = s.order[0], s.order[1]
+    for u in s.order:
+        s.mark_none(u, 0)
+    s.cant_tell(b)
+    s.save()
+    assert dg.write_for_check(p) == ""
+    out = fl.labels_path(p)
+    with open(out, newline="", encoding="utf-8") as fh:
+        rows = list(csv.reader(fh))
+    assert rows[0] == ["unit_id", "status"]
+    status = dict(rows[1:])
+    assert len(status) == len(s.order)
+    assert status[a] == "none_present" and status[b] == "cant_tell"
+    assert "inputs/labels.csv" in open(p, encoding="utf-8").read()
+    # the library reads the table: no validation error
+    from fairsample.config import load_config, validate_config
+    errs = [q.message for q in validate_config(load_config(p), structured=True)
+            if q.severity == "error"]
+    assert errs == [], errs
+    # the reference is no longer the drawn file: the table is unhooked
+    text = open(p, encoding="utf-8").read().replace(
+        dg.REF_REL, "ref.gpkg")
+    with open(p, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    assert dg.write_for_check(p) == ""
+    assert "labels" not in fl._audit(p)
 
 
 def test_marks_that_no_longer_match_the_file_block():

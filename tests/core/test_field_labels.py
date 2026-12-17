@@ -84,8 +84,11 @@ def test_export_reloads_without_warnings():
     assert fl.export_csv(f, s, out, map_labels={u: "none" for u in o}) == 2
     with open(out, encoding="utf-8") as fh:
         text = fh.read()
-    assert text.splitlines()[0] == "unit_id,ref_label,map_label"
-    assert o[2] not in [r.split(",")[0] for r in text.splitlines()[1:]]
+    assert text.splitlines()[0] == "unit_id,ref_label,map_label,status"
+    # the "Can't tell" place is written with no class and status cant_tell
+    rows = {r.split(",")[0]: r.split(",") for r in text.splitlines()[1:]}
+    assert rows[o[2]][1] == "" and rows[o[2]][3] == "cant_tell"
+    assert rows[o[0]][3] == "done"
     r = labels.load(out, SAMPLE, label_cols=("map_label", "ref_label"))
     assert r.ok, r.message
     # tiles not labelled yet are the library's normal 'no label yet' note
@@ -109,7 +112,7 @@ def test_export_without_map_column_and_empty():
     f.label(f.order[0], "none")
     fl.export_csv(f, s, out)
     assert open(out, encoding="utf-8").readline().strip() == \
-        "unit_id,ref_label"
+        "unit_id,ref_label,status"
     assert "no dataset class" in _raises(fl.export_csv, f, s, out, {})
 
 
@@ -150,7 +153,7 @@ def test_check_ready_needs_labelling_or_a_file():
     assert not os.path.exists(fl.labels_path(p))
 
 
-def test_check_ready_names_unfinished_and_cant_tell():
+def test_check_ready_names_unfinished_and_lets_cant_tell_through():
     d, p = _ready_study(", labels: inputs/labels.csv")
     s = fl.open_session(p, SAMPLE)
     s.label(s.order[0], "minor")
@@ -159,15 +162,21 @@ def test_check_ready_names_unfinished_and_cant_tell():
     assert not fl.labels_finished(p)
     why = fl.check_ready(p)
     assert "Places with no class yet:" in why, why
-    assert "Can't tell\": 1 (place 2)" in why, why
+    assert "Can't tell" not in why, why
     assert s.places_marked() == "2"
     assert s.places_marked(("open", "skipped")).startswith("2, 3")
     assert s.next_unfinished(0) == 1 and s.next_unfinished(1) == 2
-    for u in s.order[1:]:
+    # every other place labelled; place 2 stays "Can't tell": may run
+    for u in s.order[2:]:
         s.label(u, "none")
     s.save()
-    assert fl.check_ready(p) == ""
-    assert fl.labels_finished(p)   # ticks the Label step
+    assert fl.check_ready(p) == "" and fl.labels_finished(p)
+    # every place "Can't tell": nothing to check
+    for u in s.order:
+        s.skip(u)
+    s.save()
+    assert "nothing to check" in fl.check_ready(p)
+    assert not fl.labels_finished(p)
 
 
 def _no_map(study, classes):
@@ -186,14 +195,14 @@ def test_run_check_writes_the_labels_file_from_the_progress():
     assert fl.write_for_check(p, map_labels=maps) == ""
     with open(fl.labels_path(p), encoding="utf-8") as fh:
         rows = fh.read().splitlines()
-    assert rows[0] == "unit_id,ref_label,map_label", rows[0]
+    assert rows[0] == "unit_id,ref_label,map_label,status", rows[0]
     assert len(rows) == len(s.order) + 1
     # labelled again after that: the next Run check writes the new class
     s.label(s.order[0], "major")
     s.save()
     assert fl.write_for_check(p, map_labels=maps) == ""
     with open(fl.labels_path(p), encoding="utf-8") as fh:
-        assert f"{s.order[0]},major,minor" in fh.read()
+        assert f"{s.order[0]},major,minor,done" in fh.read()
     # the map cannot be read: refused in plain words, never run on old data
     assert fl.write_for_check(p, map_labels=_no_map) == "no map here"
 

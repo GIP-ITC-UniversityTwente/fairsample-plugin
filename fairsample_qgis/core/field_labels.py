@@ -13,8 +13,10 @@ Rules kept here:
 * Places cannot be added: an unknown ``unit_id`` is refused.
 * The class list is the study's own (``audit.classes``); never free text.
 * "Can't tell" is not a class. The place is recorded as not labelled with the
-  reason "can't tell", left out of the export and counted as 'skipped'. How
-  the estimators treat such places waits on a method decision.
+  reason "can't tell" and counted as 'skipped'. The export writes it with
+  ``status`` ``cant_tell`` and no class; the library leaves it out as
+  nonresponse within its stratum (``fairsample.nonresponse``) and the report
+  says how many places that was, per group.
 * The map's own prediction is never read or shown here (blind labelling).
 """
 from __future__ import annotations
@@ -30,8 +32,20 @@ from . import audit_fields, study_file
 
 SUPPORTED_TASK = "classification"
 SKIP_REASON = "can't tell"
+#: The labels file column the library reads for "Can't tell" places
+#: (``audit.status_col``, default ``status``) and its values.
+STATUS_COL = "status"
+STATUS_DONE, STATUS_CANT_TELL = "done", "cant_tell"
 FILE_NAME = "labelling.json"
 VERSION = 1
+
+
+def all_cant_tell() -> str:
+    """Run check refused: every place is "Can't tell" (the library would
+    refuse too: nothing left to estimate from)."""
+    return tr("Every labelled place is marked \"Can't tell\", so there is "
+              "nothing to check. Label at least some places on the Label "
+              "step, with other imagery if needed.")
 
 
 _translator = None
@@ -319,8 +333,10 @@ def _session(study_path):
 def check_ready(study_path) -> str:
     """'' when a Damage check may run, else the plain reason it may not.
 
-    Labelled in FairSample: unfinished and "Can't tell" places are named
-    (Run check then writes the labels file itself, ``write_for_check``).
+    Labelled in FairSample: unfinished places are named (Run check then
+    writes the labels file itself, ``write_for_check``). "Can't tell" places
+    may stay: the library leaves them out as nonresponse; only when no place
+    has a class is the check refused.
     Labels made elsewhere: that file must exist. The library itself also
     refuses any sampled place without both classes."""
     if audit_fields.read_task(study_path) != SUPPORTED_TASK:
@@ -337,23 +353,17 @@ def check_ready(study_path) -> str:
         sess = _session(study_path)
     except FieldLabelError as exc:
         return str(exc)
-    if sess is None or not sess.counts().done:
+    k = sess.counts() if sess is not None else None
+    if k is not None and not k.done and k.skipped and not k.remaining:
+        return all_cant_tell()
+    if k is None or not k.done:
         return tr("Label the sampled places on the Label step (or load "
                   "labels made elsewhere) first.")
-    k, msgs = sess.counts(), []
     if k.remaining:
-        msgs.append(tr("Places with no class yet: %1. Give every "
-                       "place a class on the Label step.")
-                    .replace("%1", str(k.remaining)))
-    if k.skipped:
-        msgs.append(tr(
-            "Places marked \"Can't tell\": %1 (place %2). How "
-            "they are treated waits on the method decision, "
-            "so the audit cannot run yet. Give them a class on the "
-            "Label step if you can now.")
-            .replace("%1", str(k.skipped))
-            .replace("%2", sess.places_marked()))
-    return " ".join(msgs)
+        return tr("Places with no class yet: %1. Give every "
+                  "place a class on the Label step.").replace(
+            "%1", str(k.remaining))
+    return ""
 
 
 def labels_finished(study_path) -> bool:
@@ -409,9 +419,11 @@ def write_for_check(study_path, map_labels=None) -> str:
 # ---- export in the schema io.load_labels reads ----------------------------
 def export_csv(fl: FieldLabels, study_path, out_path, map_labels=None) -> int:
     """Write ``unit_id`` plus the study's reference column, one row per
-    labelled place (skipped places are left out), UTF-8. When ``map_labels``
+    labelled place, UTF-8, plus a ``status`` column: ``done``, or
+    ``cant_tell`` for a place marked "Can't tell" (written with no class, so
+    the library leaves it out as nonresponse). When ``map_labels``
     ({unit_id: class}) is given the map's column is written too; the map is
-    never read here. Returns the number of rows."""
+    never read here. Returns the number of labelled rows."""
     cols = audit_fields.read_fields(study_path)
     ref_col, map_col = cols.ref_col, cols.map_col
     bad = [c for c in fl.labels.values() if c not in fl.classes]
@@ -420,6 +432,7 @@ def export_csv(fl: FieldLabels, study_path, out_path, map_labels=None) -> int:
     rows = [(u, fl.labels[u]) for u in fl.order if u in fl.labels]
     if not rows:
         raise FieldLabelError(tr("Nothing is labelled yet."))
+    skipped = [u for u in fl.order if u in fl.skipped and u not in fl.labels]
     header = ["unit_id", ref_col]
     if map_labels is not None:
         norm = {str(k): v for k, v in map_labels.items()}
@@ -432,13 +445,18 @@ def export_csv(fl: FieldLabels, study_path, out_path, map_labels=None) -> int:
                 "counts as', then save again.")
                 .replace("%1", str(len(miss))))
         header.append(map_col)
+    header.append(STATUS_COL)
     try:
         with open(out_path, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
             w.writerow(header)
             for u, c in rows:
                 w.writerow([u, c] + ([norm[u]] if map_labels is not None
-                                     else []))
+                                     else []) + [STATUS_DONE])
+            for u in skipped:
+                w.writerow([u, ""] + ([norm.get(u, "")]
+                                      if map_labels is not None else [])
+                           + [STATUS_CANT_TELL])
     except PermissionError:
         raise FieldLabelError(tr(
             "The labels file is open in another program (often Excel). "
