@@ -1,3 +1,3 @@
-# fairsample fork main 7ac596d (v0.1.0 + PR-9 'can't tell' as nonresponse + PR-11 partial reference + PR-10 reserve places). Back to an upstream tag after the
-# next upstream batch. Keep in sync with fairsample_qgis/core/version.py.
-fairsample[geo,report,cli,dev] @ git+https://github.com/robertohuru/fairsample.git@7ac596df8a5e88b2d77dc2fa5ce0fc35905248cb
+# fairsample fork main d184bef (v0.1.0 + PR-9 'can't tell' as nonresponse + PR-11 partial reference + PR-10 reserve places
+# + stale reserves fix). Back to an upstream tag after the next upstream batch. Keep in sync with fairsample_qgis/core/version.py.
+fairsample[geo,report,cli,dev] @ git+https://github.com/robertohuru/fairsample.git@d184befdc960e13214dc938fec88d28f5fcb5f66
