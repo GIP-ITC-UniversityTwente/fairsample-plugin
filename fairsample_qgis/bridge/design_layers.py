@@ -65,6 +65,28 @@ def show(res, project=None):
     return frame, sample
 
 
+def show_to_label(res, unit_ids, title, project=None):
+    """A partial reference: the sampled places still to label, as a thick
+    bright outline on top of the design group (shown first). The layer
+    reads ``sample_tiles`` with a filter; nothing is written. Returns it."""
+    from qgis.core import QgsSingleSymbolRenderer
+    project = project or QgsProject.instance()
+    show(res, project)
+    dm = design_map.design_map(res)
+    layer = _layer(dm.sample)
+    ids = ",".join(str(int(u)) for u in unit_ids) or "-1"
+    layer.setSubsetString(f'"unit_id" IN ({ids})')
+    layer.setName(title)
+    sym = QgsFillSymbol.createSimple({
+        "style": "no", "outline_color": LABEL_OUTLINE,
+        "outline_width": "1.2"})
+    layer.setRenderer(QgsSingleSymbolRenderer(sym))
+    layer.setCustomProperty(PROP, "to_label")
+    project.addMapLayer(layer, False)
+    project.layerTreeRoot().findGroup(dm.group).insertLayer(0, layer)
+    return layer
+
+
 def label_view(project=None):
     """For labelling: the sampled places as a bright outline with no fill,
     and the frame switched off, so the points and the imagery below show.

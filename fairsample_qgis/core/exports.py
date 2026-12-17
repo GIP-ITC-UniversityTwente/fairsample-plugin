@@ -33,6 +33,8 @@ _KINDS = (
     ("groups_csv", "Results per group (CSV)", "report_groups.csv", "CSV (*.csv)"),
     ("tiles_geojson", "Results per place (GeoJSON)", "report_tiles.geojson",
      "GeoJSON (*.geojson)"),
+    ("gaps_csv", "Places still to label (CSV)", "report_gaps.csv",
+     "CSV (*.csv)"),
     ("design_csv", "Sample design (CSV)", "design.csv", "CSV (*.csv)"),
     ("design_geojson", "Sample design (GeoJSON)", "design.geojson",
      "GeoJSON (*.geojson)"),

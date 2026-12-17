@@ -154,6 +154,16 @@
         <translation>Het labelbestand is geopend in een ander programma (vaak Excel). Sluit het en sla opnieuw op.</translation>
     </message>
     <message>
+        <location filename="../core/digitise.py" line="417"/>
+        <source>Your reference file has no CRS.</source>
+        <translation>Uw referentiebestand heeft geen CRS.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="515"/>
+        <source>Your outlines are copied into the study. Draw the buildings in the %1 places still to label on the Label step, then run the audit again.</source>
+        <translation>Uw contouren zijn naar de studie gekopieerd. Teken de gebouwen in de %1 plaatsen die nog gelabeld moeten worden bij de stap Labelen en voer de audit daarna opnieuw uit.</translation>
+    </message>
+    <message>
         <location filename="../core/digitise.py" line="113"/>
         <source>The sample was not found. Run the design first.</source>
         <translation>De steekproef is niet gevonden. Voer eerst het ontwerp uit.</translation>
@@ -182,6 +192,36 @@
         <location filename="../core/digitise.py" line="343"/>
         <source>Places not finished yet: %1. Finish them, or mark them 'No buildings here'.</source>
         <translation>Plekken nog niet klaar: %1. Rond ze af, of markeer ze als 'Hier geen gebouwen'.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="414"/>
+        <source>Your reference file could not be read.</source>
+        <translation>Uw referentiebestand kon niet worden gelezen.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="460"/>
+        <source>Drawing the missing places is for the Buildings audit only.</source>
+        <translation>De ontbrekende plaatsen tekenen kan alleen bij de audit van Gebouwen.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="468"/>
+        <source>This study's reference does not cover only some places, so there is nothing to add.</source>
+        <translation>De referentie van deze studie dekt niet maar een deel van de plaatsen, dus er is niets toe te voegen.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="475"/>
+        <source>The groups of this study are counted from your reference, so changing the reference would change the sample. Add the missing buildings to your own reference file instead, then set the reference to 'The whole area'.</source>
+        <translation>De groepen van deze studie worden geteld uit uw referentie, dus een andere referentie zou de steekproef veranderen. Voeg de ontbrekende gebouwen liever toe aan uw eigen referentiebestand en zet de referentie daarna op 'Het hele gebied'.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="482"/>
+        <source>The study already has outlines drawn in FairSample (inputs/reference_buildings.gpkg). Move that file out of the study folder first, so nothing drawn is lost.</source>
+        <translation>De studie heeft al contouren die in FairSample zijn getekend (inputs/reference_buildings.gpkg). Verplaats dat bestand eerst uit de studiemap, zodat er niets getekends verloren gaat.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="492"/>
+        <source>These results are from another sample. Run the audit again first.</source>
+        <translation>Deze resultaten horen bij een andere steekproef. Voer eerst de audit opnieuw uit.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="229"/>
@@ -814,182 +854,182 @@
         <translation>De groepen konden niet worden gelezen: {error}</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Area</source>
         <translation>Gebied</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Product</source>
         <translation>Product</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Groups</source>
         <translation>Groepen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Size</source>
         <translation>Omvang</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="34"/>
+        <location filename="../gui/dock.py" line="35"/>
         <source>Sample</source>
         <translation>Steekproef</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="34"/>
+        <location filename="../gui/dock.py" line="35"/>
         <source>Label</source>
         <translation>Labels</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="34"/>
+        <location filename="../gui/dock.py" line="35"/>
         <source>Results</source>
         <translation>Resultaten</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="51"/>
+        <location filename="../gui/dock.py" line="52"/>
         <source>Settings file</source>
         <translation>Instellingenbestand</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="93"/>
+        <location filename="../gui/dock.py" line="94"/>
         <source>Show</source>
         <translation>Tonen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="259"/>
+        <location filename="../gui/dock.py" line="262"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Valideren controleert de instellingen; Budget toont hoeveel plekken u moet labelen.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="264"/>
+        <location filename="../gui/dock.py" line="267"/>
         <source>Validate</source>
         <translation>Valideren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="265"/>
+        <location filename="../gui/dock.py" line="268"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Controleer het instellingenbestand. Weigeringen kunnen niet worden overschreven.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="268"/>
+        <location filename="../gui/dock.py" line="271"/>
         <source>Budget</source>
         <translation>Budget</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="270"/>
+        <location filename="../gui/dock.py" line="273"/>
         <source>How many places you will need to label</source>
         <translation>Hoeveel plekken u moet labelen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="277"/>
+        <location filename="../gui/dock.py" line="280"/>
         <source>Back</source>
         <translation>Terug</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="278"/>
+        <location filename="../gui/dock.py" line="281"/>
         <source>Next</source>
         <translation>Volgende</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="281"/>
+        <location filename="../gui/dock.py" line="284"/>
         <source>Run audit</source>
         <translation>Audit uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="282"/>
+        <location filename="../gui/dock.py" line="285"/>
         <source>Measure the dataset against the reference (runs in the background; Cancel in the task list)</source>
         <translation>De dataset meten tegen de referentie (draait op de achtergrond; Annuleren in de takenlijst)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="286"/>
+        <location filename="../gui/dock.py" line="289"/>
         <source>Run design</source>
         <translation>Ontwerp uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="287"/>
+        <location filename="../gui/dock.py" line="290"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>De steekproef trekken (draait op de achtergrond; Annuleren in de takenlijst)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="373"/>
+        <location filename="../gui/dock.py" line="376"/>
         <source>Working...</source>
         <translation>Bezig...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="426"/>
+        <location filename="../gui/dock.py" line="429"/>
         <source>Restart QGIS</source>
         <translation>QGIS opnieuw starten</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="428"/>
+        <location filename="../gui/dock.py" line="431"/>
         <source>Run anyway</source>
         <translation>Toch uitvoeren</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="504"/>
+        <location filename="../gui/dock.py" line="507"/>
         <source>Your drawn outlines are filled in as the reference. Choose the dataset you are auditing, then save.</source>
         <translation>Uw getekende omtrekken zijn ingevuld als referentie. Kies de dataset die u auditeert en sla daarna op.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="581"/>
-        <source>Open study</source>
-        <translation>Studie openen</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="596"/>
-        <source>How do you want to work with this study?</source>
-        <translation>Hoe wilt u met deze studie werken?</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="597"/>
-        <source>Audit an existing dataset</source>
-        <translation>Een bestaande kaart auditen</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="599"/>
-        <source>Plan where to collect samples</source>
-        <translation>Plannen waar steekproefgegevens worden verzameld</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="370"/>
+        <location filename="../gui/dock.py" line="533"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="370"/>
+        <location filename="../gui/dock.py" line="608"/>
+        <source>Open study</source>
+        <translation>Studie openen</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="623"/>
+        <source>How do you want to work with this study?</source>
+        <translation>Hoe wilt u met deze studie werken?</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="624"/>
+        <source>Audit an existing dataset</source>
+        <translation>Een bestaande kaart auditen</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="626"/>
+        <source>Plan where to collect samples</source>
+        <translation>Plannen waar steekproefgegevens worden verzameld</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="373"/>
         <source>Open a study settings file first.</source>
         <translation>Open eerst een instellingenbestand van een studie.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="477"/>
+        <location filename="../gui/dock.py" line="480"/>
         <source>Audit</source>
         <translation>Auditen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="477"/>
+        <location filename="../gui/dock.py" line="480"/>
         <source>Plan</source>
         <translation>Plannen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="480"/>
+        <location filename="../gui/dock.py" line="483"/>
         <source>Switch to Plan mode</source>
         <translation>Overschakelen naar Plannen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="481"/>
+        <location filename="../gui/dock.py" line="484"/>
         <source>Switch to Audit mode</source>
         <translation>Overschakelen naar Auditen</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="246"/>
+        <location filename="../gui/dock.py" line="249"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Stap {n}: {name}&lt;/b&gt;&lt;br&gt;Nog niet gebouwd.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="78"/>
+        <location filename="../gui/dock.py" line="79"/>
         <source>Could not open the file: {error}</source>
         <translation>Het bestand kon niet worden geopend: {error}</translation>
     </message>
@@ -1579,157 +1619,207 @@
         <translation>Alleen gelezen bij het uitvoeren van de audit, dus het antwoord van de dataset wordt nooit getoond terwijl u labelt.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="153"/>
+        <location filename="../gui/pages/map_reference.py" line="252"/>
         <source>The class buttons on the Label step follow this order.</source>
         <translation>De klasseknoppen bij de stap 'Labels' volgen deze volgorde.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="54"/>
+        <location filename="../gui/pages/map_reference.py" line="57"/>
         <source>I don't have this dataset: download it for my area</source>
         <translation>Ik heb deze dataset niet: download hem voor mijn gebied</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="61"/>
+        <location filename="../gui/pages/map_reference.py" line="64"/>
         <source>Name for the report *</source>
         <translation>Naam voor het rapport *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="64"/>
+        <location filename="../gui/pages/map_reference.py" line="67"/>
         <source>column name (optional)</source>
         <translation>kolomnaam (optioneel)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="66"/>
+        <location filename="../gui/pages/map_reference.py" line="69"/>
         <source>e.g. 0.5</source>
         <translation>bijv. 0.5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="67"/>
+        <location filename="../gui/pages/map_reference.py" line="70"/>
         <source>Confidence column</source>
         <translation>Betrouwbaarheidskolom</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="68"/>
+        <location filename="../gui/pages/map_reference.py" line="71"/>
         <source>Minimum confidence</source>
         <translation>Minimale betrouwbaarheid</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="93"/>
+        <location filename="../gui/pages/map_reference.py" line="96"/>
         <source>I will draw the buildings in FairSample (Label step)</source>
         <translation>Ik teken de gebouwen in FairSample (stap 'Labels')</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="94"/>
+        <location filename="../gui/pages/map_reference.py" line="97"/>
         <source>I have a reference file</source>
         <translation>Ik heb een referentiebestand</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="108"/>
+        <location filename="../gui/pages/map_reference.py" line="112"/>
         <source>Checked reference *</source>
         <translation>Gecontroleerde referentie *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="110"/>
+        <location filename="../gui/pages/map_reference.py" line="114"/>
         <source>The checked class of each place is given on the Label step: label the sampled places in FairSample, or load labels made elsewhere.</source>
         <translation>De gecontroleerde klasse van elke plek wordt bij de stap 'Labels' gegeven: label de getrokken plekken in FairSample, of laad elders gemaakte labels.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="147"/>
+        <location filename="../gui/pages/map_reference.py" line="132"/>
+        <source>The whole area</source>
+        <translation>Het hele gebied</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="133"/>
+        <source>It is complete in some zones only</source>
+        <translation>Ze is alleen in sommige zones volledig</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="134"/>
+        <source>Only some places, collected where it was convenient</source>
+        <translation>Alleen sommige plaatsen, verzameld waar het uitkwam</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="155"/>
+        <source>Who made it and when, e.g. 'drawn by the 2025 field team'</source>
+        <translation>Wie heeft ze gemaakt en wanneer, bv. 'getekend door het veldteam van 2025'</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="190"/>
+        <source>Where is the reference complete?</source>
+        <translation>Waar is de referentie volledig?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="246"/>
         <source>Read classes from the dataset</source>
         <translation>Klassen uit de dataset lezen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="149"/>
+        <location filename="../gui/pages/map_reference.py" line="248"/>
         <source>Add</source>
         <translation>Toevoegen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="154"/>
+        <location filename="../gui/pages/map_reference.py" line="253"/>
         <source>Move up</source>
         <translation>Omhoog</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="157"/>
+        <location filename="../gui/pages/map_reference.py" line="256"/>
         <source>Move down</source>
         <translation>Omlaag</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="207"/>
+        <location filename="../gui/pages/map_reference.py" line="306"/>
         <source>Choose the dataset first, then press 'Read classes from the dataset'.</source>
         <translation>Kies eerst de dataset en druk dan op 'Klassen uit de dataset lezen'.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="294"/>
+        <location filename="../gui/pages/map_reference.py" line="396"/>
         <source>Advanced settings</source>
         <translation>Geavanceerde instellingen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="334"/>
+        <location filename="../gui/pages/map_reference.py" line="436"/>
         <source>Check and save below saves these too.</source>
         <translation>'Controleren en opslaan' hieronder slaat deze ook op.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="499"/>
+        <location filename="../gui/pages/map_reference.py" line="604"/>
         <source>Product settings saved.</source>
         <translation>Productinstellingen opgeslagen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="504"/>
+        <location filename="../gui/pages/map_reference.py" line="613"/>
         <source>The confidence limit must be a number, for example 0.5.</source>
         <translation>De betrouwbaarheidsgrens moet een getal zijn, bijvoorbeeld 0.5.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="512"/>
+        <location filename="../gui/pages/map_reference.py" line="621"/>
         <source>Checking...</source>
         <translation>Bezig met controleren...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="47"/>
+        <location filename="../gui/pages/map_reference.py" line="50"/>
         <source>&lt;b&gt;Dataset and reference&lt;/b&gt;&lt;br&gt;Which dataset are you auditing, and what is it compared with?</source>
         <translation>&lt;b&gt;Dataset en referentie&lt;/b&gt;&lt;br&gt;Welke dataset auditeert u, en waartegen?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="126"/>
+        <location filename="../gui/pages/map_reference.py" line="130"/>
+        <source>Does your reference cover the whole area, or only some places?</source>
+        <translation>Dekt uw referentie het hele gebied, of alleen sommige plaatsen?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="144"/>
+        <source>Where is the reference complete? *</source>
+        <translation>Waar is de referentie volledig? *</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="157"/>
+        <source>Describe it for the report *</source>
+        <translation>Beschrijf ze voor het rapport *</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="175"/>
+        <source>Only places wholly inside these zones are sampled and audited. The report says so.</source>
+        <translation>Alleen plaatsen die helemaal binnen deze zones liggen, worden bemonsterd en gecontroleerd. Het rapport vermeldt dat.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="177"/>
+        <source>No lights: FairSample shows where your reference is, what it shows there, and which sampled places still need it. Draw those in FairSample to get a full audit.</source>
+        <translation>Geen stoplichten: FairSample toont waar uw referentie is, wat ze daar laat zien en welke bemonsterde plaatsen ze nog nodig hebben. Teken die in FairSample voor een volledige audit.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="225"/>
         <source>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;The classes the dataset uses. You give each sampled place one of them on the Label step.</source>
         <translation>&lt;b&gt;Klassen&lt;/b&gt;&lt;br&gt;De klassen die de dataset gebruikt. Bij de stap 'Labels' geeft u elke getrokken plek een van deze klassen.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="138"/>
+        <location filename="../gui/pages/map_reference.py" line="237"/>
         <source>Class</source>
         <translation>Klasse</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="138"/>
+        <location filename="../gui/pages/map_reference.py" line="237"/>
         <source>Dataset value</source>
         <translation>Waarde in de dataset</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="210"/>
+        <location filename="../gui/pages/map_reference.py" line="309"/>
         <source>The dataset stores each class as a number (its dataset value). Rename a class if you like; keep its value.</source>
         <translation>De dataset slaat elke klasse op als een getal (de waarde in de dataset). Hernoem een klasse als u wilt; houd de waarde.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="213"/>
+        <location filename="../gui/pages/map_reference.py" line="312"/>
         <source>The dataset stores the class names in this field. Keep the names as the dataset writes them.</source>
         <translation>De dataset slaat de klassenamen in dit veld op. Houd de namen zoals de dataset ze schrijft.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="310"/>
+        <location filename="../gui/pages/map_reference.py" line="412"/>
         <source>How much overlap counts as a match</source>
         <translation>Hoeveel overlap als overeenkomst telt</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="322"/>
+        <location filename="../gui/pages/map_reference.py" line="424"/>
         <source>Where to read the dataset and the reference</source>
         <translation>Waar de dataset en de referentie worden gelezen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="422"/>
+        <location filename="../gui/pages/map_reference.py" line="524"/>
         <source>Open or create a study first.</source>
         <translation>Open of maak eerst een studie.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="280"/>
+        <location filename="../gui/pages/map_reference.py" line="379"/>
         <source>%1 classes read from the dataset. Check the names, then press Check and save.</source>
         <translation>%1 klassen uit de dataset gelezen. Controleer de namen en druk dan op 'Controleren en opslaan'.</translation>
     </message>
@@ -1824,102 +1914,187 @@
         <translation>Hoe groot is één plek om te bemonsteren?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="55"/>
+        <location filename="../gui/pages/results.py" line="65"/>
         <source>&lt;b&gt;Results&lt;/b&gt;</source>
         <translation>&lt;b&gt;Resultaten&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="56"/>
+        <location filename="../gui/pages/results.py" line="66"/>
         <source>Open results folder...</source>
         <translation>Resultatenmap openen...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="62"/>
+        <location filename="../gui/pages/results.py" line="72"/>
         <source>No results yet. Run the audit first, or open a results folder.</source>
         <translation>Nog geen resultaten. Voer eerst de audit uit, of open een resultatenmap.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="68"/>
+        <location filename="../gui/pages/results.py" line="78"/>
         <source>Groups by</source>
         <translation>Groepen naar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="91"/>
+        <location filename="../gui/pages/results.py" line="101"/>
         <source>ⓘ What do the colours mean?</source>
         <translation>ⓘ Wat betekenen de kleuren?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="110"/>
+        <location filename="../gui/pages/results.py" line="122"/>
         <source>Show the design on the map</source>
         <translation>Het ontwerp op de kaart tonen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="111"/>
+        <location filename="../gui/pages/results.py" line="123"/>
         <source>Adds all places coloured by group and the sampled places outlined</source>
         <translation>Voegt alle plekken toe, gekleurd per groep, en de bemonsterde plekken omlijnd</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="114"/>
+        <location filename="../gui/pages/results.py" line="126"/>
         <source>Full technical report (HTML)</source>
         <translation>Volledig technisch rapport (HTML)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="116"/>
+        <location filename="../gui/pages/results.py" line="128"/>
         <source>Notes...</source>
         <translation>Notities...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="117"/>
+        <location filename="../gui/pages/results.py" line="129"/>
         <source>Write notes on a group or a place. Notes never change a number.</source>
         <translation>Schrijf notities bij een groep of een plek. Notities veranderen nooit een getal.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="120"/>
+        <location filename="../gui/pages/results.py" line="132"/>
         <source>Save a copy...</source>
         <translation>Een kopie opslaan...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="121"/>
+        <location filename="../gui/pages/results.py" line="133"/>
         <source>Save the results or the design as CSV or GeoJSON. PDF comes later.</source>
         <translation>Sla de resultaten of het ontwerp op als CSV of GeoJSON. PDF komt later.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="284"/>
+        <location filename="../gui/pages/results.py" line="156"/>
+        <source>&lt;b&gt;1. Where the reference is&lt;/b&gt;</source>
+        <translation>&lt;b&gt;1. Waar de referentie is&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="163"/>
+        <source>&lt;b&gt;2. What it shows there&lt;/b&gt; (not representative; not an estimate)</source>
+        <translation>&lt;b&gt;2. Wat ze daar laat zien&lt;/b&gt; (niet representatief; geen schatting)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="178"/>
+        <source>Show places to label on the map</source>
+        <translation>Toon de te labelen plaatsen op de kaart</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="180"/>
+        <source>Draw the missing buildings</source>
+        <translation>Teken de ontbrekende gebouwen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="181"/>
+        <source>Copies your outlines into the study and opens the Label step with the places still to label</source>
+        <translation>Kopieert uw contouren naar de studie en opent de stap Labelen met de plaatsen die nog gelabeld moeten worden</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="413"/>
         <source>Open results folder</source>
         <translation>Resultatenmap openen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="146"/>
+        <location filename="../gui/pages/results.py" line="170"/>
+        <source>&lt;b&gt;3. What is missing for a real audit&lt;/b&gt;</source>
+        <translation>&lt;b&gt;3. Wat ontbreekt voor een echte audit&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="375"/>
+        <source>Group</source>
+        <translation>Groep</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="375"/>
+        <source>Share of the area</source>
+        <translation>Aandeel van het gebied</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="376"/>
+        <source>Places with the reference</source>
+        <translation>Plaatsen met de referentie</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="377"/>
+        <source>Share of those places</source>
+        <translation>Aandeel van die plaatsen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="387"/>
+        <source>Places</source>
+        <translation>Plaatsen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="387"/>
+        <source>Missed (omission)</source>
+        <translation>Gemist (omissie)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="388"/>
+        <source>Extra (commission)</source>
+        <translation>Te veel (commissie)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="393"/>
+        <source>Sampled</source>
+        <translation>Bemonsterd</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="393"/>
+        <source>Already there</source>
+        <translation>Al aanwezig</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="394"/>
+        <source>To label</source>
+        <translation>Te labelen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="436"/>
+        <source>Places to label</source>
+        <translation>Te labelen plaatsen</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="215"/>
         <source>&lt;b&gt;Results: {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Resultaten: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="180"/>
+        <location filename="../gui/pages/results.py" line="267"/>
         <source>&lt;b&gt;Design: {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Ontwerp: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="319"/>
+        <location filename="../gui/pages/results.py" line="467"/>
         <source>Could not save</source>
         <translation>Kon niet opslaan</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="321"/>
+        <location filename="../gui/pages/results.py" line="469"/>
         <source>Saved {path}</source>
         <translation>{path} opgeslagen</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="199"/>
+        <location filename="../gui/pages/results.py" line="286"/>
         <source>Next: on the Label step, label the sampled places, then press Run audit.</source>
         <translation>Volgende: label bij de stap 'Labels' de getrokken plekken en klik dan op "Audit uitvoeren".</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="277"/>
+        <location filename="../gui/pages/results.py" line="406"/>
         <source>{n} places</source>
         <translation>{n} plekken</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="244"/>
+        <location filename="../gui/pages/results.py" line="335"/>
         <source>Does the dataset work equally well for every group?</source>
         <translation>Werkt de dataset even goed voor elke groep?</translation>
     </message>

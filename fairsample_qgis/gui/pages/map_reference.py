@@ -5,6 +5,7 @@ in ``core.map_reference``; the library runs in a QgsTask.
 """
 import os
 
+from qgis.core import QgsMapLayerProxyModel
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import (QAbstractItemView, QApplication,
                                  QButtonGroup, QComboBox, QFileDialog,
@@ -13,8 +14,10 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QApplication,
                                  QTableWidget, QTableWidgetItem, QToolButton,
                                  QVBoxLayout, QWidget)
 
-from ...bridge import map_reference_task
+from ...bridge import layer_export, map_reference_task
+from ...bridge.working_layers import InputLayerComboBox
 from ...core import audit_fields, map_download
+from ...core import reference_coverage as rc
 from ...core import map_classes as mc
 from ...core import map_values as mv
 from ...core.map_reference import (MapReference, check_inputs,
@@ -105,6 +108,7 @@ class MapReferencePage(QWidget):
         row.addWidget(self.ref, 1)
         row.addWidget(btn)
         rb.addWidget(self.ref_row)
+        self._build_coverage(rb)
         self.ref_label = QLabel(tr("Checked reference *"))
         form.addRow(self.ref_label, self.ref_box)
         self.ref_note = QLabel(tr(
@@ -116,6 +120,101 @@ class MapReferencePage(QWidget):
         self.ref_file_rb.toggled.connect(self._show_reference)
         self._labels_only = False
         self._show_reference()
+
+    def _build_coverage(self, lay):
+        """Buildings with a reference file: how complete it is (library
+        ``audit.reference_coverage``, ``core.reference_coverage``)."""
+        self.cov_box = QWidget()
+        cv = QVBoxLayout(self.cov_box)
+        cv.setContentsMargins(0, 6, 0, 0)
+        cv.addWidget(QLabel(tr("Does your reference cover the whole area, or "
+                               "only some places?")))
+        self.cov_full = QRadioButton(tr("The whole area"))
+        self.cov_zones = QRadioButton(tr("It is complete in some zones only"))
+        self.cov_partial = QRadioButton(tr(
+            "Only some places, collected where it was convenient"))
+        self.cov_choice = QButtonGroup(self)
+        for b in (self.cov_full, self.cov_zones, self.cov_partial):
+            self.cov_choice.addButton(b)
+            cv.addWidget(b)
+            b.toggled.connect(self._show_coverage)
+        self.cov_detail = QWidget()
+        dv = QVBoxLayout(self.cov_detail)
+        dv.setContentsMargins(0, 0, 0, 0)
+        dv.addWidget(QLabel(tr("Where is the reference complete? *")))
+        row = QHBoxLayout()
+        self.cov_layer = InputLayerComboBox()
+        self.cov_layer.setFilters(QgsMapLayerProxyModel.Filter.PolygonLayer)
+        self._cov_saved = ""
+        btn = QPushButton("...")
+        btn.clicked.connect(self._pick_coverage)
+        row.addWidget(self.cov_layer, 1)
+        row.addWidget(btn)
+        dv.addLayout(row)
+        self.cov_desc = QLineEdit()
+        self.cov_desc.setPlaceholderText(tr(
+            "Who made it and when, e.g. 'drawn by the 2025 field team'"))
+        dv.addWidget(QLabel(tr("Describe it for the report *")))
+        dv.addWidget(self.cov_desc)
+        self.cov_hint = QLabel()
+        self.cov_hint.setWordWrap(True)
+        dv.addWidget(self.cov_hint)
+        cv.addWidget(self.cov_detail)
+        lay.addWidget(self.cov_box)
+        self.cov_full.setChecked(True)
+
+    def _cov_mode(self):
+        if self.cov_partial.isChecked():
+            return rc.PARTIAL
+        return rc.ZONES if self.cov_zones.isChecked() else rc.FULL
+
+    def _show_coverage(self, *_):
+        mode = self._cov_mode()
+        self.cov_detail.setVisible(mode != rc.FULL)
+        self.cov_hint.setText(
+            tr("Only places wholly inside these zones are sampled and "
+               "audited. The report says so.") if mode == rc.ZONES else
+            tr("No lights: FairSample shows where your reference is, what it "
+               "shows there, and which sampled places still need it. Draw "
+               "those in FairSample to get a full audit."))
+
+    def _set_coverage_file(self, path):
+        """A saved or chosen file, shown as the combo's empty item."""
+        self._cov_saved = path or ""
+        self.cov_layer.setAllowEmptyLayer(
+            True, os.path.basename(path) if path else "")
+        self.cov_layer.setLayer(None)
+
+    def _pick_coverage(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, tr("Where is the reference complete?"), self._cov_saved,
+            _FLT)
+        if path:
+            self._set_coverage_file(path)
+
+    def _set_coverage(self, cov):
+        {rc.ZONES: self.cov_zones, rc.PARTIAL: self.cov_partial}.get(
+            cov.mode, self.cov_full).setChecked(True)
+        self._set_coverage_file(cov.path)
+        self.cov_desc.setText(cov.description)
+        self._show_coverage()
+
+    def coverage(self):
+        """The core Coverage on screen; a project layer is written to a
+        file in the study folder when needed (RuntimeError, plain words)."""
+        mode = self._cov_mode()
+        if mode == rc.FULL:
+            return rc.Coverage()
+        path = self._cov_saved
+        layer = self.cov_layer.currentLayer()
+        if layer is not None:
+            study_dir = os.path.dirname(os.path.abspath(self.study_path))
+            own = layer_export.file_for_layer(layer)
+            if own and (own[1] is None or rc.single_layer(own[0])):
+                path = own[0]
+            else:
+                path = layer_export.export_layer(layer, study_dir)[0]
+        return rc.Coverage(mode, path, self.cov_desc.text())
 
     def _build_classes(self, lay):
         """Land cover and Damage: the map's classes, read from the map
@@ -287,6 +386,9 @@ class MapReferencePage(QWidget):
         self.ref_box.setVisible(not self._labels_only)
         self.ref_row.setVisible(self.ref_file_rb.isChecked())
         self.ref_note.setVisible(self._labels_only)
+        self.cov_box.setVisible(rc.applies(
+            rc.TASK if not self._labels_only else "",
+            not self.ref_file_rb.isChecked()))
 
     def _build_advanced(self, lay):
         """Advanced drawer (closed): overlap, label columns, read extent."""
@@ -445,6 +547,7 @@ class MapReferencePage(QWidget):
         self.ref.setText(saved.reference)
         (self.ref_here if saved.label_here
          else self.ref_file_rb).setChecked(True)
+        self._set_coverage(saved.coverage or rc.Coverage())
         self._show_reference()
         self.name.setText(saved.audit_target)
         self.conf_field.clear()
@@ -469,6 +572,8 @@ class MapReferencePage(QWidget):
             mr.values_needed = self._values_needed()
             mr.class_field = ("" if raster
                               else self.class_field.currentData() or "")
+        elif not here:
+            mr.coverage = self.coverage()
         return mr
 
     def set_reference(self, path):
@@ -498,7 +603,11 @@ class MapReferencePage(QWidget):
                 return
             saved = tr("Product settings saved.")
             self.refresh_advanced(load=False)   # the task may have changed
-        mr = self.inputs()
+        try:
+            mr = self.inputs()
+        except RuntimeError as exc:
+            self._show(str(exc), False)
+            return
         problem = check_inputs(mr)
         if self.conf_min.text().strip() and mr.confidence_min is None:
             problem = tr("The confidence limit must be a number, "

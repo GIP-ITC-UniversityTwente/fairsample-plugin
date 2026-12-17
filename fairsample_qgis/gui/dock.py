@@ -17,7 +17,8 @@ from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame,
 from ..bridge import design_layers, log
 from ..core import results as results_core
 from ..core import (digitise, field_labels, freshness, new_study,
-                    point_grid, recent, sample_summary, study_file)
+                    point_grid, recent, reference_coverage, sample_summary,
+                    study_file)
 from .header import StudyBar, Stepper
 from .pages.area import AreaPage
 from .pages.labels import LabelPage
@@ -207,6 +208,8 @@ class FairSampleDock(QDockWidget):
         for i, name in enumerate(STEPS):
             if name == "Results":
                 self.results_page = ResultsPage(self.iface)
+                self.results_page.on_fill_gaps = self._fill_gaps
+                self.results_page.fill_available = self._can_fill_gaps
                 self._add_page(self.results_page)
                 continue
             if name == "Label":
@@ -504,6 +507,30 @@ class FairSampleDock(QDockWidget):
         self.map_page.status.setText(tr(
             "Your drawn outlines are filled in as the reference. Choose the "
             "dataset you are auditing, then save."))
+
+    def _can_fill_gaps(self):
+        """A Buildings study whose reference file covers only some places
+        (the outlines are not yet copied in)."""
+        p = self.study_path
+        return bool(p) and reference_coverage.is_partial(p) \
+            and digitise.reference_state(p) == "other"
+
+    def _fill_gaps(self, to_label):
+        """Partial reference: copy the outlines in, then draw the places
+        still to label on the Label step (core.digitise.fill_gaps)."""
+        if not self.study_path:
+            return
+        if not self.label_page.building_page._stop_edit(commit=True):
+            return
+        res = digitise.fill_gaps(self.study_path, to_label)
+        if not res.ok:
+            self.iface.messageBar().pushMessage(
+                tr("FairSample"), tr(res.message), 1)
+            return
+        self._enter_study(MODE_CHECK, self.study_path,
+                          self.study_bar.name.text())
+        self.go_to(STEPS.index("Label"))
+        self.iface.messageBar().pushMessage(tr("FairSample"), res.message, 0)
 
     def leave_study(self):
         """Back to the start screen. Outlines being drawn are saved first

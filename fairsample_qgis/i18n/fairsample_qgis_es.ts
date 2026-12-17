@@ -154,6 +154,16 @@
         <translation>El archivo de etiquetas está abierto en otro programa (a menudo Excel). Ciérrelo y guarde de nuevo.</translation>
     </message>
     <message>
+        <location filename="../core/digitise.py" line="417"/>
+        <source>Your reference file has no CRS.</source>
+        <translation>Su archivo de referencia no tiene SRC.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="515"/>
+        <source>Your outlines are copied into the study. Draw the buildings in the %1 places still to label on the Label step, then run the audit again.</source>
+        <translation>Sus contornos se han copiado en el estudio. Dibuje los edificios en los %1 lugares que faltan por etiquetar en el paso Etiquetar y vuelva a ejecutar la auditoría.</translation>
+    </message>
+    <message>
         <location filename="../core/digitise.py" line="113"/>
         <source>The sample was not found. Run the design first.</source>
         <translation>No se encontró la muestra. Ejecute primero el diseño.</translation>
@@ -182,6 +192,36 @@
         <location filename="../core/digitise.py" line="343"/>
         <source>Places not finished yet: %1. Finish them, or mark them 'No buildings here'.</source>
         <translation>Lugares aún sin terminar: %1. Termínelos o márquelos como «Aquí no hay edificios».</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="414"/>
+        <source>Your reference file could not be read.</source>
+        <translation>No se pudo leer su archivo de referencia.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="460"/>
+        <source>Drawing the missing places is for the Buildings audit only.</source>
+        <translation>Dibujar los lugares que faltan es solo para la auditoría de Edificios.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="468"/>
+        <source>This study's reference does not cover only some places, so there is nothing to add.</source>
+        <translation>La referencia de este estudio no cubre solo algunos lugares, así que no hay nada que añadir.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="475"/>
+        <source>The groups of this study are counted from your reference, so changing the reference would change the sample. Add the missing buildings to your own reference file instead, then set the reference to 'The whole area'.</source>
+        <translation>Los grupos de este estudio se cuentan a partir de su referencia, así que cambiar la referencia cambiaría la muestra. Añada los edificios que faltan a su propio archivo de referencia y ponga la referencia en 'Toda el área'.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="482"/>
+        <source>The study already has outlines drawn in FairSample (inputs/reference_buildings.gpkg). Move that file out of the study folder first, so nothing drawn is lost.</source>
+        <translation>El estudio ya tiene contornos dibujados en FairSample (inputs/reference_buildings.gpkg). Mueva primero ese archivo fuera de la carpeta del estudio, para no perder nada de lo dibujado.</translation>
+    </message>
+    <message>
+        <location filename="../core/digitise.py" line="492"/>
+        <source>These results are from another sample. Run the audit again first.</source>
+        <translation>Estos resultados son de otra muestra. Vuelva a ejecutar la auditoría primero.</translation>
     </message>
     <message>
         <location filename="../core/digitise.py" line="229"/>
@@ -814,182 +854,182 @@
         <translation>No se pudieron leer los grupos: {error}</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Area</source>
         <translation>Área</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Product</source>
         <translation>Producto</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Groups</source>
         <translation>Grupos</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="33"/>
+        <location filename="../gui/dock.py" line="34"/>
         <source>Size</source>
         <translation>Tamaño</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="34"/>
+        <location filename="../gui/dock.py" line="35"/>
         <source>Sample</source>
         <translation>Muestra</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="34"/>
+        <location filename="../gui/dock.py" line="35"/>
         <source>Label</source>
         <translation>Etiquetas</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="34"/>
+        <location filename="../gui/dock.py" line="35"/>
         <source>Results</source>
         <translation>Resultados</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="51"/>
+        <location filename="../gui/dock.py" line="52"/>
         <source>Settings file</source>
         <translation>Archivo de configuración</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="93"/>
+        <location filename="../gui/dock.py" line="94"/>
         <source>Show</source>
         <translation>Mostrar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="259"/>
+        <location filename="../gui/dock.py" line="262"/>
         <source>Validate checks the settings; Budget shows how many places to label.</source>
         <translation>Validar comprueba la configuración; Presupuesto muestra cuántos lugares hay que etiquetar.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="264"/>
+        <location filename="../gui/dock.py" line="267"/>
         <source>Validate</source>
         <translation>Validar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="265"/>
+        <location filename="../gui/dock.py" line="268"/>
         <source>Check the settings file. Refusals cannot be overridden.</source>
         <translation>Comprobar el archivo de configuración. Los rechazos no se pueden anular.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="268"/>
+        <location filename="../gui/dock.py" line="271"/>
         <source>Budget</source>
         <translation>Presupuesto</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="270"/>
+        <location filename="../gui/dock.py" line="273"/>
         <source>How many places you will need to label</source>
         <translation>Cuántos lugares tendrá que etiquetar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="277"/>
+        <location filename="../gui/dock.py" line="280"/>
         <source>Back</source>
         <translation>Atrás</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="278"/>
+        <location filename="../gui/dock.py" line="281"/>
         <source>Next</source>
         <translation>Siguiente</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="281"/>
+        <location filename="../gui/dock.py" line="284"/>
         <source>Run audit</source>
         <translation>Ejecutar la auditoría</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="282"/>
+        <location filename="../gui/dock.py" line="285"/>
         <source>Measure the dataset against the reference (runs in the background; Cancel in the task list)</source>
         <translation>Medir el conjunto de datos frente a la referencia (se ejecuta en segundo plano; Cancelar en la lista de tareas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="286"/>
+        <location filename="../gui/dock.py" line="289"/>
         <source>Run design</source>
         <translation>Ejecutar el diseño</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="287"/>
+        <location filename="../gui/dock.py" line="290"/>
         <source>Draw the sample (runs in the background; Cancel in the task list)</source>
         <translation>Sortear la muestra (se ejecuta en segundo plano; Cancelar en la lista de tareas)</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="373"/>
+        <location filename="../gui/dock.py" line="376"/>
         <source>Working...</source>
         <translation>Trabajando...</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="426"/>
+        <location filename="../gui/dock.py" line="429"/>
         <source>Restart QGIS</source>
         <translation>Reiniciar QGIS</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="428"/>
+        <location filename="../gui/dock.py" line="431"/>
         <source>Run anyway</source>
         <translation>Ejecutar de todos modos</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="504"/>
+        <location filename="../gui/dock.py" line="507"/>
         <source>Your drawn outlines are filled in as the reference. Choose the dataset you are auditing, then save.</source>
         <translation>Sus contornos dibujados se han indicado como referencia. Elija el conjunto de datos que está auditando y luego guarde.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="581"/>
-        <source>Open study</source>
-        <translation>Abrir un estudio</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="596"/>
-        <source>How do you want to work with this study?</source>
-        <translation>¿Cómo quiere trabajar con este estudio?</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="597"/>
-        <source>Audit an existing dataset</source>
-        <translation>Auditar un conjunto de datos existente</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="599"/>
-        <source>Plan where to collect samples</source>
-        <translation>Planificar dónde recoger muestras</translation>
-    </message>
-    <message>
-        <location filename="../gui/dock.py" line="370"/>
+        <location filename="../gui/dock.py" line="533"/>
         <source>FairSample</source>
         <translation>FairSample</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="370"/>
+        <location filename="../gui/dock.py" line="608"/>
+        <source>Open study</source>
+        <translation>Abrir un estudio</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="623"/>
+        <source>How do you want to work with this study?</source>
+        <translation>¿Cómo quiere trabajar con este estudio?</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="624"/>
+        <source>Audit an existing dataset</source>
+        <translation>Auditar un conjunto de datos existente</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="626"/>
+        <source>Plan where to collect samples</source>
+        <translation>Planificar dónde recoger muestras</translation>
+    </message>
+    <message>
+        <location filename="../gui/dock.py" line="373"/>
         <source>Open a study settings file first.</source>
         <translation>Abra primero un archivo de configuración de estudio.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="477"/>
+        <location filename="../gui/dock.py" line="480"/>
         <source>Audit</source>
         <translation>Auditar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="477"/>
+        <location filename="../gui/dock.py" line="480"/>
         <source>Plan</source>
         <translation>Planificar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="480"/>
+        <location filename="../gui/dock.py" line="483"/>
         <source>Switch to Plan mode</source>
         <translation>Cambiar al modo Planificar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="481"/>
+        <location filename="../gui/dock.py" line="484"/>
         <source>Switch to Audit mode</source>
         <translation>Cambiar al modo Auditar</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="246"/>
+        <location filename="../gui/dock.py" line="249"/>
         <source>&lt;b&gt;Step {n}: {name}&lt;/b&gt;&lt;br&gt;Not built yet.</source>
         <translation>&lt;b&gt;Paso {n}: {name}&lt;/b&gt;&lt;br&gt;Aún no está hecho.</translation>
     </message>
     <message>
-        <location filename="../gui/dock.py" line="78"/>
+        <location filename="../gui/dock.py" line="79"/>
         <source>Could not open the file: {error}</source>
         <translation>No se pudo abrir el archivo: {error}</translation>
     </message>
@@ -1579,157 +1619,207 @@
         <translation>Solo se lee al ejecutar la auditoría, así que la respuesta del conjunto de datos nunca se muestra mientras etiqueta.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="153"/>
+        <location filename="../gui/pages/map_reference.py" line="252"/>
         <source>The class buttons on the Label step follow this order.</source>
         <translation>Los botones de clase del paso «Etiquetas» siguen este orden.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="54"/>
+        <location filename="../gui/pages/map_reference.py" line="57"/>
         <source>I don't have this dataset: download it for my area</source>
         <translation>No tengo este conjunto de datos: descargarlo para mi área</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="61"/>
+        <location filename="../gui/pages/map_reference.py" line="64"/>
         <source>Name for the report *</source>
         <translation>Nombre para el informe *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="64"/>
+        <location filename="../gui/pages/map_reference.py" line="67"/>
         <source>column name (optional)</source>
         <translation>nombre de columna (opcional)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="66"/>
+        <location filename="../gui/pages/map_reference.py" line="69"/>
         <source>e.g. 0.5</source>
         <translation>p. ej. 0.5</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="67"/>
+        <location filename="../gui/pages/map_reference.py" line="70"/>
         <source>Confidence column</source>
         <translation>Columna de confianza</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="68"/>
+        <location filename="../gui/pages/map_reference.py" line="71"/>
         <source>Minimum confidence</source>
         <translation>Confianza mínima</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="93"/>
+        <location filename="../gui/pages/map_reference.py" line="96"/>
         <source>I will draw the buildings in FairSample (Label step)</source>
         <translation>Dibujaré los edificios en FairSample (paso «Etiquetas»)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="94"/>
+        <location filename="../gui/pages/map_reference.py" line="97"/>
         <source>I have a reference file</source>
         <translation>Tengo un archivo de referencia</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="108"/>
+        <location filename="../gui/pages/map_reference.py" line="112"/>
         <source>Checked reference *</source>
         <translation>Referencia verificada *</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="110"/>
+        <location filename="../gui/pages/map_reference.py" line="114"/>
         <source>The checked class of each place is given on the Label step: label the sampled places in FairSample, or load labels made elsewhere.</source>
         <translation>La clase verificada de cada lugar se da en el paso «Etiquetas»: etiquete los lugares de la muestra en FairSample, o cargue etiquetas hechas en otro lugar.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="147"/>
+        <location filename="../gui/pages/map_reference.py" line="132"/>
+        <source>The whole area</source>
+        <translation>Toda el área</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="133"/>
+        <source>It is complete in some zones only</source>
+        <translation>Está completa solo en algunas zonas</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="134"/>
+        <source>Only some places, collected where it was convenient</source>
+        <translation>Solo algunos lugares, recogidos donde resultaba cómodo</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="155"/>
+        <source>Who made it and when, e.g. 'drawn by the 2025 field team'</source>
+        <translation>Quién la hizo y cuándo, p. ej. 'dibujada por el equipo de campo de 2025'</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="190"/>
+        <source>Where is the reference complete?</source>
+        <translation>¿Dónde está completa la referencia?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="246"/>
         <source>Read classes from the dataset</source>
         <translation>Leer las clases del conjunto de datos</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="149"/>
+        <location filename="../gui/pages/map_reference.py" line="248"/>
         <source>Add</source>
         <translation>Añadir</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="154"/>
+        <location filename="../gui/pages/map_reference.py" line="253"/>
         <source>Move up</source>
         <translation>Subir</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="157"/>
+        <location filename="../gui/pages/map_reference.py" line="256"/>
         <source>Move down</source>
         <translation>Bajar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="207"/>
+        <location filename="../gui/pages/map_reference.py" line="306"/>
         <source>Choose the dataset first, then press 'Read classes from the dataset'.</source>
         <translation>Elija primero el conjunto de datos y luego pulse «Leer las clases del conjunto de datos».</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="294"/>
+        <location filename="../gui/pages/map_reference.py" line="396"/>
         <source>Advanced settings</source>
         <translation>Ajustes avanzados</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="334"/>
+        <location filename="../gui/pages/map_reference.py" line="436"/>
         <source>Check and save below saves these too.</source>
         <translation>«Comprobar y guardar» abajo también los guarda.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="499"/>
+        <location filename="../gui/pages/map_reference.py" line="604"/>
         <source>Product settings saved.</source>
         <translation>Ajustes del producto guardados.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="504"/>
+        <location filename="../gui/pages/map_reference.py" line="613"/>
         <source>The confidence limit must be a number, for example 0.5.</source>
         <translation>El límite de confianza debe ser un número, por ejemplo 0.5.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="512"/>
+        <location filename="../gui/pages/map_reference.py" line="621"/>
         <source>Checking...</source>
         <translation>Comprobando...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="47"/>
+        <location filename="../gui/pages/map_reference.py" line="50"/>
         <source>&lt;b&gt;Dataset and reference&lt;/b&gt;&lt;br&gt;Which dataset are you auditing, and what is it compared with?</source>
         <translation>&lt;b&gt;Conjunto de datos y referencia&lt;/b&gt;&lt;br&gt;¿Qué conjunto de datos está auditando y frente a qué?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="126"/>
+        <location filename="../gui/pages/map_reference.py" line="130"/>
+        <source>Does your reference cover the whole area, or only some places?</source>
+        <translation>¿Su referencia cubre toda el área o solo algunos lugares?</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="144"/>
+        <source>Where is the reference complete? *</source>
+        <translation>¿Dónde está completa la referencia? *</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="157"/>
+        <source>Describe it for the report *</source>
+        <translation>Descríbala para el informe *</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="175"/>
+        <source>Only places wholly inside these zones are sampled and audited. The report says so.</source>
+        <translation>Solo se muestrean y auditan los lugares que están enteramente dentro de estas zonas. El informe lo indica.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="177"/>
+        <source>No lights: FairSample shows where your reference is, what it shows there, and which sampled places still need it. Draw those in FairSample to get a full audit.</source>
+        <translation>Sin semáforos: FairSample muestra dónde está su referencia, qué muestra allí y qué lugares de la muestra todavía la necesitan. Dibújelos en FairSample para obtener una auditoría completa.</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/map_reference.py" line="225"/>
         <source>&lt;b&gt;Classes&lt;/b&gt;&lt;br&gt;The classes the dataset uses. You give each sampled place one of them on the Label step.</source>
         <translation>&lt;b&gt;Clases&lt;/b&gt;&lt;br&gt;Las clases que usa el conjunto de datos. En el paso «Etiquetas» da una de ellas a cada lugar de la muestra.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="138"/>
+        <location filename="../gui/pages/map_reference.py" line="237"/>
         <source>Class</source>
         <translation>Clase</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="138"/>
+        <location filename="../gui/pages/map_reference.py" line="237"/>
         <source>Dataset value</source>
         <translation>Valor del conjunto de datos</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="210"/>
+        <location filename="../gui/pages/map_reference.py" line="309"/>
         <source>The dataset stores each class as a number (its dataset value). Rename a class if you like; keep its value.</source>
         <translation>El conjunto de datos guarda cada clase como un número (su valor del conjunto de datos). Puede renombrar una clase; mantenga su valor.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="213"/>
+        <location filename="../gui/pages/map_reference.py" line="312"/>
         <source>The dataset stores the class names in this field. Keep the names as the dataset writes them.</source>
         <translation>El conjunto de datos guarda los nombres de las clases en este campo. Mantenga los nombres tal como los escribe el conjunto de datos.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="310"/>
+        <location filename="../gui/pages/map_reference.py" line="412"/>
         <source>How much overlap counts as a match</source>
         <translation>Cuánto solape cuenta como coincidencia</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="322"/>
+        <location filename="../gui/pages/map_reference.py" line="424"/>
         <source>Where to read the dataset and the reference</source>
         <translation>Dónde leer el conjunto de datos y la referencia</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="422"/>
+        <location filename="../gui/pages/map_reference.py" line="524"/>
         <source>Open or create a study first.</source>
         <translation>Abra o cree primero un estudio.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/map_reference.py" line="280"/>
+        <location filename="../gui/pages/map_reference.py" line="379"/>
         <source>%1 classes read from the dataset. Check the names, then press Check and save.</source>
         <translation>%1 clases leídas del conjunto de datos. Revise los nombres y luego pulse «Comprobar y guardar».</translation>
     </message>
@@ -1824,102 +1914,187 @@
         <translation>¿Qué tamaño tiene un lugar a muestrear?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="55"/>
+        <location filename="../gui/pages/results.py" line="65"/>
         <source>&lt;b&gt;Results&lt;/b&gt;</source>
         <translation>&lt;b&gt;Resultados&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="56"/>
+        <location filename="../gui/pages/results.py" line="66"/>
         <source>Open results folder...</source>
         <translation>Abrir la carpeta de resultados...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="62"/>
+        <location filename="../gui/pages/results.py" line="72"/>
         <source>No results yet. Run the audit first, or open a results folder.</source>
         <translation>Aún no hay resultados. Ejecute primero la auditoría o abra una carpeta de resultados.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="68"/>
+        <location filename="../gui/pages/results.py" line="78"/>
         <source>Groups by</source>
         <translation>Grupos por</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="91"/>
+        <location filename="../gui/pages/results.py" line="101"/>
         <source>ⓘ What do the colours mean?</source>
         <translation>ⓘ ¿Qué significan los colores?</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="110"/>
+        <location filename="../gui/pages/results.py" line="122"/>
         <source>Show the design on the map</source>
         <translation>Mostrar el diseño en el mapa</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="111"/>
+        <location filename="../gui/pages/results.py" line="123"/>
         <source>Adds all places coloured by group and the sampled places outlined</source>
         <translation>Añade todos los lugares coloreados por grupo y los lugares muestreados con contorno</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="114"/>
+        <location filename="../gui/pages/results.py" line="126"/>
         <source>Full technical report (HTML)</source>
         <translation>Informe técnico completo (HTML)</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="116"/>
+        <location filename="../gui/pages/results.py" line="128"/>
         <source>Notes...</source>
         <translation>Notas...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="117"/>
+        <location filename="../gui/pages/results.py" line="129"/>
         <source>Write notes on a group or a place. Notes never change a number.</source>
         <translation>Escriba notas sobre un grupo o un lugar. Las notas nunca cambian un número.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="120"/>
+        <location filename="../gui/pages/results.py" line="132"/>
         <source>Save a copy...</source>
         <translation>Guardar una copia...</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="121"/>
+        <location filename="../gui/pages/results.py" line="133"/>
         <source>Save the results or the design as CSV or GeoJSON. PDF comes later.</source>
         <translation>Guarde los resultados o el diseño como CSV o GeoJSON. El PDF llegará más adelante.</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="284"/>
+        <location filename="../gui/pages/results.py" line="156"/>
+        <source>&lt;b&gt;1. Where the reference is&lt;/b&gt;</source>
+        <translation>&lt;b&gt;1. Dónde está la referencia&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="163"/>
+        <source>&lt;b&gt;2. What it shows there&lt;/b&gt; (not representative; not an estimate)</source>
+        <translation>&lt;b&gt;2. Qué muestra allí&lt;/b&gt; (no representativo; no es una estimación)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="178"/>
+        <source>Show places to label on the map</source>
+        <translation>Mostrar en el mapa los lugares por etiquetar</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="180"/>
+        <source>Draw the missing buildings</source>
+        <translation>Dibujar los edificios que faltan</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="181"/>
+        <source>Copies your outlines into the study and opens the Label step with the places still to label</source>
+        <translation>Copia sus contornos en el estudio y abre el paso Etiquetar con los lugares que faltan por etiquetar</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="413"/>
         <source>Open results folder</source>
         <translation>Abrir la carpeta de resultados</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="146"/>
+        <location filename="../gui/pages/results.py" line="170"/>
+        <source>&lt;b&gt;3. What is missing for a real audit&lt;/b&gt;</source>
+        <translation>&lt;b&gt;3. Qué falta para una auditoría real&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="375"/>
+        <source>Group</source>
+        <translation>Grupo</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="375"/>
+        <source>Share of the area</source>
+        <translation>Parte del área</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="376"/>
+        <source>Places with the reference</source>
+        <translation>Lugares con la referencia</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="377"/>
+        <source>Share of those places</source>
+        <translation>Parte de esos lugares</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="387"/>
+        <source>Places</source>
+        <translation>Lugares</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="387"/>
+        <source>Missed (omission)</source>
+        <translation>Omitidos (omisión)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="388"/>
+        <source>Extra (commission)</source>
+        <translation>De más (comisión)</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="393"/>
+        <source>Sampled</source>
+        <translation>En la muestra</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="393"/>
+        <source>Already there</source>
+        <translation>Ya están</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="394"/>
+        <source>To label</source>
+        <translation>Por etiquetar</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="436"/>
+        <source>Places to label</source>
+        <translation>Lugares por etiquetar</translation>
+    </message>
+    <message>
+        <location filename="../gui/pages/results.py" line="215"/>
         <source>&lt;b&gt;Results: {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Resultados: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="180"/>
+        <location filename="../gui/pages/results.py" line="267"/>
         <source>&lt;b&gt;Design: {name}&lt;/b&gt;</source>
         <translation>&lt;b&gt;Diseño: {name}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="319"/>
+        <location filename="../gui/pages/results.py" line="467"/>
         <source>Could not save</source>
         <translation>No se pudo guardar</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="321"/>
+        <location filename="../gui/pages/results.py" line="469"/>
         <source>Saved {path}</source>
         <translation>Guardado {path}</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="199"/>
+        <location filename="../gui/pages/results.py" line="286"/>
         <source>Next: on the Label step, label the sampled places, then press Run audit.</source>
         <translation>Siguiente: en el paso «Etiquetas», etiquete los lugares de la muestra y pulse "Ejecutar la auditoría".</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="277"/>
+        <location filename="../gui/pages/results.py" line="406"/>
         <source>{n} places</source>
         <translation>{n} lugares</translation>
     </message>
     <message>
-        <location filename="../gui/pages/results.py" line="244"/>
+        <location filename="../gui/pages/results.py" line="335"/>
         <source>Does the dataset work equally well for every group?</source>
         <translation>¿Funciona el conjunto de datos igual de bien para cada grupo?</translation>
     </message>

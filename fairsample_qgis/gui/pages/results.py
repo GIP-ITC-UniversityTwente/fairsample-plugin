@@ -5,6 +5,10 @@ Everything shown comes from the run's files via ``core.results`` and
 ``core.lights``; nothing is computed here. Omission and commission sit side
 by side with equal weight; there is no combined light or score.
  "not enough data" is grey hatched, never amber.
+
+A partial reference (``core.partial_view``) has no lights: three sections
+(where the reference is, what it shows there, what is missing) with no
+colour, and the way to draw the missing places.
 """
 from qgis.PyQt.QtCore import Qt, QUrl
 from qgis.PyQt.QtGui import QBrush, QColor, QDesktopServices
@@ -15,7 +19,8 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QFileDialog,
                                  QWidget)
 
 from ...bridge import design_layers
-from ...core import design_view, exports, groups, lights, results
+from ...core import (design_view, exports, groups, lights, partial_view,
+                     results)
 from ..dialogs import notes_dialog
 from ..i18n import tr
 
@@ -49,6 +54,11 @@ class ResultsPage(QWidget):
         self.iface = iface
         self.res = None
         self.report = None
+        # Set by the dock: draw the missing places of a partial reference
+        # (called with the unit_ids to label), and whether that is possible
+        # for the open study.
+        self.on_fill_gaps = None
+        self.fill_available = None
         lay = QVBoxLayout(self)
 
         top = QHBoxLayout()
@@ -101,6 +111,8 @@ class ResultsPage(QWidget):
         self.words.setTextFormat(Qt.TextFormat.RichText)
         lay.addWidget(self.words)
 
+        self._build_partial(lay)
+
         self.design_note = QLabel()
         self.design_note.setWordWrap(True)
         self.design_note.setTextFormat(Qt.TextFormat.RichText)
@@ -130,6 +142,63 @@ class ResultsPage(QWidget):
         lay.addLayout(buttons)
         self._set_visible(False)
 
+    def _build_partial(self, lay):
+        """A partial reference: no lights, no colour (core.partial_view)."""
+        self.partial_box = QWidget()
+        pl = QVBoxLayout(self.partial_box)
+        pl.setContentsMargins(0, 0, 0, 0)
+        self.p_banner = QLabel()
+        self.p_banner.setWordWrap(True)
+        self.p_banner.setStyleSheet(
+            "QLabel { background: #eeeeee; border: 1px solid #9e9e9e; "
+            "padding: 6px; }")
+        pl.addWidget(self.p_banner)
+        self.p_where_title = QLabel(tr("<b>1. Where the reference is</b>"))
+        pl.addWidget(self.p_where_title)
+        self.p_where = self._plain_table()
+        pl.addWidget(self.p_where)
+        self.p_where_words = QLabel()
+        self.p_where_words.setWordWrap(True)
+        pl.addWidget(self.p_where_words)
+        self.p_shows_title = QLabel(tr(
+            "<b>2. What it shows there</b> (not representative; not an "
+            "estimate)"))
+        self.p_shows_title.setWordWrap(True)
+        pl.addWidget(self.p_shows_title)
+        self.p_shows = self._plain_table()
+        pl.addWidget(self.p_shows)
+        pl.addWidget(QLabel(tr("<b>3. What is missing for a real audit</b>")))
+        self.p_gap_words = QLabel()
+        self.p_gap_words.setWordWrap(True)
+        self.p_gap_words.setTextFormat(Qt.TextFormat.RichText)
+        pl.addWidget(self.p_gap_words)
+        self.p_gaps = self._plain_table()
+        pl.addWidget(self.p_gaps)
+        row = QHBoxLayout()
+        self.to_label_btn = QPushButton(tr("Show places to label on the map"))
+        self.to_label_btn.clicked.connect(self._show_to_label)
+        self.fill_btn = QPushButton(tr("Draw the missing buildings"))
+        self.fill_btn.setToolTip(tr(
+            "Copies your outlines into the study and opens the Label step "
+            "with the places still to label"))
+        self.fill_btn.clicked.connect(self._fill_gaps)
+        row.addWidget(self.to_label_btn)
+        row.addWidget(self.fill_btn)
+        row.addStretch(1)
+        pl.addLayout(row)
+        lay.addWidget(self.partial_box)
+        self.partial_box.setVisible(False)
+
+    def _plain_table(self):
+        t = QTableWidget()
+        t.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        t.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+        t.verticalHeader().setVisible(False)
+        return t
+
+    def _is_partial(self):
+        return partial_view.is_partial(self.report)
+
     # ------------------------------------------------------------ loading
     def show_folder(self, folder, name=None):
         """Load a finished run; problems are shown as a message, not raised."""
@@ -145,14 +214,17 @@ class ResultsPage(QWidget):
         aoi = report.get("context", {}).get("aoi_name") or res.name
         self.title.setText(tr("<b>Results: {name}</b>").format(name=_esc(aoi)))
         self.message.setText("")
+        partial = self._is_partial()
         self.axis.blockSignals(True)
         self.axis.clear()
-        for ax in lights.axes(report):
+        for ax in (partial_view.axes(report) if partial
+                   else lights.axes(report)):
             self.axis.addItem(tr(groups.axis_title(ax)), ax)
         self.axis.blockSignals(False)
-        self.legend.setText(_bullets(
-            f"{tr(lights.SHORT[s])}: {t}"
-            for s, t in lights.legend(lights.materiality(report))))
+        if not partial:
+            self.legend.setText(_bullets(
+                f"{tr(lights.SHORT[s])}: {t}"
+                for s, t in lights.legend(lights.materiality(report))))
         self.html_btn.setEnabled(res.report_html is not None)
         self.map_btn.setEnabled(res.design_gpkg is not None)
         self.export_menu.clear()
@@ -161,8 +233,23 @@ class ResultsPage(QWidget):
             act.triggered.connect(lambda _=False, e=exp: self._export(e))
         self.export_btn.setEnabled(not self.export_menu.isEmpty())
         self._set_visible(True)
+        if partial:
+            self._show_partial_frame()
         self._show_axis(self.axis.currentData())
         return True
+
+    def _show_partial_frame(self):
+        """Swap the lights for the three partial sections."""
+        rep = self.report
+        for w in (self.headline, self.table, self.legend_btn, self.legend,
+                  self.words):
+            w.setVisible(False)
+        self.partial_box.setVisible(True)
+        self.p_banner.setText(_esc(partial_view.banner(rep)))
+        todo = partial_view.gap(rep)[0]
+        self.to_label_btn.setVisible(todo > 0)
+        can = self.fill_available() if self.fill_available else False
+        self.fill_btn.setVisible(todo > 0 and bool(can))
 
     def show_design_only(self, folder, name=None, check=False):
         """A design run with no report: strata/allocation table only.
@@ -213,10 +300,10 @@ class ResultsPage(QWidget):
         self.design_note.setVisible(True)
         return True
 
-    def _fit_table(self):
+    def _fit_table(self, t=None):
         """As tall as its rows (no empty band, no inner scroll bar); the
         page itself scrolls."""
-        t = self.table
+        t = self.table if t is None else t
         t.resizeRowsToContents()
         h = t.horizontalHeader().height() + 2 * t.frameWidth()
         h += sum(t.rowHeight(r) for r in range(t.rowCount()))
@@ -225,6 +312,7 @@ class ResultsPage(QWidget):
 
     def _set_visible(self, on):
         self.design_note.setVisible(False)
+        self.partial_box.setVisible(False)
         for w in (self.axis, self.axis_label, self.headline, self.table,
                   self.legend_btn,
                   self.words, self.map_btn, self.html_btn,
@@ -234,6 +322,9 @@ class ResultsPage(QWidget):
 
     def _show_axis(self, axis):
         if not self.report or not axis:
+            return
+        if self._is_partial():
+            self._show_partial_axis(axis)
             return
         rep = self.report
         mets = lights.metrics(rep)
@@ -266,6 +357,44 @@ class ResultsPage(QWidget):
                + _bullets(missing) if missing else "")
             + "<b>What to do next</b>" + _bullets(lights.next_steps(rep, axis)))
 
+    def _fill(self, table, headers, rows):
+        table.clear()
+        table.setColumnCount(len(headers))
+        table.setRowCount(len(rows))
+        table.setHorizontalHeaderLabels(headers)
+        for r, row in enumerate(rows):
+            for c, v in enumerate(row):
+                table.setItem(r, c, QTableWidgetItem(str(v)))
+        table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch)
+        self._fit_table(table)
+
+    def _show_partial_axis(self, axis):
+        rep, pv = self.report, partial_view
+        self._fill(self.p_where,
+                   [tr("Group"), tr("Share of the area"),
+                    tr("Places with the reference"),
+                    tr("Share of those places")],
+                   [(w.group, pv.pct(w.area_share), w.with_reference,
+                     pv.pct(w.reference_share))
+                    for w in pv.where_rows(rep, axis)])
+        self.p_where_words.setText(" ".join(pv.where_lines(rep, axis)))
+        shows = pv.shows_rows(rep, axis)
+        self.p_shows_title.setVisible(bool(shows))
+        self.p_shows.setVisible(bool(shows))
+        # omission and commission side by side, equal weight
+        self._fill(self.p_shows,
+                   [tr("Group"), tr("Places"), tr("Missed (omission)"),
+                    tr("Extra (commission)")],
+                   [(s.group, s.places, pv.pct(s.omission),
+                     pv.pct(s.commission)) for s in shows])
+        self.p_gap_words.setText(_bullets(pv.gap_lines(rep)))
+        self._fill(self.p_gaps,
+                   [tr("Group"), tr("Sampled"), tr("Already there"),
+                    tr("To label")],
+                   [(g.group, g.sampled, g.already_there, g.to_label)
+                    for g in pv.gap_rows(rep, axis)])
+
     @staticmethod
     def _cell(light):
         item = QTableWidgetItem(light.cell_text())
@@ -297,6 +426,25 @@ class ResultsPage(QWidget):
         if self.iface is not None:
             self.iface.setActiveLayer(frame)
             self.iface.zoomToActiveLayer()
+
+    def _show_to_label(self):
+        if not self.res or not self._is_partial():
+            return
+        try:
+            layer = design_layers.show_to_label(
+                self.res, partial_view.to_label_ids(self.report),
+                tr("Places to label"))
+        except results.ResultsError as exc:
+            self.message.setText(str(exc))
+            return
+        self.message.setText("")
+        if self.iface is not None:
+            self.iface.setActiveLayer(layer)
+            self.iface.zoomToActiveLayer()
+
+    def _fill_gaps(self):
+        if self.on_fill_gaps and self._is_partial():
+            self.on_fill_gaps(partial_view.to_label_ids(self.report))
 
     def _open_notes(self):
         if self.res:

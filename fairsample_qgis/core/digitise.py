@@ -397,6 +397,128 @@ def _unhook_labels(study_path) -> str:
     return "" if r.ok else r.message
 
 
+# ---- a partial reference: draw the missing places (PR-11) -------------------
+GAP_FILL_REL = "inputs/gap_fill.json"
+
+
+def copy_outlines(src, dst, crs, tiles, layer=LAYER) -> dict:
+    """Copy the polygons of ``src`` whose centre lies in a sampled tile into
+    a new outlines file ``dst`` (geometry only, in ``crs``). Returns
+    {unit_id: n outlines copied}. Geometry I/O adapter (geopandas)."""
+    import geopandas as gpd
+    import numpy as np
+    import pyogrio
+    try:
+        gdf = gpd.read_file(src)
+    except Exception:  # noqa: BLE001 - any read failure: say so plainly
+        raise FieldLabelError(tr("Your reference file could not be "
+                                 "read.")) from None
+    if gdf.crs is None:
+        raise FieldLabelError(tr("Your reference file has no CRS."))
+    gdf = gdf[gdf.geometry.notna() & ~gdf.geometry.is_empty]
+    gdf = gdf[gdf.geometry.geom_type.isin(["Polygon", "MultiPolygon"])]
+    geom = gdf.geometry.to_crs(crs)
+    c = geom.centroid
+    cx, cy = c.x.to_numpy(), c.y.to_numpy()
+    keep = np.zeros(len(geom), dtype=bool)
+    counts = {}
+    for u, (x0, y0, x1, y1) in tiles.items():
+        m = (cx >= x0) & (cx < x1) & (cy > y0) & (cy <= y1)
+        counts[u] = int(m.sum())
+        keep |= m
+    out = gpd.GeoDataFrame({"geometry": geom[keep].reset_index(drop=True)},
+                           crs=crs)
+    multi = bool((out.geometry.geom_type == "MultiPolygon").any())
+    os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
+    try:
+        pyogrio.write_dataframe(
+            out, dst, layer=layer, driver="GPKG",
+            geometry_type="MultiPolygon" if multi else "Polygon")
+    except PermissionError:
+        raise FieldLabelError(tr("The outlines file is open in another "
+                                 "program. Close it and try again.")) \
+            from None
+    return counts
+
+
+def fill_gaps(study_path, to_label, copier=None):
+    """A partial reference (``audit.reference_coverage: partial``): draw the
+    missing places in FairSample to get a full audit.
+
+    Copies the person's outlines that lie in sampled places into the
+    study's outlines file, marks every sampled place that already has the
+    reference (not in ``to_label``, the report's ``gap_plan``) as finished
+    (outlines, or 'No buildings here' when the complete reference has none
+    there), and makes the outlines file the reference over the whole area
+    (``reference_coverage`` removed). The places in ``to_label`` are then
+    drawn on the Label step as usual. The old reference and coverage are
+    kept in ``inputs/gap_fill.json``. Returns the new_study.Result; nothing
+    is changed on a refusal."""
+    from . import new_study, reference_coverage
+    Result = new_study.Result
+    if _task(study_path) != TASK:
+        return Result(message=tr("Drawing the missing places is for the "
+                                 "Buildings audit only."))
+    data = _data(study_path)
+    audit = dict(data.get("audit") or {})
+    base = os.path.dirname(os.path.abspath(study_path))
+    cov = reference_coverage.from_audit(audit, base)
+    if cov.mode != reference_coverage.PARTIAL \
+            or reference_state(study_path) != "other":
+        return Result(message=tr("This study's reference does not cover "
+                                 "only some places, so there is nothing "
+                                 "to add."))
+    fc = (data.get("strata") or {}).get("from_counts") or {}
+    if isinstance(fc, dict) and fc.get("source") == "reference":
+        # the groups are counted from the reference: another reference
+        # file would give other groups, so another sample
+        return Result(message=tr(
+            "The groups of this study are counted from your reference, so "
+            "changing the reference would change the sample. Add the "
+            "missing buildings to your own reference file instead, then "
+            "set the reference to 'The whole area'."))
+    dst = reference_path(study_path)
+    if os.path.exists(dst):
+        return Result(message=tr(
+            "The study already has outlines drawn in FairSample "
+            "(inputs/reference_buildings.gpkg). Move that file out of the "
+            "study folder first, so nothing drawn is lost."))
+    try:
+        s = open_session(study_path)
+    except FieldLabelError as exc:
+        return Result(message=str(exc))
+    todo = {str(u) for u in to_label}
+    if not todo <= set(s.order):
+        return Result(message=tr("These results are from another sample. "
+                                 "Run the audit again first."))
+    src = os.path.normpath(os.path.join(base, str(audit["reference"])))
+    try:
+        counts = (copier or copy_outlines)(src, dst, s.crs, s.tiles)
+    except FieldLabelError as exc:
+        return Result(message=str(exc))
+    old = {k: audit.get(k) for k in ("reference", "reference_coverage",
+                                     "coverage", "coverage_description")}
+    audit = reference_coverage.build(audit, None)
+    audit["reference"] = REF_REL
+    data["audit"] = audit
+    res = new_study._write_validated(str(study_path), data)
+    if not res.ok:
+        os.remove(dst)
+        return res
+    for u in s.order:
+        if u not in todo:
+            s.label(u, DONE if counts.get(u, 0) else NONE)
+    s.save()
+    with open(os.path.join(base, *GAP_FILL_REL.split("/")), "w",
+              encoding="utf-8") as fh:
+        json.dump({"previous": old, "to_label": sorted(todo)}, fh, indent=1)
+    res.message = tr(
+        "Your outlines are copied into the study. Draw the buildings in the "
+        "%1 places still to label on the Label step, then run the audit "
+        "again.").replace("%1", str(len(todo)))
+    return res
+
+
 def outlines_finished(study_path, reader=None) -> bool:
     """Step 6 is done in Check mode: the reference is the outlines drawn
     here and every sampled place is finished (``check_ready`` says yes)."""

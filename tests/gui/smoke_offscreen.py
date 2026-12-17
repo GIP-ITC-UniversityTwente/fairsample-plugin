@@ -813,6 +813,47 @@ def advanced_check():
     m.deleteLater()
 
 
+def reference_coverage_question():
+    """Step 2: 'Does your reference cover the whole area?' only for
+    Buildings with a reference file; details only for zones / partial."""
+    from fairsample_qgis.core import audit_fields as af
+    from fairsample_qgis.core import reference_coverage as rc
+    from fairsample_qgis.gui.pages.map_reference import MapReferencePage
+    for n in ("cov_pred.gpkg", "cov_ref.gpkg", "cov_zones.gpkg"):
+        open(os.path.join(WORK, n), "w").close()
+    m = MapReferencePage(IFACE)
+    m.set_study(fresh_study("cov.yaml", COMPLETE_STUDY + (
+        "audit: {predicted: cov_pred.gpkg, reference: cov_ref.gpkg}\n")))
+    m.set_task(af.TASK_INSTANCE)
+    ensure(not m.cov_box.isHidden() and m.cov_full.isChecked()
+           and m.cov_detail.isHidden(), "file: question with 'whole area'")
+    ensure(m.inputs().coverage == rc.Coverage(), "whole area -> full")
+    m.cov_partial.setChecked(True)
+    ensure(not m.cov_detail.isHidden() and "No lights" in
+           m.cov_hint.text(), "partial details")
+    m.cov_zones.setChecked(True)
+    ensure("wholly inside" in m.cov_hint.text(), "zones hint")
+    m.ref_here.setChecked(True)
+    ensure(m.cov_box.isHidden() and m.inputs().coverage is None,
+           "drawn here: no question")
+    m.ref_file_rb.setChecked(True)
+    m.set_task("classification")
+    ensure(m.cov_box.isHidden(), "damage: no question")
+    # a saved partial coverage is shown again
+    p = fresh_study("cov_saved.yaml", COMPLETE_STUDY + (
+        "audit: {predicted: cov_pred.gpkg, reference: cov_ref.gpkg, "
+        "reference_coverage: partial, coverage: cov_zones.gpkg, "
+        "coverage_description: field team 2025}\n"))
+    m.set_study(p)
+    m.set_task(af.TASK_INSTANCE)
+    c = m.inputs().coverage
+    ensure(m.cov_partial.isChecked() and c.mode == rc.PARTIAL
+           and c.description == "field team 2025"
+           and os.path.basename(c.path) == "cov_zones.gpkg",
+           f"saved coverage not shown: {c}")
+    m.deleteLater()
+
+
 COMPLETE_STUDY = """
 aoi: {path: aoi.geojson}
 design: {audit_target: SAM3 roofs, task: instance, purpose: validation}
@@ -1106,6 +1147,70 @@ def results_page():
     p.deleteLater()
 
 
+PARTIAL_REPORT = {
+    "reference_coverage": "partial", "task": "instance",
+    "context": {"aoi_name": "Testburg"},
+    "coverage": {"description": "drawn 2025", "n_frame_tiles": 40,
+                 "n_covered_tiles": 10, "area_share": 0.25},
+    "representation": {"stratum": {
+        "table": [{"group": "low", "pop_share": 0.75, "observed": 0,
+                   "obs_share": 0.0},
+                  {"group": "high", "pop_share": 0.25, "observed": 10,
+                   "obs_share": 1.0}],
+        "summary": {"empty_strata": ["low"]}}},
+    "descriptive": {"by_axis": {"stratum": [
+        {"group": "high", "tiles": 10, "omission_FNR": 0.2,
+         "commission_FDR": 0.1}]}},
+    "gap_plan": {"n_sampled": 8, "n_reference_already_there": 3,
+                 "n_to_label": 5, "to_label_unit_ids": [1, 2, 3, 4, 5],
+                 "by_axis": {"stratum": [
+                     {"group": "low", "sampled": 5,
+                      "reference_already_there": 0, "to_label": 5}]}},
+}
+
+
+def results_page_partial():
+    """A partial reference: three sections, no lights, no legend."""
+    import json
+    from fairsample_qgis.gui.pages.results import ResultsPage
+    folder = os.path.join(TMP, "partial_out")
+    shutil.copytree(OUT, folder)
+    with open(os.path.join(folder, "testburg_report.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(PARTIAL_REPORT, fh)
+    p = ResultsPage(IFACE)
+    ensure(p.show_folder(folder, "testburg"), p.message.text())
+    ensure(not p.partial_box.isHidden(), "partial box hidden")
+    for w in (p.table, p.headline, p.legend_btn, p.legend, p.words):
+        ensure(w.isHidden(), "a lights widget is shown")
+    ensure(p.p_banner.text().startswith("Not an audit."), "banner")
+    ensure(p.p_where.rowCount() == 2 and p.p_shows.rowCount() == 1
+           and p.p_gaps.rowCount() == 1, "tables")
+    ensure(p.p_shows.item(0, 2).text() == "20 %"
+           and p.p_shows.item(0, 3).text() == "10 %", "omission/commission")
+    ensure("5 of the 8" in p.p_gap_words.text(), "gap words")
+    ensure(not p.to_label_btn.isHidden() and p.fill_btn.isHidden(),
+           "fill button without a partial study")
+    got = []
+    p.fill_available = lambda: True
+    p.on_fill_gaps = got.append
+    p.show_folder(folder, "testburg")
+    ensure(not p.fill_btn.isHidden(), "fill button hidden")
+    p.fill_btn.click()
+    ensure(got == [["1", "2", "3", "4", "5"]], f"fill ids {got}")
+    from qgis.core import QgsProject
+    p.to_label_btn.click()
+    lays = QgsProject.instance().mapLayersByName("Places to label")
+    ensure(len(lays) == 1 and lays[0].subsetString()
+           == '"unit_id" IN (1,2,3,4,5)', "places to label layer")
+    from fairsample_qgis.bridge import design_layers
+    design_layers.release(os.path.join(folder, "testburg_design.gpkg"))
+    # a normal report again: lights back, partial gone
+    ensure(p.show_folder(OUT, "testburg"), "normal")
+    ensure(p.partial_box.isHidden() and not p.table.isHidden(), "back")
+    p.deleteLater()
+
+
 def notes_dialog():
     from fairsample_qgis.core import notes
     from fairsample_qgis.gui.dialogs.notes_dialog import NotesDialog
@@ -1325,6 +1430,8 @@ def main():
     check("advanced drawers: product and groups", advanced_drawers)
     check("advanced drawers: size and sample", advanced_size_sample)
     check("advanced drawer: check mode", advanced_check)
+    check("step 2: does the reference cover the whole area",
+          reference_coverage_question)
     check("step 2: the map's classes", map_classes_on_step_2)
     check("label step: outlines and imagery", label_step_view)
     check("check mode: one Check and save for step 2", check_one_save_button)
@@ -1333,6 +1440,8 @@ def main():
     check("label page: land cover point grid", land_cover_labels_page)
     check("sample page: incomplete vs complete", sample_page)
     check("results page: headline and design-only", results_page)
+    check("results page: partial reference, no lights",
+          results_page_partial)
     check("notes dialog: save/remove", notes_dialog)
     check("map download: button and plan dialog", map_download_button)
     check("tasks: pyproj on reused pool threads", tasks_reuse_threads)

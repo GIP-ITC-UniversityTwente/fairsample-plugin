@@ -40,6 +40,9 @@ class MapReference:
     values_needed: bool = False
     #: A vector map's field with the class ('' for a raster).
     class_field: str = ""
+    #: Buildings with a reference file: how complete it is
+    #: (``reference_coverage.Coverage``); None leaves the saved one.
+    coverage: object = None
 
 
 @dataclass
@@ -63,6 +66,11 @@ def check_inputs(mr: MapReference) -> str:
     for what, p in files:
         if not os.path.exists(p):
             return f"The {what} file could not be found: {p}"
+    if mr.coverage is not None and not mr.label_here:
+        from . import reference_coverage
+        problem = reference_coverage.check(mr.coverage)
+        if problem:
+            return problem
     if not mr.audit_target.strip():
         return NEEDS_TARGET
     if mr.confidence_field and mr.confidence_min is None:
@@ -111,6 +119,15 @@ def build_fields(data: dict, mr: MapReference, predicted_path=None,
         # made at step 6: no file of its own here (Damage and Land cover
         # use audit.labels; Buildings get the drawn outlines at step 6)
         audit.pop("reference", None)
+    from . import field_labels, reference_coverage
+    if mr.label_here:
+        # drawn here or labelled at the places: complete by construction
+        audit = reference_coverage.build(audit, None)
+    elif mr.coverage is not None:
+        audit = reference_coverage.build(
+            audit, mr.coverage, study_dir,
+            own_labels=os.path.join(study_dir, "inputs",
+                                    field_labels.LABELS_NAME))
     if mr.classes is not None:
         from . import map_classes
         audit = map_classes.apply(audit, mr.classes, mr.values_needed)
@@ -141,11 +158,13 @@ def read_saved(study_path) -> MapReference:
             return ""
         return os.path.normpath(os.path.join(base, p.strip()))
 
+    from . import reference_coverage
     target = design.get("audit_target")
     ref = full(audit.get("reference"))
     return MapReference(full(audit.get("predicted")), ref,
                         target if isinstance(target, str) else "",
-                        label_here=not ref or is_drawn_reference(base, ref))
+                        label_here=not ref or is_drawn_reference(base, ref),
+                        coverage=reference_coverage.from_audit(audit, base))
 
 
 GROUPS_KEY = "strata.layers"
