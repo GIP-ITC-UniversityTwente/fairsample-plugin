@@ -1,2 +1,2 @@
-# Switch to CGevaert/fairsample@<tag> once the batch is merged upstream.
-fairsample[geo,report,cli,dev] @ git+https://github.com/robertohuru/fairsample.git@8e09631419c85f1b662dbda787e18dc899ac8281
+# fairsample v0.1.0 (upstream tag; commit 58939ea). Keep in sync with fairsample_qgis/core/version.py.
+fairsample[geo,report,cli,dev] @ git+https://github.com/CGevaert/fairsample.git@58939ea66aa000b8dc3fb249d5fe57f0a836fda3
